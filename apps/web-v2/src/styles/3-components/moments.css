@@ -1,0 +1,346 @@
+/**
+ * QUOI     — les moments du tableau de bord (features/dashboard/MomentsSection) : la rangée
+ *            défilante et ses quatre formes de carte.
+ * POURQUOI — planche D de la maquette « ça bouge » (Uriel, 01/12/2026) : de grandes cartes, sans
+ *            filet ni ligne de séparation ; la liste en boîte a été jugée lourde et ancienne.
+ */
+
+.moments__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  margin-bottom: var(--space-12);
+}
+
+.moments__title {
+  margin-bottom: 0;
+}
+
+.moments__arrows {
+  display: none;
+  gap: var(--space-8);
+  margin-left: auto;
+}
+
+.moments__arrows button {
+  display: grid;
+  place-items: center;
+  width: var(--size-36);
+  height: var(--size-36);
+  border-radius: var(--radius-round);
+  background: var(--surface-chip-neutral);
+  color: var(--ink-title);
+  cursor: pointer;
+}
+
+/* Les flèches ne servent qu'à la souris : au doigt, la rangée se glisse. */
+@media (hover: hover) {
+  .moments__arrows {
+    display: flex;
+  }
+}
+
+/* Le haut laisse à une carte survolée la place de se soulever. */
+.moments__rail {
+  display: flex;
+  gap: var(--moment-gap);
+  padding-block: var(--space-8);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+/* Pendant un glisser, l'aimantation lâcherait la rangée à chaque carte : elle revient au relâcher. */
+.moments__rail--dragging {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+
+.moments__rail--dragging .moment {
+  cursor: grabbing;
+}
+
+.moment {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  box-sizing: border-box;
+  /* Trois cartes exactement sur la largeur de la page : jamais une quatrième coupée. */
+  width: calc((100% - 2 * var(--moment-gap)) / 3);
+  height: var(--moment-height);
+  padding: var(--moment-padding);
+  overflow: hidden;
+  border-radius: var(--moment-radius);
+  scroll-snap-align: start;
+  text-decoration: none;
+  animation: moment-arrive var(--duration-slow) var(--ease-arrive) backwards;
+  transition: translate var(--duration-medium) var(--ease-out);
+}
+
+.moment:nth-child(2) {
+  animation-delay: calc(var(--duration-fast) / 2);
+}
+
+.moment:nth-child(3) {
+  animation-delay: var(--duration-fast);
+}
+
+.moment:nth-child(n + 4) {
+  animation-delay: var(--duration-medium);
+}
+
+@keyframes moment-arrive {
+  from {
+    opacity: 0;
+    transform: translateX(var(--moment-arrive-shift));
+  }
+}
+
+@media (hover: hover) {
+  .moment:hover {
+    translate: 0 var(--moment-lift);
+  }
+}
+
+.moment__time {
+  position: relative;
+  align-self: flex-start;
+  padding: var(--space-6) var(--space-12);
+  border-radius: var(--radius-round);
+  background: var(--surface-chip-neutral);
+  font: var(--type-list-meta);
+}
+
+.moment__sentence {
+  font: var(--type-moment-sentence);
+  letter-spacing: var(--tracking-moment-sentence);
+  overflow-wrap: anywhere;
+}
+
+.moment__gesture {
+  display: flex;
+  gap: var(--space-8);
+  font: var(--type-moment-gesture);
+  overflow-wrap: anywhere;
+}
+
+.moment__gesture svg {
+  flex: none;
+  margin-top: var(--space-2);
+}
+
+/* « New » suit le dernier mot de sa ligne, aux couleurs du logo. */
+.moment__new {
+  display: inline-block;
+  margin-left: var(--space-6);
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-round);
+  background: var(--moment-new-surface);
+  font: var(--type-moment-new);
+}
+
+.moment__meta {
+  font: var(--type-list-meta);
+  color: var(--moment-meta-ink);
+}
+
+/* --- Un festival : l'affiche en plein cadre -------------------------------- */
+.moment--poster {
+  justify-content: flex-end;
+  background: var(--moment-more-surface);
+  color: var(--moment-ink);
+}
+
+/* Deux classes : l'affiche de remplacement (.poster-cover) se pose sinon en « relative ». */
+.moment .moment__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Le voile garde le texte lisible sur n'importe quelle affiche. */
+.moment--poster::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--moment-scrim);
+}
+
+.moment__caption {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+}
+
+.moment__face {
+  --avatar-size: var(--moment-face);
+
+  box-shadow: var(--moment-face-ring);
+}
+
+/* --- Une arrivée : le portrait en grand, sur la terre ---------------------- */
+.moment--arrival {
+  align-items: center;
+  gap: var(--space-8);
+  background: var(--moment-tint, var(--moment-arrival-surface));
+  color: var(--moment-ink);
+  text-align: center;
+  transition:
+    translate var(--duration-medium) var(--ease-out),
+    background-color var(--duration-medium) var(--ease-out);
+}
+
+/* La bannière en fond, sous le même voile que les affiches. Les deux passent DERRIÈRE le contenu :
+   rien d'autre n'a besoin d'être positionné, et le lien continue de couvrir toute la carte. */
+.moment--banner {
+  isolation: isolate;
+}
+
+.moment__banner {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% var(--moment-banner-position);
+}
+
+.moment--banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--moment-scrim);
+}
+
+.moment--arrival .moment__time {
+  background: var(--moment-arrival-halo);
+}
+
+/* Sur une bannière, le haut n'est pas assombri : l'heure porte son propre fond. */
+.moment--banner .moment__time {
+  background: var(--moment-time-surface);
+}
+
+.moment__portrait {
+  --avatar-size: var(--moment-portrait);
+
+  margin-block: var(--space-32) var(--space-32);
+  box-shadow: 0 0 0 var(--space-12) var(--moment-arrival-halo);
+}
+
+.moment__portrait.avatar--fallback {
+  font: var(--type-moment-portrait);
+}
+
+/* Toute la carte mène à la vitrine ; le bouton passe au-dessus. */
+.moment__stretched {
+  color: inherit;
+  text-decoration: none;
+}
+
+.moment__stretched::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.moment__button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  gap: var(--space-6);
+  min-height: var(--size-48);
+  margin-top: auto;
+  border-radius: var(--radius-round);
+  background: var(--moment-ink);
+  font: var(--type-list-name);
+  color: var(--moment-tint, var(--moment-arrival-surface));
+}
+
+button.moment__button {
+  cursor: pointer;
+  transition: scale var(--duration-fast) var(--ease-out);
+}
+
+button.moment__button:active {
+  scale: 0.96;
+}
+
+/* --- Un avis : la note en géant -------------------------------------------- */
+.moment--review {
+  background: var(--warm-surface);
+  color: var(--warm-ink);
+}
+
+.moment__score {
+  margin-top: var(--space-24);
+  font: var(--type-moment-score);
+}
+
+.moment__score small {
+  font: var(--type-moment-score-total);
+}
+
+.moment__quote {
+  display: -webkit-box;
+  margin-top: var(--space-18);
+  overflow: hidden;
+  font: var(--type-moment-quote);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.moment__review-foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: auto;
+  font: var(--type-list-meta);
+}
+
+.moment__review-foot b {
+  font: var(--type-list-name);
+}
+
+/* --- Au bout de la rangée -------------------------------------------------- */
+.moment--more {
+  align-items: center;
+  justify-content: center;
+  background: var(--moment-more-surface);
+  font: var(--type-moment-sentence);
+  color: var(--moment-ink);
+  text-align: center;
+}
+
+/* Plus étroit : deux cartes entières. Sur téléphone, une, et le bord de la suivante invite à
+   glisser. */
+@media (width <= 1100px) {
+  .moment {
+    width: calc((100% - var(--moment-gap)) / 2);
+  }
+}
+
+@media (width <= 760px) {
+  .moment {
+    width: var(--moment-width-phone);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moment,
+  button.moment__button {
+    animation: none;
+    transition: none;
+  }
+}

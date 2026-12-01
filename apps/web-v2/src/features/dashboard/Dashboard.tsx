@@ -1,6 +1,6 @@
 /**
  * QUOI     — l'écran du tableau de bord : accueil, paiement échoué, invitation au téléphone, la
- *            communauté, bande d'action, frise de saison, prochaine date, dates à venir, mes dossiers, pour toi, mes bilans.
+ *            communauté, bande d'action, frise de saison, prochaine date, dates à venir, les moments du réseau, mes dossiers, pour toi, mes bilans.
  * POURQUOI — c'est l'écran de la maquette, et le seul point d'entrée de la V2. Il ne calcule rien :
  *            il assemble ce que useDashboard prépare. Un bloc sans contenu garde sa place en
  *            squelettes (maquette 2402:233) ; pendant le chargement ou après une erreur, il se tait.
@@ -12,6 +12,7 @@ import { CommunitySummary } from './CommunitySummary'
 import { DossiersSection } from './DossiersSection'
 import { EmptyInvite } from './EmptyInvite'
 import { FirstDateCard } from './FirstDateCard'
+import { MomentsSection } from './MomentsSection'
 import { NextDateCard } from './NextDateCard'
 import { PaymentBanner } from './PaymentBanner'
 import { PhoneInvite } from './PhoneInvite'
@@ -101,6 +102,8 @@ export function Dashboard() {
           </div>
         </section>
       )}
+
+      <MomentsSection key={`moments-${actor?.id ?? ''}`} />
 
       {settled && <DossiersSection dossiers={dossiers} />}
 

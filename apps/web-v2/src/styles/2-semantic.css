@@ -314,6 +314,46 @@
     var(--family-sans);
   --type-account-role: var(--weight-regular) var(--size-10) / var(--leading-snug) var(--family-sans);
 
+  /* --- Les moments du tableau de bord (maquette « ça bouge », planche D) --- */
+  --moment-width-phone: 85%;
+  --moment-height: 420px;
+  --moment-radius: var(--round-28);
+  --moment-gap: var(--space-14);
+  --moment-padding: var(--space-22);
+  --moment-lift: -6px;
+  --moment-arrive-shift: 40px;
+  --moment-face: var(--size-28);
+  --moment-face-ring: 0 0 0 2px var(--sand-400); /* un gris clair détache les visages */
+  --moment-portrait: 132px;
+  --moment-ink: var(--sand-0); /* le texte posé sur une affiche ou sur la terre */
+  /* « New » : le dégradé du logo, pris dans ses teintes vives pour ressortir sur une affiche. */
+  --moment-new-surface: linear-gradient(90deg, var(--terre-600), var(--terre-400));
+  /* Un dégradé gris à peine chaud sur toute l'affiche : léger en haut (20 %), presque plein en
+     bas, là où se lit le texte. */
+  --moment-scrim: linear-gradient(
+    180deg,
+    rgb(45 41 38 / 20%) 0%,
+    rgb(43 39 36 / 54%) 45%,
+    rgb(40 37 34 / 86%) 72%,
+    rgb(34 31 29 / 97%) 100%
+  );
+  --moment-meta-ink: rgb(255 255 255 / 82%);
+  --moment-time-surface: rgb(34 31 29 / 72%);
+  --moment-arrival-surface: var(--ink-850); /* au repos : ni bannière, ni couleur d’avatar */
+  --moment-arrival-halo: rgb(255 255 255 / 12%);
+  --moment-more-surface: var(--ink-950);
+  --type-moment-sentence: var(--weight-semibold) var(--size-22) / var(--leading-snug)
+    var(--family-sans);
+  --tracking-moment-sentence: -0.02em;
+  --type-moment-gesture: var(--weight-regular) var(--size-13) / var(--leading-normal)
+    var(--family-sans);
+  --type-moment-new: var(--weight-bold) var(--size-10) / var(--leading-relaxed) var(--family-sans);
+  --type-moment-score: var(--weight-regular) 132px / 0.9 var(--family-display);
+  --type-moment-score-total: var(--weight-regular) var(--size-44) / 1 var(--family-display);
+  --type-moment-quote: var(--weight-regular) var(--size-28) / var(--leading-tight)
+    var(--family-display);
+  --type-moment-portrait: var(--weight-regular) 68px / 1 var(--family-display);
+
   --type-list-name: var(--weight-semibold) var(--size-14) / var(--leading-snug) var(--family-sans);
   --type-list-meta: var(--weight-regular) var(--size-12) / var(--leading-snug) var(--family-sans);
 

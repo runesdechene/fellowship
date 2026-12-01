@@ -26,7 +26,7 @@ helper, regarder ici — et étendre l'existant plutôt que doubler.
 - `page-chrome.tsx` — le décor qu'une page demande à la coquille.
 - `push-lines.ts` — les sept lignes du téléphone et le message envoyé (recopié dans send-push).
 - `category-icons.ts` — l'icône de chaque catégorie (planche Figma 2215:2).
-- `useDragScroll.ts` — tirer une zone à défilement horizontal à la souris (frise du calendrier, rangées de l'Explorer).
+- `useDragScroll.ts` — tirer une zone à défilement horizontal à la souris (frise du calendrier, rangées de l'Explorer, moments du tableau de bord).
 - `useTagStyles.ts` — les couleurs des catégories, lues une fois et partagées.
 - `officials.ts` — les comptes officiels (Fellowship) et l'ordre qui met leurs sujets en tête ;
   `useOfficials.ts` — leur liste, lue une fois et partagée.

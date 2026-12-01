@@ -24,6 +24,7 @@ import {
   type FollowReason,
 } from '@/lib/community'
 import { must, supabase } from '@/lib/supabase'
+import { followAccount } from './followAccount'
 import { NETWORK_CHANGED } from './useNetwork'
 
 export interface Crossing {
@@ -235,19 +236,15 @@ export function useCommunity(actorId: string | undefined, requested: FeedScope |
     async (id: string, welcome = false) => {
       if (!actorId) return false
       setData((current) => ({ ...current, followed: new Set([...current.followed, id]) }))
-      const { error: failed } = await supabase
-        .from('follows')
-        .insert({ follower_actor: actorId, following_actor: id, welcome })
-      if (failed) {
+      const done = await followAccount(actorId, id, welcome)
+      if (!done) {
         setData((current) => {
           const followed = new Set(current.followed)
           followed.delete(id)
           return { ...current, followed }
         })
-        return false
       }
-      window.dispatchEvent(new Event(NETWORK_CHANGED))
-      return true
+      return done
     },
     [actorId],
   )
