@@ -53,7 +53,9 @@ export function ReportingTodo({ days, onValidate }: Props) {
               </li>
             )
           }
-          const anomaly = anomaliesOf(day.anomalies)[0]
+          // Toutes les anomalies se lisent avant de valider, pas seulement la première.
+          const [anomaly, ...others] = anomaliesOf(day.anomalies)
+          const also = others.length > 0 ? ` Aussi : ${others.map((a) => a.message).join(' ; ')}.` : ''
           const title =
             status === 'refusee'
               ? 'SuperPDP a refusé l’envoi'
@@ -65,7 +67,7 @@ export function ReportingTodo({ days, onValidate }: Props) {
               ? 'Rien n’est parti. Regarde la réponse de SuperPDP avant de renvoyer.'
               : status === 'inconnue'
                 ? 'Renvoyer risquerait de doubler les montants : vérifie chez SuperPDP d’abord.'
-                : `${anomaly?.detail ?? ''} Cette journée n’est pas envoyée tant que tu ne l’as pas validée.`
+                : `${anomaly?.detail ?? ''}${also} Cette journée n’est pas envoyée tant que tu ne l’as pas validée.`
           return (
             <li key={day.id} className="reporting-todo__row">
               <DayMark mark="verifier" size="l" />

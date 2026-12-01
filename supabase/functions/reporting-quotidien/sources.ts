@@ -46,6 +46,8 @@ export async function lireShopify(
           }))),
           tva: centimes(o.totalTaxSet.shopMoney.amount),
           payee: ['PAID', 'PARTIALLY_REFUNDED', 'REFUNDED'].includes(o.displayFinancialStatus),
+          devise: o.currencyCode,
+          entreprise: Boolean(o.billingAddress?.company?.trim()),
         })
       }
       // Une carte cadeau remboursée n'avait pas été déclarée : elle ne se déduit pas. Plancher à 0 : une
@@ -103,10 +105,10 @@ export async function lireSumup(cle: string, du: string, au: string): Promise<Pa
       if (!paye && !(t.type === 'REFUND' && t.status === 'REFUNDED')) continue
       const jour = jourDe(t.timestamp)
       if (jour < du || jour > au) continue
-      // shortcut : deux remboursements partiels d'un même paiement portent le même nom ; à distinguer s'ils arrivent.
+      // Deux remboursements partiels d'un même paiement portent le même nom : la journée se bloque (« en double »).
       ranger(parJour, jour, paye
-        ? { code: t.transaction_code, ttc: centimes(t.amount) }
-        : { code: `${t.transaction_code} remboursement`, ttc: -centimes(t.amount) })
+        ? { code: t.transaction_code, ttc: centimes(t.amount), devise: t.currency }
+        : { code: `${t.transaction_code} remboursement`, ttc: -centimes(t.amount), devise: t.currency })
     }
     const suite = page.links?.find((l) => l.rel === 'next')
     url = suite ? `https://api.sumup.com/v0.1/me/transactions/history?${suite.href}` : null
@@ -129,7 +131,7 @@ const REQUETE = `query ($apres: String, $filtre: String) {
   orders(first: 100, after: $apres, query: $filtre, sortKey: UPDATED_AT) {
     pageInfo { hasNextPage endCursor }
     nodes {
-      name legacyResourceId createdAt test cancelledAt displayFinancialStatus
+      name legacyResourceId createdAt test cancelledAt displayFinancialStatus currencyCode
       totalPriceSet { shopMoney { amount } }
       totalTaxSet { shopMoney { amount } }
       refunds(first: 20) {
@@ -137,7 +139,7 @@ const REQUETE = `query ($apres: String, $filtre: String) {
         refundLineItems(first: 20) { nodes { lineItem { isGiftCard } subtotalSet { shopMoney { amount } } } }
       }
       shippingAddress { countryCodeV2 zip }
-      billingAddress { countryCodeV2 zip }
+      billingAddress { countryCodeV2 zip company }
       fulfillments(first: 1) { createdAt }
       lineItems(first: 100) { nodes { isGiftCard discountedTotalSet { shopMoney { amount } } } }
     }
@@ -161,6 +163,6 @@ interface RemboursementShopify {
 }
 
 interface PageSumup {
-  items: { status: string; type: string; timestamp: string; transaction_code: string; amount: number }[]
+  items: { status: string; type: string; timestamp: string; transaction_code: string; amount: number; currency?: string }[]
   links?: { rel: string; href: string }[]
 }

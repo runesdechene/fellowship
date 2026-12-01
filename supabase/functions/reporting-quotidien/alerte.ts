@@ -3,7 +3,7 @@
 import { adresseAlerte } from '../_shared/reporting-recap.ts'
 import { jourDe } from '../_shared/reporting-shopify.ts'
 import { lireDeclarations, obtenirJeton } from '../_shared/reporting-superpdp.ts'
-import { alerteARedire, messageAlerte } from '../_shared/reporting-ventes.ts'
+import { alerteARedire, type Declaration, messageAlerte } from '../_shared/reporting-ventes.ts'
 import { getSupabaseAdmin } from '../_shared/supabase-admin.ts'
 import type { Entreprise } from './envoi.ts'
 
@@ -17,8 +17,16 @@ export async function alerter(e: Entreprise, muettes: string[]) {
       .eq('entity_actor_id', e.entity_actor_id).eq('environnement', e.environnement)
       .in('statut', ['a_verifier', 'refusee', 'inconnue', 'en_attente']).order('jour')
     if (error) throw error
-    const declarations = await lireDeclarations(await obtenirJeton(e.entity_actor_id, e.environnement))
-    const message = messageAlerte(jours, muettes, declarations.filter((d) => REJETS.includes(d.statut ?? '')), e.rappel_echeance)
+    // La panne du suivi se dit dans l'e-mail ; elle ne doit pas taire les journées bloquées.
+    let declarations: Declaration[] = []
+    const silences = [...muettes]
+    try {
+      declarations = await lireDeclarations(await obtenirJeton(e.entity_actor_id, e.environnement))
+    } catch (err) {
+      console.error('[reporting-quotidien] suivi', e.entity_actor_id, err)
+      silences.push('Le suivi SuperPDP')
+    }
+    const message = messageAlerte(jours, silences, declarations.filter((d) => REJETS.includes(d.statut ?? '')), e.rappel_echeance)
     // Plus rien à dire : on oublie le dernier e-mail, pour qu'un nouveau souci reparte aussitôt.
     if (!message) {
       await retenir(e, null)

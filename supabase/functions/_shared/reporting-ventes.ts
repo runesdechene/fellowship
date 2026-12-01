@@ -14,12 +14,15 @@ export interface Commande {
   tva: number // la TVA que Shopify a calculée : vérifiée, jamais déclarée telle quelle
   articles: number // un centime d'arrondi possible par article
   payee: boolean
+  devise?: string // absent des journées écrites avant le contrôle
+  entreprise?: boolean // l'adresse de facturation porte un nom d'entreprise
 }
 
 export interface Paiement {
   code: string
   ttc: number
   pays?: string // un stand à l'étranger ; absent : en France
+  devise?: string
 }
 
 export interface Anomalie {
@@ -48,10 +51,25 @@ const UE = new Set(
   'AT BE BG HR CY CZ DK EE FI DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE'.split(' '),
 )
 
-/** Ce que devient une journée selon la réponse de SuperPDP : une réponse perdue la bloque (renvoyer doublerait). */
-export function statutApresEnvoi(http: number | null): 'envoyee' | 'refusee' | 'inconnue' {
-  if (http !== null && http >= 200 && http < 300) return 'envoyee'
-  return http !== null && http >= 400 && http < 500 ? 'refusee' : 'inconnue'
+/** Ce que devient une journée selon la réponse de SuperPDP : une réponse perdue la bloque (renvoyer
+ *  doublerait) ; un jeton, un droit ou un débit refusé n'a rien traité, elle reste prête. */
+export function statutApresEnvoi(http: number | null): 'envoyee' | 'refusee' | 'inconnue' | 'prete' {
+  if (http === null || http === 408) return 'inconnue'
+  if (http >= 200 && http < 300) return 'envoyee'
+  if ([401, 403, 429].includes(http)) return 'prete'
+  return http >= 400 && http < 500 ? 'refusee' : 'inconnue'
+}
+
+/** D'où relire : le lendemain du dernier jour parti (à défaut, `parDefaut`), ou plus tôt s'il reste une
+ *  journée ouverte avant. Sans cela, un jour bloqué ne serait plus jamais relu. */
+export function premierJourARelire(plusAncienOuvert: string | null, dernierEnvoye: string | null, parDefaut: string): string {
+  const suite = dernierEnvoye ? new Date(Date.parse(`${dernierEnvoye}T12:00:00Z`) + 86_400_000).toISOString().slice(0, 10) : parDefaut
+  return plusAncienOuvert && plusAncienOuvert < suite ? plusAncienOuvert : suite
+}
+
+/** Réécrire ce jour ferait-il disparaître les ventes d'une source qu'on ne lit plus (coupée) ? */
+export function perdraitUneSource(detail: Record<string, { ventes?: number } | null>, lues: string[]): boolean {
+  return Object.entries(detail).some(([source, lue]) => (lue?.ventes ?? 0) > 0 && !lues.includes(source))
 }
 
 export interface Declaration {
@@ -132,7 +150,8 @@ export function messageRecap(mois: string, jours: JourRecap[], note: string | nu
   const nomMois = nomDuMois(mois)
   const deMois = /^[aeiou]/.test(nomMois) ? `d’${nomMois}` : `de ${nomMois}` // d’octobre, de novembre
   const avant = (jour: string) => !debut || jour < debut
-  const compte = (j: JourRecap) => j.statut === 'envoyee' || (avant(j.jour) && ['prete', 'vide'].includes(j.statut))
+  // Un jour sans vente n'a rien à déclarer : il ne manque jamais.
+  const compte = (j: JourRecap) => j.statut === 'envoyee' || j.statut === 'vide' || (avant(j.jour) && j.statut === 'prete')
   const centimes = (montant: string) => Math.round(Number(montant) * 100)
   const somme = (liste: JourRecap[], categorie: string, champ: 'tax_exclusive_amount' | 'tax_total') =>
     liste.filter(compte).flatMap((j) => j.lignes).filter((l) => l.category_code === categorie).reduce((a, l) => a + centimes(l[champ]), 0)
@@ -209,6 +228,10 @@ export function verifierCommande(c: Commande, controlerTva = true, seuilUeDepass
   const anomalie = (message: string, detail: string | null = null) => ({ message, detail, lien: c.lien })
   const anomalies: Anomalie[] = []
   if (!c.payee) anomalies.push(anomalie(`${c.nom} n'est pas payée`))
+  if (c.devise && c.devise !== 'EUR') anomalies.push(anomalie(`${c.nom} : montant en ${c.devise}`, 'Seuls les montants en euros se déclarent tels quels.'))
+  if (c.entreprise && c.ttc > 0) {
+    anomalies.push(anomalie(`${c.nom} : adresse au nom d’une entreprise`, 'Si c’est une vente à un pro, facture-la et marque-la « Facturée à un pro ».'))
+  }
   if (!c.pays) return c.ttc === 0 ? anomalies : [...anomalies, anomalie(`${c.nom} n'a ni adresse de livraison ni de facturation`)]
 
   const zone = zoneDe(c.pays)
@@ -225,10 +248,19 @@ export function verifierCommande(c: Commande, controlerTva = true, seuilUeDepass
 
 /** La journée telle qu'elle s'écrit en base. */
 export function journee(jour: string, ventes: Ventes, facturees: ReadonlySet<string> = new Set(), seuilUeDepasse = false) {
-  // Une vente facturée à un pro relève de la facture électronique : ni total B2C, ni anomalie.
-  const commandes = (ventes.shopify ?? []).filter((c) => !facturees.has(cleVente('shopify', c.nom)))
-  const paiements = (ventes.sumup ?? []).filter((p) => !facturees.has(cleVente('sumup', p.code)))
-  const anomalies = commandes.flatMap((c) => verifierCommande(c, jour >= TVA_SHOPIFY_FIABLE_DEPUIS, seuilUeDepasse))
+  // Une vente facturée à un pro relève de la facture électronique : ni total B2C, ni anomalie. Son
+  // remboursement la suit, sinon il se déduirait d'un total où elle n'est pas.
+  const facturee = (source: string, reference: string) =>
+    facturees.has(cleVente(source, reference)) || facturees.has(cleVente(source, reference.replace(/ remboursement( \d+)?$/, '')))
+  const commandes = (ventes.shopify ?? []).filter((c) => !facturee('shopify', c.nom))
+  const paiements = (ventes.sumup ?? []).filter((p) => !facturee('sumup', p.code))
+  const anomalies = [
+    ...commandes.flatMap((c) => verifierCommande(c, jour >= TVA_SHOPIFY_FIABLE_DEPUIS, seuilUeDepasse)),
+    ...paiements.filter((p) => p.devise && p.devise !== 'EUR')
+      .map((p) => ({ message: `${p.code} : montant en ${p.devise}`, detail: 'Seuls les montants en euros se déclarent tels quels.', lien: null })),
+    ...enDouble([...commandes.map((c) => c.nom), ...paiements.map((p) => p.code)])
+      .map((reference) => ({ message: `${reference} apparaît deux fois`, detail: 'Deux ventes ou deux remboursements portent le même nom : vérifie le montant.', lien: null })),
+  ]
 
   // TVA calculée sur le total du jour (conception) : c'est ce qui part à SuperPDP.
   const enFrance = [
@@ -254,7 +286,7 @@ export function journee(jour: string, ventes: Ventes, facturees: ReadonlySet<str
       ? {
         ttc: total(liste),
         ventes: liste.length,
-        liste: (liste as (Commande | Paiement)[]).map((v) => ({ ...v, facturee: facturees.has(cleVente(source, referenceDe(v))) })),
+        liste: (liste as (Commande | Paiement)[]).map((v) => ({ ...v, facturee: facturee(source, referenceDe(v)) })),
       }
       : null]),
   )
@@ -266,6 +298,10 @@ export function journee(jour: string, ventes: Ventes, facturees: ReadonlySet<str
 /** Les ventes d'une journée déjà écrite, telles que `journee` les a gardées. */
 export function ventesDuDetail(detail: Record<string, { liste: (Commande & Paiement)[] } | null>): Ventes {
   return Object.fromEntries(Object.entries(detail).map(([source, lue]) => [source, lue ? lue.liste : null]))
+}
+
+function enDouble(references: string[]): string[] {
+  return [...new Set(references.filter((r, i) => references.indexOf(r) !== i))]
 }
 
 function referenceDe(vente: Commande | Paiement): string {

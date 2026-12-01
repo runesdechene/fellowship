@@ -1,6 +1,6 @@
 // recap : le 11 de chaque mois, le récap du mois précédent pour l'expert-comptable. La dernière décade
 // se dépose au plus tard le 10 : le mois est alors parti. Une panne d'e-mail n'arrête rien.
-// Dans le bac à sable, le récap part à l'adresse d'alerte (ou du compte), jamais à l'expert-comptable.
+// Il part à l'expert-comptable si son adresse est remplie, sinon à l'adresse d'alerte (ou du compte).
 // Le contenu vient de _shared/reporting-recap.ts, comme l'aperçu de la page Récap.
 import { encodeBase64 } from 'jsr:@std/encoding@1/base64'
 import { destinataireRecap, envoiDuRecap, preparerRecap } from '../_shared/reporting-recap.ts'
@@ -23,7 +23,7 @@ export async function envoyerRecap(e: Entreprise, aujourdhui: string) {
       body: JSON.stringify({
         from: '"Fellowship" <notifications@equipe.flw.sh>',
         to: [destinataire],
-        subject: e.environnement === 'production' ? recap.sujet : `[bac à sable] ${recap.sujet}`,
+        subject: recap.sujet,
         text: recap.texte,
         attachments: recap.pieces.map((p) => ({ filename: p.nom, content: encodeBase64(new TextEncoder().encode(p.csv)) })),
       }),

@@ -9,7 +9,7 @@
 // Conception : « E-Repporting Imperial/conception.md ».
 
 import { lireFacturees } from '../_shared/reporting-facturees.ts'
-import { journee, REECRIVABLES, type Ventes } from '../_shared/reporting-ventes.ts'
+import { journee, perdraitUneSource, premierJourARelire, REECRIVABLES, type Ventes } from '../_shared/reporting-ventes.ts'
 import { getSupabaseAdmin } from '../_shared/supabase-admin.ts'
 import { lireSecret } from '../_shared/reporting-superpdp.ts'
 import { alerter } from './alerte.ts'
@@ -57,6 +57,8 @@ Deno.serve(async (req) => {
     } catch (err) {
       console.error('[reporting-quotidien]', e.entity_actor_id, err)
       bilan.push({ entreprise: e.entity_actor_id, erreur: String(err) })
+      // Un passage qui plante ne doit pas rester silencieux.
+      if (!relecture) await alerter(e, ['Le passage du matin (erreur technique)'])
     }
   }
   return json({ bilan })
@@ -66,14 +68,21 @@ function ilYa(jours: number): string {
   return jourDe(new Date(Date.now() - jours * UN_JOUR).toISOString())
 }
 
-/** Le lendemain du dernier jour parti : un passage manqué se rattrape seul. */
+/** Depuis le lendemain du dernier jour parti, ou depuis la plus ancienne journée restée ouverte : un
+ *  passage manqué se rattrape seul, et une journée bloquée est relue jusqu'à son départ. */
 async function premierJourALire(e: Entreprise): Promise<string> {
-  const { data, error } = await getSupabaseAdmin().from('reporting_journees').select('jour')
-    .eq('entity_actor_id', e.entity_actor_id).eq('environnement', e.environnement).eq('statut', 'envoyee')
-    .order('jour', { ascending: false }).limit(1).maybeSingle()
-  if (error) throw error
-  if (!data) return ilYa(PREMIERE_LECTURE)
-  return new Date(Date.parse(`${data.jour}T12:00:00Z`) + UN_JOUR).toISOString().slice(0, 10)
+  const jours = () => getSupabaseAdmin().from('reporting_journees').select('jour')
+    .eq('entity_actor_id', e.entity_actor_id).eq('environnement', e.environnement)
+  // Avant le premier envoi réel, rien ne partira : seule la fenêtre habituelle se relit.
+  let ouverts = jours().in('statut', ['en_attente', 'a_verifier', 'prete']).is('validee_le', null)
+  if (e.envoi_a_partir_du) ouverts = ouverts.gte('jour', e.envoi_a_partir_du)
+  const [ouvert, envoye] = await Promise.all([
+    ouverts.order('jour').limit(1).maybeSingle(),
+    jours().eq('statut', 'envoyee').order('jour', { ascending: false }).limit(1).maybeSingle(),
+  ])
+  if (ouvert.error) throw ouvert.error
+  if (envoye.error) throw envoye.error
+  return premierJourARelire(ouvert.data?.jour ?? null, envoye.data?.jour ?? null, ilYa(PREMIERE_LECTURE))
 }
 
 async function lireEntreprise(e: Entreprise, du: string, au: string) {
@@ -81,6 +90,7 @@ async function lireEntreprise(e: Entreprise, du: string, au: string) {
   const { data: sources, error } = await admin.from('reporting_sources')
     .select('id, type, identifiant').eq('entity_actor_id', e.entity_actor_id).eq('actif', true)
   if (error) throw error
+  if (sources.length === 0) throw new Error('aucune source active : rien à lire') // sinon, des jours « vides »
   const secret = (nom: string) => lireSecret(e.entity_actor_id, 'sources', nom)
 
   // Chaque source lue une fois pour toute la période ; une source en erreur est muette tous les jours.
@@ -103,11 +113,11 @@ async function lireEntreprise(e: Entreprise, du: string, au: string) {
   }
 
   const { data: existantes, error: lectureErreur } = await admin.from('reporting_journees')
-    .select('jour, statut, validee_le').eq('entity_actor_id', e.entity_actor_id)
+    .select('jour, statut, validee_le, detail').eq('entity_actor_id', e.entity_actor_id)
     .eq('environnement', e.environnement).gte('jour', du).lte('jour', au)
   if (lectureErreur) throw lectureErreur
   const figees = new Set(existantes
-    .filter((j) => !REECRIVABLES.includes(j.statut) || j.validee_le)
+    .filter((j) => !REECRIVABLES.includes(j.statut) || j.validee_le || perdraitUneSource(j.detail, Object.keys(lues)))
     .map((j) => j.jour))
 
   const facturees = await lireFacturees(e.entity_actor_id)

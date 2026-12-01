@@ -63,10 +63,9 @@ export async function envoyerPretes(e: Entreprise, limite: string) {
 
     if (statut === 'envoyee') bilan.envoyees++
     if (statut === 'refusee') bilan.refusees++
-    if (statut === 'inconnue') {
-      bilan.inconnues++
-      break // SuperPDP ne répond plus : inutile de bloquer les jours suivants
-    }
+    if (statut === 'inconnue') bilan.inconnues++
+    // SuperPDP ne répond plus, ou refuse le jeton : inutile d'essayer les jours suivants.
+    if (statut === 'inconnue' || statut === 'prete') break
   }
   return bilan
 }

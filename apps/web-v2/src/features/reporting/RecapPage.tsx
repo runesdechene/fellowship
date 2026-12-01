@@ -21,11 +21,9 @@ import { RecapFile } from './RecapFile'
 import { useRecap } from './useRecap'
 
 /** La note de « L’envoi » : où il part vraiment, et s'il part. */
-function sendingNote(environment: string, active: boolean): string {
+function sendingNote(active: boolean): string {
   if (!active) return 'Le récapitulatif est coupé dans les réglages : rien ne part.'
-  return environment === 'sandbox'
-    ? 'Au bac à sable, il part à ton adresse d’alerte, « [bac à sable] » devant l’objet.'
-    : 'Il part à l’adresse de l’expert-comptable choisie dans les réglages.'
+  return 'Il part à l’adresse de l’expert-comptable ; tant qu’elle est vide, à ton adresse d’alerte.'
 }
 
 export function RecapPage({ entityId }: { entityId: string }) {
@@ -68,7 +66,7 @@ export function RecapPage({ entityId }: { entityId: string }) {
       {recap && (
         <div className="reporting-recap__sections">
           <div className="reporting-settings__sections">
-            <SettingSection title="L’envoi" note={sendingNote(recap.environnement, recap.actif)}>
+            <SettingSection title="L’envoi" note={sendingNote(recap.actif)}>
               <SettingRow title="À">
                 {recap.destinataire ?? 'Aucune adresse : à remplir dans les réglages'}
               </SettingRow>

@@ -48,7 +48,6 @@ Deno.serve(async (req) => {
     const recap = await preparerRecap(e.entity_actor_id, e.environnement, body.mois)
     return json({
       ...recap,
-      sujet: e.environnement === 'production' ? recap.sujet : `[bac à sable] ${recap.sujet}`,
       destinataire: await destinataireRecap(e),
       envoiLe: envoiDuRecap(body.mois),
       actif: e.recap_comptable,

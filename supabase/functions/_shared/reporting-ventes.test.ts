@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { paysDeStand } from './reporting-stands.ts'
-import { alerteARedire, cleVente, echeanceDe, horsCartesCadeaux, journee, messageAlerte, messageRecap, statutDeclaration, paysEffectif, statutApresEnvoi, ventesDuDetail, verifierCommande, type Commande } from './reporting-ventes.ts'
+import { alerteARedire, cleVente, perdraitUneSource, premierJourARelire, echeanceDe, horsCartesCadeaux, journee, messageAlerte, messageRecap, statutDeclaration, paysEffectif, statutApresEnvoi, ventesDuDetail, verifierCommande, type Commande } from './reporting-ventes.ts'
 
 const commande = (c: Partial<Commande>): Commande => ({
   nom: '#1', lien: 'l', pays: 'FR', ttc: 3000, tva: 500, articles: 1, payee: true, ...c,
@@ -74,7 +74,7 @@ test('un centime d’arrondi par article est toléré', () => {
 
 test('l’UE sous le seuil part à 20 %, l’export en TNT1 à 0 %', () => {
   const j = journee('2026-11-07', {
-    shopify: [commande({ pays: 'RE', ttc: 12369, tva: 0 }), commande({ pays: 'BE' }), commande({})],
+    shopify: [commande({ pays: 'RE', ttc: 12369, tva: 0 }), commande({ nom: '#2', pays: 'BE' }), commande({ nom: '#3' })],
     sumup: [{ code: 'T1', ttc: 1200 }],
   })
   assert.equal(j.statut, 'prete')
@@ -196,4 +196,43 @@ test('l’e-mail : rien à dire, rien d’envoyé', () => {
   const m = messageAlerte([{ jour: '2026-11-04', statut: 'a_verifier' }], ['SumUp'], [], true)
   assert.equal(m?.sujet, 'Fellowship E-Reporting : 2 choses à regarder')
   assert.match(m?.texte ?? '', /04\/11\/2026 : à vérifier \(à déposer avant le 20\/11\/2026\)/)
+})
+
+test('une journée restée ouverte est relue, même après un jour plus récent déjà parti', () => {
+  assert.equal(premierJourARelire('2026-11-04', '2026-11-05', '2026-10-17'), '2026-11-04')
+  assert.equal(premierJourARelire(null, '2026-11-05', '2026-10-17'), '2026-11-06') // rien d'ouvert avant
+  assert.equal(premierJourARelire(null, null, '2026-10-17'), '2026-10-17') // rien n'est parti
+  assert.equal(premierJourARelire('2026-09-30', null, '2026-10-17'), '2026-09-30') // plus vieux que la fenêtre
+})
+
+test('le remboursement d’une vente facturée à un pro sort aussi du total', () => {
+  const j = journee('2026-11-07', { shopify: [commande({ nom: '#10 remboursement 1', ttc: -12000, tva: -2000 })] }, new Set([cleVente('shopify', '#10')]))
+  assert.equal(j.lignes.length, 0)
+  assert.equal(j.detail.shopify?.liste[0]?.facturee, true)
+})
+
+test('après le premier envoi réel, un jour sans vente n’est pas « pas encore déclaré »', () => {
+  const vide = { ...journee('2026-11-02', { shopify: [], sumup: [] }) }
+  assert.doesNotMatch(messageRecap('2026-11', [vide], null, '2026-11-01').texte, /Pas encore/)
+})
+
+test('un jour qui a des ventes d’une source qu’on ne lit plus ne se réécrit pas', () => {
+  const detail = { shopify: { ventes: 1 }, sumup: { ventes: 2 } }
+  assert.equal(perdraitUneSource(detail, ['shopify']), true)
+  assert.equal(perdraitUneSource(detail, ['shopify', 'sumup']), false)
+  assert.equal(perdraitUneSource({ shopify: { ventes: 1 }, sumup: { ventes: 0 } }, ['shopify']), false)
+})
+
+test('un envoi que SuperPDP n’a pas traité (jeton, droits, débit) reste prêt', () => {
+  for (const http of [401, 403, 429]) assert.equal(statutApresEnvoi(http), 'prete')
+  assert.equal(statutApresEnvoi(408), 'inconnue')
+})
+
+test('une autre devise, une commande d’entreprise ou une référence en double bloquent', () => {
+  const messages = (ventes: Parameters<typeof journee>[1]) => journee('2026-11-07', ventes).anomalies.map((a) => a.message).join()
+  assert.match(messages({ shopify: [commande({ devise: 'CHF' })] }), /#1 : montant en CHF/)
+  assert.match(messages({ sumup: [{ code: 'T1', ttc: 1200, devise: 'CHF' }] }), /T1 : montant en CHF/)
+  assert.match(messages({ shopify: [commande({ entreprise: true })] }), /#1 : adresse au nom d’une entreprise/)
+  assert.match(messages({ sumup: [{ code: 'T1', ttc: 1200 }, { code: 'T1', ttc: 1200 }] }), /T1 apparaît deux fois/)
+  assert.equal(messages({ shopify: [commande({ devise: 'EUR' })] }), '')
 })

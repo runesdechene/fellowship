@@ -113,7 +113,7 @@ export function ReportingSettingsPage({ entityId }: { entityId: string }) {
           </SettingRow>
           <SettingRow
             title="Ce qui bloque une journée"
-            note="Commande non payée ou sans adresse, TVA de Shopify fausse, TVA comptée sur un export, stand à l’étranger à confirmer, seuil de vente dans l’UE dépassé. Tu valides la journée à la main."
+            note="Commande non payée ou sans adresse, montant hors euros, adresse au nom d’une entreprise, vente en double, TVA de Shopify fausse, TVA comptée sur un export, stand à l’étranger à confirmer, seuil de vente dans l’UE dépassé. Tu valides la journée à la main."
           >
             <span className="reporting-settings__fixed">
               <Lock size={14} strokeWidth={2} aria-hidden="true" />
@@ -204,7 +204,7 @@ export function ReportingSettingsPage({ entityId }: { entityId: string }) {
         >
           <SettingRow
             title="Récapitulatif mensuel"
-            note="Le 11 de chaque mois, les totaux déclarés du mois précédent, par décade. Au bac à sable, il part à ton adresse d’alerte."
+            note="Le 11 de chaque mois, les totaux du mois précédent, par décade, et les versements."
           >
             <Switch
               on={company.recap_comptable}
@@ -214,7 +214,7 @@ export function ReportingSettingsPage({ entityId }: { entityId: string }) {
           </SettingRow>
           <SettingRow
             title="Adresse de l’expert-comptable"
-            note="Le récapitulatif lui arrive par e-mail."
+            note="Le récapitulatif lui arrive par e-mail. Vide : il part à ton adresse d’alerte."
           >
             <EmailSetting
               value={company.recap_comptable_email}
