@@ -235,9 +235,9 @@ test('le résumé hors TVA française additionne par pays, remboursements dédui
   const resume = horsTvaParPays(jours)
   assert.deepEqual(resume, [{ pays: 'CH', montant: 40708 }, { pays: 'RE', montant: 12369 }])
   const { texte } = messageVersements('2026-11', [], 'Ma note.', null, resume)
-  assert.match(texte, /Ma note\.\n\nVentes sans TVA française, remboursements déduits :\n- Suisse \(CH\) : 407,08 €\n- La Réunion \(RE\) : 123,69 €\nTotal : 530,77 €\n\nLes dates/)
+  assert.match(texte, /Ma note\.\n\nVentes sans TVA française de novembre 2026, remboursements déduits :\n- Suisse \(CH\) : 407,08 €\n- La Réunion \(RE\) : 123,69 €\nTotal sans TVA française, novembre 2026 : 530,77 €\n\nLes dates/)
   // Un stand en Belgique : son HT, comme dans la déclaration.
   assert.deepEqual(horsTvaParPays([journee('2026-08-28', { sumup: [{ code: 'T', ttc: 12100, pays: 'BE' }] })]), [{ pays: 'BE', montant: 10000 }])
   assert.doesNotMatch(messageVersements('2026-11', [], null, null, []).texte, /sans TVA/)
-  assert.match(messageVersements('2026-10', [], null, null, null).texte, /sans TVA française : mois lu en partie, à compléter\./)
+  assert.match(messageVersements('2026-10', [], null, null, null).texte, /sans TVA française d’octobre 2026 : mois lu en partie, à compléter\./)
 })
