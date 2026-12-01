@@ -47,7 +47,6 @@ export async function lireShopify(
           tva: centimes(o.totalTaxSet.shopMoney.amount),
           payee: ['PAID', 'PARTIALLY_REFUNDED', 'REFUNDED'].includes(o.displayFinancialStatus),
           devise: o.currencyCode,
-          entreprise: Boolean(o.billingAddress?.company?.trim()),
         })
       }
       // Une carte cadeau remboursée n'avait pas été déclarée : elle ne se déduit pas. Plancher à 0 : une
@@ -139,7 +138,7 @@ const REQUETE = `query ($apres: String, $filtre: String) {
         refundLineItems(first: 20) { nodes { lineItem { isGiftCard } subtotalSet { shopMoney { amount } } } }
       }
       shippingAddress { countryCodeV2 zip }
-      billingAddress { countryCodeV2 zip company }
+      billingAddress { countryCodeV2 zip }
       fulfillments(first: 1) { createdAt }
       lineItems(first: 100) { nodes { isGiftCard discountedTotalSet { shopMoney { amount } } } }
     }

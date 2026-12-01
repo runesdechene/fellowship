@@ -228,11 +228,10 @@ test('un envoi que SuperPDP n’a pas traité (jeton, droits, débit) reste prê
   assert.equal(statutApresEnvoi(408), 'inconnue')
 })
 
-test('une autre devise, une commande d’entreprise ou une référence en double bloquent', () => {
+test('une autre devise ou une référence en double bloquent', () => {
   const messages = (ventes: Parameters<typeof journee>[1]) => journee('2026-11-07', ventes).anomalies.map((a) => a.message).join()
   assert.match(messages({ shopify: [commande({ devise: 'CHF' })] }), /#1 : montant en CHF/)
   assert.match(messages({ sumup: [{ code: 'T1', ttc: 1200, devise: 'CHF' }] }), /T1 : montant en CHF/)
-  assert.match(messages({ shopify: [commande({ entreprise: true })] }), /#1 : adresse au nom d’une entreprise/)
   assert.match(messages({ sumup: [{ code: 'T1', ttc: 1200 }, { code: 'T1', ttc: 1200 }] }), /T1 apparaît deux fois/)
   assert.equal(messages({ shopify: [commande({ devise: 'EUR' })] }), '')
 })

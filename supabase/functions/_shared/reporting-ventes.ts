@@ -1,5 +1,7 @@
 // reporting-ventes : de la liste des ventes d'un jour à la journée de reporting (lignes SuperPDP,
 // détail par source, anomalies, statut). Fonctions pures, sans réseau : reporting-ventes.test.ts.
+// Une vente est à un particulier tant que le client n'a pas demandé de facture pro (Uriel, 01/12/2026) :
+// le bouton « Facturée à un pro » la sort alors du total. Un nom d'entreprise dans l'adresse n'y change rien.
 // Un remboursement est une vente négative, le jour où il a lieu : un jour envoyé ne bouge plus.
 // Règle : tout se vend à 20 %, prix TTC. La France et l'UE sous le seuil se déclarent à 20 % (TLB1), les exports
 // à 0 % (TNT1). Au-delà du seuil UE, la journée se bloque : le régime change (OSS). Montants en centimes.
@@ -15,7 +17,6 @@ export interface Commande {
   articles: number // un centime d'arrondi possible par article
   payee: boolean
   devise?: string // absent des journées écrites avant le contrôle
-  entreprise?: boolean // l'adresse de facturation porte un nom d'entreprise
 }
 
 export interface Paiement {
@@ -229,9 +230,6 @@ export function verifierCommande(c: Commande, controlerTva = true, seuilUeDepass
   const anomalies: Anomalie[] = []
   if (!c.payee) anomalies.push(anomalie(`${c.nom} n'est pas payée`))
   if (c.devise && c.devise !== 'EUR') anomalies.push(anomalie(`${c.nom} : montant en ${c.devise}`, 'Seuls les montants en euros se déclarent tels quels.'))
-  if (c.entreprise && c.ttc > 0) {
-    anomalies.push(anomalie(`${c.nom} : adresse au nom d’une entreprise`, 'Si c’est une vente à un pro, facture-la et marque-la « Facturée à un pro ».'))
-  }
   if (!c.pays) return c.ttc === 0 ? anomalies : [...anomalies, anomalie(`${c.nom} n'a ni adresse de livraison ni de facturation`)]
 
   const zone = zoneDe(c.pays)
