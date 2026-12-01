@@ -13,11 +13,8 @@ import { UpdateBanner } from '@/components/layout/UpdateBanner'
 import { GuestShell } from '@/components/layout/GuestShell'
 import { ADMIN_HOME } from '@/lib/admin-mode'
 import { ADMIN_ROUTES } from '@/admin-routes'
-import { REPORTING_HOME, REPORTING_RECAP, REPORTING_SETTINGS } from '@/lib/reporting-zone'
-import { DecadesPage } from '@/features/reporting/DecadesPage'
-import { RecapPage } from '@/features/reporting/RecapPage'
+import { reportingPages } from '@/features/reporting/pages'
 import { ReportingRoute } from '@/features/reporting/ReportingRoute'
-import { ReportingSettingsPage } from '@/features/reporting/ReportingSettingsPage'
 import { UpdatesPage } from '@/features/updates/UpdatesPage'
 import { CalendarPage } from '@/features/calendar/CalendarPage'
 import { CommunityPage } from '@/features/community/CommunityPage'
@@ -361,28 +358,17 @@ export function App() {
           />
         ))}
         {/* La zone Reporting de l'enseigne active (Uriel, 09/11/2026), dans le cadre de l'admin. */}
-        <Route
-          path={REPORTING_HOME}
-          element={
-            <AppPage bare>
-              {<ReportingRoute page={(id) => <DecadesPage entityId={id} />} />}
-            </AppPage>
-          }
-        />
-        <Route
-          path={REPORTING_RECAP}
-          element={
-            <AppPage bare>{<ReportingRoute page={(id) => <RecapPage entityId={id} />} />}</AppPage>
-          }
-        />
-        <Route
-          path={REPORTING_SETTINGS}
-          element={
-            <AppPage bare>
-              {<ReportingRoute page={(id) => <ReportingSettingsPage entityId={id} />} />}
-            </AppPage>
-          }
-        />
+        {reportingPages.map(([path, page]) => (
+          <Route
+            key={path}
+            path={path}
+            element={
+              <AppPage bare>
+                <ReportingRoute page={page} />
+              </AppPage>
+            }
+          />
+        ))}
         <Route
           path="/:slug"
           element={

@@ -55,7 +55,8 @@ export function ReportingTodo({ days, onValidate }: Props) {
           }
           // Toutes les anomalies se lisent avant de valider, pas seulement la première.
           const [anomaly, ...others] = anomaliesOf(day.anomalies)
-          const also = others.length > 0 ? ` Aussi : ${others.map((a) => a.message).join(' ; ')}.` : ''
+          const also =
+            others.length > 0 ? ` Aussi : ${others.map((a) => a.message).join(' ; ')}.` : ''
           const title =
             status === 'refusee'
               ? 'SuperPDP a refusé l’envoi'

@@ -14,6 +14,9 @@ Maquettes Figma, page « Reporting » : Décades (2795:233), Récap (2814:467), 
 - `DaySales.tsx` — les ventes d'un jour déplié, et « Facturée à un pro ».
 - `ReportingSources.tsx` — le dernier relevé de chaque source, et SuperPDP.
 - `DayMark.tsx` — la forme d'un jour (coche, point d'exclamation, demi-cercle, tiret, cercle).
+- `FluxPage.tsx` — `/reporting/flux?mois=` : le rapprochement ventes et versements, version B de la
+  maquette (01/12/2026). `FluxBridge.tsx` — le pont d'une source. `FluxDays.tsx` — le mois jour par
+  jour. `useFlux.ts` le charge de `reporting-flux`. `pages.tsx` — les adresses de la zone.
 - `RecapPage.tsx` — `/reporting/recap?mois=` : l'e-mail du mois à l'expert-comptable, tel qu'il part.
   `useRecap.ts` — le charge.
 - `ReportingSettingsPage.tsx` — `/reporting/reglages`. `useReportingSettings.ts` — lit et écrit.

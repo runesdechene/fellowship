@@ -1,0 +1,168 @@
+/**
+ * QUOI     — la page Flux : FluxBridge, FluxDays et « Ce que le récap compte ».
+ * POURQUOI — maquette « Flux du reporting », version B (01/12/2026). Les cartes et les lignes de
+ *            contrôle reprennent celles du reporting.
+ */
+.flux-bridge > .reporting-chip {
+  align-self: flex-start;
+}
+
+.flux-bridge--shopify {
+  --flux-bar: var(--flux-shopify);
+}
+
+.flux-bridge--sumup {
+  --flux-bar: var(--flux-sumup);
+}
+
+.flux-bridge__steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.flux-step {
+  display: grid;
+  grid-template-columns: minmax(0, 16rem) minmax(0, 1fr) 7rem;
+  align-items: center;
+  gap: var(--space-4) var(--space-16);
+  font: var(--type-list-meta);
+}
+
+.flux-step.is-total {
+  font: var(--type-list-name);
+}
+
+.flux-step.is-gap {
+  color: var(--tone-brique-ink);
+}
+
+.flux-step__track {
+  position: relative;
+  height: var(--space-16);
+}
+
+.flux-step__bar {
+  position: absolute;
+  inset-block: 0;
+  left: var(--step-left);
+  width: var(--step-width);
+  min-width: 2px;
+  border-radius: var(--radius-xs);
+  background: var(--flux-bar);
+  transform-origin: left;
+  animation: flux-grow var(--duration-slow) var(--ease-out) both;
+}
+
+.flux-step__bar.is-minus {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--flux-bar);
+}
+
+.flux-step__amount {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes flux-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flux-step__bar {
+    animation: none;
+  }
+}
+
+@media (width <= 600px) {
+  .flux-step {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .flux-step__track {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+}
+
+/* --- Ce que le récap compte ---------------------------------------------- */
+.flux-count {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-16) var(--space-24);
+  font: var(--type-list-meta);
+  color: var(--ink-soft);
+}
+
+.flux-count dd {
+  font: var(--type-reporting-amount);
+  color: var(--ink-title);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Le mois jour par jour ----------------------------------------------- */
+.flux-days__legend {
+  display: flex;
+  gap: var(--space-16);
+  font: var(--type-list-meta);
+  color: var(--ink-soft);
+}
+
+.flux-days__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.flux-days__key {
+  width: var(--space-10);
+  height: var(--space-10);
+  border-radius: var(--radius-xs);
+}
+
+.flux-days__key--shopify {
+  background: var(--flux-shopify);
+}
+
+.flux-days__key--sumup {
+  background: var(--flux-sumup);
+}
+
+.flux-days__scroll {
+  overflow-x: auto;
+}
+
+.flux-days {
+  display: block;
+  width: 100%;
+  min-width: 640px;
+}
+
+.flux-days text {
+  fill: var(--ink-soft);
+  font: var(--type-reporting-mark);
+}
+
+.flux-days__axis {
+  stroke: var(--line-card);
+}
+
+.flux-days__bar--shopify {
+  fill: var(--flux-shopify);
+}
+
+.flux-days__bar--sumup {
+  fill: var(--flux-sumup);
+}
+
+.flux-days__bar.is-minus {
+  fill: transparent;
+  stroke: var(--tone-brique-ink);
+}
+
+.flux-days__read {
+  font: var(--type-list-meta);
+  color: var(--ink-soft);
+}

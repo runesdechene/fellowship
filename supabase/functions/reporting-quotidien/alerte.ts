@@ -1,5 +1,6 @@
 // alerte : l'unique e-mail du matin, s'il y a quelque chose de neuf à voir (ou une échéance proche).
 // Le texte parti est gardé (derniere_alerte) pour ne pas le redire. Une panne d'e-mail n'arrête rien.
+import { preparerFlux } from '../_shared/reporting-flux-serveur.ts'
 import { adresseAlerte } from '../_shared/reporting-recap.ts'
 import { jourDe } from '../_shared/reporting-shopify.ts'
 import { lireDeclarations, obtenirJeton } from '../_shared/reporting-superpdp.ts'
@@ -26,7 +27,14 @@ export async function alerter(e: Entreprise, muettes: string[]) {
       console.error('[reporting-quotidien] suivi', e.entity_actor_id, err)
       silences.push('Le suivi SuperPDP')
     }
-    const message = messageAlerte(jours, silences, declarations.filter((d) => REJETS.includes(d.statut ?? '')), e.rappel_echeance)
+    let ecarts: string[] = []
+    try {
+      ecarts = await ecartsRecents(e)
+    } catch (err) {
+      console.error('[reporting-quotidien] flux', e.entity_actor_id, err)
+      silences.push('Le rapprochement des versements')
+    }
+    const message = messageAlerte(jours, silences, declarations.filter((d) => REJETS.includes(d.statut ?? '')), e.rappel_echeance, ecarts)
     // Plus rien à dire : on oublie le dernier e-mail, pour qu'un nouveau souci reparte aussitôt.
     if (!message) {
       await retenir(e, null)
@@ -48,6 +56,17 @@ export async function alerter(e: Entreprise, muettes: string[]) {
     console.error('[reporting-quotidien] alerte', e.entity_actor_id, err)
     return false
   }
+}
+
+/** Les écarts de rapprochement qui alertent : le mois d'hier, et le précédent jusqu'au 15. */
+async function ecartsRecents(e: Entreprise) {
+  const hier = jourDe(new Date(Date.now() - 86_400_000).toISOString())
+  const mois = [hier.slice(0, 7)]
+  if (Number(hier.slice(8)) <= 15) {
+    mois.push(new Date(Date.parse(`${mois[0]}-01T12:00:00Z`) - 86_400_000).toISOString().slice(0, 7))
+  }
+  const flux = await Promise.all(mois.map((m) => preparerFlux(e.entity_actor_id, e.environnement, m)))
+  return [...new Set(flux.flatMap((f) => f.sources).flatMap((s) => s.ecarts).filter((x) => x.alerte).map((x) => x.message))].sort()
 }
 
 /** Garde le texte du dernier e-mail parti (null : rien en cours). */

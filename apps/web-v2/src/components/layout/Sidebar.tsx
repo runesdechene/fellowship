@@ -30,11 +30,13 @@ import {
   Target,
   Telescope,
   Users,
+  ArrowLeftRight,
 } from 'lucide-react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { isAdminPath } from '@/lib/admin-mode'
 import {
   isReportingPath,
+  REPORTING_FLUX,
   REPORTING_HOME,
   REPORTING_RECAP,
   REPORTING_SETTINGS,
@@ -112,9 +114,10 @@ const ADMIN_ITEMS = [
   { to: '/admin/faq', label: 'FAQ', Icon: CircleHelp, prefixes: ['/admin/faq'] },
 ] as const
 
-/** La zone Reporting de l'enseigne active : ses trois pages (maquettes 2795:233, 2814:467). */
+/** La zone Reporting de l'enseigne active : ses pages (maquettes 2795:233, 2814:467 ; Flux : artifact du 01/12/2026). */
 const REPORTING_ITEMS = [
   { to: REPORTING_HOME, label: 'Décades', Icon: ReceiptText },
+  { to: REPORTING_FLUX, label: 'Flux', Icon: ArrowLeftRight },
   { to: REPORTING_RECAP, label: 'Récap', Icon: Mail },
   { to: REPORTING_SETTINGS, label: 'Réglages', Icon: Settings },
 ] as const

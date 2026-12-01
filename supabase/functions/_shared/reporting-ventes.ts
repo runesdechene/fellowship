@@ -116,19 +116,27 @@ export function messageAlerte(
   muettes: string[],
   rejetees: Declaration[],
   rappelEcheance: boolean,
+  ecarts: string[] = [], // le rapprochement entre ventes et versements (reporting-flux)
 ) {
-  if (jours.length === 0 && muettes.length === 0 && rejetees.length === 0) return null
+  if (jours.length === 0 && muettes.length === 0 && rejetees.length === 0 && ecarts.length === 0) return null
   const lignes = [
     ...rejetees.map((d) => `- Déclaration du ${dateFr(d.debut)} au ${dateFr(d.fin)} : rejetée par l'administration.`),
     ...muettes.map((source) => `- ${source} n'a pas répondu ce matin.`),
     ...jours.map(({ jour, statut }) =>
       `- ${dateFr(jour)} : ${A_TRAITER[statut] ?? statut}${rappelEcheance ? ` (à déposer avant le ${dateFr(echeanceDe(jour))})` : ''}.`),
+    ...ecarts.map((ecart) => `- ${ecart}.`),
   ]
   const sujet = lignes.length === 1 ? 'Une chose à regarder' : `${lignes.length} choses à regarder`
   return { sujet: `Fellowship E-Reporting : ${sujet}`, texte: `${lignes.join('\n')}\n\nhttps://flw.sh/reporting` }
 }
 
-interface JourRecap {
+/** Une journée entre-t-elle dans les totaux du mois ? Partie, ou vide (rien à déclarer) ; avant le
+ *  premier envoi réel, vérifiée suffit. */
+export function compteAuRecap(statut: string, jour: string, debut: string | null): boolean {
+  return statut === 'envoyee' || statut === 'vide' || ((!debut || jour < debut) && statut === 'prete')
+}
+
+export interface JourRecap {
   jour: string
   statut: string
   lignes: { category_code: string; tax_exclusive_amount: string; tax_total: string }[]
@@ -151,8 +159,7 @@ export function messageRecap(mois: string, jours: JourRecap[], note: string | nu
   const nomMois = nomDuMois(mois)
   const deMois = /^[aeiou]/.test(nomMois) ? `d’${nomMois}` : `de ${nomMois}` // d’octobre, de novembre
   const avant = (jour: string) => !debut || jour < debut
-  // Un jour sans vente n'a rien à déclarer : il ne manque jamais.
-  const compte = (j: JourRecap) => j.statut === 'envoyee' || j.statut === 'vide' || (avant(j.jour) && j.statut === 'prete')
+  const compte = (j: JourRecap) => compteAuRecap(j.statut, j.jour, debut)
   const centimes = (montant: string) => Math.round(Number(montant) * 100)
   const somme = (liste: JourRecap[], categorie: string, champ: 'tax_exclusive_amount' | 'tax_total') =>
     liste.filter(compte).flatMap((j) => j.lignes).filter((l) => l.category_code === categorie).reduce((a, l) => a + centimes(l[champ]), 0)

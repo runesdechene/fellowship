@@ -1434,6 +1434,9 @@
   --reporting-mark-m: 18px;
   --reporting-mark-l: 22px;
   --reporting-mark-line: 1.5px;
+  /* La page Flux : une couleur par source de ventes. */
+  --flux-shopify: var(--bleu-700);
+  --flux-sumup: var(--terre-650);
   --admin-home-count-size: 22px;
   --trend-line-height: 64px;
   --trend-line-ticks-width: 14px;
@@ -2213,6 +2216,8 @@
   --tone-ocre-surface: color-mix(in srgb, var(--ocre-300) 14%, transparent);
   --tone-brique-ink: var(--brique-400);
   --tone-brique-surface: color-mix(in srgb, var(--brique-400) 14%, transparent);
+  --flux-shopify: var(--pervenche-300);
+  --flux-sumup: var(--fete-200);
   --tone-gris-ink: var(--cream-500);
   --tone-gris-surface: var(--night-200);
 

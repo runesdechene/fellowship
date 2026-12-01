@@ -468,6 +468,10 @@ verify_jwt = true
 # Auth = le jeton d'un membre de l'enseigne (can_act_as vérifié dans la fonction).
 verify_jwt = true
 
+[functions.reporting-flux]
+# Auth = le jeton d'un membre de l'enseigne (can_act_as vérifié dans la fonction).
+verify_jwt = true
+
 [functions.reporting-recap]
 # Auth = le jeton d'un membre de l'enseigne (can_act_as vérifié dans la fonction).
 verify_jwt = true
