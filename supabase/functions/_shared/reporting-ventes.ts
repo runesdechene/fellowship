@@ -61,6 +61,12 @@ export function statutApresEnvoi(http: number | null): 'envoyee' | 'refusee' | '
   return http >= 400 && http < 500 ? 'refusee' : 'inconnue'
 }
 
+/** Le moment du premier paiement réussi d'une commande, ou null : rien n'a été encaissé. */
+export function dateDePaiement(transactions: { kind: string; status: string; processedAt: string }[]): string | null {
+  return transactions.filter((t) => t.status === 'SUCCESS' && ['SALE', 'CAPTURE'].includes(t.kind))
+    .map((t) => t.processedAt).sort()[0] ?? null
+}
+
 /** D'où relire : le lendemain du dernier jour parti (à défaut, `parDefaut`), ou plus tôt s'il reste une
  *  journée ouverte avant. Sans cela, un jour bloqué ne serait plus jamais relu. */
 export function premierJourARelire(plusAncienOuvert: string | null, dernierEnvoye: string | null, parDefaut: string): string {

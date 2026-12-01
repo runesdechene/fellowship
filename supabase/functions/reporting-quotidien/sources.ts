@@ -2,7 +2,7 @@
 // jour de Paris. Montants en centimes. Une erreur remonte : la source sera notée muette.
 import { graphql, jetonShopify, jourDe } from '../_shared/reporting-shopify.ts'
 import { paysDeStand } from '../_shared/reporting-stands.ts'
-import { type Commande, type Paiement, horsCartesCadeaux, paysEffectif, SEUIL_UE, tvaDe, zoneDe } from '../_shared/reporting-ventes.ts'
+import { type Commande, dateDePaiement, type Paiement, horsCartesCadeaux, paysEffectif, SEUIL_UE, tvaDe, zoneDe } from '../_shared/reporting-ventes.ts'
 
 const centimes = (montant: string | number) => Math.round(Number(montant) * 100)
 
@@ -12,7 +12,8 @@ function ranger<T>(parJour: ParJour<T>, jour: string, vente: T) {
   parJour.set(jour, [...(parJour.get(jour) ?? []), vente])
 }
 
-/** Les commandes Shopify, au jour de la commande ou de la première expédition. */
+/** Les commandes Shopify, au jour du paiement ou de la première expédition. Le réglage « commande » en base
+ *  veut dire le paiement (Uriel, 01/12/2026) ; sans paiement (0 €, impayée), le jour de la commande. */
 export async function lireShopify(
   domaine: string, clientId: string, secret: string, du: string, au: string, selon: 'commande' | 'expedition',
 ): Promise<ParJour<Commande>> {
@@ -36,7 +37,7 @@ export async function lireShopify(
         pays: paysEffectif(o.shippingAddress?.countryCodeV2 ?? o.billingAddress?.countryCodeV2 ?? null, (o.shippingAddress ?? o.billingAddress)?.zip),
         articles: o.lineItems.nodes.length + 1, // + la livraison
       }
-      const date = selon === 'expedition' ? o.fulfillments[0]?.createdAt : o.createdAt
+      const date = selon === 'expedition' ? o.fulfillments[0]?.createdAt : dateDePaiement(o.transactions) ?? o.createdAt
       if (date && jourDe(date) >= du && jourDe(date) <= au) { // pas de date : pas encore expédiée
         ranger(parJour, jourDe(date), {
           ...commune,
@@ -140,6 +141,7 @@ const REQUETE = `query ($apres: String, $filtre: String) {
       shippingAddress { countryCodeV2 zip }
       billingAddress { countryCodeV2 zip }
       fulfillments(first: 1) { createdAt }
+      transactions(first: 20) { kind status processedAt }
       lineItems(first: 100) { nodes { isGiftCard discountedTotalSet { shopMoney { amount } } } }
     }
   }

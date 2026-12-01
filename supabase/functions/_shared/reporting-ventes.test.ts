@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { paysDeStand } from './reporting-stands.ts'
-import { alerteARedire, cleVente, perdraitUneSource, premierJourARelire, echeanceDe, horsCartesCadeaux, journee, messageAlerte, messageRecap, statutDeclaration, paysEffectif, statutApresEnvoi, ventesDuDetail, verifierCommande, type Commande } from './reporting-ventes.ts'
+import { alerteARedire, cleVente, perdraitUneSource, premierJourARelire, dateDePaiement, echeanceDe, horsCartesCadeaux, journee, messageAlerte, messageRecap, statutDeclaration, paysEffectif, statutApresEnvoi, ventesDuDetail, verifierCommande, type Commande } from './reporting-ventes.ts'
 
 const commande = (c: Partial<Commande>): Commande => ({
   nom: '#1', lien: 'l', pays: 'FR', ttc: 3000, tva: 500, articles: 1, payee: true, ...c,
@@ -234,4 +234,11 @@ test('une autre devise ou une référence en double bloquent', () => {
   assert.match(messages({ sumup: [{ code: 'T1', ttc: 1200, devise: 'CHF' }] }), /T1 : montant en CHF/)
   assert.match(messages({ sumup: [{ code: 'T1', ttc: 1200 }, { code: 'T1', ttc: 1200 }] }), /T1 apparaît deux fois/)
   assert.equal(messages({ shopify: [commande({ devise: 'EUR' })] }), '')
+})
+
+test('une vente compte au jour de son premier paiement réussi', () => {
+  const t = (kind: string, status: string, processedAt: string) => ({ kind, status, processedAt })
+  assert.equal(dateDePaiement([t('SALE', 'FAILURE', '2026-11-01'), t('AUTHORIZATION', 'SUCCESS', '2026-11-02'),
+    t('CAPTURE', 'SUCCESS', '2026-11-05'), t('SALE', 'SUCCESS', '2026-11-04'), t('REFUND', 'SUCCESS', '2026-11-03')]), '2026-11-04')
+  assert.equal(dateDePaiement([]), null) // une commande à 0 €, ou pas encore payée
 })

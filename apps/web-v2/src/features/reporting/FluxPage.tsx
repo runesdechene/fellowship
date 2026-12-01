@@ -14,6 +14,7 @@ import { fluxHeadline } from '@/lib/reporting-flux'
 import { FluxBridge } from './FluxBridge'
 import { FluxChecks } from './FluxChecks'
 import { FluxDays } from './FluxDays'
+import { FluxMissing } from './FluxMissing'
 import { useFlux } from './useFlux'
 
 export function FluxPage({ entityId }: { entityId: string }) {
@@ -76,6 +77,7 @@ export function FluxPage({ entityId }: { entityId: string }) {
           </HomeCard>
           <FluxDays month={month} days={flux.jours} />
           <FluxChecks flux={flux} />
+          <FluxMissing />
         </>
       )}
     </div>

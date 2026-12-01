@@ -22,7 +22,7 @@ import { type CompanyPatch, useReportingSettings } from './useReportingSettings'
 
 const REGIME_OPTIONS = Object.entries(REGIMES).map(([value, label]) => ({ value, label }))
 const SALE_DATES = [
-  { value: 'commande', label: 'Commande' },
+  { value: 'commande', label: 'Paiement' },
   { value: 'expedition', label: 'Expédition' },
 ]
 
