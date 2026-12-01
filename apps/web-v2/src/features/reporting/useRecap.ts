@@ -14,19 +14,22 @@ export interface Recap {
   sujet: string
   texte: string
   pieces: { nom: string; csv: string }[]
+  intro: string | null
   note: string | null
   environnement: 'sandbox' | 'production'
 }
 
-/** Prépare le récap ; avec une note, l'enregistre d'abord (vide : l'efface) ; avec `to`, l'envoie. */
-async function loadRecap(
-  entityId: string,
-  month: string,
-  note?: string,
-  to?: string,
-): Promise<Recap> {
+/** Ce qu'on peut demander en plus de l'aperçu : enregistrer un texte (vide : l'effacer), ou envoyer. */
+interface Change {
+  intro?: string
+  note?: string
+  envoyer?: boolean
+  a?: string
+}
+
+async function loadRecap(entityId: string, month: string, change: Change = {}): Promise<Recap> {
   const response = await supabase.functions.invoke<Recap>('reporting-recap', {
-    body: { entite: entityId, mois: month, note, envoyer: to !== undefined, a: to },
+    body: { entite: entityId, mois: month, ...change },
   })
   if (response.error || !response.data) throw new Error('Le récap n’a pas pu être préparé.')
   return response.data
@@ -59,31 +62,28 @@ export function useRecap(entityId: string, month: string) {
     }
   }, [entityId, month])
 
-  /** Enregistre la précision du mois et rend le récap qui en tient compte. Rend le message d'échec, ou null. */
-  const saveNote = useCallback(
-    async (note: string) => {
+  /** Applique un changement et reprend le récap qui en tient compte. Rend `failure` s'il échoue. */
+  const apply = useCallback(
+    async (change: Change, failure: string) => {
       try {
-        setState({ recap: await loadRecap(entityId, month, note), error: null })
+        setState({ recap: await loadRecap(entityId, month, change), error: null })
         return null
       } catch {
-        return 'La précision n’a pas été enregistrée. Réessaie.'
+        return failure
       }
     },
     [entityId, month],
   )
 
-  /** Envoie le récap à l'adresse confirmée. Rend le message d'échec, ou null. */
-  const send = useCallback(
-    async (to: string) => {
-      try {
-        setState({ recap: await loadRecap(entityId, month, undefined, to), error: null })
-        return null
-      } catch {
-        return 'L’e-mail n’est pas parti. Recharge la page et vérifie l’adresse.'
-      }
-    },
-    [entityId, month],
-  )
+  const saveText = (change: Pick<Change, 'intro' | 'note'>) =>
+    apply(change, 'Le texte n’a pas été enregistré. Réessaie.')
 
-  return { ...state, saveNote, send }
+  /** Envoie le récap à l'adresse confirmée. */
+  const send = (to: string) =>
+    apply(
+      { envoyer: true, a: to },
+      'L’e-mail n’est pas parti. Recharge la page et vérifie l’adresse.',
+    )
+
+  return { ...state, saveText, send }
 }

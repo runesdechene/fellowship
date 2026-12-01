@@ -22,8 +22,8 @@ export function RecapPage({ entityId }: { entityId: string }) {
   const thisMonth = new Date(today.getFullYear(), today.getMonth(), 1)
   const lastMonth = new Date(today.getFullYear(), today.getMonth() - 1, 1)
   const month = parseMonthKey(search.get('mois')) ?? lastMonth
-  const { recap, error, saveNote, send } = useRecap(entityId, monthKey(month))
-  const [noteProblem, setNoteProblem] = useState<string | null>(null)
+  const { recap, error, saveText, send } = useRecap(entityId, monthKey(month))
+  const [textProblem, setTextProblem] = useState<string | null>(null)
   const previous = new Date(month.getFullYear(), month.getMonth() - 1, 1)
   const next = new Date(month.getFullYear(), month.getMonth() + 1, 1)
   const name = monthName(month)
@@ -78,18 +78,32 @@ export function RecapPage({ entityId }: { entityId: string }) {
             </SettingSection>
 
             <SettingSection
+              title="Introduction"
+              note="Le début du message, gardé d’un mois sur l’autre. Vide : « Bonjour, »."
+            >
+              <DraftInput
+                multiline
+                className="draft-input--box reporting-recap__note"
+                label="Introduction"
+                placeholder="Bonjour,"
+                value={recap.intro ?? ''}
+                onSave={(intro) => void saveText({ intro }).then(setTextProblem)}
+              />
+              {textProblem && <p className="admin-page__error">{textProblem}</p>}
+            </SettingSection>
+
+            <SettingSection
               title="Ajout d’info"
-              note="Une précision pour ce mois, ajoutée au message sous son introduction."
+              note="Une précision pour ce mois, ajoutée au message sous la liste des versements."
             >
               <DraftInput
                 multiline
                 className="draft-input--box reporting-recap__note"
                 label="Ajout d’info"
-                placeholder="Ex. : avant le 9 novembre, Shopify ne calculait pas la TVA."
+                placeholder="Ex. : un versement attendu arrive le mois suivant."
                 value={recap.note ?? ''}
-                onSave={(note) => void saveNote(note).then(setNoteProblem)}
+                onSave={(note) => void saveText({ note }).then(setTextProblem)}
               />
-              {noteProblem && <p className="admin-page__error">{noteProblem}</p>}
             </SettingSection>
 
             <SettingSection title="Le message" note="Le texte exact de l’e-mail.">

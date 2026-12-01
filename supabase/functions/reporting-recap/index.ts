@@ -22,10 +22,13 @@ Deno.serve(async (req) => {
   const { data: { user } } = await userClient.auth.getUser()
   if (!user) return json({ error: 'unauthorized' }, 401)
 
-  const body = (await req.json().catch(() => null)) as { entite?: string; mois?: string; note?: string; envoyer?: boolean; a?: string } | null
+  const body = (await req.json().catch(() => null)) as { entite?: string; mois?: string; note?: string; intro?: string; envoyer?: boolean; a?: string } | null
   if (!body?.entite || !body.mois || !MOIS.test(body.mois)) return json({ error: 'invalid_body' }, 400)
   if (body.note !== undefined && (typeof body.note !== 'string' || body.note.length > 2000)) {
     return json({ error: 'invalid_note' }, 400)
+  }
+  if (body.intro !== undefined && (typeof body.intro !== 'string' || body.intro.length > 2000)) {
+    return json({ error: 'invalid_intro' }, 400)
   }
   const { data: membre } = await userClient.rpc('can_act_as', { target_actor: body.entite })
   if (membre !== true) return json({ error: 'forbidden' }, 403)
@@ -41,6 +44,13 @@ Deno.serve(async (req) => {
         ? await notes.upsert({ entity_actor_id: body.entite, mois: `${body.mois}-01`, note, modifiee_par: user.id, modifiee_le: new Date().toISOString() })
         : await notes.delete().eq('entity_actor_id', body.entite).eq('mois', `${body.mois}-01`)
       if (noteErreur) throw noteErreur
+    }
+
+    if (body.intro !== undefined) {
+      if (!await proprietaire()) return json({ error: 'forbidden' }, 403)
+      const { error: introErreur } = await getSupabaseAdmin().from('reporting_entreprises')
+        .update({ recap_intro: body.intro.trim() || null }).eq('entity_actor_id', body.entite)
+      if (introErreur) throw introErreur
     }
 
     const lire = () => getSupabaseAdmin().from('reporting_entreprises')

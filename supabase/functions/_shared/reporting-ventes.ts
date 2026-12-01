@@ -165,12 +165,13 @@ export interface Releve {
 
 /** L'e-mail du mois à l'expert-comptable : il ne traite pas les ventes, il recoupe les virements reçus
  *  en banque avec les exports de versements joints (Uriel, 01/12/2026). */
-export function messageVersements(mois: string, releves: Releve[], note: string | null = null) {
+export function messageVersements(mois: string, releves: Releve[], note: string | null = null, intro: string | null = null) {
   const nomMois = nomDuMois(mois)
   const deMois = /^[aeiou]/.test(nomMois) ? `d’${nomMois}` : `de ${nomMois}` // d’octobre, de novembre
   const montant = (centimes: number) => (centimes / 100).toLocaleString('fr-FR', { minimumFractionDigits: 2 })
   const texte = [
-    'Bonjour,',
+    // L'intro de l'enseigne, la même chaque mois : la phrase qui nomme le mois reste calculée.
+    intro ?? 'Bonjour,',
     `Voici en pièces jointes les exports des versements ${deMois} :`,
     ...releves.map((r) => `- ${r.source} : ${r.nombre} versement${r.nombre > 1 ? 's' : ''}, ${montant(r.net)} € net${r.nombre > 1 ? 's' : ''}`),
     // La précision du mois, écrite à la main sur la page Récap.

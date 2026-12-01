@@ -41,6 +41,11 @@ export async function preparerRecap(entite: string, mois: string) {
     .eq('entity_actor_id', entite).eq('mois', `${mois}-01`).maybeSingle()
   if (noteErreur) throw noteErreur
 
+  const { data: entreprise, error: entrepriseErreur } = await admin.from('reporting_entreprises')
+    .select('recap_intro').eq('entity_actor_id', entite).single()
+  if (entrepriseErreur) throw entrepriseErreur
+  const intro: string | null = entreprise.recap_intro
+
   const secret = (nom: string) => lireSecret(entite, 'sources', nom)
   const fichier = nomDuMois(mois).replace(' ', '-')
   const pieces: PieceJointe[] = []
@@ -56,7 +61,7 @@ export async function preparerRecap(entite: string, mois: string) {
       releves.push(releveSumup(lignes))
     }
   }
-  return { ...messageVersements(mois, releves, note?.note ?? null), note: note?.note ?? null, pieces }
+  return { ...messageVersements(mois, releves, note?.note ?? null, intro), intro, note: note?.note ?? null, pieces }
 }
 
 /** Envoie le récap d'un mois. Les réponses reviennent à l'adresse d'alerte (à défaut, au propriétaire). */

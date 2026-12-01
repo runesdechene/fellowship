@@ -217,3 +217,9 @@ test('le récap automatique part dès le 11, se retente, et ne part jamais deux 
   assert.equal(recapAEnvoyer('2026-11', '2026-12-11', '2026-10-01'), true)
 })
 
+
+test('l’intro écrite remplace le « Bonjour », la phrase du mois reste', () => {
+  const releves = [{ source: 'SumUp', nombre: 1, net: 100 }]
+  assert.match(messageVersements('2026-11', releves, null, 'Salut Marc,\nJ’espère que tu vas bien.').texte, /^Salut Marc,\nJ’espère que tu vas bien\.\nVoici en pièces jointes/)
+  assert.match(messageVersements('2026-11', releves, null, null).texte, /^Bonjour,\nVoici/)
+})
