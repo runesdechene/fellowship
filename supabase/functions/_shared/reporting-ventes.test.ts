@@ -241,3 +241,9 @@ test('le résumé hors TVA française additionne par pays, remboursements dédui
   assert.doesNotMatch(messageVersements('2026-11', [], null, null, []).texte, /sans TVA/)
   assert.match(messageVersements('2026-10', [], null, null, null).texte, /sans TVA française d’octobre 2026 : mois lu en partie, à compléter\./)
 })
+
+test('la conclusion écrite ferme le message ; vide, rien ne s’ajoute', () => {
+  const { texte } = messageVersements('2026-11', [], null, null, [], 'Bonne journée,\nUriel')
+  assert.match(texte, /de quelques jours\.\n\nBonne journée,\nUriel$/)
+  assert.match(messageVersements('2026-11', [], null, null, []).texte, /de quelques jours\.$/)
+})

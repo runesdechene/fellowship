@@ -42,9 +42,10 @@ export async function preparerRecap(entite: string, environnement: string, mois:
   if (noteErreur) throw noteErreur
 
   const { data: entreprise, error: entrepriseErreur } = await admin.from('reporting_entreprises')
-    .select('recap_intro').eq('entity_actor_id', entite).single()
+    .select('recap_intro, recap_conclusion').eq('entity_actor_id', entite).single()
   if (entrepriseErreur) throw entrepriseErreur
   const intro: string | null = entreprise.recap_intro
+  const conclusion: string | null = entreprise.recap_conclusion
   const [annee, m] = mois.split('-').map(Number)
   const { data: jours, error: joursErreur } = await admin.from('reporting_journees').select('detail')
     .eq('entity_actor_id', entite).eq('environnement', environnement)
@@ -68,7 +69,7 @@ export async function preparerRecap(entite: string, environnement: string, mois:
       releves.push(releveSumup(lignes))
     }
   }
-  return { ...messageVersements(mois, releves, note?.note ?? null, intro, horsTva), intro, note: note?.note ?? null, pieces }
+  return { ...messageVersements(mois, releves, note?.note ?? null, intro, horsTva, conclusion), intro, conclusion, note: note?.note ?? null, pieces }
 }
 
 /** Envoie le récap d'un mois. Les réponses reviennent à l'adresse d'alerte (à défaut, au propriétaire). */
@@ -92,10 +93,20 @@ export async function expedierRecap(
   if (!reponse.ok) throw new Error(`Resend ${reponse.status}`)
 }
 
-/** Retient le dernier mois parti : l'automatique ne le renverra pas. */
+/** Garde la trace d'un envoi : la page le montre, et l'automatique ne renverra pas ce mois. */
 export async function retenirRecap(entite: string, mois: string, destinataire: string) {
-  const { error } = await getSupabaseAdmin().from('reporting_entreprises')
-    .update({ recap_envoye_mois: `${mois}-01`, recap_envoye_a: destinataire, recap_envoye_le: new Date().toISOString() })
-    .eq('entity_actor_id', entite)
+  const { error } = await getSupabaseAdmin().from('reporting_recap_envois')
+    .insert({ entity_actor_id: entite, mois: `${mois}-01`, envoye_a: destinataire })
   if (error) throw error
+}
+
+/** Le dernier envoi d'un mois ; sans mois, celui du mois le plus récent. null : rien n'est parti. */
+export async function dernierEnvoi(entite: string, mois?: string) {
+  let envois = getSupabaseAdmin().from('reporting_recap_envois').select('mois, envoye_a, envoye_le')
+    .eq('entity_actor_id', entite)
+  if (mois) envois = envois.eq('mois', `${mois}-01`)
+  const { data, error } = await envois.order('mois', { ascending: false }).order('envoye_le', { ascending: false })
+    .limit(1).maybeSingle()
+  if (error) throw error
+  return data
 }

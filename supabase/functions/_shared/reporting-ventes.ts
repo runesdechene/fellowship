@@ -208,6 +208,7 @@ function htStand(ttc: number, pays: string): number {
 export function messageVersements(
   mois: string, releves: Releve[], note: string | null = null, intro: string | null = null,
   horsTva: HorsTva[] | null = [], // null : le mois n'est pas lu en entier
+  conclusion: string | null = null,
 ) {
   const nomMois = nomDuMois(mois)
   const deMois = /^[aeiou]/.test(nomMois) ? `d’${nomMois}` : `de ${nomMois}` // d’octobre, de novembre
@@ -222,6 +223,8 @@ export function messageVersements(
     ...lignesHorsTva(horsTva, { nom: nomMois, de: deMois }, montant),
     '',
     'Les dates sont celles des versements. Leur arrivée en banque peut suivre de quelques jours.',
+    // La conclusion de l'enseigne, la même chaque mois, comme son introduction.
+    ...(conclusion ? ['', conclusion] : []),
   ]
   // shortcut : le nom de Runes de Chêne, à lire sur l'enseigne à la deuxième.
   return {

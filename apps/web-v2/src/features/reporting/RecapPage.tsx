@@ -15,6 +15,7 @@ import { SettingRow, SettingSection } from '@/features/settings/SettingRow'
 import { EmailSetting } from './EmailSetting'
 import { RecapFile } from './RecapFile'
 import { RecapSend } from './RecapSend'
+import { RecapStatus } from './RecapStatus'
 import { useRecap } from './useRecap'
 
 export function RecapPage({ entityId }: { entityId: string }) {
@@ -40,6 +41,7 @@ export function RecapPage({ entityId }: { entityId: string }) {
             Les versements du mois pour ton expert-comptable, mot pour mot.
           </p>
         </div>
+        {recap && <RecapStatus sent={recap.envoi} finished={month < thisMonth} />}
         <nav className="reporting-recap__months" aria-label="Mois">
           <Link className="reporting__month-link" to={`?mois=${monthKey(previous)}`}>
             <ChevronLeft size={16} strokeWidth={2} aria-hidden="true" />
@@ -117,6 +119,20 @@ export function RecapPage({ entityId }: { entityId: string }) {
                 placeholder="Ex. : un versement attendu arrive le mois suivant."
                 value={recap.note ?? ''}
                 onSave={(note) => void saveText({ note }).then(setTextProblem)}
+              />
+            </SettingSection>
+
+            <SettingSection
+              title="Conclusion"
+              note="La fin du message, gardée d’un mois sur l’autre."
+            >
+              <DraftInput
+                multiline
+                className="draft-input--box reporting-recap__note"
+                label="Conclusion"
+                placeholder="Ex. : Bonne journée !"
+                value={recap.conclusion ?? ''}
+                onSave={(conclusion) => void saveText({ conclusion }).then(setTextProblem)}
               />
             </SettingSection>
 

@@ -21,7 +21,8 @@ Maquettes Figma, page « Reporting » : Décades (2795:233), Récap (2814:467), 
 - `RecapPage.tsx` — `/reporting/recap?mois=` : l'e-mail du mois à l'expert-comptable, tel qu'il part.
   `useRecap.ts` — le charge et l'envoie.
   `EmailSetting.tsx` — le champ d'adresse, partagé avec les Réglages.
-  `RecapSend.tsx` — le bouton « Envoyer », sa confirmation et le dernier envoi.
+  `RecapSend.tsx` — le bouton « Envoyer » et sa confirmation. `RecapStatus.tsx` — la
+  pastille « Envoyé le… » du mois.
 - `ReportingSettingsPage.tsx` — `/reporting/reglages`. `useReportingSettings.ts` — lit et écrit.
 
 Le calcul (décades, échéances, état d'un jour, montants) vit dans `lib/reporting.ts`, testé seul.

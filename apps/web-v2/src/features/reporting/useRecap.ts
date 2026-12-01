@@ -10,11 +10,13 @@ import { supabase } from '@/lib/supabase'
 export interface Recap {
   destinataire: string | null
   versLeComptable: boolean
-  dernierEnvoi: { mois: string; a: string; le: string } | null
+  /** Le dernier envoi de ce mois à l'expert-comptable. */
+  envoi: { a: string; le: string } | null
   sujet: string
   texte: string
   pieces: { nom: string; csv: string }[]
   intro: string | null
+  conclusion: string | null
   note: string | null
   environnement: 'sandbox' | 'production'
 }
@@ -22,6 +24,7 @@ export interface Recap {
 /** Ce qu'on peut demander en plus de l'aperçu : enregistrer un texte (vide : l'effacer), ou envoyer. */
 interface Change {
   intro?: string
+  conclusion?: string
   note?: string
   envoyer?: boolean
   a?: string
@@ -75,7 +78,7 @@ export function useRecap(entityId: string, month: string) {
     [entityId, month],
   )
 
-  const saveText = (change: Pick<Change, 'intro' | 'note'>) =>
+  const saveText = (change: Pick<Change, 'intro' | 'conclusion' | 'note'>) =>
     apply(change, 'Le texte n’a pas été enregistré. Réessaie.')
 
   /** Enregistre l'adresse de l'expert-comptable (la même que dans les Réglages), puis relit le récap. */

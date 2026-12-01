@@ -6,7 +6,7 @@
 
 import { createClient } from 'jsr:@supabase/supabase-js@2'
 import { corsHeaders } from '../_shared/cors.ts'
-import { destinataireRecap, expedierRecap, preparerRecap, retenirRecap } from '../_shared/reporting-recap.ts'
+import { dernierEnvoi, destinataireRecap, expedierRecap, preparerRecap, retenirRecap } from '../_shared/reporting-recap.ts'
 import { jourDe } from '../_shared/reporting-shopify.ts'
 import { getSupabaseAdmin } from '../_shared/supabase-admin.ts'
 
@@ -22,13 +22,16 @@ Deno.serve(async (req) => {
   const { data: { user } } = await userClient.auth.getUser()
   if (!user) return json({ error: 'unauthorized' }, 401)
 
-  const body = (await req.json().catch(() => null)) as { entite?: string; mois?: string; note?: string; intro?: string; envoyer?: boolean; a?: string } | null
+  const body = (await req.json().catch(() => null)) as { entite?: string; mois?: string; note?: string; intro?: string; conclusion?: string; envoyer?: boolean; a?: string } | null
   if (!body?.entite || !body.mois || !MOIS.test(body.mois)) return json({ error: 'invalid_body' }, 400)
   if (body.note !== undefined && (typeof body.note !== 'string' || body.note.length > 2000)) {
     return json({ error: 'invalid_note' }, 400)
   }
-  if (body.intro !== undefined && (typeof body.intro !== 'string' || body.intro.length > 2000)) {
-    return json({ error: 'invalid_intro' }, 400)
+  // L'introduction et la conclusion : les textes de l'enseigne, gardés d'un mois sur l'autre.
+  const textes = Object.entries({ recap_intro: body.intro, recap_conclusion: body.conclusion })
+    .filter(([, texte]) => texte !== undefined)
+  if (textes.some(([, texte]) => typeof texte !== 'string' || texte.length > 2000)) {
+    return json({ error: 'invalid_text' }, 400)
   }
   const { data: membre } = await userClient.rpc('can_act_as', { target_actor: body.entite })
   if (membre !== true) return json({ error: 'forbidden' }, 403)
@@ -46,17 +49,18 @@ Deno.serve(async (req) => {
       if (noteErreur) throw noteErreur
     }
 
-    if (body.intro !== undefined) {
+    if (textes.length > 0) {
       if (!await proprietaire()) return json({ error: 'forbidden' }, 403)
-      const { error: introErreur } = await getSupabaseAdmin().from('reporting_entreprises')
-        .update({ recap_intro: body.intro.trim() || null }).eq('entity_actor_id', body.entite)
-      if (introErreur) throw introErreur
+      const { error: texteErreur } = await getSupabaseAdmin().from('reporting_entreprises')
+        .update(Object.fromEntries(textes.map(([colonne, texte]) => [colonne, texte!.trim() || null])))
+        .eq('entity_actor_id', body.entite)
+      if (texteErreur) throw texteErreur
     }
 
     const lire = () => getSupabaseAdmin().from('reporting_entreprises')
-      .select('entity_actor_id, environnement, alerte_email, recap_comptable_email, recap_envoye_mois, recap_envoye_a, recap_envoye_le')
+      .select('entity_actor_id, environnement, alerte_email, recap_comptable_email')
       .eq('entity_actor_id', body.entite!).maybeSingle()
-    let { data: e, error } = await lire()
+    const { data: e, error } = await lire()
     if (error) throw error
     if (!e) return json({ error: 'not_found' }, 404)
     const recap = await preparerRecap(e.entity_actor_id, e.environnement, body.mois)
@@ -70,20 +74,15 @@ Deno.serve(async (req) => {
       if (!destinataire || body.a !== destinataire) return json({ error: 'destinataire_change' }, 409)
       await expedierRecap(e, destinataire, recap)
       // Un essai à soi-même ne compte pas : seul un envoi à l'expert-comptable est retenu.
-      if (destinataire === e.recap_comptable_email) {
-        await retenirRecap(e.entity_actor_id, body.mois, destinataire)
-        ;({ data: e, error } = await lire())
-        if (error || !e) throw error
-      }
+      if (destinataire === e.recap_comptable_email) await retenirRecap(e.entity_actor_id, body.mois, destinataire)
     }
+    const envoi = await dernierEnvoi(e.entity_actor_id, body.mois)
 
     return json({
       ...recap,
       destinataire,
       versLeComptable: destinataire !== null && destinataire === e.recap_comptable_email,
-      dernierEnvoi: e.recap_envoye_mois
-        ? { mois: e.recap_envoye_mois.slice(0, 7), a: e.recap_envoye_a, le: e.recap_envoye_le }
-        : null,
+      envoi: envoi ? { a: envoi.envoye_a, le: envoi.envoye_le } : null,
       environnement: e.environnement,
     })
   } catch (err) {
