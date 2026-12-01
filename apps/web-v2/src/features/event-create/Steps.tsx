@@ -4,10 +4,6 @@
  *            la fonction qui le modifie. Le parcours (navigation, envoi) reste dans CreateEvent.
  */
 import { Field, Input, Textarea, Toggle } from '@/components/ui/Field'
-import { parseSqlDate } from '@/lib/dates'
-import { useTransitionNavigate } from '@/lib/navigation'
-import { canActOn, monthsBeyond } from '@/lib/plan'
-import { usePlan } from '@/lib/usePlan'
 import { ApplyFields } from './ApplyFields'
 import { PlaceFields } from './PlaceFields'
 import { SamePlace } from './SamePlace'
@@ -59,31 +55,8 @@ export function StepPlace({
       <div className="fields">
         {draft.previousEditionId && <SamePlace draft={draft} patch={patch} />}
         <PlaceFields draft={draft} update={update} patch={patch} />
-        <BeyondHorizon startDate={draft.startDate} />
       </div>
     </>
-  )
-}
-
-/**
- * En gratuit, une date au-delà des 6 mois entre dans l'annuaire mais pas dans le calendrier de
- * l'exposant (lib/plan.ts) : on le dit avant l'enregistrement, pas après.
- */
-function BeyondHorizon({ startDate }: { startDate: string }) {
-  const { pro } = usePlan()
-  const go = useTransitionNavigate()
-  if (!startDate) return null
-  const start = parseSqlDate(startDate)
-  const today = new Date()
-  if (canActOn(start, pro, today)) return null
-  return (
-    <p className="create__hint create__hint--pro">
-      Cette date est dans {monthsBeyond(start, today)} mois : elle entrera dans l’annuaire, pas dans
-      ton calendrier. Le Pro t’ouvre toute ton année.{' '}
-      <button type="button" className="create__pro-link" onClick={() => go('/pro')}>
-        Découvrir le Pro
-      </button>
-    </p>
   )
 }
 

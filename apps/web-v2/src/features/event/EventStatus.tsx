@@ -8,15 +8,13 @@
  *            vert de validation (Uriel, 11/10/2026). Refusé et annulé ne comptent nulle part : ni
  *            calendrier, ni bilan, ni compteurs (ils ne lisent que des statuts nommés).
  * ATTENTION — recliquer l'étape choisie retire aussi la date : la ligne de participation est
- *            supprimée. Rien ne se verrouille après la date (piège du 19/08/2026). En gratuit, une
- *            date au-delà des 6 mois ne se pose pas (`locked`) : le choix ouvre l'invitation Pro ;
- *            une date déjà posée, elle, reste toujours modifiable (lib/plan.ts).
+ *            supprimée. Rien ne se verrouille après la date (piège du 19/08/2026), ni selon son
+ *            éloignement : ses propres dates sont libres en gratuit (lib/plan.ts).
  */
 import { Check, Ellipsis, FolderInput, Star } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/Button'
 import { DraftInput } from '@/components/ui/DraftInput'
-import { ProBubble } from '@/components/ui/ProBubble'
 import { Segmented, type SegmentedOption } from '@/components/ui/Segmented'
 import type { ParticipationStatus } from '@/types/database'
 
@@ -59,9 +57,6 @@ interface EventStatusProps {
   setStatus: (next: ParticipationStatus | null) => Promise<void>
   saving: boolean
   writeError: string | null
-  /** En gratuit, au-delà des 6 mois : on ne pose pas la date, on invite au Pro. */
-  locked: boolean
-  monthsAway: number
   /** La raison d'un refus, privée (participation_dossiers), et son écriture. */
   refusalReason: string | null
   saveReason: (reason: string | null) => void
@@ -72,14 +67,11 @@ export function EventStatus({
   setStatus,
   saving,
   writeError,
-  locked,
-  monthsAway,
   refusalReason,
   saveReason,
 }: EventStatusProps) {
   // Juste choisi : le champ de la raison prend la main.
   const [justRefused, setJustRefused] = useState(false)
-  const [inviting, setInviting] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   // « Changer » sur une date refusée ou annulée : les étapes reviennent, sans rien écrire encore.
   const [changing, setChanging] = useState(false)
@@ -187,21 +179,8 @@ export function EventStatus({
           options={STEPS}
           value={chosen(status)}
           disabled={saving}
-          onChange={(next) => {
-            if (locked) setInviting(true)
-            else choose(next)
-          }}
+          onChange={choose}
           onClear={() => choose(null)}
-        />
-      )}
-      {inviting && (
-        <ProBubble
-          className="event-status__bubble"
-          title={`Ce festival est dans ${monthsAway} mois`}
-          text="En gratuit, tu planifies tes 6 prochains mois. Le Pro t’ouvre toute ton année."
-          onClose={() => {
-            setInviting(false)
-          }}
         />
       )}
 

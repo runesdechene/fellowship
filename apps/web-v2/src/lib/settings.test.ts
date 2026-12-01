@@ -56,15 +56,15 @@ describe('cleanProfileValue', () => {
 })
 
 describe('entityLine', () => {
-  test('gratuit : le nombre de dates des 6 prochains mois, et Passer Pro', () => {
+  test('gratuit : le nombre de dates à venir, et Passer Pro', () => {
     expect(entityLine(free, now, 2)).toEqual({
-      text: 'Gratuit · 2 dates sur tes 6 prochains mois',
+      text: 'Gratuit · 2 dates à venir',
       action: 'upgrade',
       pro: false,
       status: null,
     })
-    expect(entityLine(free, now, 1).text).toBe('Gratuit · 1 date sur tes 6 prochains mois')
-    expect(entityLine(free, now, 0).text).toBe('Gratuit · aucune date sur tes 6 prochains mois')
+    expect(entityLine(free, now, 1).text).toBe('Gratuit · 1 date à venir')
+    expect(entityLine(free, now, 0).text).toBe('Gratuit · aucune date à venir')
   })
   test('Pro payé : rythme, renouvellement, facture', () => {
     const pro = {

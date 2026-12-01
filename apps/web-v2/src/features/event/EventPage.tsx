@@ -54,7 +54,6 @@ import { MyNote } from './MyNote'
 import { useDossier } from './useDossier'
 import { useOrders } from './useOrders'
 import { useEvent } from './useEvent'
-import { canChangeStatus, monthsBeyond } from '@/lib/plan'
 import { usePlan } from '@/lib/usePlan'
 import { eventPath } from '@/lib/event-path'
 import { useEventKey } from './useEventKey'
@@ -98,7 +97,6 @@ export function EventPage() {
   const apply = useUrlFlag('candidater')
   const { origin, askPosition, positionError, asking } = useOrigin()
   const go = useTransitionNavigate()
-  const today = new Date()
   const {
     event,
     startDate,
@@ -343,8 +341,6 @@ export function EventPage() {
               setStatus={setStatus}
               saving={saving}
               writeError={writeError}
-              locked={!canChangeStatus(startDate, status !== null, pro, today)}
-              monthsAway={monthsBeyond(startDate, today)}
               refusalReason={dossier.fields.refusalReason}
               saveReason={(reason) => void dossier.save({ refusalReason: reason })}
             />

@@ -10,7 +10,7 @@ import { ProBadge } from '@/components/ui/ProBadge'
 import { useTransitionNavigate } from '@/lib/navigation'
 
 const ADVANTAGES = [
-  'Toute ton année : pose des dates au-delà de 6 mois',
+  'L’Explorer sur toute l’année, au-delà de 6 mois',
   'Un rappel avant chaque clôture de candidature',
   'Prévenu dès qu’un festival que tu as fait annonce sa nouvelle édition',
   'Les notes détaillées des festivals, rentabilité comprise',

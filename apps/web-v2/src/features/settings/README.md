@@ -20,7 +20,7 @@
 - `BillingRow.tsx`, `BillingDialog.tsx` — « Facturation » sous une enseigne abonnée : raison sociale
   et SIREN, enregistrés en base et chez Stripe (chantier 3, sans maquette).
 - `DeleteEntityDialog.tsx` — supprimer une enseigne (retaper son nom), par `delete-account`.
-- `useUpcomingCounts.ts` — les dates de chaque enseigne sur les 6 prochains mois.
+- `useUpcomingCounts.ts` — les dates à venir de chaque enseigne.
 - `ContactSection.tsx` — écrire à l'équipe.
 - `DeleteAccount.tsx` — la carte « Supprimer mon compte » et sa fenêtre de confirmation.
 - `useAccountDeletion.ts` — l'aperçu puis la suppression, par la fonction serveur `delete-account`.

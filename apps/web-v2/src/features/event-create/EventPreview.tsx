@@ -3,14 +3,10 @@
  *            dates et le lieu, les catégories, et ce que la création fait pour soi.
  * POURQUOI — maquette 2082:2 (lot 10b) : ce qui manque garde sa place et dit à quelle étape il
  *            viendra.
- * ATTENTION — « tu y es inscrit en Intéressé » ne se dit que si c'est vrai : en gratuit, une date
- *            au-delà de 6 mois entre dans l'annuaire sans inscription (lib/plan.ts).
  */
 import { Check, ImageIcon } from 'lucide-react'
 import { Tag } from '@/components/ui/Tag'
 import { previewPlace } from '@/lib/create-event'
-import { parseSqlDate } from '@/lib/dates'
-import { canActOn } from '@/lib/plan'
 import { tagStyleFor } from '@/lib/tags'
 import { useTagStyles } from '@/lib/useTagStyles'
 import type { EventDraft } from './useEventDraft'
@@ -19,13 +15,11 @@ interface EventPreviewProps {
   draft: EventDraft
   /** L'affiche choisie, pas encore envoyée : on l'affiche depuis le navigateur. */
   posterUrl: string | null
-  pro: boolean
 }
 
-export function EventPreview({ draft, posterUrl, pro }: EventPreviewProps) {
+export function EventPreview({ draft, posterUrl }: EventPreviewProps) {
   const styles = useTagStyles()
   const place = previewPlace(draft)
-  const enrolled = !draft.startDate || canActOn(parseSqlDate(draft.startDate), pro, new Date())
 
   return (
     <aside className="preview" aria-label="Aperçu">
@@ -49,11 +43,9 @@ export function EventPreview({ draft, posterUrl, pro }: EventPreviewProps) {
           ))}
         </div>
       )}
-      {enrolled && (
-        <p className="preview__note">
-          <Check size={13} strokeWidth={2} />À la création, tu y es inscrit en « Intéressé ».
-        </p>
-      )}
+      <p className="preview__note">
+        <Check size={13} strokeWidth={2} />À la création, tu y es inscrit en « Intéressé ».
+      </p>
     </aside>
   )
 }

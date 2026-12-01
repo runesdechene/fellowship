@@ -117,10 +117,7 @@ export function entityLine(
       status: { state: 'suspended', label: 'Pro suspendu' },
     }
   return {
-    text:
-      upcomingDates === null
-        ? 'Gratuit'
-        : `Gratuit · ${datesLabel(upcomingDates)} sur tes 6 prochains mois`,
+    text: upcomingDates === null ? 'Gratuit' : `Gratuit · ${datesLabel(upcomingDates)} à venir`,
     action: 'upgrade',
     pro: false,
     status: null,

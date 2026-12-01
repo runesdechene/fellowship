@@ -566,19 +566,6 @@ button.create-bar__step:hover {
   }
 }
 
-/* En gratuit, une date au-delà des 6 mois : la note qui le dit, avant l'enregistrement. */
-.create__hint--pro {
-  margin-top: var(--space-12);
-  color: var(--ink-title);
-}
-
-.create__pro-link {
-  font: var(--type-card-link);
-  color: var(--ink-title);
-  text-decoration: underline;
-  cursor: pointer;
-}
-
 /* « C'est sa nouvelle édition » : relier la date ajoutée à l'édition passée (lot 8b). */
 .dupe__edition {
   margin-left: auto;

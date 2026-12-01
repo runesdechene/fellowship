@@ -80,7 +80,7 @@ export function ProPage() {
       )}
       <header className="pro-page__head">
         <ProBadge />
-        <h1 className="pro-page__title">Planifie toute ton année.</h1>
+        <h1 className="pro-page__title">Découvre toute ton année.</h1>
         <p className="pro-page__text">
           Les exposants qui anticipent ne ratent ni une clôture de candidature, ni une nouvelle
           édition.

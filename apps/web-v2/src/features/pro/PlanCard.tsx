@@ -14,7 +14,7 @@ import { BillingDialog } from '../settings/BillingDialog'
 
 const FREE = [
   'L’Explorer sur tes 6 prochains mois',
-  'Ton calendrier sur tes 6 prochains mois',
+  'Ton calendrier, aussi loin que tu veux',
   'Tes amis, l’activité du réseau et la communauté',
   'La note globale, les avis et les questions sur chaque festival',
   'Ta vitrine, et son intégration sur ton site avec la mention Fellowship',
@@ -24,7 +24,7 @@ const PRO = [
   {
     title: 'Anticiper',
     items: [
-      'Fouille l’Explorer et pose des dates sur toute l’année',
+      'Fouille l’Explorer sur toute l’année',
       'Un rappel avant chaque clôture de candidature',
       'Prévenu dès qu’un festival que tu as fait annonce sa nouvelle édition',
       'Fellowship te trouve des festivals faits pour toi, et te prévient',

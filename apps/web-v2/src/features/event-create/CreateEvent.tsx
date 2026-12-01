@@ -12,12 +12,9 @@ import { ArrowRight } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui/Button'
 import { useAuth } from '@/lib/auth'
-import { parseSqlDate } from '@/lib/dates'
 import { locateCity } from '@/lib/geocode'
 import { PosterError, uploadPoster } from '@/lib/poster-upload'
 import { textToHtml } from '@/lib/rich-text'
-import { canActOn } from '@/lib/plan'
-import { usePlan } from '@/lib/usePlan'
 import { supabase } from '@/lib/supabase'
 import { CreateBar } from './CreateBar'
 import { EventPreview } from './EventPreview'
@@ -37,7 +34,6 @@ export function CreateEvent() {
   const go = useTransitionNavigate()
   const navigate = useNavigate()
   const { actor, person } = useAuth()
-  const { pro } = usePlan()
   const { draft, update, patch, toggleTag, clear, status } = useEventDraft()
   const tags = useTags()
 
@@ -186,16 +182,12 @@ export function CreateEvent() {
     // « à venir » au lieu de disparaître. On n'écrit PAS « inscrit » : ça
     // voudrait dire que la demande est faite auprès de l'organisateur, ce
     // que l'app ne sait pas.
-    // En gratuit, au-delà des 6 mois, la date entre dans l'annuaire seulement (lib/plan.ts) :
-    // l'étape des dates l'a dit avant l'enregistrement.
-    if (canActOn(parseSqlDate(draft.startDate), pro, new Date())) {
-      await supabase.from('participations').insert({
-        actor_id: actor.id,
-        event_id: created.id,
-        status: 'interesse',
-        acted_by_user_id: person?.actor_id ?? null,
-      })
-    }
+    await supabase.from('participations').insert({
+      actor_id: actor.id,
+      event_id: created.id,
+      status: 'interesse',
+      acted_by_user_id: person?.actor_id ?? null,
+    })
 
     setSaving(false)
 
@@ -291,7 +283,7 @@ export function CreateEvent() {
           {error && <p className="create__blocker">{error}</p>}
         </div>
 
-        <EventPreview draft={draft} posterUrl={posterUrl} pro={pro} />
+        <EventPreview draft={draft} posterUrl={posterUrl} />
       </div>
     </div>
   )
