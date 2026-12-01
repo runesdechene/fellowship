@@ -12,6 +12,7 @@ import { DraftInput } from '@/components/ui/DraftInput'
 import { formatMonthLabel, monthKey, monthName } from '@/lib/dates'
 import { parseMonthKey } from '@/lib/reporting'
 import { SettingRow, SettingSection } from '@/features/settings/SettingRow'
+import { EmailSetting } from './EmailSetting'
 import { RecapFile } from './RecapFile'
 import { RecapSend } from './RecapSend'
 import { useRecap } from './useRecap'
@@ -22,7 +23,7 @@ export function RecapPage({ entityId }: { entityId: string }) {
   const thisMonth = new Date(today.getFullYear(), today.getMonth(), 1)
   const lastMonth = new Date(today.getFullYear(), today.getMonth() - 1, 1)
   const month = parseMonthKey(search.get('mois')) ?? lastMonth
-  const { recap, error, saveText, send } = useRecap(entityId, monthKey(month))
+  const { recap, error, saveText, saveAccountant, send } = useRecap(entityId, monthKey(month))
   const [textProblem, setTextProblem] = useState<string | null>(null)
   const previous = new Date(month.getFullYear(), month.getMonth() - 1, 1)
   const next = new Date(month.getFullYear(), month.getMonth() + 1, 1)
@@ -58,8 +59,21 @@ export function RecapPage({ entityId }: { entityId: string }) {
         <div className="reporting-recap__sections">
           <div className="reporting-settings__sections">
             <SettingSection title="L’envoi">
-              <SettingRow title="À">
-                {recap.destinataire ?? 'Aucune adresse : à remplir dans les réglages'}
+              <SettingRow
+                title="À"
+                note={
+                  recap.versLeComptable
+                    ? 'L’adresse de ton expert-comptable, la même que dans les Réglages.'
+                    : `Écris l’adresse de ton expert-comptable. Vide, l’essai part à ${recap.destinataire ?? 'ton adresse d’alerte'}.`
+                }
+              >
+                <EmailSetting
+                  key={recap.versLeComptable ? recap.destinataire : ''}
+                  label="Adresse de l’expert-comptable"
+                  value={recap.versLeComptable ? recap.destinataire : null}
+                  placeholder="expert@cabinet.fr"
+                  onSave={(email) => void saveAccountant(email).then(setTextProblem)}
+                />
               </SettingRow>
               <SettingRow title="Objet">{recap.sujet}</SettingRow>
               <SettingRow title="Pièces jointes">
@@ -75,6 +89,7 @@ export function RecapPage({ entityId }: { entityId: string }) {
                 finished={month < thisMonth}
                 onSend={send}
               />
+              {textProblem && <p className="admin-page__error">{textProblem}</p>}
             </SettingSection>
 
             <SettingSection
@@ -89,7 +104,6 @@ export function RecapPage({ entityId }: { entityId: string }) {
                 value={recap.intro ?? ''}
                 onSave={(intro) => void saveText({ intro }).then(setTextProblem)}
               />
-              {textProblem && <p className="admin-page__error">{textProblem}</p>}
             </SettingSection>
 
             <SettingSection

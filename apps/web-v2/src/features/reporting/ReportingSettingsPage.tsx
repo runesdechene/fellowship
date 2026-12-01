@@ -18,6 +18,7 @@ import { useAuth } from '@/lib/auth'
 import { formatFullDateOrdinal, parseSqlDate } from '@/lib/dates'
 import { formatSiren, REGIMES, SOURCE_NAMES } from '@/lib/reporting'
 import { SettingRow, SettingSection } from '@/features/settings/SettingRow'
+import { EmailSetting } from './EmailSetting'
 import { type CompanyPatch, useReportingSettings } from './useReportingSettings'
 
 const REGIME_OPTIONS = Object.entries(REGIMES).map(([value, label]) => ({ value, label }))
@@ -25,34 +26,6 @@ const SALE_DATES = [
   { value: 'commande', label: 'Paiement' },
   { value: 'expedition', label: 'Expédition' },
 ]
-
-/** Une adresse e-mail, enregistrée en quittant le champ ; vide, elle s'efface. */
-function EmailSetting({
-  value,
-  placeholder,
-  onSave,
-}: {
-  value: string | null
-  placeholder: string
-  onSave: (next: string | null) => void
-}) {
-  const [draft, setDraft] = useState(value ?? '')
-  const clean = draft.trim()
-  const invalid = clean !== '' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean)
-  return (
-    <input
-      type="email"
-      className="setting-input"
-      value={draft}
-      placeholder={placeholder}
-      aria-invalid={invalid}
-      onChange={(event) => setDraft(event.target.value)}
-      onBlur={() => {
-        if (!invalid && clean !== (value ?? '')) onSave(clean === '' ? null : clean)
-      }}
-    />
-  )
-}
 
 export function ReportingSettingsPage({ entityId }: { entityId: string }) {
   const { entities } = useAuth()
@@ -181,6 +154,7 @@ export function ReportingSettingsPage({ entityId }: { entityId: string }) {
             note="Journée à vérifier, source muette, déclaration refusée. Vide : l’adresse de ton compte."
           >
             <EmailSetting
+              label="Adresse d’alerte"
               value={company.alerte_email}
               placeholder="L’adresse de ton compte"
               onSave={(alerte_email) => update({ alerte_email })}
@@ -217,6 +191,7 @@ export function ReportingSettingsPage({ entityId }: { entityId: string }) {
             note="Le récapitulatif lui arrive par e-mail. Vide : il part à ton adresse d’alerte."
           >
             <EmailSetting
+              label="Adresse de l’expert-comptable"
               value={company.recap_comptable_email}
               placeholder="expert@cabinet.fr"
               onSave={(recap_comptable_email) => update({ recap_comptable_email })}

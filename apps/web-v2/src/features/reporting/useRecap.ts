@@ -78,6 +78,18 @@ export function useRecap(entityId: string, month: string) {
   const saveText = (change: Pick<Change, 'intro' | 'note'>) =>
     apply(change, 'Le texte n’a pas été enregistré. Réessaie.')
 
+  /** Enregistre l'adresse de l'expert-comptable (la même que dans les Réglages), puis relit le récap. */
+  const saveAccountant = async (email: string | null) => {
+    const failure = 'L’adresse n’a pas été enregistrée. Réessaie.'
+    // `select` : une mise à jour que la politique écarte ne lève rien, elle ne touche aucune ligne.
+    const { data, error } = await supabase
+      .from('reporting_entreprises')
+      .update({ recap_comptable_email: email })
+      .eq('entity_actor_id', entityId)
+      .select('entity_actor_id')
+    return error || data.length === 0 ? failure : apply({}, failure)
+  }
+
   /** Envoie le récap à l'adresse confirmée. */
   const send = (to: string) =>
     apply(
@@ -85,5 +97,5 @@ export function useRecap(entityId: string, month: string) {
       'L’e-mail n’est pas parti. Recharge la page et vérifie l’adresse.',
     )
 
-  return { ...state, saveText, send }
+  return { ...state, saveText, saveAccountant, send }
 }
