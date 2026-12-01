@@ -115,6 +115,23 @@ export function placeTyped(key: 'city' | 'department', value: string): Partial<E
   return { [key]: value, ...NO_POSITION }
 }
 
+/** Le lieu d'un événement, tel que le brouillon le porte. */
+export type Place = Pick<
+  EventDraft,
+  'address' | 'city' | 'department' | 'latitude' | 'longitude' | 'geoPrecision'
+>
+
+export const EMPTY_PLACE: Place = { address: '', city: '', department: '', ...NO_POSITION }
+
+/** Le brouillon dit-il ce lieu ? La position suit le texte, elle ne se compare pas. */
+export function isSamePlace(draft: EventDraft, place: Place): boolean {
+  return (
+    draft.address === place.address &&
+    draft.city === place.city &&
+    draft.department === place.department
+  )
+}
+
 /** Étapes du parcours, dans l'ordre. */
 export const STEPS = ['L’événement', 'Où et quand', 'Catégories', 'Détails'] as const
 
@@ -213,13 +230,7 @@ export function useEventDraft() {
   const status: DraftStatus = !settled ? 'quiet' : stored ? 'kept' : 'refused'
 
   const update = useCallback(<K extends keyof EventDraft>(key: K, value: EventDraft[K]) => {
-    // Renommer défait le choix de l'édition précédente : il visait le festival du nom d'avant, et
-    // partirait sinon vers un autre festival sans que rien ne le montre (relecture du lot 8b).
-    setDraft((previous) => ({
-      ...previous,
-      [key]: value,
-      ...(key === 'name' && value !== previous.name ? { previousEditionId: '' } : {}),
-    }))
+    setDraft((previous) => ({ ...previous, [key]: value }))
   }, [])
 
   const patch = useCallback((fields: Partial<EventDraft>) => {

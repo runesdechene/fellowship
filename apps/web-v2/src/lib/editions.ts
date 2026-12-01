@@ -5,6 +5,11 @@
  */
 import { parseSqlDate } from './dates'
 
+/** Le nom que reprend une nouvelle édition : sans l'année de l'ancienne, s'il la portait au bout. */
+export function editionName(previousName: string, previousYear: number): string {
+  return previousName.replace(new RegExp(`\\s+${String(previousYear)}\\s*$`), '').trim()
+}
+
 export function canBePreviousEdition(startDate: string, today: Date): boolean {
   const day = new Date(today.getFullYear(), today.getMonth(), today.getDate())
   return parseSqlDate(startDate) < day

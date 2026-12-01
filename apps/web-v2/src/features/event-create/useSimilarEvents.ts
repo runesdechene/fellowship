@@ -32,9 +32,12 @@ const DEBOUNCE_MS = 400
  * tolérante aux fautes et aux formulations différentes. C'est ce qui évite
  * qu'un même festival soit créé trois fois sous trois orthographes.
  */
-export function useSimilarEvents(name: string, enabled: boolean): SimilarEvent[] {
-  // Le résultat est gardé AVEC la recherche qui l'a produit : on n'affiche
-  // jamais les correspondances d'un nom qu'on vient de modifier.
+export function useSimilarEvents(
+  name: string,
+  enabled: boolean,
+): { rows: SimilarEvent[]; upToDate: boolean } {
+  // Le résultat est gardé AVEC la recherche qui l'a produit. La liste reste affichée pendant la
+  // recherche suivante (sinon elle clignote) ; `upToDate` dit si elle répond au nom actuel.
   const [result, setResult] = useState<{ query: string; rows: SimilarEvent[] }>({
     query: '',
     rows: [],
@@ -54,8 +57,9 @@ export function useSimilarEvents(name: string, enabled: boolean): SimilarEvent[]
       const { data } = await supabase.rpc('search_similar_events', {
         search_name: query,
       })
-      if (cancelled) return
-      const rows = data ?? []
+      // Un échec ne rend pas « aucun semblable » : le lien déjà choisi ne doit pas tomber.
+      if (cancelled || !data) return
+      const rows = data
       setResult({
         query,
         rows: rows.map((row) => ({
@@ -79,5 +83,5 @@ export function useSimilarEvents(name: string, enabled: boolean): SimilarEvent[]
     }
   }, [query, active])
 
-  return active && result.query === query ? result.rows : []
+  return { rows: active ? result.rows : [], upToDate: active && result.query === query }
 }

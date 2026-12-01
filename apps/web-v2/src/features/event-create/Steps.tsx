@@ -10,6 +10,7 @@ import { canActOn, monthsBeyond } from '@/lib/plan'
 import { usePlan } from '@/lib/usePlan'
 import { ApplyFields } from './ApplyFields'
 import { PlaceFields } from './PlaceFields'
+import { SamePlace } from './SamePlace'
 import type { EventDraft, UpdateFn } from './useEventDraft'
 
 /* --------------------------------- Étapes -------------------------------- */
@@ -56,6 +57,7 @@ export function StepPlace({
       <p className="create__hint">L’adresse, la ville et les dates.</p>
 
       <div className="fields">
+        {draft.previousEditionId && <SamePlace draft={draft} patch={patch} />}
         <PlaceFields draft={draft} update={update} patch={patch} />
         <BeyondHorizon startDate={draft.startDate} />
       </div>

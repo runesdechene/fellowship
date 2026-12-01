@@ -61,6 +61,16 @@ export function CreateEvent() {
   const blocker = blockingReason(draft, step)
   const similar = useSimilarEvents(draft.name, step === 0 && !draft.isPrivate)
 
+  // On peut retoucher le nom sans perdre l'édition précédente. Le lien ne tombe que si ce festival
+  // ne ressemble plus au nouveau nom : il partirait vers un autre sans que rien ne le montre.
+  const lostEdition =
+    similar.upToDate &&
+    draft.previousEditionId !== '' &&
+    !similar.rows.some((event) => event.id === draft.previousEditionId)
+  useEffect(() => {
+    if (lostEdition) patch({ previousEditionId: '' })
+  }, [lostEdition, patch])
+
   // Le sens de la marche décide de quel côté l'ancienne étape sort et de quel
   // côté la nouvelle arrive.
   const transition = useViewTransition()
@@ -223,13 +233,11 @@ export function CreateEvent() {
               Étape {step + 1} sur {STEPS.length}
             </p>
             {step === 0 && <StepIdentity draft={draft} update={update} />}
-            {step === 0 && similar.length > 0 && (
+            {step === 0 && similar.rows.length > 0 && (
               <DuplicateList
-                similar={similar}
+                similar={similar.rows}
                 previousEditionId={draft.previousEditionId}
-                onPickEdition={(id) => {
-                  update('previousEditionId', id)
-                }}
+                onPickEdition={patch}
               />
             )}
             {step === 1 && <StepPlace draft={draft} update={update} patch={patch} />}

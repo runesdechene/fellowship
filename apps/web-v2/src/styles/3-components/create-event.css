@@ -295,6 +295,32 @@ button.create-bar__step:hover {
   }
 }
 
+/* --- Même lieu que l'édition précédente : il arrive après son chargement ---- */
+.same-place {
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    translate var(--duration-fast) var(--ease-out);
+}
+
+/* Sur le fond blanc, l'aplat seul ne se voit pas : le filet et l'ombre des blocs. */
+.same-place .toggle {
+  border: 1px solid var(--line-card);
+  box-shadow: var(--shadow-block);
+}
+
+@starting-style {
+  .same-place {
+    opacity: 0;
+    translate: 0 calc(-1 * var(--space-4));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .same-place {
+    transition: none;
+  }
+}
+
 /* --- L'aperçu ------------------------------------------------------------ */
 .preview {
   position: sticky;

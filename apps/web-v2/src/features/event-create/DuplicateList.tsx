@@ -9,7 +9,7 @@ import { Link } from 'react-router-dom'
 import { Poster } from '@/components/ui/Poster'
 import { duplicateLine } from '@/lib/create-event'
 import { parseSqlDate } from '@/lib/dates'
-import { canBePreviousEdition } from '@/lib/editions'
+import { canBePreviousEdition, editionName } from '@/lib/editions'
 import type { SimilarEvent } from './useSimilarEvents'
 import { eventPath } from '@/lib/event-path'
 
@@ -17,7 +17,7 @@ interface DuplicateListProps {
   similar: SimilarEvent[]
   previousEditionId: string
   /** Choisir (ou, recliqué, annuler) l'édition précédente du festival qu'on ajoute. */
-  onPickEdition: (id: string) => void
+  onPickEdition: (picked: { previousEditionId: string; name?: string }) => void
 }
 
 export function DuplicateList({ similar, previousEditionId, onPickEdition }: DuplicateListProps) {
@@ -48,10 +48,16 @@ export function DuplicateList({ similar, previousEditionId, onPickEdition }: Dup
                   className={picked ? 'dupe__edition dupe__edition--on' : 'dupe__edition'}
                   aria-pressed={picked}
                   onClick={() => {
-                    onPickEdition(picked ? '' : event.id)
+                    onPickEdition(
+                      picked
+                        ? { previousEditionId: '' }
+                        : { previousEditionId: event.id, name: editionName(event.name, year) },
+                    )
                   }}
                 >
-                  {picked ? `✓ Nouvelle édition de ${String(year)}` : 'C’est sa nouvelle édition'}
+                  {picked
+                    ? `✓ Fait suite à l’édition ${String(year)}`
+                    : 'C’est sa nouvelle édition'}
                 </button>
               )}
               <Link className="dupe__open" to={eventPath(event.id)}>

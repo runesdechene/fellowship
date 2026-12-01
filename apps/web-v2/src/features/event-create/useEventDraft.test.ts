@@ -8,10 +8,28 @@ import {
   editBlocker,
   firstBlockedStep,
   isBlank,
+  isSamePlace,
   parseDraft,
   placePicked,
   placeTyped,
 } from './useEventDraft'
+
+describe('isSamePlace', () => {
+  const place = {
+    address: 'Parc des expositions',
+    city: 'Poitiers',
+    department: '86',
+    latitude: 46.58,
+    longitude: 0.34,
+    geoPrecision: 'precise',
+  } as const
+
+  it('reconnaît le lieu repris, et plus après une retouche', () => {
+    const draft = { ...parseDraft(null), ...place }
+    expect(isSamePlace(draft, place)).toBe(true)
+    expect(isSamePlace({ ...draft, ...placeTyped('city', 'Niort') }, place)).toBe(false)
+  })
+})
 
 describe('parseDraft', () => {
   it('relit un brouillon écrit avant la position, sans position', () => {
