@@ -187,14 +187,14 @@ function nomDuPays(code: string): string {
   return `${new Intl.DisplayNames(['fr'], { type: 'region' }).of(code)} (${code})`
 }
 
-function lignesHorsTva(horsTva: HorsTva[] | null, montant: (centimes: number) => string): string[] {
-  if (horsTva === null) return ['', 'Ventes sans TVA française : mois lu en partie, à compléter.']
+function lignesHorsTva(horsTva: HorsTva[] | null, mois: { nom: string; de: string }, montant: (centimes: number) => string): string[] {
+  if (horsTva === null) return ['', `Ventes sans TVA française ${mois.de} : mois lu en partie, à compléter.`]
   if (horsTva.length === 0) return []
   return [
     '',
-    'Ventes sans TVA française, remboursements déduits :',
+    `Ventes sans TVA française ${mois.de}, remboursements déduits :`,
     ...horsTva.map((h) => `- ${nomDuPays(h.pays)} : ${montant(h.montant)} €`),
-    `Total : ${montant(horsTva.reduce((a, h) => a + h.montant, 0))} €`,
+    `Total sans TVA française, ${mois.nom} : ${montant(horsTva.reduce((a, h) => a + h.montant, 0))} €`,
   ]
 }
 
@@ -219,7 +219,7 @@ export function messageVersements(
     ...releves.map((r) => `- ${r.source} : ${r.nombre} versement${r.nombre > 1 ? 's' : ''}, ${montant(r.net)} € net${r.nombre > 1 ? 's' : ''}`),
     // La précision du mois, écrite à la main sur la page Récap.
     ...(note ? ['', note] : []),
-    ...lignesHorsTva(horsTva, montant),
+    ...lignesHorsTva(horsTva, { nom: nomMois, de: deMois }, montant),
     '',
     'Les dates sont celles des versements. Leur arrivée en banque peut suivre de quelques jours.',
   ]
