@@ -63,6 +63,18 @@ pnpm deploy:v2:prod   # publie le même dist/ sur flw.sh
 `/sw.js` et `/version.json` ; une 301 de la V1 (`/abonnement` → `/pro`) et de l'ancienne V2
 (`/v2/pro?r=X` → `/pro?r=X`).
 
+## Deux sessions qui déploient s'effacent l'une l'autre
+
+**Le piège** (01/12/2026) : pendant qu'une session corrigeait la V2 sur `main`, une autre mettait le
+reporting en ligne depuis une copie séparée (`../fellowship-reporting`, commits recopiés un à un)
+et montait la version quatre fois. Chaque déploiement remplace TOUT le site : le sien aurait effacé
+l'autre au coup suivant.
+
+**How to apply :** avant de déployer, `git worktree list` et `curl -s https://flw.sh/version.json`.
+Une version en ligne qu'on n'a pas montée, ou une seconde copie récente : comparer
+(`git cherry -v main <branche>`), prévenir l'autre session (`ListAgents`), et déployer depuis `main`
+avec une version au-dessus de la sienne.
+
 ## Le service worker de la V1, remplacé à la bascule
 
 La V1 avait un service worker Workbox à `/sw.js`, portée `/`, qui servait sa coque depuis son
