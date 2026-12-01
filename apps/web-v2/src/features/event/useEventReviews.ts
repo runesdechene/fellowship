@@ -1,11 +1,13 @@
 /**
- * QUOI     — les avis d'exposants sur une date : les moyennes (vue event_scores) et la liste des
- *            avis, chacun avec ce que la base autorise à montrer de son auteur.
+ * QUOI     — les avis d'exposants d'une fiche, ceux de son édition et des précédentes : les
+ *            moyennes (vue event_scores, où les éditions anciennes pèsent moins) et la liste,
+ *            chaque avis avec ce que la base autorise à montrer de son auteur.
  * POURQUOI — le bloc « Avis des exposants » de la fiche (maquette 2027).
  * ATTENTION — la liste passe par get_event_reviews : la lecture directe de `reviews` est fermée
  *            (identité protégée, migration 20260721170100). Jamais de nom hors `identity_visible`.
  */
 import { useEffect, useState } from 'react'
+import { parseSqlDate } from '@/lib/dates'
 import { must, supabase } from '@/lib/supabase'
 
 export interface EventScores {
@@ -18,8 +20,10 @@ export interface EventScores {
 
 export interface EventReview {
   id: string
+  /** L'édition notée : la fiche elle-même, ou une précédente. */
+  eventId: string
+  year: number
   comment: string | null
-  createdAt: string
   identityVisible: boolean
   authorLabel: string | null
   isSelf: boolean
@@ -38,17 +42,17 @@ async function loadReviews(eventId: string, viewerId: string): Promise<EventRevi
     supabase.rpc('get_event_reviews', { p_event_id: eventId, p_viewer_actor: viewerId }),
   ])
   const scoreRow = must(scoresResponse)
-  const reviews = must(reviewsResponse)
-    .map((row) => ({
-      id: row.review_id,
-      comment: row.comment,
-      createdAt: row.created_at,
-      identityVisible: row.identity_visible,
-      authorLabel: row.author_label,
-      isSelf: row.is_self,
-      overall: (row.affluence + row.organisation + row.rentabilite) / 3,
-    }))
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  // L'ordre est celui de la base : l'édition la plus récente d'abord.
+  const reviews = must(reviewsResponse).map((row) => ({
+    id: row.review_id,
+    eventId: row.event_id,
+    year: parseSqlDate(row.edition_start).getFullYear(),
+    comment: row.comment,
+    identityVisible: row.identity_visible,
+    authorLabel: row.author_label,
+    isSelf: row.is_self,
+    overall: (row.affluence + row.organisation + row.rentabilite) / 3,
+  }))
 
   const count = scoreRow?.review_count ?? 0
   const scores =

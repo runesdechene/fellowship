@@ -401,8 +401,12 @@ export function EventPage() {
           <>
             <EventReviews
               eventId={event.id}
+              slug={slug}
+              year={startDate.getFullYear()}
+              past={past}
+              status={status}
+              previousId={event.previous_edition_id}
               viewerId={actor?.id}
-              canReview={past && status === 'inscrit'}
             />
 
             <DiscussionBlock eventId={event.id} status={status} />

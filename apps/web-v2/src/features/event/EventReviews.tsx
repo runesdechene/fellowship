@@ -1,6 +1,7 @@
 /**
  * QUOI     — le bloc « Avis des exposants » de la fiche : la note globale en serif et ses étoiles,
- *            le détail (affluence, organisation, rentabilité), un extrait, puis tous les avis.
+ *            le détail (affluence, organisation, rentabilité), puis les avis rangés par édition,
+ *            la plus récente en tête (un extrait, puis tout).
  * POURQUOI — les exposants choisissent leurs dates sur l'avis des autres ; la note se lit d'un
  *            coup, l'extrait donne le ton (maquette 2518:233 : la terre en petites touches).
  * ATTENTION — l'auteur d'un avis ne se nomme que si la base l'autorise (reviewSignature). Le
@@ -15,11 +16,11 @@ import { usePlan } from '@/lib/usePlan'
 import { useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { Stars } from '@/components/ui/Stars'
-import { formatScore, reviewSignature } from '@/lib/reviews'
+import { byEdition, formatScore, reviewSignature, type ReviewEdition } from '@/lib/reviews'
 import type { EventReview } from './useEventReviews'
 import { useEventReviews } from './useEventReviews'
 import { eventPath } from '@/lib/event-path'
-import { useEventKey } from './useEventKey'
+import { useReviewTarget, type ReviewedDate } from './useReviewTarget'
 
 function Quote({ review }: { review: EventReview }) {
   return (
@@ -33,12 +34,35 @@ function Quote({ review }: { review: EventReview }) {
   )
 }
 
-interface EventReviewsProps {
-  eventId: string
+interface EventReviewsProps extends ReviewedDate {
   viewerId: string | null | undefined
-  /** L'exposant était inscrit et la date est passée : il peut donner son avis. */
-  canReview: boolean
 }
+
+/** Le titre d'une édition (son année, sa note, son nombre d'avis) et les avis qu'on lui passe. */
+function Edition({
+  edition,
+  quotes,
+}: {
+  edition: ReviewEdition<EventReview>
+  quotes: EventReview[]
+}) {
+  return (
+    <div className="reviews__edition">
+      <div className="reviews__edition-head">
+        <h3>Édition {edition.year}</h3>
+        <Stars score={edition.overall} />
+        <span>{formatScore(edition.overall)}</span>
+        <span className="reviews__edition-count">{edition.reviews.length} avis</span>
+      </div>
+      {quotes.map((review) => (
+        <Quote key={review.id} review={review} />
+      ))}
+    </div>
+  )
+}
+
+const commented = (edition: ReviewEdition<EventReview>) =>
+  edition.reviews.filter((review) => review.comment)
 
 /** Le détail des notes : affluence, organisation, rentabilité. */
 function ScoreBars({
@@ -65,17 +89,19 @@ function ScoreBars({
   )
 }
 
-export function EventReviews({ eventId, viewerId, canReview }: EventReviewsProps) {
-  const { slug } = useEventKey()
-  const { scores, reviews, error } = useEventReviews(eventId, viewerId)
+export function EventReviews({ viewerId, ...date }: EventReviewsProps) {
+  const { scores, reviews, error } = useEventReviews(date.eventId, viewerId)
+  const target = useReviewTarget(date, viewerId)
   const { pro } = usePlan()
   const go = useTransitionNavigate()
   const [open, setOpen] = useState(false)
-  const withComment = reviews.filter((review) => review.comment)
-  const [first, ...others] = withComment
-  const mine = reviews.some((review) => review.isSelf)
+  const [latest, ...older] = byEdition(reviews)
+  const total = reviews.filter((review) => review.comment).length
+  const [first, ...rest] = latest ? commented(latest) : []
+  const hidden = total - (first ? 1 : 0)
+  const mine = reviews.some((review) => review.isSelf && review.eventId === target?.eventId)
 
-  if (!scores && !canReview && !error) return null
+  if (!scores && !target && !error) return null
 
   return (
     <section className="event-page__block">
@@ -117,11 +143,30 @@ export function EventReviews({ eventId, viewerId, canReview }: EventReviewsProps
         !error && <p className="event-page__state">Personne n’a encore noté cette date.</p>
       )}
 
-      {first && <Quote review={first} />}
-      {open && others.map((review) => <Quote key={review.id} review={review} />)}
+      {older.length > 0 && (
+        <p className="reviews__caption">
+          Les éditions les plus récentes comptent davantage dans la note.
+        </p>
+      )}
+
+      {latest && (
+        <div>
+          <Edition edition={latest} quotes={first ? [first] : []} />
+          <div className={open ? 'reviews__more reviews__more--open' : 'reviews__more'}>
+            <div>
+              {rest.map((review) => (
+                <Quote key={review.id} review={review} />
+              ))}
+              {older.map((edition) => (
+                <Edition key={edition.eventId} edition={edition} quotes={commented(edition)} />
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       <div className="reviews__actions">
-        {others.length > 0 && (
+        {(hidden > 0 || older.length > 0) && (
           <button
             type="button"
             className="reviews__link"
@@ -130,14 +175,14 @@ export function EventReviews({ eventId, viewerId, canReview }: EventReviewsProps
               setOpen((value) => !value)
             }}
           >
-            {open ? 'Replier les avis' : `Lire les ${withComment.length} avis`}
+            {open ? 'Replier les avis' : `Lire les ${String(scores?.count ?? total)} avis`}
             <ArrowRight size={13} strokeWidth={2} />
           </button>
         )}
-        {canReview && (
-          <Link className="reviews__link" to={eventPath(slug, 'avis')}>
+        {target && (
+          <Link className="reviews__link" to={eventPath(target.key, 'avis')}>
             <Pencil size={13} strokeWidth={2} />
-            {mine ? 'Modifier mon avis' : 'Donner mon avis'}
+            {mine ? 'Modifier mon avis' : 'Donner mon avis'} sur {target.year}
           </Link>
         )}
       </div>

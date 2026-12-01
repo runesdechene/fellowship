@@ -94,6 +94,59 @@
   color: var(--ink-section-pale);
 }
 
+/* --- Les avis rangés par édition (maquette « Avis par édition », 01/12/2026) --- */
+.reviews__edition {
+  margin-top: var(--space-22);
+}
+
+.reviews__edition-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  font: var(--type-list-meta);
+  color: var(--ink-soft);
+}
+
+.reviews__edition-head h3 {
+  font: var(--type-list-name);
+  color: var(--ink-title);
+}
+
+.reviews__edition-head .stars__star,
+.reviews__edition-head .stars__star--on {
+  color: var(--review-star-ink);
+}
+
+.reviews__edition-count {
+  margin-left: auto;
+  color: var(--ink-section-pale);
+}
+
+/* Le reste des avis se déplie : la grille passe de zéro à sa hauteur. */
+.reviews__more {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--duration-fast) var(--ease-out),
+    visibility var(--duration-fast);
+}
+
+.reviews__more > div {
+  overflow: hidden;
+}
+
+.reviews__more--open {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reviews__more {
+    transition: none;
+  }
+}
+
 .reviews__actions {
   display: flex;
   gap: var(--space-20);

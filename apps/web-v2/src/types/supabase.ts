@@ -3555,6 +3555,7 @@ export type Database = {
           author_slug: string
           comment: string
           created_at: string
+          edition_start: string
           event_id: string
           identity_visible: boolean
           is_self: boolean

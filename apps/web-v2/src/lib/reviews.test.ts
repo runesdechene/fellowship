@@ -4,7 +4,7 @@
  *            faite aux exposants.
  */
 import { describe, expect, it } from 'vitest'
-import { formatScore, reviewSignature, starsOf } from './reviews'
+import { byEdition, formatScore, reviewSignature, starsOf } from './reviews'
 
 describe('formatScore', () => {
   it('une décimale, virgule française', () => {
@@ -22,23 +22,33 @@ describe('starsOf', () => {
 })
 
 describe('reviewSignature', () => {
-  const at = '2025-08-02T10:00:00Z'
-
-  it('identité protégée : « Un exposant, édition 2025 »', () => {
-    expect(reviewSignature({ identityVisible: false, authorLabel: 'Gautier', createdAt: at })).toBe(
-      'Un exposant, édition 2025',
+  it('identité protégée : « Un exposant inscrit »', () => {
+    expect(reviewSignature({ identityVisible: false, authorLabel: 'Gautier' })).toBe(
+      'Un exposant inscrit',
     )
   })
 
   it('identité visible (ami, non anonyme) : son nom', () => {
-    expect(reviewSignature({ identityVisible: true, authorLabel: 'Gautier', createdAt: at })).toBe(
-      'Gautier, édition 2025',
-    )
+    expect(reviewSignature({ identityVisible: true, authorLabel: 'Gautier' })).toBe('Gautier')
   })
 
   it('visible mais sans nom : on retombe sur l’anonyme', () => {
-    expect(reviewSignature({ identityVisible: true, authorLabel: null, createdAt: at })).toBe(
-      'Un exposant, édition 2025',
+    expect(reviewSignature({ identityVisible: true, authorLabel: null })).toBe(
+      'Un exposant inscrit',
     )
+  })
+})
+
+describe('byEdition', () => {
+  it('un groupe par édition, dans l’ordre reçu, avec sa moyenne', () => {
+    const editions = byEdition([
+      { eventId: 'b', year: 2027, overall: 5 },
+      { eventId: 'b', year: 2027, overall: 4 },
+      { eventId: 'a', year: 2026, overall: 3 },
+    ])
+    expect(editions.map((e) => [e.year, e.overall, e.reviews.length])).toEqual([
+      [2027, 4.5, 2],
+      [2026, 3, 1],
+    ])
   })
 })
