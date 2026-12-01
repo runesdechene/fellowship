@@ -1,14 +1,16 @@
 /**
  * QUOI     — une ligne du fil de la communauté : qui, la phrase, la petite carte du festival ou
- *            l'avis, l'âge, et le geste qui a un sens : Suivre, Souhaiter la bienvenue, Écrire.
+ *            l'avis, l'âge, et le geste qui a un sens : Suivre, Suivre et saluer, Écrire.
  * POURQUOI — lot 9a, maquette 2212:2. Un avis sans auteur porte le bouclier de l'identité
  *            protégée : la base n'a pas donné le nom, l'écran ne le devine pas.
  *            Le fil engage la conversation (maquette 2815:233) : « Écrire » à un ami qui s'intéresse,
- *            va ou a candidaté, le festival joint ; une arrivée reçoit la bienvenue, pas un message
+ *            va ou a candidaté, le festival joint ; une arrivée se suit et se salue, sans message
  *            (les messages restent entre amis, Uriel, 10/11/2026).
+ * ATTENTION — le geste se confirme à la place du bouton : un bouton qui disparaît sans un mot
+ *            passe pour une panne (Uriel, 01/12/2026).
  */
-import { HandHeart, MessageCircle, Plus, Shield } from 'lucide-react'
-import { Fragment } from 'react'
+import { Check, HandHeart, MessageCircle, Plus, Shield } from 'lucide-react'
+import { Fragment, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Avatar } from '@/components/ui/Avatar'
 import { OfficialBadge } from '@/components/ui/OfficialBadge'
@@ -27,8 +29,8 @@ interface FeedItemProps {
   now: Date
   /** Le compte que Suivre ajouterait, s'il y en a un à proposer. */
   followable: FeedPerson | null
-  /** `welcome` : l'abonnement se dit « bienvenue » au nouveau venu. */
-  onFollow: (id: string, welcome: boolean) => void
+  /** `welcome` : l'abonnement s'annonce au nouveau venu comme une bienvenue. */
+  onFollow: (id: string, welcome: boolean) => Promise<boolean>
   /** L'auteur de la ligne est un ami : on peut lui écrire. */
   friend: boolean
   /** Arrivée depuis la dernière visite : le fond des notifications non lues. */
@@ -55,6 +57,12 @@ export function FeedItem({ line, now, followable, onFollow, friend, fresh }: Fee
   const { write, busy } = useWrite()
   const writeTo = friend && WRITABLE.includes(line.kind) ? line.who : null
   const welcome = line.kind === 'arrival'
+  const [answer, setAnswer] = useState<'none' | 'sent' | 'failed'>('none')
+
+  async function follow(id: string) {
+    setAnswer('sent')
+    if (!(await onFollow(id, welcome))) setAnswer('failed')
+  }
   return (
     <li className={fresh ? 'feed-item feed-item--new' : 'feed-item'}>
       {line.who ? (
@@ -93,14 +101,25 @@ export function FeedItem({ line, now, followable, onFollow, friend, fresh }: Fee
           <button
             type="button"
             className="feed-item__follow"
-            onClick={() => onFollow(followable.id, welcome)}
+            onClick={() => void follow(followable.id)}
             aria-label={
-              welcome ? `Souhaiter la bienvenue à ${followable.name}` : `Suivre ${followable.name}`
+              welcome ? `Suivre et saluer ${followable.name}` : `Suivre ${followable.name}`
             }
           >
             {welcome ? <HandHeart size={13} strokeWidth={2} /> : <Plus size={13} strokeWidth={2} />}
-            {welcome ? 'Souhaiter la bienvenue' : 'Suivre'}
+            {welcome ? 'Suivre et saluer' : 'Suivre'}
           </button>
+        )}
+        {!followable && answer === 'sent' && (
+          <span className="feed-item__done" role="status">
+            <Check size={13} strokeWidth={2} />
+            {welcome ? 'Abonné et salué' : 'Abonné'}
+          </span>
+        )}
+        {followable && answer === 'failed' && (
+          <span className="feed-item__time" role="alert">
+            Pas envoyé, réessaie
+          </span>
         )}
         {writeTo && (
           <button

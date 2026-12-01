@@ -242,6 +242,32 @@
   transition: background var(--duration-fast) var(--ease-out);
 }
 
+/* Le geste fait : la confirmation se pose à la place du bouton. */
+.feed-item__done {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-6) 0;
+  font: var(--type-community-small);
+  color: var(--ink-soft);
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    scale var(--duration-fast) var(--ease-out);
+}
+
+@starting-style {
+  .feed-item__done {
+    opacity: 0;
+    scale: 0.92;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feed-item__done {
+    transition: none;
+  }
+}
+
 .feed-item__follow:hover,
 .side-card__follow:hover {
   background: var(--surface-card-hover);

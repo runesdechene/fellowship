@@ -176,7 +176,7 @@ function CommunityScreen() {
                       line={line}
                       now={now}
                       followable={followable(line)}
-                      onFollow={(id, welcome) => void follow(id, welcome)}
+                      onFollow={follow}
                       friend={!!line.who && friends.has(line.who.id)}
                       // Nouveau : ce que la pastille a compté, donc seulement dans ses abonnements.
                       fresh={scope === 'reseau' && seen !== null && line.at > seen}

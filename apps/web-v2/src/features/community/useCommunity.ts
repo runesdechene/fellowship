@@ -229,11 +229,11 @@ export function useCommunity(actorId: string | undefined, requested: FeedScope |
     }
   }, [actorId, data.lines, data.scope])
 
-  /** Suivre : le bouton disparaît aussitôt ; si l'écriture échoue, il revient. */
+  /** Suivre : le bouton disparaît aussitôt ; si l'écriture échoue, il revient, et rend faux. */
   /** `welcome` : l'abonné souhaite la bienvenue ; la base l'annonce ainsi au nouveau venu. */
   const follow = useCallback(
     async (id: string, welcome = false) => {
-      if (!actorId) return
+      if (!actorId) return false
       setData((current) => ({ ...current, followed: new Set([...current.followed, id]) }))
       const { error: failed } = await supabase
         .from('follows')
@@ -244,9 +244,10 @@ export function useCommunity(actorId: string | undefined, requested: FeedScope |
           followed.delete(id)
           return { ...current, followed }
         })
-        return
+        return false
       }
       window.dispatchEvent(new Event(NETWORK_CHANGED))
+      return true
     },
     [actorId],
   )
