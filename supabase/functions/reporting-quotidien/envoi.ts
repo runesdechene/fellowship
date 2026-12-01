@@ -18,6 +18,7 @@ export interface Entreprise {
   recap_comptable: boolean
   recap_comptable_email: string | null
   derniere_alerte: string | null
+  recap_envoye_mois: string | null
 }
 
 /** Envoie les journées prêtes jusqu'à `limite`, par date croissante. */

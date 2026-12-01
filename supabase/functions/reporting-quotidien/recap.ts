@@ -1,34 +1,21 @@
-// recap : le 11 de chaque mois, le récap du mois précédent pour l'expert-comptable. La dernière décade
-// se dépose au plus tard le 10 : le mois est alors parti. Une panne d'e-mail n'arrête rien.
-// Il part à l'expert-comptable si son adresse est remplie, sinon à l'adresse d'alerte (ou du compte).
-// Le contenu vient de _shared/reporting-recap.ts, comme l'aperçu de la page Récap.
-import { encodeBase64 } from 'jsr:@std/encoding@1/base64'
-import { destinataireRecap, envoiDuRecap, preparerRecap } from '../_shared/reporting-recap.ts'
+// recap : l'envoi automatique du récap à l'expert-comptable, dès le 11 de chaque mois pour le mois
+// précédent, s'il est activé. Un 11 raté se rattrape au passage suivant ; un mois déjà parti, même à la
+// main, ne repart pas. Il va à l'adresse de l'expert-comptable, sinon à l'adresse d'alerte.
+// Le contenu et l'envoi viennent de _shared/reporting-recap.ts, comme sur la page Récap.
+import { destinataireRecap, expedierRecap, preparerRecap, retenirRecap } from '../_shared/reporting-recap.ts'
+import { recapAEnvoyer } from '../_shared/reporting-ventes.ts'
 import type { Entreprise } from './envoi.ts'
 
-// shortcut : un passage manqué le 11 saute le récap du mois ; à suivre en base si ça arrive.
 export async function envoyerRecap(e: Entreprise, aujourdhui: string) {
   const debut = new Date(`${aujourdhui.slice(0, 7)}-01T12:00:00Z`)
   debut.setUTCMonth(debut.getUTCMonth() - 1)
   const mois = debut.toISOString().slice(0, 7)
-  if (!e.recap_comptable || envoiDuRecap(mois) !== aujourdhui) return false
+  if (!e.recap_comptable || !recapAEnvoyer(mois, aujourdhui, e.recap_envoye_mois)) return false
   try {
     const destinataire = await destinataireRecap(e)
     if (!destinataire) return false
-    const recap = await preparerRecap(e.entity_actor_id, e.environnement, mois)
-
-    const reponse = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${Deno.env.get('RESEND_API_KEY')}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        from: '"Fellowship" <notifications@equipe.flw.sh>',
-        to: [destinataire],
-        subject: recap.sujet,
-        text: recap.texte,
-        attachments: recap.pieces.map((p) => ({ filename: p.nom, content: encodeBase64(new TextEncoder().encode(p.csv)) })),
-      }),
-    })
-    if (!reponse.ok) throw new Error(`Resend ${reponse.status}`)
+    await expedierRecap(e, destinataire, await preparerRecap(e.entity_actor_id, mois))
+    await retenirRecap(e.entity_actor_id, mois, destinataire)
     return true
   } catch (err) {
     console.error('[reporting-quotidien] récap', e.entity_actor_id, err)

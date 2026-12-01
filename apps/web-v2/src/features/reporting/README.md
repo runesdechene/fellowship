@@ -19,7 +19,8 @@ Maquettes Figma, page « Reporting » : Décades (2795:233), Récap (2814:467), 
   jour. `useFlux.ts` le charge de `reporting-flux`.
   `FluxMissing.tsx` — la liste permanente de ce qui n'est pas pris en compte. `pages.tsx` — les adresses de la zone.
 - `RecapPage.tsx` — `/reporting/recap?mois=` : l'e-mail du mois à l'expert-comptable, tel qu'il part.
-  `useRecap.ts` — le charge.
+  `useRecap.ts` — le charge et l'envoie.
+  `RecapSend.tsx` — le bouton « Envoyer », sa confirmation et le dernier envoi.
 - `ReportingSettingsPage.tsx` — `/reporting/reglages`. `useReportingSettings.ts` — lit et écrit.
 
 Le calcul (décades, échéances, état d'un jour, montants) vit dans `lib/reporting.ts`, testé seul.

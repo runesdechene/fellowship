@@ -66,6 +66,19 @@ export function csvVersementsSumup(lignes: LigneSumup[]): string {
   ].join('\n') + '\n'
 }
 
+/** Ce que l'e-mail annonce de chaque fichier : le nombre de versements et leur total net. */
+export function releveShopify(versements: VersementShopify[]) {
+  return { source: 'Shopify', nombre: versements.length, net: versements.reduce((a, v) => a + v.net, 0) }
+}
+
+export function releveSumup(lignes: LigneSumup[]) {
+  return {
+    source: 'SumUp',
+    nombre: new Set(lignes.map((l) => `${l.date}|${l.reference}`)).size,
+    net: lignes.reduce((a, l) => a + Math.round(l.amount * 100), 0),
+  }
+}
+
 function montant(centimes: number): string {
   return (centimes / 100).toFixed(2)
 }

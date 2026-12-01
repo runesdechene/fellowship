@@ -157,49 +157,41 @@ export function nomDuMois(mois: string): string {
   return `${MOIS[m - 1]} ${annee}`
 }
 
-/** Le récap du mois pour l'expert-comptable, décade par décade. À partir du premier envoi réel (`debut`),
- *  il ne compte que ce qui est parti à l'administration ; avant (ou sans date), les journées vérifiées,
- *  calculées par l'outil mais pas déclarées : l'e-reporting n'existait pas encore. */
-export function messageRecap(mois: string, jours: JourRecap[], note: string | null = null, debut: string | null = null) {
-  const [annee, m] = mois.split('-').map(Number)
+export interface Releve {
+  source: string // « Shopify », « SumUp »
+  nombre: number // de versements
+  net: number // en centimes
+}
+
+/** L'e-mail du mois à l'expert-comptable : il ne traite pas les ventes, il recoupe les virements reçus
+ *  en banque avec les exports de versements joints (Uriel, 01/12/2026). */
+export function messageVersements(mois: string, releves: Releve[], note: string | null = null) {
   const nomMois = nomDuMois(mois)
   const deMois = /^[aeiou]/.test(nomMois) ? `d’${nomMois}` : `de ${nomMois}` // d’octobre, de novembre
-  const avant = (jour: string) => !debut || jour < debut
-  const compte = (j: JourRecap) => compteAuRecap(j.statut, j.jour, debut)
-  const centimes = (montant: string) => Math.round(Number(montant) * 100)
-  const somme = (liste: JourRecap[], categorie: string, champ: 'tax_exclusive_amount' | 'tax_total') =>
-    liste.filter(compte).flatMap((j) => j.lignes).filter((l) => l.category_code === categorie).reduce((a, l) => a + centimes(l[champ]), 0)
-  const bilan = (liste: JourRecap[]) =>
-    `${euros(somme(liste, 'TLB1', 'tax_exclusive_amount'))} HT à 20 % (TVA ${euros(somme(liste, 'TLB1', 'tax_total'))}), ` +
-    `${euros(somme(liste, 'TNT1', 'tax_exclusive_amount'))} hors TVA française`
-
-  const fin = new Date(Date.UTC(annee, m, 0)).getUTCDate()
-  const decades = [[1, 10], [11, 20], [21, fin]].map(([du, au]) => {
-    const liste = jours.filter((j) => Number(j.jour.slice(8)) >= du && Number(j.jour.slice(8)) <= au)
-    return `- Du ${du === 1 ? '1er' : du} au ${au} : ${bilan(liste)}.`
-  })
-  const enAttente = jours.filter((j) => !compte(j)).map((j) => dateFr(j.jour))
-  const facturees = jours.flatMap((j) => Object.values(j.detail).flatMap((lue) => lue?.liste ?? []))
-    .filter((v) => v.facturee).map((v) => v.nom ?? v.code)
-  const toutAvant = avant(`${mois}-${String(fin).padStart(2, '0')}`)
-  const intro = toutAvant
-    ? `Ventes aux particuliers ${deMois}, calculées depuis Shopify et SumUp, remboursements déduits. ` +
-      (debut ? `L'e-reporting commence le ${dateFr(debut)} : ` : `L'e-reporting n'a pas encore commencé : `) +
-      'ces ventes ne sont pas déclarées à l’administration.'
-    : `Ventes aux particuliers ${deMois}, telles que déclarées à l'administration (e-reporting), remboursements déduits.`
-
+  const montant = (centimes: number) => (centimes / 100).toLocaleString('fr-FR', { minimumFractionDigits: 2 })
   const texte = [
-    intro,
-    // shortcut : la phrase de Runes de Chêne, à passer en réglage à la deuxième enseigne.
-    'Cet e-mail ne concerne que les ventes aux particuliers, sur Shopify et SumUp. Les factures aux professionnels passent par Pennylane.',
+    'Bonjour,',
+    `Voici en pièces jointes les exports des versements ${deMois} :`,
+    ...releves.map((r) => `- ${r.source} : ${r.nombre} versement${r.nombre > 1 ? 's' : ''}, ${montant(r.net)} € net${r.nombre > 1 ? 's' : ''}`),
     // La précision du mois, écrite à la main sur la page Récap.
     ...(note ? ['', note] : []),
-    '', ...decades, '', `Mois : ${bilan(jours)}.`, '',
-    'Hors TVA française : exports (Suisse, outre-mer…) et stands à l’étranger.',
-    ...(facturees.length ? [`Facturées à un pro, donc absentes de ce récap : ${facturees.join(', ')}.`] : []),
-    ...(enAttente.length ? [`${toutAvant ? 'Pas encore vérifiés' : 'Pas encore déclarés'} : ${enAttente.join(', ')}.`] : []),
+    '',
+    'Les dates sont celles des versements. Leur arrivée en banque peut suivre de quelques jours.',
   ]
-  return { sujet: `Runes de Chêne : ventes aux particuliers ${deMois}`, texte: texte.join('\n') }
+  // shortcut : le nom de Runes de Chêne, à lire sur l'enseigne à la deuxième.
+  return {
+    sujet: `Runes de Chêne : versements ${releves.map((r) => r.source).join(' et ')} ${deMois}`,
+    texte: texte.join('\n'),
+  }
+}
+
+/** Le récap automatique d'un mois part-il aujourd'hui ? Dès le 11 du mois suivant, tant qu'aucun envoi
+ *  n'a couvert ce mois : un 11 raté se rattrape, un récap envoyé à la main ne repart pas.
+ *  `dernierEnvoye` : le premier jour du dernier mois parti. */
+export function recapAEnvoyer(mois: string, aujourdhui: string, dernierEnvoye: string | null): boolean {
+  const [annee, m] = mois.split('-').map(Number)
+  const depuis = new Date(Date.UTC(annee, m, 11)).toISOString().slice(0, 10)
+  return aujourdhui >= depuis && (dernierEnvoye ?? '') < `${mois}-01`
 }
 
 function dateFr(date: string): string {

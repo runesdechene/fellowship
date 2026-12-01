@@ -1,27 +1,32 @@
 /**
- * QUOI     — charge l'aperçu du récap d'un mois : destinataire, date d'envoi, objet, texte et pièces
- *            jointes, par la fonction `reporting-recap`.
- * POURQUOI — l'aperçu est fabriqué par le même code que l'e-mail du 11 : ce qu'on lit ici est ce qui
- *            part. Rien n'est recalculé dans l'écran.
+ * QUOI     — charge l'aperçu du récap d'un mois : destinataire, objet, texte, pièces jointes et dernier
+ *            envoi, par la fonction `reporting-recap` ; l'envoie à la demande.
+ * POURQUOI — l'aperçu est fabriqué par le même code que l'e-mail : ce qu'on lit ici est ce qui part.
+ *            Rien n'est recalculé dans l'écran.
  */
 import { useCallback, useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 
 export interface Recap {
   destinataire: string | null
-  envoiLe: string // AAAA-MM-JJ
+  versLeComptable: boolean
+  dernierEnvoi: { mois: string; a: string; le: string } | null
   sujet: string
   texte: string
   pieces: { nom: string; csv: string }[]
   note: string | null
-  actif: boolean
   environnement: 'sandbox' | 'production'
 }
 
-/** Prépare le récap ; avec une note, l'enregistre d'abord (vide : l'efface). */
-async function loadRecap(entityId: string, month: string, note?: string): Promise<Recap> {
+/** Prépare le récap ; avec une note, l'enregistre d'abord (vide : l'efface) ; avec `to`, l'envoie. */
+async function loadRecap(
+  entityId: string,
+  month: string,
+  note?: string,
+  to?: string,
+): Promise<Recap> {
   const response = await supabase.functions.invoke<Recap>('reporting-recap', {
-    body: { entite: entityId, mois: month, note },
+    body: { entite: entityId, mois: month, note, envoyer: to !== undefined, a: to },
   })
   if (response.error || !response.data) throw new Error('Le récap n’a pas pu être préparé.')
   return response.data
@@ -67,5 +72,18 @@ export function useRecap(entityId: string, month: string) {
     [entityId, month],
   )
 
-  return { ...state, saveNote }
+  /** Envoie le récap à l'adresse confirmée. Rend le message d'échec, ou null. */
+  const send = useCallback(
+    async (to: string) => {
+      try {
+        setState({ recap: await loadRecap(entityId, month, undefined, to), error: null })
+        return null
+      } catch {
+        return 'L’e-mail n’est pas parti. Recharge la page et vérifie l’adresse.'
+      }
+    },
+    [entityId, month],
+  )
+
+  return { ...state, saveNote, send }
 }

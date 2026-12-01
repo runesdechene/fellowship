@@ -200,11 +200,11 @@ export function ReportingSettingsPage({ entityId }: { entityId: string }) {
 
         <SettingSection
           title="L’expert-comptable"
-          note="Pour que ta déclaration de TVA colle aux chiffres envoyés."
+          note="Pour qu’il recoupe les virements reçus en banque."
         >
           <SettingRow
             title="Récapitulatif mensuel"
-            note="Le 11 de chaque mois, les totaux du mois précédent, par décade, et les versements."
+            note="L’envoi automatique, dès le 11 : les exports des versements du mois précédent. Coupé, tu envoies depuis la page Récap."
           >
             <Switch
               on={company.recap_comptable}

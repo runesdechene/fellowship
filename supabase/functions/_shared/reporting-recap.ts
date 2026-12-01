@@ -1,11 +1,11 @@
-// reporting-recap : le récap d'un mois pour l'expert-comptable, tel qu'il part — l'objet, le texte et
-// les deux pièces jointes (versements Shopify et SumUp). Une seule fabrique pour l'envoi du 11
-// (reporting-quotidien/recap.ts) et pour l'aperçu de la page Récap (reporting-recap) : ce qu'on voit
-// est ce qui part.
+// reporting-recap : l'e-mail du mois à l'expert-comptable, tel qu'il part — l'objet, le texte et les
+// deux exports de versements (Shopify et SumUp). Une seule fabrique et un seul envoi pour l'automatique
+// (reporting-quotidien/recap.ts) et pour la page Récap (reporting-recap) : ce qu'on voit est ce qui part.
+import { encodeBase64 } from 'jsr:@std/encoding@1/base64'
 import { lireSecret } from './reporting-superpdp.ts'
-import { moisSuivant, versementsShopify, versementsSumup } from './reporting-lecture-versements.ts'
-import { csvVersementsShopify, csvVersementsSumup } from './reporting-versements.ts'
-import { messageRecap, nomDuMois } from './reporting-ventes.ts'
+import { versementsShopify, versementsSumup } from './reporting-lecture-versements.ts'
+import { csvVersementsShopify, csvVersementsSumup, releveShopify, releveSumup } from './reporting-versements.ts'
+import { messageVersements, nomDuMois, type Releve } from './reporting-ventes.ts'
 import { getSupabaseAdmin } from './supabase-admin.ts'
 
 export interface PieceJointe { nom: string; csv: string }
@@ -32,41 +32,58 @@ export function destinataireRecap(e: Destinataires): Promise<string | null> {
   return e.recap_comptable_email ? Promise.resolve(e.recap_comptable_email) : adresseAlerte(e)
 }
 
-/** Le jour où part le récap d'un mois : le 11 du mois suivant. */
-export function envoiDuRecap(mois: string): string {
-  return `${moisSuivant(mois)}-11`
-}
-
-export async function preparerRecap(entite: string, environnement: string, mois: string) {
+export async function preparerRecap(entite: string, mois: string) {
   const admin = getSupabaseAdmin()
-  const suivant = moisSuivant(mois)
-  const { data: jours, error } = await admin.from('reporting_journees').select('jour, statut, lignes, detail')
-    .eq('entity_actor_id', entite).eq('environnement', environnement)
-    .gte('jour', `${mois}-01`).lt('jour', `${suivant}-01`).order('jour')
-  if (error) throw error
   const { data: sources, error: sourcesErreur } = await admin.from('reporting_sources')
     .select('type, identifiant').eq('entity_actor_id', entite).eq('actif', true).order('type')
   if (sourcesErreur) throw sourcesErreur
   const { data: note, error: noteErreur } = await admin.from('reporting_recap_notes').select('note')
     .eq('entity_actor_id', entite).eq('mois', `${mois}-01`).maybeSingle()
   if (noteErreur) throw noteErreur
-  // Le premier envoi réel : avant lui, le récap donne les chiffres calculés, sans les dire déclarés.
-  const { data: entreprise, error: entrepriseErreur } = await admin.from('reporting_entreprises')
-    .select('envoi_a_partir_du').eq('entity_actor_id', entite).single()
-  if (entrepriseErreur) throw entrepriseErreur
 
   const secret = (nom: string) => lireSecret(entite, 'sources', nom)
   const fichier = nomDuMois(mois).replace(' ', '-')
   const pieces: PieceJointe[] = []
+  const releves: Releve[] = []
   for (const s of sources) {
     if (s.type === 'shopify') {
       const versements = await versementsShopify(s.identifiant, await secret('shopify_client_id'), await secret('shopify_client_secret'), mois)
       pieces.push({ nom: `shopify-versements-${fichier}.csv`, csv: csvVersementsShopify(versements) })
+      releves.push(releveShopify(versements))
     } else {
-      pieces.push({ nom: `sumup-versements-${fichier}.csv`, csv: csvVersementsSumup(await versementsSumup(await secret('sumup_api_key'), mois)) })
+      const lignes = await versementsSumup(await secret('sumup_api_key'), mois)
+      pieces.push({ nom: `sumup-versements-${fichier}.csv`, csv: csvVersementsSumup(lignes) })
+      releves.push(releveSumup(lignes))
     }
   }
-  // Au bac à sable, rien ne part à l'administration : le récap ne dit jamais « déclaré ».
-  const debut = environnement === 'production' ? entreprise.envoi_a_partir_du : null
-  return { ...messageRecap(mois, jours, note?.note ?? null, debut), note: note?.note ?? null, pieces }
+  return { ...messageVersements(mois, releves, note?.note ?? null), note: note?.note ?? null, pieces }
+}
+
+/** Envoie le récap d'un mois. Les réponses reviennent à l'adresse d'alerte (à défaut, au propriétaire). */
+export async function expedierRecap(
+  e: Omit<Destinataires, 'environnement' | 'recap_comptable_email'>,
+  destinataire: string,
+  recap: Awaited<ReturnType<typeof preparerRecap>>,
+) {
+  const reponse = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${Deno.env.get('RESEND_API_KEY')}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: '"Runes de Chêne" <notifications@equipe.flw.sh>',
+      reply_to: await adresseAlerte(e) ?? undefined,
+      to: [destinataire],
+      subject: recap.sujet,
+      text: recap.texte,
+      attachments: recap.pieces.map((p) => ({ filename: p.nom, content: encodeBase64(new TextEncoder().encode(p.csv)) })),
+    }),
+  })
+  if (!reponse.ok) throw new Error(`Resend ${reponse.status}`)
+}
+
+/** Retient le dernier mois parti : l'automatique ne le renverra pas. */
+export async function retenirRecap(entite: string, mois: string, destinataire: string) {
+  const { error } = await getSupabaseAdmin().from('reporting_entreprises')
+    .update({ recap_envoye_mois: `${mois}-01`, recap_envoye_a: destinataire, recap_envoye_le: new Date().toISOString() })
+    .eq('entity_actor_id', entite)
+  if (error) throw error
 }

@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { paysDeStand } from './reporting-stands.ts'
-import { alerteARedire, cleVente, perdraitUneSource, premierJourARelire, dateDePaiement, echeanceDe, horsCartesCadeaux, journee, messageAlerte, messageRecap, statutDeclaration, paysEffectif, statutApresEnvoi, ventesDuDetail, verifierCommande, type Commande } from './reporting-ventes.ts'
+import { alerteARedire, cleVente, perdraitUneSource, premierJourARelire, dateDePaiement, echeanceDe, horsCartesCadeaux, journee, messageAlerte, messageVersements, recapAEnvoyer, statutDeclaration, paysEffectif, statutApresEnvoi, ventesDuDetail, verifierCommande, type Commande } from './reporting-ventes.ts'
 
 const commande = (c: Partial<Commande>): Commande => ({
   nom: '#1', lien: 'l', pays: 'FR', ttc: 3000, tva: 500, articles: 1, payee: true, ...c,
@@ -13,36 +13,6 @@ test('une carte cadeau vendue sort du montant, le reste de la commande reste', (
   assert.equal(horsCartesCadeaux(5000, [{ carteCadeau: true, ttc: 5000 }]), 0)
 })
 
-test('le récap du mois additionne ce qui est parti, décade par décade', () => {
-  const j = (jour: string, statut: string, ventes: Commande[]) => ({ ...journee(jour, { shopify: ventes, sumup: [] }), statut })
-  const { sujet, texte } = messageRecap('2026-11', [
-    j('2026-11-04', 'envoyee', [commande({ ttc: 12000, tva: 2000 })]),
-    j('2026-11-15', 'envoyee', [commande({ nom: '#2003', pays: 'CH', ttc: 17721, tva: 0 })]),
-    j('2026-11-25', 'envoyee', [commande({ ttc: -3000, tva: -500 })]),
-    j('2026-11-28', 'a_verifier', [commande({ ttc: 6000, tva: 1000 })]),
-  ], null, '2026-11-01')
-  assert.equal(sujet, 'Runes de Chêne : ventes aux particuliers de novembre 2026')
-  assert.match(texte, /- Du 1er au 10 : 100,00 € HT à 20 % \(TVA 20,00 €\), 0,00 € hors TVA française\./)
-  assert.match(texte, /- Du 11 au 20 : 0,00 € HT à 20 % \(TVA 0,00 €\), 177,21 € hors TVA française\./)
-  assert.match(texte, /- Du 21 au 30 : -25,00 € HT à 20 % \(TVA -5,00 €\)/) // le 28 n'est pas parti : pas compté
-  assert.match(texte, /Mois : 75,00 € HT à 20 % \(TVA 15,00 €\), 177,21 € hors TVA française\./)
-  assert.match(texte, /Pas encore déclarés : 28\/11\/2026\./)
-})
-
-test('avant le premier envoi réel, le récap compte les journées vérifiées et le dit', () => {
-  const j = (jour: string, statut: string, ventes: Commande[]) => ({ ...journee(jour, { shopify: ventes, sumup: [] }), statut })
-  const jours = [
-    j('2026-10-04', 'prete', [commande({ ttc: 12000, tva: 2000 })]),
-    j('2026-10-05', 'a_verifier', [commande({ ttc: 6000, tva: 1000 })]),
-  ]
-  const { texte } = messageRecap('2026-10', jours, null, '2026-11-01')
-  assert.match(texte, /calculées depuis Shopify et SumUp.*L'e-reporting commence le 01\/11\/2026 : ces ventes ne sont pas déclarées/)
-  assert.match(texte, /Mois : 100,00 € HT à 20 % \(TVA 20,00 €\)/) // la journée prête compte, pas celle à vérifier
-  assert.match(texte, /Pas encore vérifiés : 05\/10\/2026\./)
-  // Après le début, une journée prête mais pas partie ne compte pas.
-  assert.match(messageRecap('2026-11', [j('2026-11-04', 'prete', [commande({})])], null, '2026-11-01').texte, /Mois : 0,00 €/)
-})
-
 test('l’e-mail du matin ne se répète pas, sauf à l’approche de l’échéance', () => {
   const jours = [{ jour: '2026-11-04' }] // échéance le 20/11
   assert.equal(alerteARedire('A', null, jours, '2026-11-10'), true) // premier envoi
@@ -50,13 +20,6 @@ test('l’e-mail du matin ne se répète pas, sauf à l’approche de l’éché
   assert.equal(alerteARedire('A', 'A', jours, '2026-11-10'), false) // rien de neuf, échéance loin
   assert.equal(alerteARedire('A', 'A', jours, '2026-11-18'), true) // deux jours avant
   assert.equal(alerteARedire('A', 'A', jours, '2026-11-25'), true) // échéance passée
-})
-
-test('la note du mois s’ajoute sous l’introduction du récap', () => {
-  const note = 'Avant le 9 novembre, Shopify ne calculait pas la TVA : elle est recalculée à 20 %.'
-  const { texte } = messageRecap('2026-11', [], note)
-  assert.match(texte, /passent par Pennylane\.\n\nAvant le 9 novembre[^\n]*\n\n- Du 1er au 10/)
-  assert.doesNotMatch(messageRecap('2026-11', []).texte, /Avant le 9/)
 })
 
 test('une commande française juste ne lève rien', () => {
@@ -211,11 +174,6 @@ test('le remboursement d’une vente facturée à un pro sort aussi du total', (
   assert.equal(j.detail.shopify?.liste[0]?.facturee, true)
 })
 
-test('après le premier envoi réel, un jour sans vente n’est pas « pas encore déclaré »', () => {
-  const vide = { ...journee('2026-11-02', { shopify: [], sumup: [] }) }
-  assert.doesNotMatch(messageRecap('2026-11', [vide], null, '2026-11-01').texte, /Pas encore/)
-})
-
 test('un jour qui a des ventes d’une source qu’on ne lit plus ne se réécrit pas', () => {
   const detail = { shopify: { ventes: 1 }, sumup: { ventes: 2 } }
   assert.equal(perdraitUneSource(detail, ['shopify']), true)
@@ -242,3 +200,20 @@ test('une vente compte au jour de son premier paiement réussi', () => {
     t('CAPTURE', 'SUCCESS', '2026-11-05'), t('SALE', 'SUCCESS', '2026-11-04'), t('REFUND', 'SUCCESS', '2026-11-03')]), '2026-11-04')
   assert.equal(dateDePaiement([]), null) // une commande à 0 €, ou pas encore payée
 })
+
+test('l’e-mail au comptable ne porte que les versements, avec leurs totaux', () => {
+  const m = messageVersements('2026-11', [{ source: 'Shopify', nombre: 13, net: 347198 }, { source: 'SumUp', nombre: 1, net: 3865 }])
+  assert.equal(m.sujet, 'Runes de Chêne : versements Shopify et SumUp de novembre 2026')
+  assert.match(m.texte, /exports des versements de novembre 2026 :\n- Shopify : 13 versements, 3\s471,98 € nets\n- SumUp : 1 versement, 38,65 € net\n\nLes dates/)
+  assert.doesNotMatch(m.texte, /HT|TVA|ventes/)
+  assert.match(messageVersements('2026-10', [{ source: 'SumUp', nombre: 2, net: 100 }], 'Une précision.').texte, /d’octobre 2026[\s\S]*\n\nUne précision\.\n\nLes dates/)
+})
+
+test('le récap automatique part dès le 11, se retente, et ne part jamais deux fois', () => {
+  assert.equal(recapAEnvoyer('2026-11', '2026-12-10', null), false)
+  assert.equal(recapAEnvoyer('2026-11', '2026-12-11', null), true)
+  assert.equal(recapAEnvoyer('2026-11', '2026-12-14', null), true) // le 11 a échoué
+  assert.equal(recapAEnvoyer('2026-11', '2026-12-11', '2026-11-01'), false) // déjà parti, à la main ou non
+  assert.equal(recapAEnvoyer('2026-11', '2026-12-11', '2026-10-01'), true)
+})
+
