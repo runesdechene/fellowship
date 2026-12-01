@@ -1,6 +1,6 @@
 /**
  * QUOI     — écrire ou corriger une mise à jour : version (préremplie avec la version servie),
- *            titre, texte, image, poids ; Aperçu et Publier.
+ *            titre, texte, image, poids ; Aperçu, Enregistrer le brouillon et Publier.
  * POURQUOI — maquette 2373:65. Le poids décide de ce qui part : petite = notification et pastille ;
  *            grosse = en plus un e-mail à tous les comptes, annoncé avec leur nombre réel.
  * ATTENTION — en correction, le poids est figé et rien ne repart. Une grosse se confirme avant de
@@ -16,12 +16,14 @@ import { UpdateCard } from '@/features/updates/UpdateCard'
 import {
   mailLine,
   publishUpdate,
+  saveDraft,
   saveUpdate,
   sendTestEmail,
   sendUpdateEmail,
   uploadUpdateImage,
   type MailNotice,
   type PublishedUpdate,
+  type SavedDraft,
   type UpdateDraft,
 } from './useAdminUpdates'
 
@@ -44,6 +46,8 @@ const WEIGHTS: { key: UpdateWeight; title: string; detail: string }[] = [
 
 interface Props {
   editing: PublishedUpdate | null
+  /** Le brouillon repris, s'il y en a un. */
+  resumed: SavedDraft | null
   audience: number | null
   /** `notice` : ce qu'il faut savoir une fois la note publiée (un e-mail raté). */
   onDone: (notice?: MailNotice) => void
@@ -51,8 +55,8 @@ interface Props {
   onNotice: (notice: MailNotice) => void
 }
 
-export function UpdateForm({ editing, audience, onDone, onNotice }: Props) {
-  const [draft, setDraft] = useState<UpdateDraft>(editing ?? EMPTY)
+export function UpdateForm({ editing, resumed, audience, onDone, onNotice }: Props) {
+  const [draft, setDraft] = useState<UpdateDraft>(editing ?? resumed ?? EMPTY)
   const [preview, setPreview] = useState(false)
   const [confirming, setConfirming] = useState(false)
   const [mailing, setMailing] = useState(false)
@@ -62,6 +66,15 @@ export function UpdateForm({ editing, audience, onDone, onNotice }: Props) {
   const set = (fields: Partial<UpdateDraft>) => setDraft((current) => ({ ...current, ...fields }))
 
   const mailable = editing?.weight === 'big' && editing.emailCount === null ? editing : null
+
+  const publish = () => run(() => publishUpdate(draft, resumed?.id ?? null))
+
+  function keepDraft() {
+    void run(async () => {
+      await saveDraft(draft, resumed?.id ?? null)
+      return { ok: true, text: 'Brouillon enregistré. Rien n’est publié.' }
+    })
+  }
 
   /** Le test part de la note enregistrée, à l'admin seul. */
   async function test(id: string) {
@@ -94,7 +107,7 @@ export function UpdateForm({ editing, audience, onDone, onNotice }: Props) {
         return null
       })
     else if (draft.weight === 'big') setConfirming(true)
-    else void run(() => publishUpdate(draft))
+    else void publish()
   }
 
   async function addImage(file: File | undefined) {
@@ -112,7 +125,7 @@ export function UpdateForm({ editing, audience, onDone, onNotice }: Props) {
   return (
     <form className="admin-update-form" onSubmit={submit}>
       <h2 className="admin-update-form__title">
-        {editing ? 'Corriger la mise à jour' : 'Nouvelle mise à jour'}
+        {editing ? 'Corriger la mise à jour' : resumed ? 'Brouillon' : 'Nouvelle mise à jour'}
       </h2>
       <div className="admin-update-form__row">
         <Field label="Version" required>
@@ -190,6 +203,17 @@ export function UpdateForm({ editing, audience, onDone, onNotice }: Props) {
             </Button>
           </>
         )}
+        {!editing && (
+          <Button
+            type="button"
+            disabled={busy || !draft.title.trim()}
+            onClick={() => {
+              keepDraft()
+            }}
+          >
+            Enregistrer le brouillon
+          </Button>
+        )}
         <Button type="button" onClick={() => setPreview((shown) => !shown)}>
           {preview ? 'Fermer l’aperçu' : 'Aperçu'}
         </Button>
@@ -222,7 +246,7 @@ export function UpdateForm({ editing, audience, onDone, onNotice }: Props) {
           confirmLabel="Publier et envoyer"
           busy={busy}
           problem={problem}
-          onConfirm={() => void run(() => publishUpdate(draft))}
+          onConfirm={() => void publish()}
           onClose={() => setConfirming(false)}
         />
       )}

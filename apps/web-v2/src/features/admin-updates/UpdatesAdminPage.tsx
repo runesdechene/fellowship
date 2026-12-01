@@ -1,6 +1,7 @@
 /**
- * QUOI     — l'administration des Nouveautés : écrire une mise à jour à gauche, les publiées à
- *            droite (cœurs, commentaires, e-mail envoyé), Modifier et Supprimer.
+ * QUOI     — l'administration des Nouveautés : écrire une mise à jour à gauche ; à droite les
+ *            brouillons (Reprendre, Supprimer), puis les publiées (cœurs, commentaires, e-mail
+ *            envoyé, Modifier, Supprimer).
  * POURQUOI — maquette 2373:65 : on annonce aux exposants ce qui change, et on voit ce qu'ils en
  *            disent (Uriel, 19/10/2026).
  */
@@ -11,14 +12,18 @@ import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
 import { formatDayMonthShort } from '@/lib/dates'
 import { UpdateForm } from './UpdateForm'
 import {
+  deleteDraft,
   deleteUpdate,
   useAdminUpdates,
   type MailNotice,
   type PublishedUpdate,
+  type SavedDraft,
 } from './useAdminUpdates'
 
 export function UpdatesAdminPage() {
-  const { updates, audience, error, reload } = useAdminUpdates()
+  const { updates, drafts, audience, error, reload } = useAdminUpdates()
+  const [resumed, setResumed] = useState<SavedDraft | null>(null)
+  const [dropped, setDropped] = useState<SavedDraft | null>(null)
   const [editing, setEditing] = useState<PublishedUpdate | null>(null)
   // Change à chaque note publiée ou corrigée : le formulaire repart vide.
   const [formKey, setFormKey] = useState(0)
@@ -30,7 +35,22 @@ export function UpdatesAdminPage() {
 
   function startNew() {
     setEditing(null)
+    setResumed(null)
     setFormKey((k) => k + 1)
+  }
+
+  async function drop(draft: SavedDraft) {
+    setBusy(true)
+    setProblem(null)
+    try {
+      await deleteDraft(draft.id)
+      setDropped(null)
+      if (resumed?.id === draft.id) startNew()
+      reload()
+    } catch (failure) {
+      setProblem(failure instanceof Error ? failure.message : 'La suppression n’a pas abouti.')
+    }
+    setBusy(false)
   }
 
   async function remove(update: PublishedUpdate) {
@@ -66,8 +86,9 @@ export function UpdatesAdminPage() {
       )}
       <div className="admin-updates">
         <UpdateForm
-          key={editing ? editing.id : `nouvelle-${String(formKey)}`}
+          key={editing?.id ?? resumed?.id ?? `nouvelle-${String(formKey)}`}
           editing={editing}
+          resumed={resumed}
           audience={audience}
           onNotice={setNotice}
           onDone={(next) => {
@@ -77,6 +98,42 @@ export function UpdatesAdminPage() {
           }}
         />
         <section className="admin-updates__list">
+          {drafts.length > 0 && (
+            <>
+              <h2 className="admin-update-form__title">Brouillons</h2>
+              {drafts.map((draft) => (
+                <article key={draft.id} className="admin-updates__item">
+                  <p className="update-card__meta">
+                    <span className="admin-updates__weight">
+                      {draft.weight === 'big' ? 'Grosse' : 'Petite'}
+                    </span>
+                    <span>{draft.version}</span>
+                  </p>
+                  <h3 className="admin-updates__title">{draft.title}</h3>
+                  <p className="admin-updates__stats">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditing(null)
+                        setResumed(draft)
+                      }}
+                    >
+                      Reprendre
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setProblem(null)
+                        setDropped(draft)
+                      }}
+                    >
+                      Supprimer
+                    </button>
+                  </p>
+                </article>
+              ))}
+            </>
+          )}
           <h2 className="admin-update-form__title">Publiées</h2>
           {updates?.length === 0 && (
             <p className="admin-page__lede">Rien de publié pour l’instant.</p>
@@ -113,7 +170,13 @@ export function UpdatesAdminPage() {
                     E-mail envoyé à {update.emailCount}
                   </span>
                 )}
-                <button type="button" onClick={() => setEditing(update)}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setResumed(null)
+                    setEditing(update)
+                  }}
+                >
                   Modifier
                 </button>
                 <button
@@ -130,6 +193,17 @@ export function UpdatesAdminPage() {
           ))}
         </section>
       </div>
+      {dropped && (
+        <ConfirmDialog
+          title={`Supprimer le brouillon « ${dropped.title} » ?`}
+          text="Il n’a jamais été publié : rien d’autre ne change."
+          confirmLabel="Supprimer"
+          busy={busy}
+          problem={problem}
+          onConfirm={() => void drop(dropped)}
+          onClose={() => setDropped(null)}
+        />
+      )}
       {doomed && (
         <ConfirmDialog
           title={`Supprimer « ${doomed.title} » ?`}

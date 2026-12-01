@@ -23,6 +23,15 @@ prod ↔ branche du ship 0.7.168 avait coûté ~2 h de `migration repair`.
 
 [[reference-supabase-db-diverge-recovery]]
 
+## « Prépare la mise à jour » = je l'ajoute moi-même, en brouillon
+
+**Le piège** (01/12/2026) : j'ai rendu à Uriel un texte et une image à coller dans l'administration.
+Uriel : « quand je te dis de mettre une mise à jour, c'est que tu ajoutes tout. Tu ne publies pas. »
+
+**How to apply :** lire d'abord `Savoir-faire/Annoncer une mise à jour.md` dans le dossier Fellowship
+du vault, et aller jusqu'au brouillon enregistré. S'il manque un outil pour y arriver, le dire et le
+construire, jamais rendre le travail à moitié.
+
 ## Le rappel de push parle à Uriel, jamais à Claude
 
 **Le piège** (21/10/2026) : le hook `Stop` part à la fin de **chaque** réponse, pas à la fermeture.

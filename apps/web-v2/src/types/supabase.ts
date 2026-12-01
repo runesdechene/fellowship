@@ -241,6 +241,36 @@ export type Database = {
           },
         ]
       }
+      app_update_drafts: {
+        Row: {
+          body: string
+          id: string
+          image_url: string | null
+          title: string
+          updated_at: string
+          version: string
+          weight: string
+        }
+        Insert: {
+          body?: string
+          id?: string
+          image_url?: string | null
+          title: string
+          updated_at?: string
+          version?: string
+          weight?: string
+        }
+        Update: {
+          body?: string
+          id?: string
+          image_url?: string | null
+          title?: string
+          updated_at?: string
+          version?: string
+          weight?: string
+        }
+        Relationships: []
+      }
       app_update_hearts: {
         Row: {
           actor_id: string
