@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { paysDeStand } from './reporting-stands.ts'
-import { alerteARedire, cleVente, perdraitUneSource, premierJourARelire, dateDePaiement, echeanceDe, horsCartesCadeaux, journee, messageAlerte, messageVersements, recapAEnvoyer, statutDeclaration, paysEffectif, statutApresEnvoi, ventesDuDetail, verifierCommande, type Commande } from './reporting-ventes.ts'
+import { alerteARedire, cleVente, perdraitUneSource, premierJourARelire, dateDePaiement, echeanceDe, horsCartesCadeaux, journee, messageAlerte, messageVersements, horsTvaParPays, recapAEnvoyer, statutDeclaration, paysEffectif, statutApresEnvoi, ventesDuDetail, verifierCommande, type Commande } from './reporting-ventes.ts'
 
 const commande = (c: Partial<Commande>): Commande => ({
   nom: '#1', lien: 'l', pays: 'FR', ttc: 3000, tva: 500, articles: 1, payee: true, ...c,
@@ -222,4 +222,22 @@ test('l’intro écrite remplace le « Bonjour », la phrase du mois reste', () 
   const releves = [{ source: 'SumUp', nombre: 1, net: 100 }]
   assert.match(messageVersements('2026-11', releves, null, 'Salut Marc,\nJ’espère que tu vas bien.').texte, /^Salut Marc,\nJ’espère que tu vas bien\.\nVoici en pièces jointes/)
   assert.match(messageVersements('2026-11', releves, null, null).texte, /^Bonjour,\nVoici/)
+})
+
+test('le résumé hors TVA française additionne par pays, remboursements déduits (novembre 2026)', () => {
+  const o = (nom: string, pays: string, ttc: number) => commande({ nom, pays, ttc, tva: 0 })
+  const jours = [
+    journee('2026-11-02', { shopify: [o('#1984 remboursement 1', 'CH', -3800)] }),
+    journee('2026-11-07', { shopify: [o('#1997', 'RE', 12369), o('#1', 'FR', 3000), o('#2', 'BE', 3000)] }),
+    journee('2026-11-10', { shopify: [o('#2003', 'CH', 17721), o('#2003 remboursement 1', 'CH', -4336)] }),
+    journee('2026-11-24', { shopify: [o('#2019', 'CH', 20739), o('#2025', 'CH', 10384), o('#3', 'CH', 999)] }, new Set([cleVente('shopify', '#3')])),
+  ]
+  const resume = horsTvaParPays(jours)
+  assert.deepEqual(resume, [{ pays: 'CH', montant: 40708 }, { pays: 'RE', montant: 12369 }])
+  const { texte } = messageVersements('2026-11', [], 'Ma note.', null, resume)
+  assert.match(texte, /Ma note\.\n\nVentes sans TVA française, remboursements déduits :\n- Suisse \(CH\) : 407,08 €\n- La Réunion \(RE\) : 123,69 €\nTotal : 530,77 €\n\nLes dates/)
+  // Un stand en Belgique : son HT, comme dans la déclaration.
+  assert.deepEqual(horsTvaParPays([journee('2026-08-28', { sumup: [{ code: 'T', ttc: 12100, pays: 'BE' }] })]), [{ pays: 'BE', montant: 10000 }])
+  assert.doesNotMatch(messageVersements('2026-11', [], null, null, []).texte, /sans TVA/)
+  assert.match(messageVersements('2026-10', [], null, null, null).texte, /sans TVA française : mois lu en partie, à compléter\./)
 })

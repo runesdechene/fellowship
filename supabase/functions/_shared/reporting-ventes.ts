@@ -163,9 +163,52 @@ export interface Releve {
   net: number // en centimes
 }
 
+export interface HorsTva {
+  pays: string // le code du pays de livraison, ou du stand
+  montant: number // en centimes, remboursements déduits
+}
+
+/** Les ventes sans TVA française, pays par pays, du plus gros au plus petit : les livraisons hors de
+ *  l'Union (outre-mer compris) et les stands à l'étranger, comme les compte la déclaration. */
+export function horsTvaParPays(jours: { detail: Record<string, { liste: unknown[] } | null> }[]): HorsTva[] {
+  const totaux = new Map<string, number>()
+  for (const [source, lue] of jours.flatMap((j) => Object.entries(j.detail))) {
+    for (const v of (lue?.liste ?? []) as { pays?: string | null; ttc: number; facturee?: boolean }[]) {
+      if (v.facturee || !v.pays || (source === 'shopify' && zoneDe(v.pays) !== 'hors_ue')) continue
+      const montant = source === 'sumup' ? htStand(v.ttc, v.pays) : v.ttc
+      totaux.set(v.pays, (totaux.get(v.pays) ?? 0) + montant)
+    }
+  }
+  return [...totaux].map(([pays, montant]) => ({ pays, montant })).sort((a, b) => b.montant - a.montant)
+}
+
+function nomDuPays(code: string): string {
+  if (code === 'FR-OUTRE-MER') return 'Outre-mer' // un code postal d'outre-mer saisi avec « France »
+  return `${new Intl.DisplayNames(['fr'], { type: 'region' }).of(code)} (${code})`
+}
+
+function lignesHorsTva(horsTva: HorsTva[] | null, montant: (centimes: number) => string): string[] {
+  if (horsTva === null) return ['', 'Ventes sans TVA française : mois lu en partie, à compléter.']
+  if (horsTva.length === 0) return []
+  return [
+    '',
+    'Ventes sans TVA française, remboursements déduits :',
+    ...horsTva.map((h) => `- ${nomDuPays(h.pays)} : ${montant(h.montant)} €`),
+    `Total : ${montant(horsTva.reduce((a, h) => a + h.montant, 0))} €`,
+  ]
+}
+
+/** Un stand à l'étranger relève de la TVA du pays : on n'en retient que le HT (DGFiP 3.2). */
+function htStand(ttc: number, pays: string): number {
+  return Math.round(ttc / (1 + TAUX_STAND[pays] / 100))
+}
+
 /** L'e-mail du mois à l'expert-comptable : il ne traite pas les ventes, il recoupe les virements reçus
  *  en banque avec les exports de versements joints (Uriel, 01/12/2026). */
-export function messageVersements(mois: string, releves: Releve[], note: string | null = null, intro: string | null = null) {
+export function messageVersements(
+  mois: string, releves: Releve[], note: string | null = null, intro: string | null = null,
+  horsTva: HorsTva[] | null = [], // null : le mois n'est pas lu en entier
+) {
   const nomMois = nomDuMois(mois)
   const deMois = /^[aeiou]/.test(nomMois) ? `d’${nomMois}` : `de ${nomMois}` // d’octobre, de novembre
   const montant = (centimes: number) => (centimes / 100).toLocaleString('fr-FR', { minimumFractionDigits: 2 })
@@ -176,6 +219,7 @@ export function messageVersements(mois: string, releves: Releve[], note: string 
     ...releves.map((r) => `- ${r.source} : ${r.nombre} versement${r.nombre > 1 ? 's' : ''}, ${montant(r.net)} € net${r.nombre > 1 ? 's' : ''}`),
     // La précision du mois, écrite à la main sur la page Récap.
     ...(note ? ['', note] : []),
+    ...lignesHorsTva(horsTva, montant),
     '',
     'Les dates sont celles des versements. Leur arrivée en banque peut suivre de quelques jours.',
   ]
@@ -275,7 +319,7 @@ export function journee(jour: string, ventes: Ventes, facturees: ReadonlySet<str
   const tva = tvaDe(ttc)
   const exports = commandes.filter((c) => c.pays && zoneDe(c.pays) === 'hors_ue').reduce((a, c) => a + c.ttc, 0)
   // Un stand à l'étranger relève de la TVA du pays : on n'en déclare que le HT, à 0 % (DGFiP 3.2).
-  const stands = paiements.filter((p) => p.pays).reduce((a, p) => a + Math.round(p.ttc / (1 + TAUX_STAND[p.pays!] / 100)), 0)
+  const stands = paiements.filter((p) => p.pays).reduce((a, p) => a + htStand(p.ttc, p.pays!), 0)
   for (const pays of new Set(paiements.flatMap((p) => p.pays ?? []))) {
     anomalies.push({ message: `Stand en ${NOM_PAYS_STAND[pays]}`, detail: 'Ces ventes SumUp sortent de la TVA française : confirme le lieu.', lien: null })
   }

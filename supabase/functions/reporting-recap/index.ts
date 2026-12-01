@@ -59,7 +59,7 @@ Deno.serve(async (req) => {
     let { data: e, error } = await lire()
     if (error) throw error
     if (!e) return json({ error: 'not_found' }, 404)
-    const recap = await preparerRecap(e.entity_actor_id, body.mois)
+    const recap = await preparerRecap(e.entity_actor_id, e.environnement, body.mois)
     const destinataire = await destinataireRecap(e)
 
     if (body.envoyer) {

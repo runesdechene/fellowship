@@ -14,7 +14,7 @@ export async function envoyerRecap(e: Entreprise, aujourdhui: string) {
   try {
     const destinataire = await destinataireRecap(e)
     if (!destinataire) return false
-    await expedierRecap(e, destinataire, await preparerRecap(e.entity_actor_id, mois))
+    await expedierRecap(e, destinataire, await preparerRecap(e.entity_actor_id, e.environnement, mois))
     await retenirRecap(e.entity_actor_id, mois, destinataire)
     return true
   } catch (err) {

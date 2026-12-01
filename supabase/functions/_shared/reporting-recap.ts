@@ -3,9 +3,9 @@
 // (reporting-quotidien/recap.ts) et pour la page Récap (reporting-recap) : ce qu'on voit est ce qui part.
 import { encodeBase64 } from 'jsr:@std/encoding@1/base64'
 import { lireSecret } from './reporting-superpdp.ts'
-import { versementsShopify, versementsSumup } from './reporting-lecture-versements.ts'
+import { moisSuivant, versementsShopify, versementsSumup } from './reporting-lecture-versements.ts'
 import { csvVersementsShopify, csvVersementsSumup, releveShopify, releveSumup } from './reporting-versements.ts'
-import { messageVersements, nomDuMois, type Releve } from './reporting-ventes.ts'
+import { horsTvaParPays, messageVersements, nomDuMois, type Releve } from './reporting-ventes.ts'
 import { getSupabaseAdmin } from './supabase-admin.ts'
 
 export interface PieceJointe { nom: string; csv: string }
@@ -32,7 +32,7 @@ export function destinataireRecap(e: Destinataires): Promise<string | null> {
   return e.recap_comptable_email ? Promise.resolve(e.recap_comptable_email) : adresseAlerte(e)
 }
 
-export async function preparerRecap(entite: string, mois: string) {
+export async function preparerRecap(entite: string, environnement: string, mois: string) {
   const admin = getSupabaseAdmin()
   const { data: sources, error: sourcesErreur } = await admin.from('reporting_sources')
     .select('type, identifiant').eq('entity_actor_id', entite).eq('actif', true).order('type')
@@ -45,6 +45,13 @@ export async function preparerRecap(entite: string, mois: string) {
     .select('recap_intro').eq('entity_actor_id', entite).single()
   if (entrepriseErreur) throw entrepriseErreur
   const intro: string | null = entreprise.recap_intro
+  const [annee, m] = mois.split('-').map(Number)
+  const { data: jours, error: joursErreur } = await admin.from('reporting_journees').select('detail')
+    .eq('entity_actor_id', entite).eq('environnement', environnement)
+    .gte('jour', `${mois}-01`).lt('jour', `${moisSuivant(mois)}-01`)
+  if (joursErreur) throw joursErreur
+  // Un mois lu en partie ne dit pas « rien hors TVA » : il le signale.
+  const horsTva = jours.length === new Date(Date.UTC(annee, m, 0)).getUTCDate() ? horsTvaParPays(jours) : null
 
   const secret = (nom: string) => lireSecret(entite, 'sources', nom)
   const fichier = nomDuMois(mois).replace(' ', '-')
@@ -61,7 +68,7 @@ export async function preparerRecap(entite: string, mois: string) {
       releves.push(releveSumup(lignes))
     }
   }
-  return { ...messageVersements(mois, releves, note?.note ?? null, intro), intro, note: note?.note ?? null, pieces }
+  return { ...messageVersements(mois, releves, note?.note ?? null, intro, horsTva), intro, note: note?.note ?? null, pieces }
 }
 
 /** Envoie le récap d'un mois. Les réponses reviennent à l'adresse d'alerte (à défaut, au propriétaire). */
