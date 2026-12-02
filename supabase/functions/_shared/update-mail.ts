@@ -5,7 +5,7 @@
 import { toHtml } from './prospect-mail.ts'
 
 const ESCAPES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }
-const escape = (text: string) => text.replace(/[&<>"]/g, (c) => ESCAPES[c] ?? c)
+export const escape = (text: string) => text.replace(/[&<>"]/g, (c) => ESCAPES[c] ?? c)
 
 export function composeUpdateEmail(o: {
   title: string
