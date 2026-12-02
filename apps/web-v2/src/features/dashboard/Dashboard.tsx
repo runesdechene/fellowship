@@ -1,6 +1,7 @@
 /**
  * QUOI     — l'écran du tableau de bord : accueil, paiement échoué, invitation au téléphone, la
- *            communauté, bande d'action, frise de saison, prochaine date, dates à venir, les moments du réseau, mes dossiers, pour toi, mes bilans.
+ *            communauté, bande d'action, frise de saison, prochaine date, dates à venir, les moments du réseau, mes dossiers, mes bilans.
+ *            « Pour toi » (SuggestionsSection) est masqué depuis le 02/12/2026 : plus guère utilisé (Uriel).
  * POURQUOI — c'est l'écran de la maquette, et le seul point d'entrée de la V2. Il ne calcule rien :
  *            il assemble ce que useDashboard prépare. Un bloc sans contenu garde sa place en
  *            squelettes (maquette 2402:233) ; pendant le chargement ou après une erreur, il se tait.
@@ -18,7 +19,6 @@ import { PaymentBanner } from './PaymentBanner'
 import { PhoneInvite } from './PhoneInvite'
 import { ReportsSection } from './ReportsSection'
 import { SeasonChart } from './SeasonChart'
-import { SuggestionsSection } from './SuggestionsSection'
 import { UpcomingCard } from './UpcomingCard'
 import { useDashboard } from './useDashboard'
 
@@ -106,9 +106,6 @@ export function Dashboard() {
       <MomentsSection key={`moments-${actor?.id ?? ''}`} />
 
       {settled && <DossiersSection dossiers={dossiers} />}
-
-      {/* Une clé par acteur : changer d'enseigne repart de zéro, jamais les cartes de l'autre. */}
-      <SuggestionsSection key={actor?.id} />
 
       {settled && reports.length === 0 && (
         <section className="dashboard__section">
