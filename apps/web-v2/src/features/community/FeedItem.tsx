@@ -74,20 +74,21 @@ export function FeedItem({ line, now, followable, onFollow, friend, fresh }: Fee
       )}
       <div className="feed-item__body">
         <p className="feed-item__text">
-          {phrase.map((part, index) =>
-            typeof part === 'string' ? (
-              part
-            ) : index === 0 && line.who?.slug ? (
+          {phrase.map((part, index) => {
+            if (typeof part === 'string') return part
+            // Les comptes cités par la phrase : l'auteur en tête, le compte suivi à la fin.
+            const account = index === 0 ? line.who : line.kind === 'follow' ? line.target : null
+            return account?.slug ? (
               <Fragment key={index}>
-                <Link className="feed-item__name" to={`/${line.who.slug}`}>
+                <Link className="feed-item__name" to={`/${account.slug}`}>
                   {part.strong}
                 </Link>
-                <OfficialBadge actorId={line.who.id} />
+                <OfficialBadge actorId={account.id} />
               </Fragment>
             ) : (
               <b key={index}>{part.strong}</b>
-            ),
-          )}
+            )
+          })}
         </p>
         {line.event && ['going', 'applied', 'interested', 'added'].includes(line.kind) && (
           <EventChip event={line.event} />
