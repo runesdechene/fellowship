@@ -5,8 +5,8 @@
 //
 // Qui reçoit l'e-mail : chaque personne du membre (la personne elle-même, ou chaque membre de
 // l'enseigne) qui n'a AUCUN appareil enregistré, ou qui a coupé la ligne « messages » du téléphone.
-// emailed_at est posé quand tout est parti (ou quand personne n'avait à le recevoir) ; un envoi
-// raté ne le pose pas : le tour suivant réessaie.
+// emailed_at est posé après un essai, réussi ou non (au plus un essai par série) ; un envoi
+// raté se lit dans les journaux, il ne se rejoue pas.
 //
 // Auth : verify_jwt = false (config.toml) — le secret d'en-tête remplace le JWT.
 // Spec : docs/superpowers/specs/2026-12-02-notifications-messages-design.md.
@@ -59,6 +59,9 @@ Deno.serve(async (req) => {
     return new Response('Unauthorized', { status: 401 })
   }
 
+  // Daté d'AVANT la lecture des non-lus : un membre qui lit pendant l'envoi garde alors
+  // emailed_at < last_read_at, et son prochain message pourra l'envoyer.
+  const startedAt = new Date().toISOString()
   const { data: waiting, error } = await db.rpc('messages_a_envoyer')
   if (error) {
     console.error('[messages-email] lecture ratée', error.message)
@@ -73,20 +76,24 @@ Deno.serve(async (req) => {
       unread: row.unread,
       url,
     })
-    let allSent = true
-    for (const person of await peopleOf(row.member_actor)) {
-      if (!(await withoutPush(person))) continue
-      const { data } = await db.auth.admin.getUserById(person)
-      const address = data.user?.email
-      if (address && !(await send(address, mail))) allSent = false
+    // Au plus un essai par série : un envoi raté (adresse refusée, limite de débit) se lit dans les
+    // journaux, il ne renvoie pas toutes les 5 minutes l'e-mail aux autres membres de l'enseigne.
+    try {
+      for (const person of await peopleOf(row.member_actor)) {
+        if (!(await withoutPush(person))) continue
+        const { data } = await db.auth.admin.getUserById(person)
+        const address = data.user?.email
+        if (address) await send(address, mail)
+      }
+    } catch (failure) {
+      console.error('[messages-email] ligne ratée', row.conversation_id, (failure as Error).message)
     }
-    if (allSent) {
-      await db
-        .from('conversation_members')
-        .update({ emailed_at: new Date().toISOString() })
-        .eq('conversation_id', row.conversation_id)
-        .eq('actor_id', row.member_actor)
-    }
+    const { error: writeError } = await db
+      .from('conversation_members')
+      .update({ emailed_at: startedAt })
+      .eq('conversation_id', row.conversation_id)
+      .eq('actor_id', row.member_actor)
+    if (writeError) console.error('[messages-email] emailed_at non posé', writeError.message)
   }
   return new Response('ok')
 })

@@ -52,13 +52,21 @@ self.addEventListener('push', (event) => {
   }
   const url = inScope(message.url)
   event.waitUntil(
-    self.registration.showNotification(message.title || 'Fellowship', {
-      body: message.body || '',
-      icon: inScope('/icon-192.png'),
-      badge: inScope('/icon-192.png'),
-      tag: message.tag || url,
-      data: { url },
-    }),
+    (async () => {
+      // Un message reçu pendant que l'appli est visible : la boule rouge de Messages suffit, la
+      // bannière en doublerait chaque ligne d'une conversation ouverte.
+      if (String(message.tag || '').startsWith('new_message:')) {
+        const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true })
+        if (windows.some((client) => client.visibilityState === 'visible')) return
+      }
+      await self.registration.showNotification(message.title || 'Fellowship', {
+        body: message.body || '',
+        icon: inScope('/icon-192.png'),
+        badge: inScope('/icon-192.png'),
+        tag: message.tag || url,
+        data: { url },
+      })
+    })(),
   )
 })
 
