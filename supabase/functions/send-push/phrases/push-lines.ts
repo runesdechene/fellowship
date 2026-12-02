@@ -1,6 +1,6 @@
 // COPIE de apps/web-v2/src/lib/push-lines.ts — ne pas modifier : node apps/web-v2/scripts/sync-push-phrases.mjs
 /**
- * QUOI     — les huit lignes des notifications sur le téléphone : leur nom dans les Réglages, les
+ * QUOI     — les neuf lignes des notifications sur le téléphone : leur nom dans les Réglages, les
  *            notifications que chacune porte, et le message envoyé au téléphone.
  * POURQUOI — lot 8e : la cloche reçoit tout ; chaque ligne décide si elle sonne aussi sur le
  *            téléphone (users.push_muted retient les lignes coupées). Le message est la phrase de
@@ -17,6 +17,7 @@ export type PushLine =
   | 'suggestions'
   | 'friends'
   | 'discussions'
+  | 'messages'
   | 'new_followers'
   | 'weekly'
   | 'updates'
@@ -51,6 +52,12 @@ export const PUSH_LINES: { key: PushLine; title: string; detail: string; pro: bo
     key: 'discussions',
     title: 'Discussions',
     detail: 'Une question sur un festival où tu vas, une réponse, un @ dans un sujet',
+    pro: false,
+  },
+  {
+    key: 'messages',
+    title: 'Messages',
+    detail: 'Quand quelqu’un t’écrit',
     pro: false,
   },
   {
@@ -90,6 +97,7 @@ const LINE_OF_TYPE: Record<string, PushLine> = {
   app_update_reply: 'discussions',
   app_update_comment: 'discussions',
   mention: 'discussions',
+  new_message: 'messages',
 }
 
 /** La ligne d'une notification ; null : elle reste dans la cloche. */

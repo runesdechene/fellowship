@@ -22,6 +22,7 @@ describe('lineOf', () => {
     ['app_update', 'updates'],
     ['app_update_reply', 'discussions'],
     ['app_update_comment', 'discussions'],
+    ['new_message', 'messages'],
   ])('%s sonne sous la ligne %s', (type, line) => {
     expect(lineOf(type)).toBe(line)
   })
@@ -33,13 +34,14 @@ describe('lineOf', () => {
   })
 })
 
-test('les huit lignes, dans l’ordre de la maquette puis les Nouveautés, les trois premières Pro', () => {
+test('les neuf lignes, dans l’ordre de la maquette puis les Nouveautés, les trois premières Pro', () => {
   expect(PUSH_LINES.map((line) => line.key)).toEqual([
     'deadline',
     'new_edition',
     'suggestions',
     'friends',
     'discussions',
+    'messages',
     'new_followers',
     'weekly',
     'updates',

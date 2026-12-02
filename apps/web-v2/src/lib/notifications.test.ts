@@ -73,6 +73,17 @@ describe('notificationView', () => {
     expect(mention?.href).toBe('/?discussion=c1')
   })
 
+  it('un nouveau message : à deux ou dans un groupe, et jamais dans la cloche', () => {
+    const data = { actor_name: 'Lia Céramique', conversation_id: 'c1' }
+    const direct = notificationView(row('new_message', { ...data, title: null }))
+    expect(said(direct)).toBe('**Lia Céramique** t’a écrit.')
+    expect(direct?.href).toBe('/messages/c1')
+    expect(said(notificationView(row('new_message', { ...data, title: 'Covoit’' })))).toBe(
+      '**Lia Céramique** a écrit dans « Covoit’ ».',
+    )
+    expect(KNOWN_TYPES).not.toContain('new_message')
+  })
+
   it('un type inconnu, ou un nom manquant, n’est pas affiché', () => {
     expect(notificationView(row('friend_note', event))).toBeNull()
     expect(notificationView(row('thread_reply', { event_id: 'e1' }))).toBeNull()

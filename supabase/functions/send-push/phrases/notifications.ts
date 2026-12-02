@@ -175,6 +175,17 @@ export function notificationPhrase(type: string, data: Record<string, unknown>):
         href: `/?discussion=${conversation}`,
       }
     }
+    case 'new_message': {
+      // Que le téléphone : la cloche ne lit pas ce type, la boule rouge de Messages le dit déjà.
+      const conversation = text(data, 'conversation_id')
+      const title = text(data, 'title')
+      if (!who || !conversation) return null
+      return {
+        icon: 'reply',
+        text: [{ strong: who }, title ? ` a écrit dans « ${title} ».` : ' t’a écrit.'],
+        href: `/messages/${conversation}`,
+      }
+    }
     case 'thread_reply':
       if (!who || !event || !discussion) return null
       return {
