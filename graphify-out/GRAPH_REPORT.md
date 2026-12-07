@@ -1,5115 +1,1874 @@
-# Graph Report - .  (2026-10-24)
+# Graph Report - Fellowship  (2026-12-07)
 
 ## Corpus Check
-- 824 files · ~1,064,591 words
+- 1723 files · ~1,207,801 words
 - Verdict: corpus is large enough that graph structure adds value.
+- Unclassified: 8 file(s) not represented in the graph (top: (none) 4, .toml 3, .webmanifest 1)
 
 ## Summary
-- 2468 nodes · 2056 edges · 807 communities detected
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 31 edges (avg confidence: 0.79)
+- 8436 nodes · 21615 edges · 423 communities (345 shown, 78 thin omitted)
+- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 1613 edges (avg confidence: 0.94)
 - Token cost: 0 input · 0 output
 
+## Graph Freshness
+- Built from commit: `b1ff3da5`
+- Run `git rev-parse HEAD` and compare to check if the graph is stale.
+- Run `graphify update .` after code changes (no API cost).
+
 ## Community Hubs (Navigation)
-- [[_COMMUNITY_Community 0|Community 0]]
-- [[_COMMUNITY_Community 1|Community 1]]
-- [[_COMMUNITY_Community 2|Community 2]]
-- [[_COMMUNITY_Community 3|Community 3]]
-- [[_COMMUNITY_Community 4|Community 4]]
-- [[_COMMUNITY_Community 5|Community 5]]
-- [[_COMMUNITY_Community 6|Community 6]]
-- [[_COMMUNITY_Community 7|Community 7]]
-- [[_COMMUNITY_Community 8|Community 8]]
-- [[_COMMUNITY_Community 9|Community 9]]
-- [[_COMMUNITY_Community 10|Community 10]]
-- [[_COMMUNITY_Community 11|Community 11]]
-- [[_COMMUNITY_Community 12|Community 12]]
-- [[_COMMUNITY_Community 13|Community 13]]
-- [[_COMMUNITY_Community 14|Community 14]]
-- [[_COMMUNITY_Community 15|Community 15]]
-- [[_COMMUNITY_Community 16|Community 16]]
-- [[_COMMUNITY_Community 17|Community 17]]
-- [[_COMMUNITY_Community 18|Community 18]]
-- [[_COMMUNITY_Community 19|Community 19]]
-- [[_COMMUNITY_Community 20|Community 20]]
-- [[_COMMUNITY_Community 21|Community 21]]
-- [[_COMMUNITY_Community 22|Community 22]]
-- [[_COMMUNITY_Community 23|Community 23]]
-- [[_COMMUNITY_Community 24|Community 24]]
-- [[_COMMUNITY_Community 25|Community 25]]
-- [[_COMMUNITY_Community 26|Community 26]]
-- [[_COMMUNITY_Community 27|Community 27]]
-- [[_COMMUNITY_Community 28|Community 28]]
-- [[_COMMUNITY_Community 29|Community 29]]
-- [[_COMMUNITY_Community 30|Community 30]]
-- [[_COMMUNITY_Community 31|Community 31]]
-- [[_COMMUNITY_Community 32|Community 32]]
-- [[_COMMUNITY_Community 33|Community 33]]
-- [[_COMMUNITY_Community 34|Community 34]]
-- [[_COMMUNITY_Community 35|Community 35]]
-- [[_COMMUNITY_Community 36|Community 36]]
-- [[_COMMUNITY_Community 37|Community 37]]
-- [[_COMMUNITY_Community 38|Community 38]]
-- [[_COMMUNITY_Community 39|Community 39]]
-- [[_COMMUNITY_Community 40|Community 40]]
-- [[_COMMUNITY_Community 41|Community 41]]
-- [[_COMMUNITY_Community 42|Community 42]]
-- [[_COMMUNITY_Community 43|Community 43]]
-- [[_COMMUNITY_Community 44|Community 44]]
-- [[_COMMUNITY_Community 45|Community 45]]
-- [[_COMMUNITY_Community 46|Community 46]]
-- [[_COMMUNITY_Community 47|Community 47]]
-- [[_COMMUNITY_Community 48|Community 48]]
-- [[_COMMUNITY_Community 49|Community 49]]
-- [[_COMMUNITY_Community 50|Community 50]]
-- [[_COMMUNITY_Community 51|Community 51]]
-- [[_COMMUNITY_Community 52|Community 52]]
-- [[_COMMUNITY_Community 53|Community 53]]
-- [[_COMMUNITY_Community 54|Community 54]]
-- [[_COMMUNITY_Community 55|Community 55]]
-- [[_COMMUNITY_Community 56|Community 56]]
-- [[_COMMUNITY_Community 57|Community 57]]
-- [[_COMMUNITY_Community 58|Community 58]]
-- [[_COMMUNITY_Community 59|Community 59]]
-- [[_COMMUNITY_Community 60|Community 60]]
-- [[_COMMUNITY_Community 61|Community 61]]
-- [[_COMMUNITY_Community 62|Community 62]]
-- [[_COMMUNITY_Community 63|Community 63]]
-- [[_COMMUNITY_Community 64|Community 64]]
-- [[_COMMUNITY_Community 65|Community 65]]
-- [[_COMMUNITY_Community 66|Community 66]]
-- [[_COMMUNITY_Community 67|Community 67]]
-- [[_COMMUNITY_Community 68|Community 68]]
-- [[_COMMUNITY_Community 69|Community 69]]
-- [[_COMMUNITY_Community 70|Community 70]]
-- [[_COMMUNITY_Community 71|Community 71]]
-- [[_COMMUNITY_Community 72|Community 72]]
-- [[_COMMUNITY_Community 73|Community 73]]
-- [[_COMMUNITY_Community 74|Community 74]]
-- [[_COMMUNITY_Community 75|Community 75]]
-- [[_COMMUNITY_Community 76|Community 76]]
-- [[_COMMUNITY_Community 77|Community 77]]
-- [[_COMMUNITY_Community 78|Community 78]]
-- [[_COMMUNITY_Community 79|Community 79]]
-- [[_COMMUNITY_Community 80|Community 80]]
-- [[_COMMUNITY_Community 81|Community 81]]
-- [[_COMMUNITY_Community 82|Community 82]]
-- [[_COMMUNITY_Community 83|Community 83]]
-- [[_COMMUNITY_Community 84|Community 84]]
-- [[_COMMUNITY_Community 85|Community 85]]
-- [[_COMMUNITY_Community 86|Community 86]]
-- [[_COMMUNITY_Community 87|Community 87]]
-- [[_COMMUNITY_Community 88|Community 88]]
-- [[_COMMUNITY_Community 89|Community 89]]
-- [[_COMMUNITY_Community 90|Community 90]]
-- [[_COMMUNITY_Community 91|Community 91]]
-- [[_COMMUNITY_Community 92|Community 92]]
-- [[_COMMUNITY_Community 93|Community 93]]
-- [[_COMMUNITY_Community 94|Community 94]]
-- [[_COMMUNITY_Community 95|Community 95]]
-- [[_COMMUNITY_Community 96|Community 96]]
-- [[_COMMUNITY_Community 97|Community 97]]
-- [[_COMMUNITY_Community 98|Community 98]]
-- [[_COMMUNITY_Community 99|Community 99]]
-- [[_COMMUNITY_Community 100|Community 100]]
-- [[_COMMUNITY_Community 101|Community 101]]
-- [[_COMMUNITY_Community 102|Community 102]]
-- [[_COMMUNITY_Community 103|Community 103]]
-- [[_COMMUNITY_Community 104|Community 104]]
-- [[_COMMUNITY_Community 105|Community 105]]
-- [[_COMMUNITY_Community 106|Community 106]]
-- [[_COMMUNITY_Community 107|Community 107]]
-- [[_COMMUNITY_Community 108|Community 108]]
-- [[_COMMUNITY_Community 109|Community 109]]
-- [[_COMMUNITY_Community 110|Community 110]]
-- [[_COMMUNITY_Community 111|Community 111]]
-- [[_COMMUNITY_Community 112|Community 112]]
-- [[_COMMUNITY_Community 113|Community 113]]
-- [[_COMMUNITY_Community 114|Community 114]]
-- [[_COMMUNITY_Community 115|Community 115]]
-- [[_COMMUNITY_Community 116|Community 116]]
-- [[_COMMUNITY_Community 117|Community 117]]
-- [[_COMMUNITY_Community 118|Community 118]]
-- [[_COMMUNITY_Community 119|Community 119]]
-- [[_COMMUNITY_Community 120|Community 120]]
-- [[_COMMUNITY_Community 121|Community 121]]
-- [[_COMMUNITY_Community 122|Community 122]]
-- [[_COMMUNITY_Community 123|Community 123]]
-- [[_COMMUNITY_Community 124|Community 124]]
-- [[_COMMUNITY_Community 125|Community 125]]
-- [[_COMMUNITY_Community 126|Community 126]]
-- [[_COMMUNITY_Community 127|Community 127]]
-- [[_COMMUNITY_Community 128|Community 128]]
-- [[_COMMUNITY_Community 129|Community 129]]
-- [[_COMMUNITY_Community 130|Community 130]]
-- [[_COMMUNITY_Community 131|Community 131]]
-- [[_COMMUNITY_Community 132|Community 132]]
-- [[_COMMUNITY_Community 133|Community 133]]
-- [[_COMMUNITY_Community 134|Community 134]]
-- [[_COMMUNITY_Community 135|Community 135]]
-- [[_COMMUNITY_Community 136|Community 136]]
-- [[_COMMUNITY_Community 137|Community 137]]
-- [[_COMMUNITY_Community 138|Community 138]]
-- [[_COMMUNITY_Community 139|Community 139]]
-- [[_COMMUNITY_Community 140|Community 140]]
-- [[_COMMUNITY_Community 141|Community 141]]
-- [[_COMMUNITY_Community 142|Community 142]]
-- [[_COMMUNITY_Community 143|Community 143]]
-- [[_COMMUNITY_Community 144|Community 144]]
-- [[_COMMUNITY_Community 145|Community 145]]
-- [[_COMMUNITY_Community 146|Community 146]]
-- [[_COMMUNITY_Community 147|Community 147]]
-- [[_COMMUNITY_Community 148|Community 148]]
-- [[_COMMUNITY_Community 149|Community 149]]
-- [[_COMMUNITY_Community 150|Community 150]]
-- [[_COMMUNITY_Community 151|Community 151]]
-- [[_COMMUNITY_Community 152|Community 152]]
-- [[_COMMUNITY_Community 153|Community 153]]
-- [[_COMMUNITY_Community 154|Community 154]]
-- [[_COMMUNITY_Community 155|Community 155]]
-- [[_COMMUNITY_Community 156|Community 156]]
-- [[_COMMUNITY_Community 157|Community 157]]
-- [[_COMMUNITY_Community 158|Community 158]]
-- [[_COMMUNITY_Community 159|Community 159]]
-- [[_COMMUNITY_Community 160|Community 160]]
-- [[_COMMUNITY_Community 161|Community 161]]
-- [[_COMMUNITY_Community 162|Community 162]]
-- [[_COMMUNITY_Community 163|Community 163]]
-- [[_COMMUNITY_Community 164|Community 164]]
-- [[_COMMUNITY_Community 165|Community 165]]
-- [[_COMMUNITY_Community 166|Community 166]]
-- [[_COMMUNITY_Community 167|Community 167]]
-- [[_COMMUNITY_Community 168|Community 168]]
-- [[_COMMUNITY_Community 169|Community 169]]
-- [[_COMMUNITY_Community 170|Community 170]]
-- [[_COMMUNITY_Community 171|Community 171]]
-- [[_COMMUNITY_Community 172|Community 172]]
-- [[_COMMUNITY_Community 173|Community 173]]
-- [[_COMMUNITY_Community 174|Community 174]]
-- [[_COMMUNITY_Community 175|Community 175]]
-- [[_COMMUNITY_Community 176|Community 176]]
-- [[_COMMUNITY_Community 177|Community 177]]
-- [[_COMMUNITY_Community 178|Community 178]]
-- [[_COMMUNITY_Community 179|Community 179]]
-- [[_COMMUNITY_Community 180|Community 180]]
-- [[_COMMUNITY_Community 181|Community 181]]
-- [[_COMMUNITY_Community 182|Community 182]]
-- [[_COMMUNITY_Community 183|Community 183]]
-- [[_COMMUNITY_Community 184|Community 184]]
-- [[_COMMUNITY_Community 185|Community 185]]
-- [[_COMMUNITY_Community 186|Community 186]]
-- [[_COMMUNITY_Community 187|Community 187]]
-- [[_COMMUNITY_Community 188|Community 188]]
-- [[_COMMUNITY_Community 189|Community 189]]
-- [[_COMMUNITY_Community 190|Community 190]]
-- [[_COMMUNITY_Community 191|Community 191]]
-- [[_COMMUNITY_Community 192|Community 192]]
-- [[_COMMUNITY_Community 193|Community 193]]
-- [[_COMMUNITY_Community 194|Community 194]]
-- [[_COMMUNITY_Community 195|Community 195]]
-- [[_COMMUNITY_Community 196|Community 196]]
-- [[_COMMUNITY_Community 197|Community 197]]
-- [[_COMMUNITY_Community 198|Community 198]]
-- [[_COMMUNITY_Community 199|Community 199]]
-- [[_COMMUNITY_Community 200|Community 200]]
-- [[_COMMUNITY_Community 201|Community 201]]
-- [[_COMMUNITY_Community 202|Community 202]]
-- [[_COMMUNITY_Community 203|Community 203]]
-- [[_COMMUNITY_Community 204|Community 204]]
-- [[_COMMUNITY_Community 205|Community 205]]
-- [[_COMMUNITY_Community 206|Community 206]]
-- [[_COMMUNITY_Community 207|Community 207]]
-- [[_COMMUNITY_Community 208|Community 208]]
-- [[_COMMUNITY_Community 209|Community 209]]
-- [[_COMMUNITY_Community 210|Community 210]]
-- [[_COMMUNITY_Community 211|Community 211]]
-- [[_COMMUNITY_Community 212|Community 212]]
-- [[_COMMUNITY_Community 213|Community 213]]
-- [[_COMMUNITY_Community 214|Community 214]]
-- [[_COMMUNITY_Community 215|Community 215]]
-- [[_COMMUNITY_Community 216|Community 216]]
-- [[_COMMUNITY_Community 217|Community 217]]
-- [[_COMMUNITY_Community 218|Community 218]]
-- [[_COMMUNITY_Community 219|Community 219]]
-- [[_COMMUNITY_Community 220|Community 220]]
-- [[_COMMUNITY_Community 221|Community 221]]
-- [[_COMMUNITY_Community 222|Community 222]]
-- [[_COMMUNITY_Community 223|Community 223]]
-- [[_COMMUNITY_Community 224|Community 224]]
-- [[_COMMUNITY_Community 225|Community 225]]
-- [[_COMMUNITY_Community 226|Community 226]]
-- [[_COMMUNITY_Community 227|Community 227]]
-- [[_COMMUNITY_Community 228|Community 228]]
-- [[_COMMUNITY_Community 229|Community 229]]
-- [[_COMMUNITY_Community 230|Community 230]]
-- [[_COMMUNITY_Community 231|Community 231]]
-- [[_COMMUNITY_Community 232|Community 232]]
-- [[_COMMUNITY_Community 233|Community 233]]
-- [[_COMMUNITY_Community 234|Community 234]]
-- [[_COMMUNITY_Community 235|Community 235]]
-- [[_COMMUNITY_Community 236|Community 236]]
-- [[_COMMUNITY_Community 237|Community 237]]
-- [[_COMMUNITY_Community 238|Community 238]]
-- [[_COMMUNITY_Community 239|Community 239]]
-- [[_COMMUNITY_Community 240|Community 240]]
-- [[_COMMUNITY_Community 241|Community 241]]
-- [[_COMMUNITY_Community 242|Community 242]]
-- [[_COMMUNITY_Community 243|Community 243]]
-- [[_COMMUNITY_Community 244|Community 244]]
-- [[_COMMUNITY_Community 245|Community 245]]
-- [[_COMMUNITY_Community 246|Community 246]]
-- [[_COMMUNITY_Community 247|Community 247]]
-- [[_COMMUNITY_Community 248|Community 248]]
-- [[_COMMUNITY_Community 249|Community 249]]
-- [[_COMMUNITY_Community 250|Community 250]]
-- [[_COMMUNITY_Community 251|Community 251]]
-- [[_COMMUNITY_Community 252|Community 252]]
-- [[_COMMUNITY_Community 253|Community 253]]
-- [[_COMMUNITY_Community 254|Community 254]]
-- [[_COMMUNITY_Community 255|Community 255]]
-- [[_COMMUNITY_Community 256|Community 256]]
-- [[_COMMUNITY_Community 257|Community 257]]
-- [[_COMMUNITY_Community 258|Community 258]]
-- [[_COMMUNITY_Community 259|Community 259]]
-- [[_COMMUNITY_Community 260|Community 260]]
-- [[_COMMUNITY_Community 261|Community 261]]
-- [[_COMMUNITY_Community 262|Community 262]]
-- [[_COMMUNITY_Community 263|Community 263]]
-- [[_COMMUNITY_Community 264|Community 264]]
-- [[_COMMUNITY_Community 265|Community 265]]
-- [[_COMMUNITY_Community 266|Community 266]]
-- [[_COMMUNITY_Community 267|Community 267]]
-- [[_COMMUNITY_Community 268|Community 268]]
-- [[_COMMUNITY_Community 269|Community 269]]
-- [[_COMMUNITY_Community 270|Community 270]]
-- [[_COMMUNITY_Community 271|Community 271]]
-- [[_COMMUNITY_Community 272|Community 272]]
-- [[_COMMUNITY_Community 273|Community 273]]
-- [[_COMMUNITY_Community 274|Community 274]]
-- [[_COMMUNITY_Community 275|Community 275]]
-- [[_COMMUNITY_Community 276|Community 276]]
-- [[_COMMUNITY_Community 277|Community 277]]
-- [[_COMMUNITY_Community 278|Community 278]]
-- [[_COMMUNITY_Community 279|Community 279]]
-- [[_COMMUNITY_Community 280|Community 280]]
-- [[_COMMUNITY_Community 281|Community 281]]
-- [[_COMMUNITY_Community 282|Community 282]]
-- [[_COMMUNITY_Community 283|Community 283]]
-- [[_COMMUNITY_Community 284|Community 284]]
-- [[_COMMUNITY_Community 285|Community 285]]
-- [[_COMMUNITY_Community 286|Community 286]]
-- [[_COMMUNITY_Community 287|Community 287]]
-- [[_COMMUNITY_Community 288|Community 288]]
-- [[_COMMUNITY_Community 289|Community 289]]
-- [[_COMMUNITY_Community 290|Community 290]]
-- [[_COMMUNITY_Community 291|Community 291]]
-- [[_COMMUNITY_Community 292|Community 292]]
-- [[_COMMUNITY_Community 293|Community 293]]
-- [[_COMMUNITY_Community 294|Community 294]]
-- [[_COMMUNITY_Community 295|Community 295]]
-- [[_COMMUNITY_Community 296|Community 296]]
-- [[_COMMUNITY_Community 297|Community 297]]
-- [[_COMMUNITY_Community 298|Community 298]]
-- [[_COMMUNITY_Community 299|Community 299]]
-- [[_COMMUNITY_Community 300|Community 300]]
-- [[_COMMUNITY_Community 301|Community 301]]
-- [[_COMMUNITY_Community 302|Community 302]]
-- [[_COMMUNITY_Community 303|Community 303]]
-- [[_COMMUNITY_Community 304|Community 304]]
-- [[_COMMUNITY_Community 305|Community 305]]
-- [[_COMMUNITY_Community 306|Community 306]]
-- [[_COMMUNITY_Community 307|Community 307]]
-- [[_COMMUNITY_Community 308|Community 308]]
-- [[_COMMUNITY_Community 309|Community 309]]
-- [[_COMMUNITY_Community 310|Community 310]]
-- [[_COMMUNITY_Community 311|Community 311]]
-- [[_COMMUNITY_Community 312|Community 312]]
-- [[_COMMUNITY_Community 313|Community 313]]
-- [[_COMMUNITY_Community 314|Community 314]]
-- [[_COMMUNITY_Community 315|Community 315]]
-- [[_COMMUNITY_Community 316|Community 316]]
-- [[_COMMUNITY_Community 317|Community 317]]
-- [[_COMMUNITY_Community 318|Community 318]]
-- [[_COMMUNITY_Community 319|Community 319]]
-- [[_COMMUNITY_Community 320|Community 320]]
-- [[_COMMUNITY_Community 321|Community 321]]
-- [[_COMMUNITY_Community 322|Community 322]]
-- [[_COMMUNITY_Community 323|Community 323]]
-- [[_COMMUNITY_Community 324|Community 324]]
-- [[_COMMUNITY_Community 325|Community 325]]
-- [[_COMMUNITY_Community 326|Community 326]]
-- [[_COMMUNITY_Community 327|Community 327]]
-- [[_COMMUNITY_Community 328|Community 328]]
-- [[_COMMUNITY_Community 329|Community 329]]
-- [[_COMMUNITY_Community 330|Community 330]]
-- [[_COMMUNITY_Community 331|Community 331]]
-- [[_COMMUNITY_Community 332|Community 332]]
-- [[_COMMUNITY_Community 333|Community 333]]
-- [[_COMMUNITY_Community 334|Community 334]]
-- [[_COMMUNITY_Community 335|Community 335]]
-- [[_COMMUNITY_Community 336|Community 336]]
-- [[_COMMUNITY_Community 337|Community 337]]
-- [[_COMMUNITY_Community 338|Community 338]]
-- [[_COMMUNITY_Community 339|Community 339]]
-- [[_COMMUNITY_Community 340|Community 340]]
-- [[_COMMUNITY_Community 341|Community 341]]
-- [[_COMMUNITY_Community 342|Community 342]]
-- [[_COMMUNITY_Community 343|Community 343]]
-- [[_COMMUNITY_Community 344|Community 344]]
-- [[_COMMUNITY_Community 345|Community 345]]
-- [[_COMMUNITY_Community 346|Community 346]]
-- [[_COMMUNITY_Community 347|Community 347]]
-- [[_COMMUNITY_Community 348|Community 348]]
-- [[_COMMUNITY_Community 349|Community 349]]
-- [[_COMMUNITY_Community 350|Community 350]]
-- [[_COMMUNITY_Community 351|Community 351]]
-- [[_COMMUNITY_Community 352|Community 352]]
-- [[_COMMUNITY_Community 353|Community 353]]
-- [[_COMMUNITY_Community 354|Community 354]]
-- [[_COMMUNITY_Community 355|Community 355]]
-- [[_COMMUNITY_Community 356|Community 356]]
-- [[_COMMUNITY_Community 357|Community 357]]
-- [[_COMMUNITY_Community 358|Community 358]]
-- [[_COMMUNITY_Community 359|Community 359]]
-- [[_COMMUNITY_Community 360|Community 360]]
-- [[_COMMUNITY_Community 361|Community 361]]
-- [[_COMMUNITY_Community 362|Community 362]]
-- [[_COMMUNITY_Community 363|Community 363]]
-- [[_COMMUNITY_Community 364|Community 364]]
-- [[_COMMUNITY_Community 365|Community 365]]
-- [[_COMMUNITY_Community 366|Community 366]]
-- [[_COMMUNITY_Community 367|Community 367]]
-- [[_COMMUNITY_Community 368|Community 368]]
-- [[_COMMUNITY_Community 369|Community 369]]
-- [[_COMMUNITY_Community 370|Community 370]]
-- [[_COMMUNITY_Community 371|Community 371]]
-- [[_COMMUNITY_Community 372|Community 372]]
-- [[_COMMUNITY_Community 373|Community 373]]
-- [[_COMMUNITY_Community 374|Community 374]]
-- [[_COMMUNITY_Community 375|Community 375]]
-- [[_COMMUNITY_Community 376|Community 376]]
-- [[_COMMUNITY_Community 377|Community 377]]
-- [[_COMMUNITY_Community 378|Community 378]]
-- [[_COMMUNITY_Community 379|Community 379]]
-- [[_COMMUNITY_Community 380|Community 380]]
-- [[_COMMUNITY_Community 381|Community 381]]
-- [[_COMMUNITY_Community 382|Community 382]]
-- [[_COMMUNITY_Community 383|Community 383]]
-- [[_COMMUNITY_Community 384|Community 384]]
-- [[_COMMUNITY_Community 385|Community 385]]
-- [[_COMMUNITY_Community 386|Community 386]]
-- [[_COMMUNITY_Community 387|Community 387]]
-- [[_COMMUNITY_Community 388|Community 388]]
-- [[_COMMUNITY_Community 389|Community 389]]
-- [[_COMMUNITY_Community 390|Community 390]]
-- [[_COMMUNITY_Community 391|Community 391]]
-- [[_COMMUNITY_Community 392|Community 392]]
-- [[_COMMUNITY_Community 393|Community 393]]
-- [[_COMMUNITY_Community 394|Community 394]]
-- [[_COMMUNITY_Community 395|Community 395]]
-- [[_COMMUNITY_Community 396|Community 396]]
-- [[_COMMUNITY_Community 397|Community 397]]
-- [[_COMMUNITY_Community 398|Community 398]]
-- [[_COMMUNITY_Community 399|Community 399]]
-- [[_COMMUNITY_Community 400|Community 400]]
-- [[_COMMUNITY_Community 401|Community 401]]
-- [[_COMMUNITY_Community 402|Community 402]]
-- [[_COMMUNITY_Community 403|Community 403]]
-- [[_COMMUNITY_Community 404|Community 404]]
-- [[_COMMUNITY_Community 405|Community 405]]
-- [[_COMMUNITY_Community 406|Community 406]]
-- [[_COMMUNITY_Community 407|Community 407]]
-- [[_COMMUNITY_Community 408|Community 408]]
-- [[_COMMUNITY_Community 409|Community 409]]
-- [[_COMMUNITY_Community 410|Community 410]]
-- [[_COMMUNITY_Community 411|Community 411]]
-- [[_COMMUNITY_Community 412|Community 412]]
-- [[_COMMUNITY_Community 413|Community 413]]
-- [[_COMMUNITY_Community 414|Community 414]]
-- [[_COMMUNITY_Community 415|Community 415]]
-- [[_COMMUNITY_Community 416|Community 416]]
-- [[_COMMUNITY_Community 417|Community 417]]
-- [[_COMMUNITY_Community 418|Community 418]]
-- [[_COMMUNITY_Community 419|Community 419]]
-- [[_COMMUNITY_Community 420|Community 420]]
-- [[_COMMUNITY_Community 421|Community 421]]
-- [[_COMMUNITY_Community 422|Community 422]]
-- [[_COMMUNITY_Community 423|Community 423]]
-- [[_COMMUNITY_Community 424|Community 424]]
-- [[_COMMUNITY_Community 425|Community 425]]
-- [[_COMMUNITY_Community 426|Community 426]]
-- [[_COMMUNITY_Community 427|Community 427]]
-- [[_COMMUNITY_Community 428|Community 428]]
-- [[_COMMUNITY_Community 429|Community 429]]
-- [[_COMMUNITY_Community 430|Community 430]]
-- [[_COMMUNITY_Community 431|Community 431]]
-- [[_COMMUNITY_Community 432|Community 432]]
-- [[_COMMUNITY_Community 433|Community 433]]
-- [[_COMMUNITY_Community 434|Community 434]]
-- [[_COMMUNITY_Community 435|Community 435]]
-- [[_COMMUNITY_Community 436|Community 436]]
-- [[_COMMUNITY_Community 437|Community 437]]
-- [[_COMMUNITY_Community 438|Community 438]]
-- [[_COMMUNITY_Community 439|Community 439]]
-- [[_COMMUNITY_Community 440|Community 440]]
-- [[_COMMUNITY_Community 441|Community 441]]
-- [[_COMMUNITY_Community 442|Community 442]]
-- [[_COMMUNITY_Community 443|Community 443]]
-- [[_COMMUNITY_Community 444|Community 444]]
-- [[_COMMUNITY_Community 445|Community 445]]
-- [[_COMMUNITY_Community 446|Community 446]]
-- [[_COMMUNITY_Community 447|Community 447]]
-- [[_COMMUNITY_Community 448|Community 448]]
-- [[_COMMUNITY_Community 449|Community 449]]
-- [[_COMMUNITY_Community 450|Community 450]]
-- [[_COMMUNITY_Community 451|Community 451]]
-- [[_COMMUNITY_Community 452|Community 452]]
-- [[_COMMUNITY_Community 453|Community 453]]
-- [[_COMMUNITY_Community 454|Community 454]]
-- [[_COMMUNITY_Community 455|Community 455]]
-- [[_COMMUNITY_Community 456|Community 456]]
-- [[_COMMUNITY_Community 457|Community 457]]
-- [[_COMMUNITY_Community 458|Community 458]]
-- [[_COMMUNITY_Community 459|Community 459]]
-- [[_COMMUNITY_Community 460|Community 460]]
-- [[_COMMUNITY_Community 461|Community 461]]
-- [[_COMMUNITY_Community 462|Community 462]]
-- [[_COMMUNITY_Community 463|Community 463]]
-- [[_COMMUNITY_Community 464|Community 464]]
-- [[_COMMUNITY_Community 465|Community 465]]
-- [[_COMMUNITY_Community 466|Community 466]]
-- [[_COMMUNITY_Community 467|Community 467]]
-- [[_COMMUNITY_Community 468|Community 468]]
-- [[_COMMUNITY_Community 469|Community 469]]
-- [[_COMMUNITY_Community 470|Community 470]]
-- [[_COMMUNITY_Community 471|Community 471]]
-- [[_COMMUNITY_Community 472|Community 472]]
-- [[_COMMUNITY_Community 473|Community 473]]
-- [[_COMMUNITY_Community 474|Community 474]]
-- [[_COMMUNITY_Community 475|Community 475]]
-- [[_COMMUNITY_Community 476|Community 476]]
-- [[_COMMUNITY_Community 477|Community 477]]
-- [[_COMMUNITY_Community 478|Community 478]]
-- [[_COMMUNITY_Community 479|Community 479]]
-- [[_COMMUNITY_Community 480|Community 480]]
-- [[_COMMUNITY_Community 481|Community 481]]
-- [[_COMMUNITY_Community 482|Community 482]]
-- [[_COMMUNITY_Community 483|Community 483]]
-- [[_COMMUNITY_Community 484|Community 484]]
-- [[_COMMUNITY_Community 485|Community 485]]
-- [[_COMMUNITY_Community 486|Community 486]]
-- [[_COMMUNITY_Community 487|Community 487]]
-- [[_COMMUNITY_Community 488|Community 488]]
-- [[_COMMUNITY_Community 489|Community 489]]
-- [[_COMMUNITY_Community 490|Community 490]]
-- [[_COMMUNITY_Community 491|Community 491]]
-- [[_COMMUNITY_Community 492|Community 492]]
-- [[_COMMUNITY_Community 493|Community 493]]
-- [[_COMMUNITY_Community 494|Community 494]]
-- [[_COMMUNITY_Community 495|Community 495]]
-- [[_COMMUNITY_Community 496|Community 496]]
-- [[_COMMUNITY_Community 497|Community 497]]
-- [[_COMMUNITY_Community 498|Community 498]]
-- [[_COMMUNITY_Community 499|Community 499]]
-- [[_COMMUNITY_Community 500|Community 500]]
-- [[_COMMUNITY_Community 501|Community 501]]
-- [[_COMMUNITY_Community 502|Community 502]]
-- [[_COMMUNITY_Community 503|Community 503]]
-- [[_COMMUNITY_Community 504|Community 504]]
-- [[_COMMUNITY_Community 505|Community 505]]
-- [[_COMMUNITY_Community 506|Community 506]]
-- [[_COMMUNITY_Community 507|Community 507]]
-- [[_COMMUNITY_Community 508|Community 508]]
-- [[_COMMUNITY_Community 509|Community 509]]
-- [[_COMMUNITY_Community 510|Community 510]]
-- [[_COMMUNITY_Community 511|Community 511]]
-- [[_COMMUNITY_Community 512|Community 512]]
-- [[_COMMUNITY_Community 513|Community 513]]
-- [[_COMMUNITY_Community 514|Community 514]]
-- [[_COMMUNITY_Community 515|Community 515]]
-- [[_COMMUNITY_Community 516|Community 516]]
-- [[_COMMUNITY_Community 517|Community 517]]
-- [[_COMMUNITY_Community 518|Community 518]]
-- [[_COMMUNITY_Community 519|Community 519]]
-- [[_COMMUNITY_Community 520|Community 520]]
-- [[_COMMUNITY_Community 521|Community 521]]
-- [[_COMMUNITY_Community 522|Community 522]]
-- [[_COMMUNITY_Community 523|Community 523]]
-- [[_COMMUNITY_Community 524|Community 524]]
-- [[_COMMUNITY_Community 525|Community 525]]
-- [[_COMMUNITY_Community 526|Community 526]]
-- [[_COMMUNITY_Community 527|Community 527]]
-- [[_COMMUNITY_Community 528|Community 528]]
-- [[_COMMUNITY_Community 529|Community 529]]
-- [[_COMMUNITY_Community 530|Community 530]]
-- [[_COMMUNITY_Community 531|Community 531]]
-- [[_COMMUNITY_Community 532|Community 532]]
-- [[_COMMUNITY_Community 533|Community 533]]
-- [[_COMMUNITY_Community 534|Community 534]]
-- [[_COMMUNITY_Community 535|Community 535]]
-- [[_COMMUNITY_Community 536|Community 536]]
-- [[_COMMUNITY_Community 537|Community 537]]
-- [[_COMMUNITY_Community 538|Community 538]]
-- [[_COMMUNITY_Community 539|Community 539]]
-- [[_COMMUNITY_Community 540|Community 540]]
-- [[_COMMUNITY_Community 541|Community 541]]
-- [[_COMMUNITY_Community 542|Community 542]]
-- [[_COMMUNITY_Community 543|Community 543]]
-- [[_COMMUNITY_Community 544|Community 544]]
-- [[_COMMUNITY_Community 545|Community 545]]
-- [[_COMMUNITY_Community 546|Community 546]]
-- [[_COMMUNITY_Community 547|Community 547]]
-- [[_COMMUNITY_Community 548|Community 548]]
-- [[_COMMUNITY_Community 549|Community 549]]
-- [[_COMMUNITY_Community 550|Community 550]]
-- [[_COMMUNITY_Community 551|Community 551]]
-- [[_COMMUNITY_Community 552|Community 552]]
-- [[_COMMUNITY_Community 553|Community 553]]
-- [[_COMMUNITY_Community 554|Community 554]]
-- [[_COMMUNITY_Community 555|Community 555]]
-- [[_COMMUNITY_Community 556|Community 556]]
-- [[_COMMUNITY_Community 557|Community 557]]
-- [[_COMMUNITY_Community 558|Community 558]]
-- [[_COMMUNITY_Community 559|Community 559]]
-- [[_COMMUNITY_Community 560|Community 560]]
-- [[_COMMUNITY_Community 561|Community 561]]
-- [[_COMMUNITY_Community 562|Community 562]]
-- [[_COMMUNITY_Community 563|Community 563]]
-- [[_COMMUNITY_Community 564|Community 564]]
-- [[_COMMUNITY_Community 565|Community 565]]
-- [[_COMMUNITY_Community 566|Community 566]]
-- [[_COMMUNITY_Community 567|Community 567]]
-- [[_COMMUNITY_Community 568|Community 568]]
-- [[_COMMUNITY_Community 569|Community 569]]
-- [[_COMMUNITY_Community 570|Community 570]]
-- [[_COMMUNITY_Community 571|Community 571]]
-- [[_COMMUNITY_Community 572|Community 572]]
-- [[_COMMUNITY_Community 573|Community 573]]
-- [[_COMMUNITY_Community 574|Community 574]]
-- [[_COMMUNITY_Community 575|Community 575]]
-- [[_COMMUNITY_Community 576|Community 576]]
-- [[_COMMUNITY_Community 577|Community 577]]
-- [[_COMMUNITY_Community 578|Community 578]]
-- [[_COMMUNITY_Community 579|Community 579]]
-- [[_COMMUNITY_Community 580|Community 580]]
-- [[_COMMUNITY_Community 581|Community 581]]
-- [[_COMMUNITY_Community 582|Community 582]]
-- [[_COMMUNITY_Community 583|Community 583]]
-- [[_COMMUNITY_Community 584|Community 584]]
-- [[_COMMUNITY_Community 585|Community 585]]
-- [[_COMMUNITY_Community 586|Community 586]]
-- [[_COMMUNITY_Community 587|Community 587]]
-- [[_COMMUNITY_Community 588|Community 588]]
-- [[_COMMUNITY_Community 589|Community 589]]
-- [[_COMMUNITY_Community 590|Community 590]]
-- [[_COMMUNITY_Community 591|Community 591]]
-- [[_COMMUNITY_Community 592|Community 592]]
-- [[_COMMUNITY_Community 593|Community 593]]
-- [[_COMMUNITY_Community 594|Community 594]]
-- [[_COMMUNITY_Community 595|Community 595]]
-- [[_COMMUNITY_Community 596|Community 596]]
-- [[_COMMUNITY_Community 597|Community 597]]
-- [[_COMMUNITY_Community 598|Community 598]]
-- [[_COMMUNITY_Community 599|Community 599]]
-- [[_COMMUNITY_Community 600|Community 600]]
-- [[_COMMUNITY_Community 601|Community 601]]
-- [[_COMMUNITY_Community 602|Community 602]]
-- [[_COMMUNITY_Community 603|Community 603]]
-- [[_COMMUNITY_Community 604|Community 604]]
-- [[_COMMUNITY_Community 605|Community 605]]
-- [[_COMMUNITY_Community 606|Community 606]]
-- [[_COMMUNITY_Community 607|Community 607]]
-- [[_COMMUNITY_Community 608|Community 608]]
-- [[_COMMUNITY_Community 609|Community 609]]
-- [[_COMMUNITY_Community 610|Community 610]]
-- [[_COMMUNITY_Community 611|Community 611]]
-- [[_COMMUNITY_Community 612|Community 612]]
-- [[_COMMUNITY_Community 613|Community 613]]
-- [[_COMMUNITY_Community 614|Community 614]]
-- [[_COMMUNITY_Community 615|Community 615]]
-- [[_COMMUNITY_Community 616|Community 616]]
-- [[_COMMUNITY_Community 617|Community 617]]
-- [[_COMMUNITY_Community 618|Community 618]]
-- [[_COMMUNITY_Community 619|Community 619]]
-- [[_COMMUNITY_Community 620|Community 620]]
-- [[_COMMUNITY_Community 621|Community 621]]
-- [[_COMMUNITY_Community 622|Community 622]]
-- [[_COMMUNITY_Community 623|Community 623]]
-- [[_COMMUNITY_Community 624|Community 624]]
-- [[_COMMUNITY_Community 625|Community 625]]
-- [[_COMMUNITY_Community 626|Community 626]]
-- [[_COMMUNITY_Community 627|Community 627]]
-- [[_COMMUNITY_Community 628|Community 628]]
-- [[_COMMUNITY_Community 629|Community 629]]
-- [[_COMMUNITY_Community 630|Community 630]]
-- [[_COMMUNITY_Community 631|Community 631]]
-- [[_COMMUNITY_Community 632|Community 632]]
-- [[_COMMUNITY_Community 633|Community 633]]
-- [[_COMMUNITY_Community 634|Community 634]]
-- [[_COMMUNITY_Community 635|Community 635]]
-- [[_COMMUNITY_Community 636|Community 636]]
-- [[_COMMUNITY_Community 637|Community 637]]
-- [[_COMMUNITY_Community 638|Community 638]]
-- [[_COMMUNITY_Community 639|Community 639]]
-- [[_COMMUNITY_Community 640|Community 640]]
-- [[_COMMUNITY_Community 641|Community 641]]
-- [[_COMMUNITY_Community 642|Community 642]]
-- [[_COMMUNITY_Community 643|Community 643]]
-- [[_COMMUNITY_Community 644|Community 644]]
-- [[_COMMUNITY_Community 645|Community 645]]
-- [[_COMMUNITY_Community 646|Community 646]]
-- [[_COMMUNITY_Community 647|Community 647]]
-- [[_COMMUNITY_Community 648|Community 648]]
-- [[_COMMUNITY_Community 649|Community 649]]
-- [[_COMMUNITY_Community 650|Community 650]]
-- [[_COMMUNITY_Community 651|Community 651]]
-- [[_COMMUNITY_Community 652|Community 652]]
-- [[_COMMUNITY_Community 653|Community 653]]
-- [[_COMMUNITY_Community 654|Community 654]]
-- [[_COMMUNITY_Community 655|Community 655]]
-- [[_COMMUNITY_Community 656|Community 656]]
-- [[_COMMUNITY_Community 657|Community 657]]
-- [[_COMMUNITY_Community 658|Community 658]]
-- [[_COMMUNITY_Community 659|Community 659]]
-- [[_COMMUNITY_Community 660|Community 660]]
-- [[_COMMUNITY_Community 661|Community 661]]
-- [[_COMMUNITY_Community 662|Community 662]]
-- [[_COMMUNITY_Community 663|Community 663]]
-- [[_COMMUNITY_Community 664|Community 664]]
-- [[_COMMUNITY_Community 665|Community 665]]
-- [[_COMMUNITY_Community 666|Community 666]]
-- [[_COMMUNITY_Community 667|Community 667]]
-- [[_COMMUNITY_Community 668|Community 668]]
-- [[_COMMUNITY_Community 669|Community 669]]
-- [[_COMMUNITY_Community 670|Community 670]]
-- [[_COMMUNITY_Community 671|Community 671]]
-- [[_COMMUNITY_Community 672|Community 672]]
-- [[_COMMUNITY_Community 673|Community 673]]
-- [[_COMMUNITY_Community 674|Community 674]]
-- [[_COMMUNITY_Community 675|Community 675]]
-- [[_COMMUNITY_Community 676|Community 676]]
-- [[_COMMUNITY_Community 677|Community 677]]
-- [[_COMMUNITY_Community 678|Community 678]]
-- [[_COMMUNITY_Community 679|Community 679]]
-- [[_COMMUNITY_Community 680|Community 680]]
-- [[_COMMUNITY_Community 681|Community 681]]
-- [[_COMMUNITY_Community 682|Community 682]]
-- [[_COMMUNITY_Community 683|Community 683]]
-- [[_COMMUNITY_Community 684|Community 684]]
-- [[_COMMUNITY_Community 685|Community 685]]
-- [[_COMMUNITY_Community 686|Community 686]]
-- [[_COMMUNITY_Community 687|Community 687]]
-- [[_COMMUNITY_Community 688|Community 688]]
-- [[_COMMUNITY_Community 689|Community 689]]
-- [[_COMMUNITY_Community 690|Community 690]]
-- [[_COMMUNITY_Community 691|Community 691]]
-- [[_COMMUNITY_Community 692|Community 692]]
-- [[_COMMUNITY_Community 693|Community 693]]
-- [[_COMMUNITY_Community 694|Community 694]]
-- [[_COMMUNITY_Community 695|Community 695]]
-- [[_COMMUNITY_Community 696|Community 696]]
-- [[_COMMUNITY_Community 697|Community 697]]
-- [[_COMMUNITY_Community 698|Community 698]]
-- [[_COMMUNITY_Community 699|Community 699]]
-- [[_COMMUNITY_Community 700|Community 700]]
-- [[_COMMUNITY_Community 701|Community 701]]
-- [[_COMMUNITY_Community 702|Community 702]]
-- [[_COMMUNITY_Community 703|Community 703]]
-- [[_COMMUNITY_Community 704|Community 704]]
-- [[_COMMUNITY_Community 705|Community 705]]
-- [[_COMMUNITY_Community 706|Community 706]]
-- [[_COMMUNITY_Community 707|Community 707]]
-- [[_COMMUNITY_Community 708|Community 708]]
-- [[_COMMUNITY_Community 709|Community 709]]
-- [[_COMMUNITY_Community 710|Community 710]]
-- [[_COMMUNITY_Community 711|Community 711]]
-- [[_COMMUNITY_Community 712|Community 712]]
-- [[_COMMUNITY_Community 713|Community 713]]
-- [[_COMMUNITY_Community 714|Community 714]]
-- [[_COMMUNITY_Community 715|Community 715]]
-- [[_COMMUNITY_Community 716|Community 716]]
-- [[_COMMUNITY_Community 717|Community 717]]
-- [[_COMMUNITY_Community 718|Community 718]]
-- [[_COMMUNITY_Community 719|Community 719]]
-- [[_COMMUNITY_Community 720|Community 720]]
-- [[_COMMUNITY_Community 721|Community 721]]
-- [[_COMMUNITY_Community 722|Community 722]]
-- [[_COMMUNITY_Community 723|Community 723]]
-- [[_COMMUNITY_Community 724|Community 724]]
-- [[_COMMUNITY_Community 725|Community 725]]
-- [[_COMMUNITY_Community 726|Community 726]]
-- [[_COMMUNITY_Community 727|Community 727]]
-- [[_COMMUNITY_Community 728|Community 728]]
-- [[_COMMUNITY_Community 729|Community 729]]
-- [[_COMMUNITY_Community 730|Community 730]]
-- [[_COMMUNITY_Community 731|Community 731]]
-- [[_COMMUNITY_Community 732|Community 732]]
-- [[_COMMUNITY_Community 733|Community 733]]
-- [[_COMMUNITY_Community 734|Community 734]]
-- [[_COMMUNITY_Community 735|Community 735]]
-- [[_COMMUNITY_Community 736|Community 736]]
-- [[_COMMUNITY_Community 737|Community 737]]
-- [[_COMMUNITY_Community 738|Community 738]]
-- [[_COMMUNITY_Community 739|Community 739]]
-- [[_COMMUNITY_Community 740|Community 740]]
-- [[_COMMUNITY_Community 741|Community 741]]
-- [[_COMMUNITY_Community 742|Community 742]]
-- [[_COMMUNITY_Community 743|Community 743]]
-- [[_COMMUNITY_Community 744|Community 744]]
-- [[_COMMUNITY_Community 745|Community 745]]
-- [[_COMMUNITY_Community 746|Community 746]]
-- [[_COMMUNITY_Community 747|Community 747]]
-- [[_COMMUNITY_Community 748|Community 748]]
-- [[_COMMUNITY_Community 749|Community 749]]
-- [[_COMMUNITY_Community 750|Community 750]]
-- [[_COMMUNITY_Community 751|Community 751]]
-- [[_COMMUNITY_Community 752|Community 752]]
-- [[_COMMUNITY_Community 753|Community 753]]
-- [[_COMMUNITY_Community 754|Community 754]]
-- [[_COMMUNITY_Community 755|Community 755]]
-- [[_COMMUNITY_Community 756|Community 756]]
-- [[_COMMUNITY_Community 757|Community 757]]
-- [[_COMMUNITY_Community 758|Community 758]]
-- [[_COMMUNITY_Community 759|Community 759]]
-- [[_COMMUNITY_Community 760|Community 760]]
-- [[_COMMUNITY_Community 761|Community 761]]
-- [[_COMMUNITY_Community 762|Community 762]]
-- [[_COMMUNITY_Community 763|Community 763]]
-- [[_COMMUNITY_Community 764|Community 764]]
-- [[_COMMUNITY_Community 765|Community 765]]
-- [[_COMMUNITY_Community 766|Community 766]]
-- [[_COMMUNITY_Community 767|Community 767]]
-- [[_COMMUNITY_Community 768|Community 768]]
-- [[_COMMUNITY_Community 769|Community 769]]
-- [[_COMMUNITY_Community 770|Community 770]]
-- [[_COMMUNITY_Community 771|Community 771]]
-- [[_COMMUNITY_Community 772|Community 772]]
-- [[_COMMUNITY_Community 773|Community 773]]
-- [[_COMMUNITY_Community 774|Community 774]]
-- [[_COMMUNITY_Community 775|Community 775]]
-- [[_COMMUNITY_Community 776|Community 776]]
-- [[_COMMUNITY_Community 777|Community 777]]
-- [[_COMMUNITY_Community 778|Community 778]]
-- [[_COMMUNITY_Community 779|Community 779]]
-- [[_COMMUNITY_Community 780|Community 780]]
-- [[_COMMUNITY_Community 781|Community 781]]
-- [[_COMMUNITY_Community 782|Community 782]]
-- [[_COMMUNITY_Community 783|Community 783]]
-- [[_COMMUNITY_Community 784|Community 784]]
-- [[_COMMUNITY_Community 785|Community 785]]
-- [[_COMMUNITY_Community 786|Community 786]]
-- [[_COMMUNITY_Community 787|Community 787]]
-- [[_COMMUNITY_Community 788|Community 788]]
-- [[_COMMUNITY_Community 789|Community 789]]
-- [[_COMMUNITY_Community 790|Community 790]]
-- [[_COMMUNITY_Community 791|Community 791]]
-- [[_COMMUNITY_Community 792|Community 792]]
-- [[_COMMUNITY_Community 793|Community 793]]
-- [[_COMMUNITY_Community 794|Community 794]]
-- [[_COMMUNITY_Community 795|Community 795]]
-- [[_COMMUNITY_Community 796|Community 796]]
-- [[_COMMUNITY_Community 797|Community 797]]
-- [[_COMMUNITY_Community 798|Community 798]]
-- [[_COMMUNITY_Community 799|Community 799]]
-- [[_COMMUNITY_Community 800|Community 800]]
-- [[_COMMUNITY_Community 801|Community 801]]
-- [[_COMMUNITY_Community 802|Community 802]]
-- [[_COMMUNITY_Community 803|Community 803]]
-- [[_COMMUNITY_Community 804|Community 804]]
-- [[_COMMUNITY_Community 805|Community 805]]
-- [[_COMMUNITY_Community 806|Community 806]]
+- Profile Redesign Plan
+- revenue-key.tsx
+- ref_react
+- formatFullDate
+- planForActor
+- pages/EventPage.tsx
+- use-reviews.ts
+- Ledger.tsx
+- money.ts
+- useAuth
+- Explorer.tsx
+- web/src/lib/auth.tsx
+- BoardPage.tsx
+- ref_react_router_dom
+- web-v2/src/lib/community.ts
+- reporting.ts
+- getTagIcon
+- parseSqlDate
+- web/src/types/database.ts
+- Button
+- web/src/lib/explorer.ts
+- ProspectSideCards.tsx
+- participationChip
+- ProspectsPage.tsx
+- EntityPage.tsx
+- Button
+- reporting-ventes.ts
+- web/src/main.tsx
+- VitrineHead.tsx
+- lib/dates.ts
+- useTransitionNavigate
+- WelcomePage.tsx
+- EventReportForm.tsx
+- friends.ts
+- Cockpit.tsx
+- useCommunityFeed
+- Carte.tsx
+- ProfileSection.tsx
+- discussion-api.ts
+- EventGridCard.tsx
+- MomentCard.tsx
+- EventReviews.tsx
+- EntitiesSection.tsx
+- phrases/dates.ts
+- useEditEvent.ts
+- useExplorer.ts
+- Dashboard.tsx
+- web-v2/src/lib/vitrine-edit.ts
+- web/src/lib/vitrine.ts
+- Conversation.tsx
+- DiscoverPage.tsx
+- UpdateForm.tsx
+- ForYouScreen.tsx
+- NetworkMember
+- useAuth
+- AppShell.tsx
+- usePlan
+- DiscussionThread.tsx
+- V2 — règles de construction
+- use-admin.ts
+- web/src/pages/Login.tsx
+- HomePage.tsx
+- reporting-recap.ts
+- Field
+- eventPath
+- Ménage notifications — Implementation Plan
+- ReportingSettingsPage.tsx
+- Onboarding.tsx
+- TemplateEditor.tsx
+- supabase-admin.ts
+- MyDossier.tsx
+- EditPreview.tsx
+- formatPrice
+- app-updates.ts
+- getSupabaseAdmin
+- Calendar.tsx
+- CodeInput
+- WelcomeFestivals.tsx
+- reporting-quotidien/index.ts
+- ParticipationWithEvent
+- CreateEvent.tsx
+- Pages légales Fellowship — Design
+- SubscriptionCard.tsx
+- ImportDialog.tsx
+- CalendarPage.tsx
+- WhoGoesDialog.tsx
+- buildShowcase
+- ref_lucide_react
+- app-update-email/index.ts
+- PublicProfile.tsx
+- useFriendsParticipations
+- web-v2/src/components/layout/Sidebar.tsx
+- useVitrineEdit.ts
+- lib/notifications.ts
+- prospect-inbound/index.ts
+- phrases/notifications.ts
+- Embed calendrier — formats adaptatifs + thèmes — Implementation Plan
+- annuaire.ts
+- EventMapPanel.tsx
+- push-phone.ts
+- SujetComposer.tsx
+- web-v2/src/lib/explorer.ts
+- _shared/reporting-flux.ts
+- sync-push-phrases.mjs
+- StoryBar.tsx
+- Base de données — Supabase, RLS, Storage, migrations
+- dependencies
+- devDependencies
+- Vitrine Phase 3 — Édition inline WYSIWYG — Implementation Plan
+- Segmented
+- ComposeCard.tsx
+- StoryDialog.tsx
+- compilerOptions
+- Spec — Signalements de contenu (content_reports) + privatisation des bilans
+- package.json
+- useFriendsOnEvent
+- compilerOptions
+- web-v2/package.json
+- LandingPage.tsx
+- useMentions
+- web-v2/src/lib/auth.tsx
+- Spec — Stripe MVP (abonnement Pro)
+- 3. Recettes
+- use-follows.ts
+- Slugs d'événements — liens partageables `/e/nom-du-festival`
+- canEditVitrine
+- devDependencies
+- EventMap.tsx
+- posterThumb
+- machine-serve.ts
+- ModerationPage.tsx
+- PublicSearchPage.tsx
+- Review Focus
+- Design
+- alerte.ts
+- DiscussionFestival.tsx
+- web-v2/src/main.tsx
+- machine-page.ts
+- rules
+- Décision
+- Pages légales Fellowship — Plan d'implémentation
+- Parrainage Fellowship — « Offre un mois, gagne un mois »
+- steps
+- compress-existing-images.mjs
+- ThreadReplies.tsx
+- Lot 9b — Les Réglages (V2)
+- compilerOptions
+- installation.ts
+- resizeImage
+- web-v2/src/lib/geocode.ts
+- compilerOptions
+- use-referral.ts
+- SaisonFrise.tsx
+- AuthProvider
+- Interface — direction artistique, CSS, composants
+- Les lots
+- AdminTags.tsx
+- VitrineHeader.tsx
+- switchActor
+- EmbedPage.tsx
+- DuplicateList.tsx
+- lib/stripe.ts
+- LegalFrame.tsx
+- 0002 — Cockpit exposant (home après login)
+- Témoignages : gestion admin + rendu marquee
+- Communauté — le fil du réseau (v1) — plan d'implémentation
+- ProPage.tsx
+- BillingDialog.tsx
+- 0001-fondations-vision-packs-da.md
+- PHASE 2 — Couche identité (app)
+- Fiche Événement — Redesign Spec
+- Vitrine exposant — DA « Nuit de Festival » + données réelles — Design
+- Communauté — le fil du réseau (v1) — design
+- Cockpit exposant — design de build V1
+- Avis de festival — identité protégée (anti-représailles) — design
+- Cockpit V2 « Parchemin » — contour + premier écran — design
+- V2 — Administration : la messagerie de prospection (lots 3b et 3c)
+- web/src/lib/geocode.ts
+- LocationField
+- Stripe MVP Implementation Plan
+- Parrainage Fellowship — Implementation Plan
+- Design
+- Vitrine exposant — Phase 3 : édition inline WYSIWYG
+- Page Carte des événements — design
+- Embed calendrier — formats adaptatifs + thèmes
+- Événements privés (non répertoriés) — suivi perso solo
+- Lot 7b — Le statut Pro dans la V2
+- Lot 12 — La bascule : la V2 à la racine de `flw.sh`
+- web/package.json
+- ThreadCard
+- Onboarding branché (Plan 2) Implementation Plan
+- V2 — Administration, lot 2 : la coquille et les Comptes
+- pro/ReferralCard.tsx
+- ExplorerPage.tsx
+- selection.ts
+- Sidebar libérée + participants acceptés publics — Design
+- Calendrier — refonte bespoke DA « sci-fi chaud »
+- DA « Sci-fi chaud » — langage visuel de l'app de travail
+- Ce que le lot livre
+- Abonnement.tsx
+- Vitrine « Carnet de route » — Implementation Plan
+- LandingV2.tsx
+- Embed.tsx
+- page-chrome.tsx
+- PlanCard.tsx
+- SearchOverlay.tsx
+- L'arrivée d'une enseigne en sept étapes
+- V2 — Administration, lot 3 : les Prospects
+- 0001 — Fondations : vision, offres, et direction artistique fondatrice
+- Review Focus
+- Dossiers refusés — design (#8)
+- Suivi financier des festivals — registre de lignes + capture au moment du paiement
+- App shell → scroll document (scrollbar native) — Design
+- Lot 8b — Les éditions d'un festival (V2)
+- Lot 8c — Les alertes planifiées (V2)
+- Lot 8d — Les suggestions « Pour toi » (V2)
+- Lot 13 — La carte d'un événement (V2)
+- V2 — Les Nouveautés
+- send-push/index.ts
+- phrases/suggestions.ts
+- Cockpit Exposant — Build V1 Implementation Plan
+- Global Constraints
+- useWaitlist
+- Boutique.tsx
+- Settings.tsx
+- scripts
+- regionOf
+- lib/suggestions.ts
+- Façon de travailler dans ce dépôt
+- Review Focus
+- Calendrier — Intégration DA « Nuit de Festival » — Design
+- Calendrier mobile — Agenda vertical — Design
+- Fusion Mes dates → Calendrier — design (#9, lot 1)
+- SIREN + raison sociale sur les factures — design
+- Discussion du festival — onglet « Questions » (Q&R multi-publics) — design
+- Lot 7c — L'offre Pro et le paiement dans la V2
+- Lot 10b — Ajouter une date (V2)
+- Lot 10c — Modifier un événement (V2)
+- V2 — Lot 11b : l'annuaire public (recherche et fiche sans compte)
+- EventCarousel.tsx
+- HashtagField.tsx
+- explorer/SearchResults.tsx
+- Page d'accueil V2 « Annuaire » — Plan d'implémentation
+- Review Focus
+- DA « Sci-fi chaud » — Fondation : fix token + primitives réutilisables
+- Réponses aux avis de festival — design
+- Lot 8a — La cloche et les discussions (V2)
+- Lot 6b — L'éditeur de la vitrine, en place (V2)
+- V2 — Administration, lot 4 : Signalements, Événements, Catégories, Témoignages
+- parseBanFeature
+- FaqForm.tsx
+- PaperToss.tsx
+- notificationPhrase
+- Review Focus
+- ref_vitest
+- Gotchas BDD — Fellowship
+- Migrations SQL — workflow Fellowship
+- 0004 — Le badge « Certifié » comme levier d'abonnement Pro
+- Page Carte des événements — Implementation Plan
+- Review Focus
+- Review Focus
+- Bilan enrichi + section « Mes bilans » — design
+- Géolocalisation mondiale + sélecteur de point sur carte
+- Fellowship — la méthode de Runes de Chêne, et la V2 en monorepo (design)
+- Lot 7a — Mes bilans et Bilan d'une date (V2)
+- Lot 10a — La connexion et l'arrivée d'un exposant (V2)
+- Pages lisibles par les IA — conception
+- Géocodage des événements — design
+- canEdit
+- ThreadCard.tsx
+- useOrigin
+- 0007 — DA V2 « Parchemin »
+- Décision d'architecture (validée avec Uriel, 2026-05-25)
+- Plan 4 — Retrait des colonnes legacy (phase *contract* du modèle acteur)
+- Review Focus
+- Review Focus
+- Review Focus
+- Badge « Certifié » sur la vitrine — design (lot 1)
+- Embed mini — largeur fluide + en-tête recentré
+- EventPage — re-skin DA « sci-fi chaud » — Design
+- V2 — Lot 11a : la landing publique
+- L'exposeur : brancher un agent ou un tableau de bord sur son Fellowship
+- Maquettes « 2027 » — ce qu'elles demandent au code
+- compress-bucket-images.cjs
+- web-v2/eslint.config.js
+- ToolsCompare.tsx
+- deletion-plan.test.ts
+- regions.ts
+- Développement — tests, hooks, débogage
+- Review Focus
+- Embed = design exact des dates de la Vitrine
+- Les fiches pour Google — conception
+- Notifications des nouveaux messages — conception courte
+- Design System Refonte Plan
+- Event Page Redesign v2 (Lu.ma 2-cols)
+- QRCodeModal.tsx
+- LandingV2Page
+- UpdateBanner.tsx
+- NotificationPanel.tsx
+- Déploiement et diffusion
+- Fellowship V1 Implementation Plan
+- 9. Direction artistique — **« Nuit de Festival »** (FONDATRICE)
+- 0005 — Les avis de festival, bien commun des exposants (et non plus levier Pro)
+- Global Constraints
+- Global Constraints
+- Design system « 2027 » — spec
+- Les recettes chiffrées du bilan
+- Les sujets et Messages — conception
+- Le compte officiel Fellowship — conception
+- scripts
+- AddressAutocomplete.tsx
+- FriendRow.tsx
+- AbonnementPage
+- TabBar.tsx
+- useFaq.ts
+- `docs/db/` — Référence BDD Fellowship
+- Schema DB — ne jamais deviner un nom de colonne
+- 0003 — Roadmap : retours de la 1ʳᵉ cliente
+- Global Constraints
+- Review Focus
+- Mobile Calendar Redesign Plan
+- Fellowship V1 Design Spec
+- Admin Hub Plan
+- SlideRow.tsx
+- MonthPicker.tsx
+- .prettierrc.json
+- web-v2/public/embed.js
+- Stories.tsx
+- API Supabase JS (côté frontend)
+- 2. Partie 1 — Sélecteur + nav cible + gating
+- 3. Partie 2 — Recâblage data layer sur `actor_id`
+- Lot 9a — La page Communauté (V2)
+- Ce que le lot livre
+- Flyer Fellowship — A6 recto-verso
+- utils.ts
+- web/public/embed.js
+- community-seen.ts
+- sitemap.mjs
+- Reporting (e-reporting, e-mail au comptable, flux)
+- RLS et droits
+- V2 — abonnement complet et parrainage (chantier 3 avant la bascule)
+- Recette du parcours exposant — V2 (chantier 4, avant la bascule)
+- Visibilité de Fellowship auprès des IA
+- Notifications Redesign Plan
+- @eslint/js@^9.39.1
+- Storage
+- Lot 1 — Design system « 2027 » — plan
+- 3. Logique de flux
+- web/tsconfig.json
+- vite-env.d.ts
+- web-v2/tsconfig.json
+- Lot 11b — L'annuaire public (V2) Implementation Plan
+- V2 — carnet de bord
+- Plus Jakarta Sans + Inter Typography
+- maplibre-gl@^5.24.0
+- eslint-plugin-react-hooks@^7.0.1
+- eslint-plugin-react-refresh@^0.4.24
+- @testing-library/user-event@^14.6.1
+- version.ts
+- eslint-plugin-react-hooks@^7.0.1
+- globals@^16.5.0
+- stylelint-config-standard@40.0.0
+- @types/node@^24.10.1
+- @types/react-dom@^19.2.3
+- typescript@~5.9.3
+- vite@^7.2.4
+- vitest@^4.1.2
+- posters/README.md
+- assets/README.md
+- layout/README.md
+- map/README.md
+- components/README.md
+- activity/README.md
+- admin-accounts/README.md
+- admin-board/README.md
+- admin-categories/README.md
+- admin-entity/README.md
+- admin-events/README.md
+- admin-faq/README.md
+- admin-home/README.md
+- admin-moderation/README.md
+- admin-person/README.md
+- admin-prospects/README.md
+- admin-testimonials/README.md
+- admin-updates/README.md
+- community/README.md
+- discover/README.md
+- embed/README.md
+- event-create/README.md
+- event-edit/README.md
+- event-history/README.md
+- explorer/README.md
+- landing/README.md
+- login/README.md
+- notifications/README.md
+- pro/README.md
+- public-search/README.md
+- features/README.md
+- reporting/README.md
+- reports/README.md
+- review/README.md
+- search/README.md
+- settings/README.md
+- updates/README.md
+- vitrine/README.md
+- welcome/README.md
+- legal/README.md
+- pages/README.md
+- src/README.md
+- 3-components/README.md
+- styles/README.md
+- test/README.md
+- 2026-11-04-sujets-et-messages.md
+- v2/decisions/README.md
+- sondes/README.md
+- pnpm-workspace.yaml
+- Flat Surfaces (no shadows, lin background)
+- Vite + React + TS Template
+- Pastel Tag System
 
 ## God Nodes (most connected - your core abstractions)
-1. `check()` - 15 edges
-2. `call()` - 11 edges
-3. `json()` - 10 edges
-4. `Fellowship V1 Design Spec` - 8 edges
-5. `readLine()` - 7 edges
-6. `setBgImage()` - 6 edges
-7. `plural()` - 6 edges
-8. `persistFilters()` - 6 edges
-9. `audio()` - 6 edges
-10. `daysUntil()` - 6 edges
+1. `must()` - 194 edges
+2. `Button()` - 155 edges
+3. `useAuth()` - 152 edges
+4. `useAuth()` - 133 edges
+5. `supabase` - 114 edges
+6. `Avatar()` - 112 edges
+7. `parseSqlDate()` - 92 edges
+8. `useTransitionNavigate()` - 85 edges
+9. `eventPath()` - 69 edges
+10. `participationChip()` - 66 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Icon (color/bronze gradient PNG) — Fellowship 'w'-shape brand mark with 4 dots` --semantically_similar_to--> `Icon (SVG) — vector version of Fellowship 'w' brand mark, solid black fill`  [INFERRED] [semantically similar]
-  icon.png → icon.svg
-- `Icon (color/bronze gradient PNG) — Fellowship 'w'-shape brand mark with 4 dots` --semantically_similar_to--> `Icon (black PNG) — monochrome variant of Fellowship 'w' brand mark`  [INFERRED] [semantically similar]
-  icon.png → icon_black.png
-- `Logo (current) — bronze/copper gradient 'Fellowship' wordmark with brand mark` --semantically_similar_to--> `Logo (old) — purple-to-orange gradient 'Fellowship' wordmark with dark text`  [INFERRED] [semantically similar]
-  logo.png → logoold.png
-- `Icon (color/bronze gradient PNG) — Fellowship 'w'-shape brand mark with 4 dots` --semantically_similar_to--> `Logo (current) — bronze/copper gradient 'Fellowship' wordmark with brand mark`  [INFERRED] [semantically similar]
-  icon.png → logo.png
-- `Icon (color/bronze gradient PNG) — Fellowship 'w'-shape brand mark with 4 dots` --semantically_similar_to--> `Apple Touch Icon (PNG) — Four Figures Mark`  [INFERRED] [semantically similar]
-  icon.png → public/apple-touch-icon.png
+- `Task 5: Le garde d'arrivée et les routes` --references--> `AccessRoute()`  [INFERRED]
+  docs/superpowers/plans/2026-10-11-lot-10a-connexion-arrivee-v2.md → apps/web-v2/src/App.tsx
+- `Task 2 : la route, la page, la barre du haut et le pied` --references--> `AccessRoute()`  [INFERRED]
+  docs/superpowers/plans/2026-10-14-v2-landing.md → apps/web-v2/src/App.tsx
+- `Task 2: La V2 ouverte à tous` --references--> `AccessRoute()`  [INFERRED]
+  docs/superpowers/plans/2026-10-19-lot-12-bascule-v2.md → apps/web-v2/src/App.tsx
+- `Task 4 : les prochains festivals` --references--> `PosterArt()`  [INFERRED]
+  docs/superpowers/plans/2026-10-14-v2-landing.md → apps/web-v2/src/components/ui/PosterArt.tsx
+- `Task 4 : le fil, « À répondre », la relance proposée` --references--> `ComposeCard()`  [INFERRED]
+  docs/superpowers/plans/2026-10-16-v2-admin-lot-3c-recevoir.md → apps/web-v2/src/features/admin-prospects/ComposeCard.tsx
+
+## Import Cycles
+- None detected.
 
 ## Hyperedges (group relationships)
 - **Design System Refonte (tokens + typography + cards + flat surfaces)** — ds_css_tokens, ds_typography_jakarta_inter, ds_palette_terre_feu, ds_flat_surfaces, ds_tag_pastel_system, ds_eventcard_netflix [EXTRACTED 0.95]
 - **Fellowship V1 Core Features (segments, calendar, social, notes, bilan)** — spec_v1_segments, spec_v1_calendrier_communautaire, spec_v1_relations_sociales, spec_v1_notes_evenements, spec_v1_bilan_postevent [EXTRACTED 0.95]
 - **Calendar Views Pipeline (community calendar → desktop dashboard → mobile year grid)** — spec_v1_calendrier_communautaire, spec_dashboard_calendar, mobile_year_grid, mobile_month_view [INFERRED 0.85]
-- **Fellowship brand-mark family ('w' with 4 dots/heads)** — icon_png, icon_black_png, icon_svg, logo_png, logoold_png [INFERRED 0.90]
-- **Fellowship full-wordmark logo variants (current bronze + old purple-orange)** — logo_png, logoold_png [INFERRED 0.85]
-- **Fellowship UI/UX visual references (calendar grid + dashboard mockup)** — exemple_png, stitch_jpg [INFERRED 0.75]
-- **Public Favicon / App Icon Family** — apple_touch_icon_png, apple_touch_icon_svg, favicon_svg, icon_png, logo_png [INFERRED 0.75]
-- **Fellowship Brand Mark — Four Figures (Orange/Brown Gradient)** — apple_touch_icon_png, icon_png, logo_png [INFERRED 0.90]
-- **Placeholder 'F' Icon Variants (Black Square, White F)** — apple_touch_icon_svg, favicon_svg [EXTRACTED 1.00]
-- **PWA Manifest Icons** — pwa_192_png, pwa_192_svg, pwa_512_png, pwa_512_svg [INFERRED 0.90]
 
-## Communities
+## Communities (423 total, 78 thin omitted)
 
-### Community 0 - "Community 0"
-Cohesion: 0.03
-Nodes (66): Admin Dashboard Metrics, role column on profiles, AdminRoute Guard (role===admin), Tags Supabase table (dynamic), Source Architecture (lib, components, pages), Netlify Deployment (PWA, SPA fallback), Fellowship Project Overview, Supabase Auth via Magic Link OTP (+58 more)
+### Community 0 - "Profile Redesign Plan"
+Cohesion: 0.18
+Nodes (12): EmbedPage.css (isolated, no Tailwind), EmbedModal (copyable snippet), URL Params (theme, max, accent), Embed Widget Plan (/:slug/embed), Profile Redesign Plan, ProfileHeader (ambient gradient), banner_url Migration, EmailSignupPlaceholder (+4 more)
 
-### Community 1 - "Community 1"
-Cohesion: 0.14
-Nodes (30): addDays(), capitalize(), dayLabel(), daysUntil(), durationLabel(), formatCountdown(), formatDateRange(), formatDateSpan() (+22 more)
+### Community 1 - "revenue-key.tsx"
+Cohesion: 0.04
+Nodes (87): draftOf(), EncryptDialog(), submit(), EncryptDialogProps, readAmount(), Seal, SecretField(), Takings (+79 more)
 
-### Community 2 - "Community 2"
-Cohesion: 0.14
-Nodes (20): countLabel(), groupByDay(), notificationPhrase(), notificationView(), pictureOf(), text(), unseenCount(), withAccount() (+12 more)
+### Community 2 - "ref_react"
+Cohesion: 0.04
+Nodes (64): AddPosterProps, loadQuestions(), loadOrigin(), Origin, Found, Props, Fn, loadProspects() (+56 more)
 
-### Community 3 - "Community 3"
+### Community 3 - "formatFullDate"
+Cohesion: 0.04
+Nodes (77): ActivityCard(), Gesture, Tile, AdminCard(), DeletionDialog(), Props, Select(), auClavier() (+69 more)
+
+### Community 4 - "planForActor"
+Cohesion: 0.04
+Nodes (82): AccountSheet(), ICONS, initials(), BottomBar(), ICONS, initials(), EntitySwitcher(), initials() (+74 more)
+
+### Community 5 - "pages/EventPage.tsx"
+Cohesion: 0.04
+Nodes (73): DeduplicateSuggestions(), DeduplicateSuggestionsProps, EventSuggestion, EventForm(), EventFormProps, EventSuggestion, EventHeroProps, datesLabel() (+65 more)
+
+### Community 6 - "use-reviews.ts"
+Cohesion: 0.04
+Nodes (77): ReviewForm(), handleDelete(), handleSubmit(), ReviewFormProps, StarRating(), ago(), Props, ReviewList() (+69 more)
+
+### Community 7 - "Ledger.tsx"
+Cohesion: 0.06
+Nodes (76): key(), run(), Loaded, OrdersView, useOrders(), run(), save(), AddLine() (+68 more)
+
+### Community 8 - "money.ts"
+Cohesion: 0.07
+Nodes (70): MaskedAmount(), ProVeil(), ReportItem(), ReportsCard(), ReportsSection(), ReportsSectionProps, DashboardReport, fetchReports() (+62 more)
+
+### Community 9 - "useAuth"
+Cohesion: 0.05
+Nodes (55): AdminDashboard, AdminEvents, AdminFallback(), AdminLayout, AdminReports, AdminTags, AdminTestimonials, AdminUsers (+47 more)
+
+### Community 10 - "Explorer.tsx"
+Cohesion: 0.05
+Nodes (71): AddressSelection, DynamicTag, Pop, SearchSegmentsProps, DateQuotaModal(), DateQuota, useDateQuota(), useEvents() (+63 more)
+
+### Community 11 - "web/src/lib/auth.tsx"
+Cohesion: 0.04
+Nodes (54): GRADIENTS, hashName(), KNOWN_STATUSES, Participant, ParticipantItem(), ParticipantsModalProps, STATUS_LABELS, TagInput() (+46 more)
+
+### Community 12 - "BoardPage.tsx"
+Cohesion: 0.07
+Nodes (60): BoardPage(), attempt(), finish(), give(), DeckTable(), finish(), later(), play() (+52 more)
+
+### Community 13 - "ref_react_router_dom"
+Cohesion: 0.08
+Nodes (50): Avatar(), AvatarProps, AvatarStack(), Chip(), ChipProps, ChipTone, ChipEvent, EventChip() (+42 more)
+
+### Community 14 - "web-v2/src/lib/community.ts"
+Cohesion: 0.07
+Nodes (65): ActivityItem, loadActivity(), NetworkActivity, CommunityScreen(), followable(), followTarget(), SCOPES, TABS (+57 more)
+
+### Community 15 - "reporting.ts"
+Cohesion: 0.09
+Nodes (57): DayMark(), DaySales(), Props, DaysTable(), Props, sourceCell(), DecadeCard(), Props (+49 more)
+
+### Community 16 - "getTagIcon"
+Cohesion: 0.06
+Nodes (54): CalendarMonth(), dayCount(), CalendarMonthProps, useTagColor(), MobileAgenda(), monthNav(), openMonth(), MobileAgendaProps (+46 more)
+
+### Community 17 - "parseSqlDate"
+Cohesion: 0.06
+Nodes (54): Commandes (depuis la racine du dépôt), Déploiement, Où sont les choses, Tester en local avec une session, web-v2 — l'app Fellowship, V2, features/dashboard — le tableau de bord, DEMO_RATIOS, DashboardData (+46 more)
+
+### Community 18 - "web/src/types/database.ts"
+Cohesion: 0.05
+Nodes (56): EventDashboard(), handleOrientationChange(), handlePaymentChange(), handleStatusToggle(), saveAmount(), saveRefusalNote(), EventDashboardProps, INFO_MESSAGES_EXPOSANT (+48 more)
+
+### Community 19 - "Button"
+Cohesion: 0.06
+Nodes (49): Commandes (depuis la racine du dépôt), Déploiement, Environnement, Où sont les choses, Pile, web — la V1 de Fellowship, AdminReports(), TABS (+41 more)
+
+### Community 20 - "web/src/lib/explorer.ts"
+Cohesion: 0.05
+Nodes (54): applyViewMode(), composeFilter(), deckCardStyle(), DeckStyle, DEPTH, DOT_BY_VARIANT, ExplorerFilters, ExplorerView (+46 more)
+
+### Community 21 - "ProspectSideCards.tsx"
+Cohesion: 0.07
+Nodes (47): OwnerMenu(), change(), Props, ProspectPatch, updateProspect(), CheckCell(), ContactCell(), commit() (+39 more)
+
+### Community 22 - "participationChip"
+Cohesion: 0.04
+Nodes (55): EventDashboardMobile(), EventHero(), formatDate(), ChipContext, participationChip(), StatusChip, StatusVariant, File Structure (+47 more)
+
+### Community 23 - "ProspectsPage.tsx"
+Cohesion: 0.07
+Nodes (49): AdminPager(), AdminSearch(), Props, FileDialog(), file(), search(), MatchBanner(), MatchDialog() (+41 more)
+
+### Community 24 - "EntityPage.tsx"
+Cohesion: 0.09
+Nodes (42): OfferBadge(), ProBadge(), ProBubble(), ProBubbleProps, TypeChip(), activityLabel(), EntitiesTable(), Props (+34 more)
+
+### Community 25 - "Button"
+Cohesion: 0.08
+Nodes (41): Topbar(), TopbarSearch(), Button(), ButtonProps, Variant, ConfirmDialog(), Props, AdminEventsPage() (+33 more)
+
+### Community 26 - "reporting-ventes.ts"
+Cohesion: 0.07
+Nodes (47): centimes(), LigneShopify, lireShopify(), lireSumup(), PageSumup, ParJour, ranger(), RemboursementShopify (+39 more)
+
+### Community 27 - "web/src/main.tsx"
+Cohesion: 0.06
+Nodes (39): ErrorBoundary, Props, State, ErrorFallback(), PointPickerMap, Bgfx(), FRANCE_CENTER, PointPickerMap() (+31 more)
+
+### Community 28 - "VitrineHead.tsx"
+Cohesion: 0.06
+Nodes (39): InstagramIcon(), InstagramIconProps, EditableAddress(), EditableAddressProps, EditableBanner(), EditableBannerProps, EditableLogo(), EditableLogoProps (+31 more)
+
+### Community 29 - "lib/dates.ts"
+Cohesion: 0.07
+Nodes (42): ApplyDialog(), missing(), ApplyFooter(), closingNote(), deadlineOf(), hasApplyInfo(), ClaimBanner(), Essential (+34 more)
+
+### Community 30 - "useTransitionNavigate"
+Cohesion: 0.09
+Nodes (44): useTags(), load(), EditEvent(), back(), isMissingField(), run(), findEvent(), Lookup (+36 more)
+
+### Community 31 - "WelcomePage.tsx"
+Cohesion: 0.09
+Nodes (45): ActivityPreview(), ActivityPreviewProps, useReferralOwner(), SlugState, clearWelcome(), readDraft(), storedReferral(), useWelcomeDraft() (+37 more)
+
+### Community 32 - "EventReportForm.tsx"
+Cohesion: 0.07
+Nodes (44): BilanCard(), handleDelete(), Props, Props, EventReportForm(), addEntry(), handlePhotos(), handleRemovePhoto() (+36 more)
+
+### Community 33 - "friends.ts"
+Cohesion: 0.07
+Nodes (44): MonthNavProps, features/calendar, CALENDAR_STATUSES, CalendarCompanion, CalendarData, CalendarDate, CalendarMonth, EMPTY (+36 more)
+
+### Community 34 - "Cockpit.tsx"
+Cohesion: 0.10
+Nodes (44): BilanBanner(), Props, BilanModal(), useMyLedger(), useMyReports(), addSnooze(), readSnoozeMap(), snoozedSetForDay() (+36 more)
+
+### Community 35 - "useCommunityFeed"
 Cohesion: 0.11
-Nodes (11): deletionPlan(), inChunks(), shouldCancel(), cancelSubscription(), deleteOneEntity(), filled(), json(), must() (+3 more)
+Nodes (35): ActivityItem(), ago(), ActorAvatar(), ActorName(), avatarImgStyle, ConvergenceCard(), fmtRange(), ConvergenceList() (+27 more)
 
-### Community 4 - "Community 4"
+### Community 36 - "Carte.tsx"
+Cohesion: 0.07
+Nodes (36): SearchSegments(), buildAvatarEl(), buildEventEl(), buildFriendsEl(), buildPopupContent(), FRANCE_CENTER, MapCanvas(), refresh() (+28 more)
+
+### Community 37 - "ProfileSection.tsx"
+Cohesion: 0.07
+Nodes (39): DeleteAccount(), DeleteDialog(), isSex(), ProfileSection(), leave(), write(), TEXT_FIELDS, useAccountDeletion() (+31 more)
+
+### Community 38 - "discussion-api.ts"
+Cohesion: 0.10
+Nodes (41): MembersSheet(), Props, Props, postedLabel(), Props, Loaded, OpenConversation, useActorLoad() (+33 more)
+
+### Community 39 - "EventGridCard.tsx"
+Cohesion: 0.07
+Nodes (36): EventCard(), EventCardProps, formatDate(), formatDay(), formatMonth(), HeroBannerProps, EventGrid(), EventGridProps (+28 more)
+
+### Community 40 - "MomentCard.tsx"
+Cohesion: 0.08
+Nodes (37): FeedItemProps, followAccount(), GatheringProps, CommunityData, NETWORK_CHANGED, ArrivalMoment(), ArrivalProps, CardProps (+29 more)
+
+### Community 41 - "EventReviews.tsx"
+Cohesion: 0.10
+Nodes (33): Stars(), commented(), Edition(), EventReviews(), EventReviewsProps, Quote(), ScoreBars(), GuestGoing() (+25 more)
+
+### Community 42 - "EntitiesSection.tsx"
+Cohesion: 0.10
+Nodes (33): Switch(), SwitchProps, AccountSection(), ContactSection(), DeleteEntityDialog(), DevicePinRow(), EntitiesSection(), PAYMENT_CHIP (+25 more)
+
+### Community 43 - "phrases/dates.ts"
+Cohesion: 0.07
+Nodes (32): addDays(), capitalize(), DAY_FORMATTER, DAY_MONTH_FORMATTER, DAY_MONTH_SHORT_FORMATTER, dayLabel(), dayOfMonth(), daysUntil() (+24 more)
+
+### Community 44 - "useEditEvent.ts"
+Cohesion: 0.10
+Nodes (34): RichText(), Loaded, loadEvent(), useEditEvent(), run(), save(), canEditEvent(), changedFields() (+26 more)
+
+### Community 45 - "useExplorer.ts"
+Cohesion: 0.13
+Nodes (36): EMPTY, enrich(), ExplorerData, ExplorerQuery, horizonOf(), loadHome(), loadSearch(), useExplorer() (+28 more)
+
+### Community 46 - "Dashboard.tsx"
+Cohesion: 0.10
+Nodes (32): SkeletonChart(), SkeletonDot(), SkeletonLine(), SkeletonPoster(), Tone, ActionBanner(), Dashboard(), DossiersSection() (+24 more)
+
+### Community 47 - "web-v2/src/lib/vitrine-edit.ts"
+Cohesion: 0.12
+Nodes (37): EditableLinks(), settle(), EditableLinksProps, ICONS, bannerPositionFrom(), changedColumns(), cleanLinks(), cleanSlug() (+29 more)
+
+### Community 48 - "web/src/lib/vitrine.ts"
+Cohesion: 0.10
+Nodes (33): MOIS, Props, Props, useSeasonCompanions(), run(), VitrineData, CompanionRow, companionsByEvent() (+25 more)
+
+### Community 49 - "Conversation.tsx"
+Cohesion: 0.13
+Nodes (30): OfficialBadge(), OfficialBadgeProps, ChatFeed(), Props, Conversation(), confirmClose(), Props, MentionText() (+22 more)
+
+### Community 50 - "DiscoverPage.tsx"
+Cohesion: 0.10
+Nodes (25): Wordmark(), Card, CARDS, Crop, DiscoverNav(), DiscoverPage(), FeatureGrid(), Shot() (+17 more)
+
+### Community 51 - "UpdateForm.tsx"
+Cohesion: 0.12
+Nodes (35): EMPTY, Props, UpdateForm(), addImage(), keepDraft(), publish(), run(), submit() (+27 more)
+
+### Community 52 - "ForYouScreen.tsx"
+Cohesion: 0.13
+Nodes (28): AppWindow(), AppWindowProps, NAV, CalendarScreen(), DashboardScreen(), DemoStatus(), LABEL, ForYouScreen() (+20 more)
+
+### Community 53 - "NetworkMember"
+Cohesion: 0.11
+Nodes (28): FollowersModal(), FollowersModalProps, FriendsModal(), FriendsModalProps, NetworkListItem(), NetworkListItemProps, BubbleStack(), ProfileNetworkStats() (+20 more)
+
+### Community 54 - "useAuth"
+Cohesion: 0.11
+Nodes (30): ADMIN_ROUTES, AccessRoute(), AdminRoute(), App(), AppPage(), LoginRoute(), ProtectedRoute(), PublicSearchRoute() (+22 more)
+
+### Community 55 - "AppShell.tsx"
+Cohesion: 0.12
+Nodes (29): AppShell(), readCollapsed(), MemberRow(), MemberRowProps, NetworkPage(), useNetwork(), CommunitySummary(), useExploreNews() (+21 more)
+
+### Community 56 - "usePlan"
+Cohesion: 0.08
+Nodes (29): DeadlineReminder(), DeadlineReminderProps, useDeadlineReminder(), run(), Dossier, EMPTY_FIELDS, loadDossier(), toColumns() (+21 more)
+
+### Community 57 - "DiscussionThread.tsx"
+Cohesion: 0.14
+Nodes (32): ComposerProps, DiscussionComposer(), close(), publish(), IDEAS, Me, Message(), Question() (+24 more)
+
+### Community 58 - "V2 — règles de construction"
+Cohesion: 0.05
+Nodes (38): Chaque fichier se lit seul, La landing a sa propre direction artistique, Le bon dossier dès la création, Le design system en trois couches, Le décor d'une page n'est jamais retiré à temps pour une transition de vue, Le langage « 2027 » prime sur les vieilles règles d'interface, Le lint ne voit pas une variable CSS qui n'existe pas, Le périmètre est la maquette, et le design appartient à Uriel (+30 more)
+
+### Community 59 - "use-admin.ts"
+Cohesion: 0.08
+Nodes (29): AdminDashboard(), AdminEvents(), handleDelete(), AccountPicker(), AdminTestimonials(), handleCreate(), handleUpdate(), toInsert() (+21 more)
+
+### Community 60 - "web/src/pages/Login.tsx"
+Cohesion: 0.08
+Nodes (27): ThemeToggle(), icons, styles, Toast(), ToastProps, ToastVariant, DisplayTestimonial, LandingExposant (+19 more)
+
+### Community 61 - "HomePage.tsx"
+Cohesion: 0.12
+Nodes (26): TrendLine(), TrendLineProps, TrendTone, Mention(), NetworkActivity(), useNetworkActivity(), run(), HomeActivity() (+18 more)
+
+### Community 62 - "reporting-recap.ts"
+Cohesion: 0.11
+Nodes (29): envoyerRecap(), moisSuivant(), veille(), versementsShopify(), versementsSumup(), adresseAlerte(), dernierEnvoi(), destinataireRecap() (+21 more)
+
+### Community 63 - "Field"
+Cohesion: 0.16
+Nodes (30): Field(), FieldProps, Input(), Textarea(), Toggle(), ToggleProps, ApplyFields(), ApplyFieldsProps (+22 more)
+
+### Community 64 - "eventPath"
+Cohesion: 0.10
+Nodes (24): CalendarEvent, getTagColor(), MonthCell(), MonthCellProps, tagColors, YearView(), YearViewProps, amountColor() (+16 more)
+
+### Community 65 - "Ménage notifications — Implementation Plan"
+Cohesion: 0.06
+Nodes (34): markAllAsRead(), filterBySegment(), Task 7 : Recâble `use-notifications.ts`, Task 2 : `filterBySegment`, File Structure, Ménage notifications — Implementation Plan, Notes de dépendances entre tâches, Task 10 : Hook `use-community-badge` (compteur Pro) (+26 more)
+
+### Community 66 - "ReportingSettingsPage.tsx"
+Cohesion: 0.10
+Nodes (24): month(), EmailSetting(), RecapFile(), RecapPage(), Props, RecapSend(), RecapStatus(), REGIME_OPTIONS (+16 more)
+
+### Community 67 - "Onboarding.tsx"
+Cohesion: 0.11
+Nodes (29): deriveDepartment(), OnboardingFlow, OnboardingIntent, OnboardingPath, resolveOnboardingFlow(), resolveUniqueHandle(), slugify(), clearStoredReferralCode() (+21 more)
+
+### Community 68 - "TemplateEditor.tsx"
+Cohesion: 0.12
+Nodes (25): archiveTemplate(), reassignProspects(), saveSender(), saveTemplate(), Props, SenderDialog(), save(), Props (+17 more)
+
+### Community 69 - "supabase-admin.ts"
+Cohesion: 0.12
+Nodes (13): Body, filled(), parseBody(), Body, filled(), parseBody(), APP_URL, syncCustomerBilling() (+5 more)
+
+### Community 70 - "MyDossier.tsx"
+Cohesion: 0.10
+Nodes (26): DraftInput(), DraftInputProps, Field, InfoRow(), InfoRowProps, InfoRows(), SegmentedOption, chosen() (+18 more)
+
+### Community 71 - "EditPreview.tsx"
+Cohesion: 0.13
+Nodes (25): Tag(), CategoriesPage(), remove(), CategoryDialog(), save(), Props, Category, CategoryDraft (+17 more)
+
+### Community 72 - "formatPrice"
+Cohesion: 0.14
+Nodes (24): HomeCard(), HomeCardProps, chipOf(), FluxBridge(), FluxSource, Check(), FluxChecks(), FluxDays() (+16 more)
+
+### Community 73 - "app-updates.ts"
+Cohesion: 0.09
+Nodes (28): UpdateConversation(), line(), nameOf(), UpdatesPage(), useUpdates(), run(), useUpdatesUnread(), run() (+20 more)
+
+### Community 74 - "getSupabaseAdmin"
+Cohesion: 0.14
+Nodes (28): Task 7: Edge — webhook : récompense parrain + gift + ambassadeur, Task 8: La fonction `delete-account`, DeletionPlan, deletionPlan(), ENDED, inChunks(), Membership, shouldCancel() (+20 more)
+
+### Community 75 - "Calendar.tsx"
+Cohesion: 0.11
+Nodes (23): CalendarFriendsModal(), CalendarFriendsModalProps, FriendItem(), GRADIENTS, hashName(), STATUS_COLORS, STATUS_LABELS, buildCalendarMonths() (+15 more)
+
+### Community 76 - "CodeInput"
+Cohesion: 0.10
+Nodes (28): signIn(), verifyOtp(), CodeInput(), erase(), focus(), paste(), type(), CodeInputProps (+20 more)
+
+### Community 77 - "WelcomeFestivals.tsx"
+Cohesion: 0.09
+Nodes (27): DateCard(), DateCardProps, PersonCard(), PersonCardProps, useToggles(), flip(), toggle(), Festival (+19 more)
+
+### Community 78 - "reporting-quotidien/index.ts"
+Cohesion: 0.12
+Nodes (27): ilYa(), joursEntre(), lireEntreprise(), secret(), premierJourALire(), jours(), seuilUeDepasse(), Mouvement (+19 more)
+
+### Community 79 - "ParticipationWithEvent"
+Cohesion: 0.11
+Nodes (24): Props, Props, MesBilans(), Props, buildPastBilans(), PastBilan, splitOrientation(), NOW (+16 more)
+
+### Community 80 - "CreateEvent.tsx"
+Cohesion: 0.13
+Nodes (25): CreateBar(), CreateBarProps, CreateEvent(), submit(), StepTags(), addressTyped(), blockingReason(), DraftStatus (+17 more)
+
+### Community 81 - "Pages légales Fellowship — Design"
+Cohesion: 0.06
+Nodes (30): 1. Contexte & motivation, 2.1. Routes ajoutées dans `src/App.tsx`, 2.2. Garde `RESERVED_TOP`, 2.3. Arborescence des fichiers, 2.4. `src/lib/legal.ts` — constantes partagées, 2. Architecture des pages, 3.1. Composition, 3.2. Interface (+22 more)
+
+### Community 82 - "SubscriptionCard.tsx"
+Cohesion: 0.12
+Nodes (22): SheetRow(), EntityEditForm(), save(), Props, readable(), Props, GiftMonths(), MONTH_OPTIONS (+14 more)
+
+### Community 83 - "ImportDialog.tsx"
+Cohesion: 0.14
+Nodes (24): ImportDialog(), choose(), send(), ImportSummary(), Loaded, Props, prospects(), readCsv() (+16 more)
+
+### Community 84 - "CalendarPage.tsx"
+Cohesion: 0.14
+Nodes (23): CalendarPage(), pick(), settle(), Toggle(), useStoredToggle(), MonthColumn(), MonthColumnProps, MonthNav() (+15 more)
+
+### Community 85 - "WhoGoesDialog.tsx"
+Cohesion: 0.12
+Nodes (21): Companions(), CompanionsProps, Goer, loadGoers(), useWhoGoes(), load(), WhoGoesDialog(), WhoGoesDialogProps (+13 more)
+
+### Community 86 - "buildShowcase"
+Cohesion: 0.08
+Nodes (28): loadShowcase(), useLandingShowcase(), run(), buildShowcase(), statusOf(), Global Constraints, Review Focus, Task 1 : la démonstration et l'assemblage (+20 more)
+
+### Community 87 - "ref_lucide_react"
+Cohesion: 0.13
+Nodes (19): AdminCardProps, AdminFigure, AdminStats(), IconTile(), Tone, NotesCard(), attempt(), onLabelKey() (+11 more)
+
+### Community 88 - "app-update-email/index.ts"
+Cohesion: 0.10
+Nodes (19): base, base, Task 8 : l'e-mail d'une grosse mise à jour, Global Constraints, Notifications des nouveaux messages — plan, Review Focus, Task 1: Le type, la ligne « Messages » et la phrase, Task 2: Écrire la notification à l'envoi d'un message (+11 more)
+
+### Community 89 - "PublicProfile.tsx"
+Cohesion: 0.11
+Nodes (17): EmailSignupPlaceholder(), EmailSignupPlaceholderProps, VitrineCertifyNudge(), VitrineEmptyRoad(), VitrineEscales(), MemberRow(), Tab, VitrineNetworkModal() (+9 more)
+
+### Community 90 - "useFriendsParticipations"
+Cohesion: 0.08
+Nodes (26): useFriendsParticipations(), Page « Mes dates » Implementation Plan, Self-Review (rempli par l'auteur du plan), Task 1 : Helpers purs `mes-dates.ts` (TDD), Task 2 : Composant `DateRow`, Task 3 : Page `MesDates` + styles, Task 4 : Branchement nav + route, Task 5 : Vérification finale + version + push (+18 more)
+
+### Community 91 - "web-v2/src/components/layout/Sidebar.tsx"
+Cohesion: 0.14
+Nodes (19): AccountSwitcher(), AccountSwitcherProps, ADMIN_ITEMS, NAV_ITEMS, NavItem, REPORTING_ITEMS, Sidebar(), SidebarProps (+11 more)
+
+### Community 92 - "useVitrineEdit.ts"
+Cohesion: 0.12
+Nodes (19): ImageDrop(), ImageDropProps, EditBarProps, draftOf(), published(), useVitrineEdit(), VitrineEdit, ByKind (+11 more)
+
+### Community 93 - "lib/notifications.ts"
+Cohesion: 0.11
+Nodes (20): NetworkBlock(), NotificationBell(), useNotifications(), run(), withPictures(), ABOUT_A_DATE, ACCOUNT_PARAM, BY_SOMEONE (+12 more)
+
+### Community 94 - "prospect-inbound/index.ts"
+Cohesion: 0.11
+Nodes (22): Décisions du plan, Global Constraints, Prérequis (Uriel, avant la tâche 6), Review Focus, Task 2 : les règles pures — lire un e-mail reçu, plier la citation, Task 3 : la fonction `prospect-inbound`, Task 4 : le fil, « À répondre », la relance proposée, Task 6 (contrôleur, avec Uriel) : activer la réception, essais réels, livrer (+14 more)
+
+### Community 95 - "phrases/notifications.ts"
+Cohesion: 0.10
+Nodes (21): formatDateSpan(), formatDayMonth(), formatLongRange(), parseSqlDate(), eventPath(), EventSubPage, ABOUT_A_DATE, ACCOUNT_PARAM (+13 more)
+
+### Community 96 - "Embed calendrier — formats adaptatifs + thèmes — Implementation Plan"
+Cohesion: 0.09
+Nodes (21): EmbedModal(), EmbedModalProps, THEME_TABS, EmbedTheme, buildEmbedSnippet(), SnippetOpts, Embed calendrier — formats adaptatifs + thèmes — Implementation Plan, File structure (+13 more)
+
+### Community 97 - "annuaire.ts"
+Cohesion: 0.16
+Nodes (24): AnnuaireCard, applicationStatus(), CardStatus, countCounters(), countWithApplications(), ctaCountsSentence(), daysBetween(), fold() (+16 more)
+
+### Community 98 - "EventMapPanel.tsx"
 Cohesion: 0.15
-Nodes (9): isKind(), person(), readEvent(), readFollowReason(), readLine(), readPeople(), readTags(), record() (+1 more)
+Nodes (18): EventMapProps, LoadBoundary, LoadBoundaryProps, EventMap, EventMapPanel(), EventMapPanelProps, distanceKm(), eventPoint() (+10 more)
 
-### Community 5 - "Community 5"
+### Community 99 - "push-phone.ts"
 Cohesion: 0.19
-Nodes (15): applicationStatus(), countCounters(), countWithApplications(), ctaCountsSentence(), daysBetween(), fold(), formatWhen(), parseDay() (+7 more)
+Nodes (19): DeviceIcon(), PhoneInvite(), readLater(), writeLater(), PanelFoot(), SAYS, inviteHidden(), PhonePush (+11 more)
 
-### Community 6 - "Community 6"
-Cohesion: 0.15
-Nodes (9): composeFilter(), formatEventDateRange(), normalizeText(), parseExplorerView(), parseLocalDate(), participationChip(), participationDot(), periodToRange() (+1 more)
+### Community 100 - "SujetComposer.tsx"
+Cohesion: 0.13
+Nodes (21): ChatInput(), Props, FestivalAttachment(), MentionList(), Props, StoryReply(), send(), AUDIENCE_ICONS (+13 more)
 
-### Community 7 - "Community 7"
-Cohesion: 0.23
-Nodes (16): archiveTemplate(), check(), deleteProspect(), dismissMessage(), fileMessage(), findBrand(), importProspects(), insertProspect() (+8 more)
-
-### Community 8 - "Community 8"
-Cohesion: 0.15
-Nodes (7): codeDigits(), draftFate(), isAfterCreation(), slugFor(), stepProblem(), tooLong(), typedCode()
-
-### Community 9 - "Community 9"
-Cohesion: 0.22
-Nodes (9): beyondWindow(), monthStart(), publicTitle(), quandChoices(), quandMonths(), resultsTitle(), searchWindow(), widest() (+1 more)
-
-### Community 10 - "Community 10"
-Cohesion: 0.19
-Nodes (7): changedColumns(), cleanLinks(), empty(), host(), isWebUrl(), linkType(), normalizeUrl()
-
-### Community 11 - "Community 11"
+### Community 101 - "web-v2/src/lib/explorer.ts"
 Cohesion: 0.17
-Nodes (2): canAsk(), deriveAudience()
+Nodes (23): SearchBarProps, LandingSearchProps, monthsAhead(), beyondWindow(), DateWindow, filterSummary(), FREE_MONTHS, GUEST_MONTHS (+15 more)
 
-### Community 12 - "Community 12"
-Cohesion: 0.27
-Nodes (9): dedupeResults(), filterByDepartment(), geocodeCity(), geocodeCityBan(), geocodeCityPhoton(), parsePhotonFeature(), searchAddresses(), searchBan() (+1 more)
+### Community 102 - "_shared/reporting-flux.ts"
+Cohesion: 0.11
+Nodes (17): Ecart, euros(), fluxDuMois(), total(), NOMS, origine(), parReference(), Pas (+9 more)
 
-### Community 13 - "Community 13"
-Cohesion: 0.21
-Nodes (5): blockingReason(), editBlocker(), firstBlockedStep(), parseDraft(), readDraft()
+### Community 103 - "sync-push-phrases.mjs"
+Cohesion: 0.10
+Nodes (14): index, EXEMPTED, problems, ROOT, visit(), check, COPIES, copyOf() (+6 more)
 
-### Community 14 - "Community 14"
-Cohesion: 0.32
-Nodes (11): addLine(), addPhoto(), changeTags(), clearReport(), ensureReport(), readFresh(), removeLine(), removePhoto() (+3 more)
+### Community 104 - "StoryBar.tsx"
+Cohesion: 0.11
+Nodes (20): CHAT_PARAM, DiscussionDrawer(), Drawer(), DISCUSSION_PARAM, NEW_SUJET_PARAM, StoryBar(), SujetButton(), SujetButtonProps (+12 more)
 
-### Community 15 - "Community 15"
-Cohesion: 0.21
-Nodes (4): daysIn(), groupByDay(), isStale(), sinceLabel()
+### Community 105 - "Base de données — Supabase, RLS, Storage, migrations"
+Cohesion: 0.08
+Nodes (25): Base de données — Supabase, RLS, Storage, migrations, Calling new Supabase RPCs (Fellowship), Deux migrations ne partagent jamais un horodatage, feedback-backup-table-data-before-drop, feedback_storage_buckets, follows-rls-third-party, La base locale ne se reconstruit plus depuis les migrations, Pas de jeton Supabase dans le `.env` — la CLI prend celui de la connexion (+17 more)
 
-### Community 16 - "Community 16"
-Cohesion: 0.32
-Nodes (11): applyCoupon(), call(), changeEmail(), deleteAccount(), fetchCoupons(), fetchPayments(), previewDeletion(), reactivateAccount() (+3 more)
+### Community 106 - "dependencies"
+Cohesion: 0.08
+Nodes (25): dependencies, class-variance-authority@^0.7.1, lucide-react@^0.555.0, react@^19.2.0, react-dom@^19.2.0, react-hot-toast@^2.6.0, react-router-dom@^7.10.0, @supabase/supabase-js@^2.86.0 (+17 more)
 
-### Community 17 - "Community 17"
-Cohesion: 0.2
-Nodes (3): fetchNetwork(), readFollows(), readMembers()
+### Community 107 - "devDependencies"
+Cohesion: 0.08
+Nodes (25): devDependencies, eslint@^9.39.1, @eslint/js@^9.39.1, globals@^16.5.0, jsdom@^29.0.1, @testing-library/react@^16.3.2, @types/dompurify@^3.2.0, @types/node@^24.10.1 (+17 more)
 
-### Community 18 - "Community 18"
-Cohesion: 0.27
-Nodes (7): defaultRouteForActor(), isPublicProfilePath(), isRouteValidFor(), mobilePrimaryFor(), mobileSecondaryFor(), navItemsFor(), planForActor()
+### Community 108 - "Vitrine Phase 3 — Édition inline WYSIWYG — Implementation Plan"
+Cohesion: 0.08
+Nodes (17): Props, VitrineCover(), Task 6 : `Vitrine.css` + `VitrineCover` + `VitrineHeader`, Task 10: Édition dans `VitrineGallery` (ajout / suppr / DnD), Task 11: Orchestration dans `PublicProfile` (toggle + câblage), Task 12: Styles `Vitrine.css` (affordances jour/nuit), Task 13: Vérification finale + version + push, Task 1: Helpers purs `vitrine-edit.ts` (TDD) (+9 more)
 
-### Community 19 - "Community 19"
-Cohesion: 0.25
-Nodes (6): applyTheme(), currentTheme(), deviceTheme(), readThemeChoice(), resolveTheme(), storedThemeChoice()
+### Community 109 - "Segmented"
+Cohesion: 0.18
+Nodes (19): Props, Segmented(), SegmentedProps, AccountsPage(), go(), switchView(), AccountsTools(), ToolsProps (+11 more)
 
-### Community 20 - "Community 20"
-Cohesion: 0.2
-Nodes (2): handleJoin(), handleMarkApplied()
+### Community 110 - "ComposeCard.tsx"
+Cohesion: 0.19
+Nodes (22): ComposeCard(), draftFor(), send(), GROUPS, optionLabel(), Props, loadProspect(), ProspectSheet (+14 more)
 
-### Community 21 - "Community 21"
-Cohesion: 0.33
-Nodes (7): ask(), banUrl(), locateCity(), locatePlace(), readBan(), record(), searchPlaces()
+### Community 111 - "StoryDialog.tsx"
+Cohesion: 0.16
+Nodes (19): NEIGHBOURS, StoryDialogProps, StoryPlayer(), jump(), moveTo(), onPointerUp(), step(), StoryPlayerProps (+11 more)
 
-### Community 22 - "Community 22"
-Cohesion: 0.2
-Nodes (2): canAsk(), deriveAudience()
+### Community 112 - "compilerOptions"
+Cohesion: 0.08
+Nodes (24): compilerOptions, allowImportingTsExtensions, baseUrl, erasableSyntaxOnly, jsx, lib, module, moduleDetection (+16 more)
 
-### Community 23 - "Community 23"
-Cohesion: 0.25
-Nodes (6): composeEmail(), escape(), linkify(), toHtml(), composeUpdateEmail(), escape()
+### Community 113 - "Spec — Signalements de contenu (content_reports) + privatisation des bilans"
+Cohesion: 0.08
+Nodes (24): 10. Tests, 11. Hors périmètre V1 — différé, 12. Vérification avant « fait », 1. Contexte & bug actuel, 2. Objectif & périmètre V1, 3.1 Drop des 3 policies admin sur `event_reports`, 3.2 Création de `content_reports`, 3.3 RLS de `content_reports` (+16 more)
 
-### Community 24 - "Community 24"
-Cohesion: 0.31
-Nodes (6): clearGeo(), handleGeo(), handlePeriod(), handleZone(), persistFilters(), readStored()
+### Community 114 - "package.json"
+Cohesion: 0.09
+Nodes (24): devDependencies, playwright-core@^1.60.0, sharp@^0.34.5, supabase@^2.88.1, @supabase/supabase-js@^2.86.0, @supabase/supabase-js, name, packageManager (+16 more)
 
-### Community 25 - "Community 25"
+### Community 115 - "useFriendsOnEvent"
+Cohesion: 0.08
+Nodes (22): useFriendsOnEvent(), Task 3 : Hook `useFriendsByEvent` (compagnons groupés, sémantique dock), Réutilisation / impact technique, 10. Vérification avant « fait », 1. Contexte & intention, 3. Migration — `events` (5 colonnes, toutes nullable, freeform), 4.1 Hero (haut de la colonne main), 4.2 Bande « Tes compagnons sur cette date » (+14 more)
+
+### Community 116 - "compilerOptions"
+Cohesion: 0.08
+Nodes (23): compilerOptions, allowImportingTsExtensions, baseUrl, erasableSyntaxOnly, jsx, lib, module, moduleDetection (+15 more)
+
+### Community 117 - "web-v2/package.json"
+Cohesion: 0.12
+Nodes (23): dependencies, diff@^9.0.0, dompurify@^3.4.13, lucide-react@^0.555.0, maplibre-gl@^5.24.0, papaparse@^5.7.0, react@^19.2.0, react-dom@^19.2.0 (+15 more)
+
+### Community 118 - "LandingPage.tsx"
+Cohesion: 0.17
+Nodes (16): FORMULAS, PlanProps, AssistantBand(), CommunityBand(), FinalCall(), LandingBand(), LandingBandProps, LandingPage() (+8 more)
+
+### Community 119 - "useMentions"
+Cohesion: 0.16
+Nodes (17): Props, features/discussions, Field, useMentions(), choose(), close(), keyDown(), track() (+9 more)
+
+### Community 120 - "web-v2/src/lib/auth.tsx"
+Cohesion: 0.14
+Nodes (18): DiscussionBlock(), useDiscussionMute(), run(), AuthContext, AuthContextValue, AuthProvider(), ENTITY_ROLE_LABEL, readStoredActorId() (+10 more)
+
+### Community 121 - "Spec — Stripe MVP (abonnement Pro)"
+Cohesion: 0.08
+Nodes (24): 10. Points ouverts (à valider avant exécution), 11. Suite (post-MVP, dans l'ordre de priorité), 1. Objectif, 2. Décisions de scope (act ées avec Uriel le 2026-05-28), 3.1 Diagramme en couches, 3.2 Edge functions (Deno, Supabase), 3.3 Schema DB — migration `20260528240000_stripe_subscription.sql`, 3.4 Événements webhook gérés (+16 more)
+
+### Community 122 - "3. Recettes"
+Cohesion: 0.08
+Nodes (23): 0. Le langage « 2027 » en dix règles, 1. Le principe, 2. Les trois couches, concrètement, 3 bis. La nuit — le thème sombre, 3. Recettes, 4. Ce que contient la V2, et rien d'autre, 5. D'où viennent les données, 6. L'ancien code (+15 more)
+
+### Community 123 - "use-follows.ts"
+Cohesion: 0.11
+Nodes (17): FollowButton(), FollowButtonProps, PublicActor, useFollowStatus(), useMyFollowers(), useMyFriends(), 3A.2 — Recâblage data layer (actor_id) Implementation Plan, Auto-vérification (après écriture) (+9 more)
+
+### Community 124 - "Slugs d'événements — liens partageables `/e/nom-du-festival`"
+Cohesion: 0.10
+Nodes (22): FeedEventRef, File Structure, Self-Review (effectué), Slugs d'événements — Implementation Plan, Task 2: `lib/event-link.ts` (TDD), Task 3: `useEvent` résout par id OU slug + `EventPage`, Task 4: Route `/e/:slug` + route-guard, Task 5: `slug` dans `FeedEventRef` (convergences) (+14 more)
+
+### Community 125 - "canEditVitrine"
+Cohesion: 0.13
+Nodes (19): addChip(), canEditVitrine(), normalizeLinkUrl(), reorderPositions(), SPECIALTIES_CAP, File Structure, Self-Review (effectuée), 1. Cover — bannière plein écran + fondu (+11 more)
+
+### Community 126 - "devDependencies"
+Cohesion: 0.09
+Nodes (23): devDependencies, eslint@^9.39.1, eslint-plugin-react-refresh@^0.4.24, jsdom@^29.0.1, prettier@3.9.9, stylelint@17.15.0, @testing-library/react@^16.3.2, @testing-library/user-event@^14.6.1 (+15 more)
+
+### Community 127 - "EventMap.tsx"
+Cohesion: 0.15
+Nodes (19): EventMap(), lngLat(), paint(), pin(), boundsOf(), layerPaint(), MAP_STYLE_URL, MapPalette (+11 more)
+
+### Community 128 - "posterThumb"
+Cohesion: 0.16
+Nodes (15): ArrivalLook, loadLook(), readTint(), useArrivalLook(), run(), Opening(), Column(), items() (+7 more)
+
+### Community 129 - "machine-serve.ts"
+Cohesion: 0.11
+Nodes (17): config, Context, injectPage(), BaseEnv, EVENT_COLUMNS, Fetcher, html(), NO_STATS (+9 more)
+
+### Community 130 - "ModerationPage.tsx"
+Cohesion: 0.23
+Nodes (16): ModerationPage(), Props, ResolveDialog(), decide(), Report, resolveReport(), useModeration(), run() (+8 more)
+
+### Community 131 - "PublicSearchPage.tsx"
+Cohesion: 0.18
+Nodes (19): LandingSearch(), submit(), CHAPTERS, IDS, LandingTopBar(), useLandingNav(), PublicSearchPage(), usePublicSearch() (+11 more)
+
+### Community 132 - "Review Focus"
+Cohesion: 0.14
+Nodes (17): Décisions du plan, Global Constraints, Prérequis (Uriel, avant la tâche 2), Review Focus, Task 2 (contrôleur, avec Uriel) : le domaine et les secrets, Task 3 : les règles pures — modèle, composition de l'e-mail, garde d'envoi, Task 4 : la fonction `prospect-send`, Task 7 : désinscription, signaux de livraison, premier envoi réel (+9 more)
+
+### Community 133 - "Design"
+Cohesion: 0.09
+Nodes (21): Bug fix — avatars manquants, Composants, Context, Dependencies / risks, Design, Disposition — `ProfileNetworkStats`, Données — fetch et tri, Files touched (preview) (+13 more)
+
+### Community 134 - "alerte.ts"
+Cohesion: 0.17
+Nodes (18): alerter(), ecartsRecents(), REJETS, retenir(), Entreprise, envoyerPretes(), poster(), verifierCompte() (+10 more)
+
+### Community 135 - "DiscussionFestival.tsx"
 Cohesion: 0.24
-Nodes (5): captureReferral(), months(), referralBase(), referralLink(), referralStats()
+Nodes (16): DiscussionFestival(), actorMap(), useEventThreads(), canAsk(), canDelete(), canMarkBest(), canReply(), CHANNEL_LABELS (+8 more)
 
-### Community 26 - "Community 26"
-Cohesion: 0.44
-Nodes (9): anotherSubscriptionRuns(), handleCheckoutCompleted(), handleInvoicePaymentFailed(), handleInvoicePaymentSucceeded(), handleSubscriptionDeleted(), handleSubscriptionUpdated(), lookupEntityIdFromSubscription(), rewardReferrerIfAny() (+1 more)
+### Community 136 - "web-v2/src/main.tsx"
+Cohesion: 0.20
+Nodes (15): OPTIONS, ThemeSwitch(), choose(), listenForInstall(), applyTheme(), currentTheme(), deviceTheme(), followDevice() (+7 more)
 
-### Community 27 - "Community 27"
-Cohesion: 0.31
-Nodes (10): Apple Touch Icon (PNG) — Four Figures Mark, Apple Touch Icon (SVG) — Black 'F' Placeholder, Exemple — Calendar/Events grid screenshot (Fellowship app), Favicon (SVG) — Black 'F' Placeholder 32px, Icon (black PNG) — monochrome variant of Fellowship 'w' brand mark, Icon (color/bronze gradient PNG) — Fellowship 'w'-shape brand mark with 4 dots, Icon (SVG) — vector version of Fellowship 'w' brand mark, solid black fill, Logo (current) — bronze/copper gradient 'Fellowship' wordmark with brand mark (+2 more)
+### Community 137 - "machine-page.ts"
+Cohesion: 0.20
+Nodes (18): capitalize(), ENTITIES, escapeHtml(), eventLd(), eventPage(), eventUrl(), factsOf(), httpUrl() (+10 more)
 
-### Community 28 - "Community 28"
+### Community 138 - "rules"
+Cohesion: 0.10
+Nodes (20): font, font-family, font-size, font-weight, letter-spacing, line-height, extends, stylelint-config-standard (+12 more)
+
+### Community 139 - "Décision"
+Cohesion: 0.10
+Nodes (21): 0006 — Le virage annuaire : Fellowship, l'homme du milieu, Ce qu'on a découvert en séance, Ce qu'on ne fera pas (anti-scope), Ce qui reste ouvert, 🎯 Ce sur quoi on se concentre MAINTENANT (révisé le 2026-08-11, fin de session), Conséquences, Contexte, Décision (+13 more)
+
+### Community 140 - "Pages légales Fellowship — Plan d'implémentation"
+Cohesion: 0.10
+Nodes (20): File Structure, Notes pour l'exécutant (relance en session neuve), Pages légales Fellowship — Plan d'implémentation, Self-Review, Task 10 : Liens en pied de Sidebar (desktop), Task 11 : Liens dans AccountSheet (mobile), Task 12 : Lien vers Charte dans ReportContentModal, Task 13 : Liens légaux dans footer Landing (+12 more)
+
+### Community 141 - "Parrainage Fellowship — « Offre un mois, gagne un mois »"
+Cohesion: 0.10
+Nodes (20): 1. Le deal en une phrase, 2. Décisions de design (verrouillées), 3.1 Filleul — 1er mois offert (immédiat), 3.2 Parrain Pro — crédit d'un mois (différé), 3.3 Parrain gratuit — un mois de Pro offert (différé), 3. Les trois récompenses (mécanique précise), 4.1 Attribution (rattacher filleul → parrain), 4.2 Récompense filleul (immédiate, à la souscription) (+12 more)
+
+### Community 142 - "steps"
+Cohesion: 0.10
+Nodes (20): VITE_SUPABASE_ANON_KEY, VITE_SUPABASE_URL, jobs, validate, name, on, pull_request, push (+12 more)
+
+### Community 143 - "compress-existing-images.mjs"
+Cohesion: 0.10
+Nodes (15): env, envPath, geocodeCity(), main(), supabase, env, envContent, envPath (+7 more)
+
+### Community 144 - "ThreadReplies.tsx"
 Cohesion: 0.22
-Nodes (0): 
+Nodes (17): ReplyRow(), shortDate(), ThreadReplies(), elect(), remove(), saveEdit(), submit(), ReportButton() (+9 more)
 
-### Community 29 - "Community 29"
-Cohesion: 0.28
-Nodes (3): filterByUniverse(), scrollBehavior(), switchAudience()
+### Community 145 - "Lot 9b — Les Réglages (V2)"
+Cohesion: 0.10
+Nodes (19): signOut(), 1. La page, 2. Profil — `users`, la personne, 3. Compte, 4. Notifications, 5. Enseignes et abonnement (« Chaque enseigne a sa vitrine et son propre abonnement. »), 6. Contact, 7. Supprimer mon compte (+11 more)
 
-### Community 30 - "Community 30"
-Cohesion: 0.5
-Nodes (7): audio(), bell(), isSoundOn(), playChime(), playFanfare(), playShuffle(), whoosh()
+### Community 146 - "compilerOptions"
+Cohesion: 0.10
+Nodes (19): compilerOptions, allowImportingTsExtensions, erasableSyntaxOnly, lib, module, moduleDetection, moduleResolution, noEmit (+11 more)
 
-### Community 31 - "Community 31"
-Cohesion: 0.25
-Nodes (2): joinFrench(), versionSentence()
+### Community 147 - "installation.ts"
+Cohesion: 0.23
+Nodes (14): InstallInvite(), InstallMenuItem(), install(), dismissed, dismissInstall(), InstallRequest, installState, isInstalled() (+6 more)
 
-### Community 32 - "Community 32"
+### Community 148 - "resizeImage"
+Cohesion: 0.20
+Nodes (15): Props, TestimonialDialog(), pick(), save(), AdminTestimonial, saveTestimonial(), TestimonialDraft, uploadPhoto() (+7 more)
+
+### Community 149 - "web-v2/src/lib/geocode.ts"
 Cohesion: 0.22
-Nodes (0): 
+Nodes (17): AddressField(), onKeyDown(), pick(), AddressFieldProps, ask(), banUrl(), departmentOfCitycode(), locateCity() (+9 more)
 
-### Community 33 - "Community 33"
+### Community 150 - "compilerOptions"
+Cohesion: 0.10
+Nodes (19): compilerOptions, allowImportingTsExtensions, erasableSyntaxOnly, lib, module, moduleDetection, moduleResolution, noEmit (+11 more)
+
+### Community 151 - "use-referral.ts"
+Cohesion: 0.22
+Nodes (12): ReferralCard(), OverviewRow, ReferralOverview, useReferral(), run(), captureReferralFromUrl(), isAmbassador(), monthlyCreditCents() (+4 more)
+
+### Community 152 - "SaisonFrise.tsx"
+Cohesion: 0.12
+Nodes (17): cap(), MONTH_ABBR, MONTH_NAME, Props, SaisonFrise(), SeasonMonth, Task 4: Composant `SaisonFrise`, DA « Sci-fi chaud » — Cockpit (implémentation) Plan (+9 more)
+
+### Community 153 - "AuthProvider"
+Cohesion: 0.17
+Nodes (15): actorCan(), ActorKind, deriveNeedsOnboarding(), ENTITY_STORAGE_KEY, EntityType, pickCurrentActor(), presenceNature(), readStoredActorId() (+7 more)
+
+### Community 154 - "Interface — direction artistique, CSS, composants"
+Cohesion: 0.11
+Nodes (18): applayout-has-a-route-validity-guard, Avatar = photo de profil, Composable CSS — one reusable component = one CSS file, feedback_css_token_audit, feedback-light-button-shadow, feedback_logo_no_border_radius, feedback-no-inner-scroll, Interface — direction artistique, CSS, composants (+10 more)
+
+### Community 155 - "Les lots"
+Cohesion: 0.11
+Nodes (18): Après la V2, Comment on avance, Les lots, Lot 10 — Connexion, arrivée, création et modification d'une date  ☑ · 10a connexion et arrivée ☑ (11/10/2026, V2 2.32.0, plan `2026-10-11-lot-10a-connexion-arrivee-v2.md` — la V2 crée les comptes, arrivée en 5 étapes marque puis prénom, « Créer un compte exposant ») → 10b ajouter une date ☑ (11/10/2026, V2 2.33.0, plan `2026-10-11-lot-10b-ajouter-une-date-v2.md` — barre de création, aperçu en direct, doublons avec affiche et inscrits, adresses de la BAN, position sur la carte, la date créée ouvre sa fiche) → 10c modifier un événement ☑ (12/10/2026, V2 2.34.0, plan `2026-10-12-lot-10c-modifier-un-evenement-v2.md` — une fiche publique se modifie par tout compte connecté, une privée par son créateur ; chaque enregistrement garde une version, « L'histoire de la fiche » montre ce que chacun a ajouté ou retiré, retour arrière réservé aux admins ; infos manquantes et « Modifier la fiche » sur la fiche ; la mise à jour directe d'`events` est fermée, l'édition de la V1 ne marche plus), Lot 11 — Landing publique  ☑ (11a livré le 14/10/2026, V2 2.37.0, sur l'ancien cadre ; 11b : l'annuaire public, livré le 15/10/2026, V2 2.45.1, plan `2026-10-15-lot-11b-annuaire-public-v2.md` — `/festivals` sur 3 mois, fiche ouverte sans compte avec l'aperçu flouté des avis et questions ; 11c : la landing refaite sur la maquette validée `2290:2`, livrée le 14/10/2026, V2 2.38.0), Lot 12 — Bascule de `flw.sh` vers la V2  ☑ (19/10/2026, V2 3.0.0, spec `2026-10-19-lot-12-bascule-v2-design.md`, plan `2026-10-19-lot-12-bascule-v2.md` — la V2 à la racine pour tous, la V1 plus servie ; pages légales, calendrier intégré, `/e/:slug`, `/@slug`, vitrine sans compte, 301 des adresses V1 et `/v2/…`, service worker qui prend la suite de la V1, bandeau « Recharger »), Lot 13 — La carte d'un événement  ☑ (12/10/2026, V2 2.35.0, plan `2026-10-12-lot-13-carte-evenement-v2.md` — « Siège social ou atelier » privé dans les Réglages, distance à vol d'oiseau sur la carte « Lieu », carte dans le mur ou écran glissant, « Depuis ma position », onglet « Carte » de l'aperçu), Lot 1 — Design system « 2027 »  ☑ (07/10/2026, plan `2026-10-07-lot-1-design-system.md`) (+10 more)
+
+### Community 156 - "AdminTags.tsx"
+Cohesion: 0.17
+Nodes (11): AdminTags(), ColorPicker(), hexToHsl(), hexToTagColors(), hslStringToHex(), TagPreview(), useAdminTags(), createTag() (+3 more)
+
+### Community 157 - "VitrineHeader.tsx"
+Cohesion: 0.18
+Nodes (13): AmbassadeurBadge(), AmbassadeurBadgeProps, CertifiedBadge(), CertifiedBadgeProps, Props, Props, VitrineHeader(), VitrineSocialStrip() (+5 more)
+
+### Community 158 - "switchActor"
+Cohesion: 0.12
+Nodes (17): writeStoredActorId(), switchActor(), 1. Décisions de cadrage (tranchées avec Uriel, 2026-05-25), 3A — Recâblage cœur : sélecteur + nav cible + gating — Design, 4. Découpage build (à l'écriture du plan), 5. Composants & unités, 6. Erreurs / edge cases, 8. Hors périmètre 3A (+9 more)
+
+### Community 159 - "EmbedPage.tsx"
+Cohesion: 0.20
+Nodes (13): EmbedFrame(), EmbedFrameProps, EmbedPage(), useEmbed(), run(), HostMessage, systemTheme(), useHostTheme() (+5 more)
+
+### Community 160 - "DuplicateList.tsx"
+Cohesion: 0.22
+Nodes (13): DuplicateList(), DuplicateListProps, SimilarEvent, dates(), duplicateLine(), place(), previewPlace(), row (+5 more)
+
+### Community 161 - "lib/stripe.ts"
+Cohesion: 0.16
+Nodes (14): FROM_URL, ReturnState, CheckoutOutcome, checkoutOutcome(), FunctionReply, nextPoll(), POLL_EVERY_MS, Global Constraints (+6 more)
+
+### Community 162 - "LegalFrame.tsx"
 Cohesion: 0.31
-Nodes (5): canActOn(), canChangeStatus(), isCertified(), isPro(), proHorizon()
+Nodes (10): LEGAL, LEGAL_DOCS, LegalCharter(), LegalFrame(), LegalFrameProps, LegalNotice(), LegalPrivacy(), DOCUMENTS (+2 more)
 
-### Community 34 - "Community 34"
+### Community 163 - "0002 — Cockpit exposant (home après login)"
+Cohesion: 0.11
+Nodes (18): 0002 — Cockpit exposant (home après login), Discussion festival unifiée — Questions + Rencontres (validé), Décisions notables, Détails DA (rappel, cf. 0001), Modules, Notifications — chantier transverse (à concevoir), Ouvert / à creuser, Retirés volontairement (allègement / honnêteté V1) (+10 more)
+
+### Community 164 - "Témoignages : gestion admin + rendu marquee"
+Cohesion: 0.11
+Nodes (17): Architecture front, Bucket Storage `testimonials`, Composant `AdminTestimonials` (`src/components/admin/AdminTestimonials.tsx`), Critères de succès, Câblage admin, Décisions (validées en brainstorming), Edge cases, Hook `useAdminTestimonials` (`src/hooks/use-admin.ts`) (+9 more)
+
+### Community 165 - "Communauté — le fil du réseau (v1) — plan d'implémentation"
+Cohesion: 0.12
+Nodes (16): toggleFollow(), isFollowed(), Auto-vérification (couverture spec), Communauté — le fil du réseau (v1) — plan d'implémentation, Découvertes de cadrage (lues dans le code, à respecter), Déviations vs spec (à valider au handoff), Risques & rollback, Task 10 : Mini-fil sidebar « Activité du réseau » (+8 more)
+
+### Community 166 - "ProPage.tsx"
+Cohesion: 0.24
+Nodes (13): Plan(), Pricing(), ProFaq(), QUESTIONS, bannerText(), FormulaSwitch(), ProPage(), useCheckoutReturn() (+5 more)
+
+### Community 167 - "BillingDialog.tsx"
+Cohesion: 0.26
+Nodes (12): BillingDialog(), save(), Props, BillingRow(), Props, BillingDraft, billingNote(), billingReady() (+4 more)
+
+### Community 168 - "0001-fondations-vision-packs-da.md"
+Cohesion: 0.21
+Nodes (3): Convention, Décisions — le "board room" de Fellowship, Index
+
+### Community 169 - "PHASE 2 — Couche identité (app)"
+Cohesion: 0.12
+Nodes (14): Décisions tranchées (Uriel, 2026-05-25), Impact ADMIN de la fondation (à ne pas oublier), PHASE 1 — Schéma & migration de données, PHASE 2 — Couche identité (app), Reste à confirmer, Risques & rollback, Roadmap des plans (vue d'ensemble — pour ne rien perdre des maquettes), Task 1 : Schéma `actors / users / entities / memberships` + `can_act_as()` (+6 more)
+
+### Community 170 - "Fiche Événement — Redesign Spec"
+Cohesion: 0.12
+Nodes (16): Barre sticky en bas, Colonne droite (width: 240-260px, sticky) — Dashboard privé 🔒, Colonne gauche (flex: 1) — Contenu public + amis, Contenu scrollable, Deux colonnes, Données existantes utilisées, Fiche Événement — Redesign Spec, Fichiers concernés (+8 more)
+
+### Community 171 - "Vitrine exposant — DA « Nuit de Festival » + données réelles — Design"
+Cohesion: 0.12
+Nodes (16): Acté en plus, Bucket `entity-gallery`, Build en 4 phases (→ plan), Contexte & problème, Décisions actées (brainstorm), Hors périmètre, Migration — colonnes sur `entities`, Migration — table `entity_gallery` (+8 more)
+
+### Community 172 - "Communauté — le fil du réseau (v1) — design"
+Cohesion: 0.12
+Nodes (16): 1. Pourquoi (le « job »), 2. Périmètre v1 (verrouillé), 3. Sémantique réseau & confidentialité (cœur de la feature), 4.1 `get_community_feed(p_actor_id uuid, p_limit int, p_before timestamptz)`, 4.2 `get_community_convergences(p_actor_id uuid)`, 4.3 `get_follow_suggestions(p_actor_id uuid)` (heuristique), 4. Couche données, 5.1 Mini-fil sidebar « Activité du réseau » (+8 more)
+
+### Community 173 - "Cockpit exposant — design de build V1"
+Cohesion: 0.12
+Nodes (17): Architecture (composition), 🎉 Bilan post-festival — bandeau conditionnel, Cockpit exposant — design de build V1, Câblage & routing, Décisions de périmètre (cette session), Explicitement différé (V1.1), Hors-périmètre repéré (à traiter ailleurs), Layout (+9 more)
+
+### Community 174 - "Avis de festival — identité protégée (anti-représailles) — design"
+Cohesion: 0.12
+Nodes (16): Architecture front, Avis de festival — identité protégée (anti-représailles) — design, Contexte & problème, Décision produit à consigner, Décision technique : carve-out organisateur = par **type d'acteur**, pas par event, Déploiement (ordre prod), Enforcement (le cœur), Gate de vérification (participation) (+8 more)
+
+### Community 175 - "Cockpit V2 « Parchemin » — contour + premier écran — design"
+Cohesion: 0.12
+Nodes (17): Approches écartées, et pourquoi, Architecture, Ce qui n'est pas dans ce lot, Ce qui reste ouvert, Cockpit V2 « Parchemin » — contour + premier écran — design, Contexte & problème, Décisions prises en brainstorming (2026-08-14), L'interrupteur (+9 more)
+
+### Community 176 - "V2 — Administration : la messagerie de prospection (lots 3b et 3c)"
+Cohesion: 0.12
+Nodes (16): Ce qui est tranché, Ce qui ne bouge pas, Hors de ces lots, La base, La liste (changements), La page d'un prospect, Les adresses, Les e-mails (+8 more)
+
+### Community 177 - "web/src/lib/geocode.ts"
+Cohesion: 0.23
+Nodes (12): handleSubmit(), BanFeature, dedupeResults(), geocodeCity(), geocodeCityPhoton(), parsePhotonFeature(), PhotonFeature, searchAddresses() (+4 more)
+
+### Community 178 - "LocationField"
+Cohesion: 0.18
+Nodes (13): LocationField(), handleAddressChange(), handleAddressSelect(), LocationFieldProps, LocationValue, MapFallback(), Auto-review (couverture spec), Géolocalisation mondiale + sélecteur de point sur carte — Plan d'implémentation (+5 more)
+
+### Community 179 - "Stripe MVP Implementation Plan"
+Cohesion: 0.12
+Nodes (14): Execution Handoff, Pré-requis (à faire par Uriel en parallèle, avant Task 8), Self-Review (à exécuter avant de lancer l'implémentation), Stripe MVP Implementation Plan, Task 0 : Setup infrastructure edge functions, Task 1 : Migration DB — colonnes Stripe sur entities + table idempotence, Task 2 : Edge function `stripe-checkout-session`, Task 3 : Edge function `stripe-portal-link` (+6 more)
+
+### Community 180 - "Parrainage Fellowship — Implementation Plan"
+Cohesion: 0.12
+Nodes (15): Décisions verrouillées (rappel), Notes d'ordre & déploiement, Parrainage Fellowship — Implementation Plan, Task 10: Hook + carte Parrainage dans Abonnement, Task 11: Badge Ambassadeur sur la vitrine, Task 12: Bandeau parrainage sur le mur du quota, Task 13: Vérification finale + bump version + push, Task 1: Fonctions pures de parrainage (TDD) (+7 more)
+
+### Community 181 - "Design"
+Cohesion: 0.12
+Nodes (15): Context, Decisions, Design, Empty state, Explorer Grid Redesign — Design Spec, Files touched, Goal, Grille (+7 more)
+
+### Community 182 - "Vitrine exposant — Phase 3 : édition inline WYSIWYG"
+Cohesion: 0.12
+Nodes (15): Actions atomiques = commit immédiat, Bucket unique `entity-gallery`, Commit par bloc, explicite, Couche données — hook `useVitrineEdit(entity)`, Galerie (édition), Helpers purs (TDD, testés dans `src/lib/vitrine.test.ts`), Mode édition par toggle, Modèle d'interaction (+7 more)
+
+### Community 183 - "Page Carte des événements — design"
+Cohesion: 0.12
+Nodes (15): 1. Rendu carte (`MapCanvas` + `map-style`), 2. Pins, clusters, avatars (`map-data` + `MapCanvas`), 3. Chrome & layout (`MapFilters` + `EventPanel`), 4. Couche Pro « qui y va » (teasée), 5. Nav, route, guard, Architecture, Caveats honnêtes, Données & flux (+7 more)
+
+### Community 184 - "Embed calendrier — formats adaptatifs + thèmes"
+Cohesion: 0.12
+Nodes (15): 1. `src/lib/embed-params.ts` (nouveau, testé), 2. `src/pages/Embed.tsx` (modifié), 3. `src/pages/EmbedPage.css` (modifié), 4. `public/embed.js` (nouveau, vanilla, ~40 lignes), 5. `src/components/profile/EmbedModal.tsx` (réécrit), 6. `netlify.toml` (modifié), Architecture — 6 pièces, Contrats postMessage (+7 more)
+
+### Community 185 - "Événements privés (non répertoriés) — suivi perso solo"
+Cohesion: 0.12
+Nodes (15): Architecture & composants, Cas limites, Convertibilité, Création (gratuite, tout exposant), Donnée (migration Supabase), Durcissement anti-énumération — CONSIDÉRÉ PUIS ÉCARTÉ (décision Uriel 2026-06-13), Décisions cadrantes (validées), Flux de données (résumé) (+7 more)
+
+### Community 186 - "Lot 7b — Le statut Pro dans la V2"
+Cohesion: 0.12
+Nodes (15): 1. Le statut, 2. L'horizon des 6 mois, 3. Les bilans en gratuit, 4. Les notes détaillées, 5. La vitrine, 6. `/pro`, Ce que le lot livre, Ce qui est déjà tranché (vault, `Dev.md`) (+7 more)
+
+### Community 187 - "Lot 12 — La bascule : la V2 à la racine de `flw.sh`"
+Cohesion: 0.12
+Nodes (15): 1. Servir la V2 à la racine, 2. Ce que la V2 rapatrie de la V1, 3. La V2 ouverte à tous, 5. « Une nouvelle version est disponible », 6. Déploiement, dans cet ordre, Anciens liens, Annonce aux utilisateurs, Calendrier intégré (+7 more)
+
+### Community 188 - "web/package.json"
+Cohesion: 0.13
+Nodes (14): dompurify@^3.3.3, @testing-library/jest-dom@^6.9.1, vite@^7.2.4, vite-plugin-pwa@^1.2.0, @vitejs/plugin-react@^5.1.1, dompurify, @testing-library/jest-dom, vite (+6 more)
+
+### Community 189 - "ThreadCard"
+Cohesion: 0.20
+Nodes (13): ask(), ThreadCard(), remove(), saveEdit(), createThread(), deleteThread(), ThreadWithActor, updateThread() (+5 more)
+
+### Community 190 - "Onboarding branché (Plan 2) Implementation Plan"
+Cohesion: 0.13
+Nodes (15): fetchIdentity(), refreshProfile(), Onboarding branché (Plan 2) Implementation Plan, Risques & rollback, Task 1 : Migration `users.handle`, Task 2 : Helpers purs `onboarding.ts` + tests (TDD), Task 3 : Réécriture `Onboarding.tsx`, Task 4 : Vérification de bout en bout (smoke API local) (+7 more)
+
+### Community 191 - "V2 — Administration, lot 2 : la coquille et les Comptes"
+Cohesion: 0.13
+Nodes (14): navFor(), Ce qui est tranché, Ce qui sort, ce qui reste, La base, La coquille, La couleur, La fiche d'une enseigne, La fiche d'une personne (+6 more)
+
+### Community 192 - "pro/ReferralCard.tsx"
+Cohesion: 0.24
+Nodes (11): gift(), ReferralCard(), loadReferral(), useReferral(), run(), captureReferral(), months(), REFERRAL_KEY (+3 more)
+
+### Community 193 - "ExplorerPage.tsx"
+Cohesion: 0.20
+Nodes (10): CategoryChips(), CategoryChipsProps, ExplorerPage(), run(), readTab(), SearchBar(), submit(), Tab (+2 more)
+
+### Community 194 - "selection.ts"
+Cohesion: 0.24
+Nodes (13): buildSelection(), byDateThenName(), firstNumber(), reasonOf(), score(), seasonOf(), SelectionEvent, fete() (+5 more)
+
+### Community 195 - "Sidebar libérée + participants acceptés publics — Design"
+Cohesion: 0.13
+Nodes (14): Boucle produit, Changements, Changements, Critères de succès, Feature 1 — Sidebar libérée (gratuit, followers-only), Feature 2 — Page event : participants acceptés publics (vecteur de rencontre), Fichiers touchés (estimé), Le modèle qui émerge : « Découverte ouverte, réseau payant » (+6 more)
+
+### Community 196 - "Calendrier — refonte bespoke DA « sci-fi chaud »"
+Cohesion: 0.13
+Nodes (14): Calendrier — refonte bespoke DA « sci-fi chaud », Carte-mois (traitement « sobre + picto saison »), Données & interactions (inchangées), Gating free / Pro, Haut de page (ordre vertical), Hors scope / YAGNI, Intention, Lignes d'événement (+6 more)
+
+### Community 197 - "DA « Sci-fi chaud » — langage visuel de l'app de travail"
+Cohesion: 0.13
+Nodes (14): Architecture clarté du Cockpit (référence d'application), Couleur — JOUR (`.light`), Couleur — NUIT, DA « Sci-fi chaud » — langage visuel de l'app de travail, Hors scope / YAGNI, Intention, Le langage visuel, Matière & surfaces (+6 more)
+
+### Community 198 - "Ce que le lot livre"
+Cohesion: 0.13
+Nodes (14): 1. Sur le téléphone : le service worker et le manifeste de la V2, 3. Activer, couper, 4. Les Réglages : la section Notifications, 5. Les deux autres portes, 6. En base, 7. L'envoi : la fonction `send-push`, 8. Les clés, Ce que le lot livre (+6 more)
+
+### Community 199 - "Abonnement.tsx"
+Cohesion: 0.37
+Nodes (7): BillingInfoForm(), BillingInfoState, BillingInfoModal(), billingFormReady(), luhnValid(), validateSiren(), Task 4: Composant `BillingInfoForm` + modale avant checkout (Boutique)
+
+### Community 200 - "Vitrine « Carnet de route » — Implementation Plan"
+Cohesion: 0.14
+Nodes (11): VitrineEditModal(), Task 10: Suppression des composants obsolètes, Task 11: Vérification finale + version + push, Task 3: `VitrineSocialStrip`, Task 4: `VitrineEscales`, Task 5: `VitrineTampons`, Task 6: `VitrineEditModal`, Task 7: `VitrineHeader` allégé (+3 more)
+
+### Community 201 - "LandingV2.tsx"
+Cohesion: 0.20
+Nodes (11): PublicEventsState, usePublicEvents(), run(), PublicEvent, todayIso(), ANNUAIRE_TITLE, Audience, EXPOSANT_FEATS (+3 more)
+
+### Community 202 - "Embed.tsx"
+Cohesion: 0.19
+Nodes (7): EmbedParams, parseEmbedParams(), PUBLIC_ENTITY_COLUMNS, durationDays(), EmbedEvent, EmbedPage(), MOIS
+
+### Community 203 - "page-chrome.tsx"
+Cohesion: 0.23
+Nodes (10): GuestShell(), PosterWall(), AddPoster(), send(), EcritureContext, LectureContext, NU, PageChrome (+2 more)
+
+### Community 204 - "PlanCard.tsx"
+Cohesion: 0.27
+Nodes (13): Advantages(), ctaLabel(), FREE, FreeCard(), PRO, ProCard(), launch(), open() (+5 more)
+
+### Community 205 - "SearchOverlay.tsx"
+Cohesion: 0.26
+Nodes (10): SEARCH_PARAM, SearchOverlay(), leave(), SearchStart(), MIN_LETTERS, useQuickSearch(), MAX_RECENT, readRecent() (+2 more)
+
+### Community 206 - "L'arrivée d'une enseigne en sept étapes"
+Cohesion: 0.14
+Nodes (13): useSlugFree(), Adresse : le code de parrainage vérifié en direct, Base de données, Ce que fait chaque étape, Ce qui se vérifie, Exposants : « Tu les connais peut-être », Festivals : « Ces festivals t'intéressent ? », Hors périmètre (+5 more)
+
+### Community 207 - "V2 — Administration, lot 3 : les Prospects"
+Cohesion: 0.16
+Nodes (11): phoneKey(), Ce qui est tranché, Hors de ce lot, L'adresse, L'écran, La base, Le code, Ordre de livraison (+3 more)
+
+### Community 208 - "0001 — Fondations : vision, offres, et direction artistique fondatrice"
+Cohesion: 0.14
+Nodes (14): 0001 — Fondations : vision, offres, et direction artistique fondatrice, 10. Points encore OUVERTS (à ne pas oublier), 11. Méthode de collaboration (rappel), 1. Contexte & déclencheur, 2. Le MOAT (avantage défendable), 3. Mission / Vision / Positionnement, 4. Vocabulaire de marque (tranché), 5. Modèle d'offres (la "boutique") — V1 (+6 more)
+
+### Community 209 - "Review Focus"
+Cohesion: 0.14
+Nodes (13): Global Constraints, La méthode de Runes de Chêne, et la V2 en monorepo — plan d'exécution, Review Focus, Task 10 : Le lot « lisibilité » de la V2, Task 1 : Couper l'auto-deploy Netlify, Task 2 : Le monorepo — déplacer la V2, restaurer la V1, monter le workspace, Task 3 : `.env` partagé, et `/v2/` des deux côtés, Task 4 : L'accès réservé aux admins (+5 more)
+
+### Community 210 - "Dossiers refusés — design (#8)"
+Cohesion: 0.14
+Nodes (13): 1. Donnée — `participations.refusal_note`, 2. Capture à chaud — `EventDashboard.tsx`, 3. Section Cockpit — `DossiersRefuses`, 4. Logique pure (testable, TDD), Architecture, Dossiers refusés — design (#8), Décisions de cadrage (validées), Hors périmètre (YAGNI) (+5 more)
+
+### Community 211 - "Suivi financier des festivals — registre de lignes + capture au moment du paiement"
+Cohesion: 0.14
+Nodes (13): 1. Orientation par festival (seul concept nouveau), 2. Le bilan devient un registre de lignes, 3. Capture sans friction (le tournant), Flux de données (résumé), Gating freemium (décision validée), Gestion des cas limites, Hors périmètre (YAGNI v1), Modèle conceptuel (+5 more)
+
+### Community 212 - "App shell → scroll document (scrollbar native) — Design"
+Cohesion: 0.14
+Nodes (13): A. Restructure du shell (AppLayout), App shell → scroll document (scrollbar native) — Design, B. Sidebar fixed + offset par variable CSS (risque #1), C. Navbar sticky + fond continu rebranché (risque #5), D. Pages immersives épinglées (risque #2), E. Réserve BottomBar relocalisée (risque #3), F. Vérif `background-attachment: fixed` (risque #4), Global Constraints (+5 more)
+
+### Community 213 - "Lot 8b — Les éditions d'un festival (V2)"
+Cohesion: 0.14
+Nodes (13): 1. En base, 2. À la création d'une date, 3. Dans la cloche, 4. Sur la fiche, 5. Le rattrapage, Ce que le lot livre, Comment c'est construit, Décisions (Uriel, 09/10/2026) (+5 more)
+
+### Community 214 - "Lot 8c — Les alertes planifiées (V2)"
+Cohesion: 0.14
+Nodes (13): 1. En base, 2. Le rappel de clôture, 3. L'interrupteur sur la fiche, 4. « Ton ami a ajouté un événement », 5. Le récapitulatif du mardi, Ce que le lot livre, Comment c'est construit, Décisions (Uriel, 09/10/2026) (+5 more)
+
+### Community 215 - "Lot 8d — Les suggestions « Pour toi » (V2)"
+Cohesion: 0.14
+Nodes (13): 1. En base, 2. Le calcul — `suggestions_for(p_actor uuid)`, 3. Les notifications — `send_suggestions()`, 4. Le bloc « Pour toi » sur le tableau de bord, 5. Réglages et offre Pro, Ce que le lot livre, Comment c'est construit, Décisions (Uriel, 10/10/2026) (+5 more)
+
+### Community 216 - "Lot 13 — La carte d'un événement (V2)"
+Cohesion: 0.14
+Nodes (13): 1. En base, 2. Les Réglages, 3. La fiche, 4. La carte, 5. L'aperçu de la modification, 6. Le site, Ce que le lot livre, Décisions (Uriel, 12/10/2026) (+5 more)
+
+### Community 217 - "V2 — Les Nouveautés"
+Cohesion: 0.14
+Nodes (13): Ce qui est tranché (Uriel), Ce qui serait un échec, même si ça marche, Hors du périmètre, L'administration `/admin/mises-a-jour` (maquette `2373:65`), L'existant à réutiliser, La base (à vérifier contre le live avant d'écrire), La ligne de version (maquette `2371:403`), La page `/nouveautes` (maquettes `2371:65`, `2371:707`) (+5 more)
+
+### Community 218 - "send-push/index.ts"
+Cohesion: 0.22
+Nodes (10): peopleOf(), VAPID, withAccount(), isPushEndpoint(), LINE_OF_TYPE, lineOf(), PUSH_LINES, PushLine (+2 more)
+
+### Community 219 - "phrases/suggestions.ts"
+Cohesion: 0.24
+Nodes (12): Raw, readItem(), readReason(), readSuggestions(), reasonInSentence(), reasonText(), record(), Suggestion (+4 more)
+
+### Community 220 - "Cockpit Exposant — Build V1 Implementation Plan"
+Cohesion: 0.17
+Nodes (11): chipToStatusVar(), ProchainsFestivals(), Props, Cockpit Exposant — Build V1 Implementation Plan, Task 10: Page `Cockpit` (assemblage), Task 11: Brancher la route `/tableau-de-bord`, Task 12: Redirection post-login Pro → Cockpit, Task 13: Vérification finale + bump version (+3 more)
+
+### Community 221 - "Global Constraints"
+Cohesion: 0.15
+Nodes (13): TypeConfigEntry, Global Constraints, Task 11: Notifications front — `thread_reply` + `best_reply`, Task 12: Signalement front — élargir `ReportTargetType`, Task 13: Compteur de présence + finition, build/test global, bump, push, Task 1: Migration — schéma `event_threads` / `event_thread_replies` + RLS, Task 2: Migration — valeurs d'enum `notification_type`, Task 3: Migration — triggers de notification (+5 more)
+
+### Community 222 - "useWaitlist"
+Cohesion: 0.17
+Nodes (11): useWaitlist(), File Structure, Landing « Nuit de Festival » — Intégration maquette — Implementation Plan, Self-Review, Task 1: Migration Supabase — table `organizer_waitlist` + RLS, Task 2: Hook d'insertion waitlist (`use-waitlist.ts`), Task 3: `Landing.css` — port des styles maquette vers les tokens DA, Task 4: `Landing.tsx` — structure, switcher d'audience, sections (prix cachés) (+3 more)
+
+### Community 223 - "Boutique.tsx"
+Cohesion: 0.22
+Nodes (10): BillingInfo, BillingInterval, CheckoutResponse, startCheckout(), BoutiquePage(), handleBillingSubmit(), handleClick(), FEATURES (+2 more)
+
+### Community 224 - "Settings.tsx"
+Cohesion: 0.23
+Nodes (7): normalizeSex(), USER_SEX_VALUES, UserSex, EntitySubscriptionRow(), EntitySubscriptionsList(), EntityWithSub, SettingsPage()
+
+### Community 225 - "scripts"
+Cohesion: 0.15
+Nodes (13): scripts, build, deploy:draft, deploy:prod, dev, format, format:check, lint (+5 more)
+
+### Community 226 - "regionOf"
+Cohesion: 0.21
+Nodes (11): Breadcrumb(), BreadcrumbProps, regionOf(), Fin, Global Constraints, La fiche vue sans compte — plan d'intégration, Review Focus, Task 1: La fonction `apercu_fiche` (+3 more)
+
+### Community 227 - "lib/suggestions.ts"
+Cohesion: 0.32
+Nodes (11): Raw, readItem(), readReason(), readSuggestions(), reasonInSentence(), reasonText(), record(), SuggestionReason (+3 more)
+
+### Community 228 - "Façon de travailler dans ce dépôt"
+Cohesion: 0.15
+Nodes (12): Check git diff before editing dirty files, Deux sessions dans le même dossier : commiter par chemins, Deux sessions dans le même dépôt partagent l'index Git, Façon de travailler dans ce dépôt, Graphify — l'index du code, Le rappel de push parle à Uriel, jamais à Claude, Le régime de livraison, Never regress committed fixes (+4 more)
+
+### Community 229 - "Review Focus"
+Cohesion: 0.15
+Nodes (12): Global Constraints, Lot 12 — La bascule — Implementation Plan, Review Focus, Task 1: La V2 à la racine, servie par `fellowship-app`, Task 2: La V2 ouverte à tous, Task 3: Plus aucune adresse en dur, Task 4: `/e/:slug` et les pages légales, Task 5: La vitrine sans compte (+4 more)
+
+### Community 230 - "Calendrier — Intégration DA « Nuit de Festival » — Design"
+Cohesion: 0.15
+Nodes (12): Architecture & unités touchées, Bannière — `src/components/calendar/MonthBanner.tsx`, Calendrier — Intégration DA « Nuit de Festival » — Design, Carte-mois — `src/components/calendar/CalendarMonth.tsx`, Contexte & problème, Données — `src/hooks/use-calendar.ts`, Décisions (actées au brainstorm), Hors périmètre (+4 more)
+
+### Community 231 - "Calendrier mobile — Agenda vertical — Design"
+Cohesion: 0.15
+Nodes (12): Architecture & unités touchées, Calendrier mobile — Agenda vertical — Design, Contexte & problème, Décision (actée au brainstorm visuel), Hors périmètre, Inchangé, Modifié — `src/pages/Calendar.tsx`, Pièges à vérifier (checklist DA jour/nuit — [[reference_da_daynight_gotchas]]) (+4 more)
+
+### Community 232 - "Fusion Mes dates → Calendrier — design (#9, lot 1)"
+Cohesion: 0.15
+Nodes (12): A. Nav & routing, Architecture, B. CalendarPage — palier gratuit nerfé, C. Nettoyage, D. Tests (TDD), Décision, Décisions de cadrage (validées), Fusion Mes dates → Calendrier — design (#9, lot 1) (+4 more)
+
+### Community 233 - "SIREN + raison sociale sur les factures — design"
+Cohesion: 0.15
+Nodes (12): Données, Erreurs & cas limites, Problème, Périmètre, Recette live (à dérouler par Uriel, Stripe test mode), SIREN + raison sociale sur les factures — design, SIRET émetteur (Fellowship) — manuel, hors code, Synchro Stripe (+4 more)
+
+### Community 234 - "Discussion du festival — onglet « Questions » (Q&R multi-publics) — design"
+Cohesion: 0.15
+Nodes (12): Contexte & problème, Discussion du festival — onglet « Questions » (Q&R multi-publics) — design, Décisions de cadrage (validées en brainstorming), Déploiement (rappel prod), Hors périmètre (v1), Modèle de données, Modèle multi-publics, Notifications (+4 more)
+
+### Community 235 - "Lot 7c — L'offre Pro et le paiement dans la V2"
+Cohesion: 0.15
+Nodes (12): 1. La page `/pro`, 2. Les gestes, 3. Le retour, 4. Les fonctions serveur, Ce que le lot livre, Comment c'est construit, Décisions (Uriel, 08/10/2026), Hors de ce lot (+4 more)
+
+### Community 236 - "Lot 10b — Ajouter une date (V2)"
+Cohesion: 0.15
+Nodes (12): 1. Le cadre, 2. Les doublons (étape 1), 3. Où et quand (étape 2), 4. La fin, Ce que le lot livre, Comment c'est construit, Décisions (Uriel, 11/10/2026), Hors de ce lot (+4 more)
+
+### Community 237 - "Lot 10c — Modifier un événement (V2)"
+Cohesion: 0.15
+Nodes (12): 1. En base, 2. La page de modification — `/evenement/:id/modifier`, 3. Sur la fiche, 4. L'histoire — `/evenement/:id/historique` et `/evenement/:id/historique/:version`, Ce que le lot livre, Comment c'est construit, Décisions (Uriel, 12/10/2026), Hors de ce lot (+4 more)
+
+### Community 238 - "V2 — Lot 11b : l'annuaire public (recherche et fiche sans compte)"
+Cohesion: 0.15
+Nodes (12): Base — une migration, Ce que voit un visiteur sans compte, Fichiers, Hors de ce lot, La fiche visiteur, La page de résultats (maquette `2314:2`), Le cadre visiteur — `GuestShell`, Le code (+4 more)
+
+### Community 239 - "EventCarousel.tsx"
+Cohesion: 0.24
+Nodes (10): CarouselEvent, EventCardItem(), EventCarousel(), EventCarouselProps, formatDay(), formatMonthYear(), getTagColor(), PRIMARY_TAGS (+2 more)
+
+### Community 240 - "HashtagField.tsx"
+Cohesion: 0.33
+Nodes (9): Field, HashtagField(), onKey(), pick(), Props, hashtagAt(), insertHashtag(), suggestHashtags() (+1 more)
+
+### Community 241 - "explorer/SearchResults.tsx"
+Cohesion: 0.27
+Nodes (9): ExploreCardProps, ProEndCard(), EventSection(), ExhibitorCard(), SearchResults(), SearchResultsProps, Exhibitor, ExploreEvent (+1 more)
+
+### Community 242 - "Page d'accueil V2 « Annuaire » — Plan d'implémentation"
+Cohesion: 0.17
+Nodes (9): Ce que ce plan ne fait pas, Constat terrain (mesuré le 2026-08-11 sur la prod, clé anon), Global Constraints, Page d'accueil V2 « Annuaire » — Plan d'implémentation, Task 1 : L'interrupteur, Task 7 : Fait par un exposant, témoignages, dernier appel, Task 8 : Le pied de page, Task 9 : Finition — mobile, accessibilité, preuve visuelle (+1 more)
+
+### Community 243 - "Review Focus"
+Cohesion: 0.17
+Nodes (11): Global Constraints, Lot 8e — Les notifications sur le téléphone — plan, Review Focus, Task 1: La base — pg_net, abonnements, lignes coupées, déclencheur, Task 2: Les six lignes et le message (logique pure, partagée avec la fonction), Task 3: La fonction `send-push`, Task 4: Le téléphone — service worker, manifeste, ce qu'il permet, Task 5: S'abonner, couper, et les lignes coupées (hooks) (+3 more)
+
+### Community 244 - "DA « Sci-fi chaud » — Fondation : fix token + primitives réutilisables"
+Cohesion: 0.17
+Nodes (11): DA « Sci-fi chaud » — Fondation : fix token + primitives réutilisables, Hors scope / YAGNI, Intention, Migration du Cockpit (test de non-régression), Ordre d'exécution (pour le plan), Problème 1 — Collision `--accent`, Problème 2 — Primitives non réutilisables, Solution (+3 more)
+
+### Community 245 - "Réponses aux avis de festival — design"
+Cohesion: 0.17
+Nodes (11): Contexte & problème, Décision de positionnement (freemium), Déploiement (rappel prod), Hors périmètre, Modèle de données, Notifications, Périmètre (ce qu'on fait ce soir), RLS (+3 more)
+
+### Community 246 - "Lot 8a — La cloche et les discussions (V2)"
+Cohesion: 0.17
+Nodes (11): 1. En base (deux migrations, appliquées par le canal unique, dry-run d'abord), 2. Le panneau de la cloche, 3. La sourdine sur la fiche, Ce que le lot livre, Comment c'est construit, Décisions (Uriel, 09/10/2026), Hors de ce lot, Les maquettes — elles font foi (+3 more)
+
+### Community 247 - "Lot 6b — L'éditeur de la vitrine, en place (V2)"
+Cohesion: 0.17
+Nodes (11): 1. Entrer et sortir, 2. Ce qui se modifie en place, 3. Les images, 4. Enregistrer, 5. Les animations, Ce que le lot livre, Décisions (Uriel, 11/10/2026), Hors de ce lot (+3 more)
+
+### Community 248 - "V2 — Administration, lot 4 : Signalements, Événements, Catégories, Témoignages"
+Cohesion: 0.17
+Nodes (11): Catégories, Hors du lot, La base, La maquette — ce qui existe et ce qui n'existe pas, Les adresses, Pourquoi, Signalements, Témoignages (+3 more)
+
+### Community 249 - "parseBanFeature"
+Cohesion: 0.27
+Nodes (11): filterByDepartment(), geocodeCityBan(), GeocodeResult, parseBanFeature(), Task 1 : Type unifié + `parsePhotonFeature`, Task 3 : `geocodeCity` — fallback Photon mondial, 1. Modèle de données, 2. Client BAN — `src/lib/geocode.ts` (+3 more)
+
+### Community 250 - "FaqForm.tsx"
 Cohesion: 0.31
-Nodes (5): bodyText(), decodeDataUri(), header(), isAutoReply(), threadKeys()
+Nodes (9): FaqForm(), submit(), PLACES, Props, addQuestion(), clean(), FaqDraft, FaqQuestion (+1 more)
 
-### Community 35 - "Community 35"
-Cohesion: 0.43
-Nodes (6): buildAvatarEl(), buildEventEl(), buildFriendsEl(), buildPopupContent(), safeHttpsUrl(), setBgImage()
-
-### Community 36 - "Community 36"
+### Community 251 - "PaperToss.tsx"
 Cohesion: 0.25
-Nodes (0): 
+Nodes (9): FinalPitch(), KINDS, MONTHS, Move, Paper(), offset(), release(), PaperToss() (+1 more)
 
-### Community 37 - "Community 37"
+### Community 252 - "notificationPhrase"
+Cohesion: 0.36
+Nodes (9): notificationPhrase(), withAccount(), isPushEndpoint(), LINE_OF_TYPE, lineOf(), PUSH_LINES, PushLine, PushMessage (+1 more)
+
+### Community 253 - "Review Focus"
+Cohesion: 0.18
+Nodes (10): departmentCode(), Global Constraints, Pages lisibles par les IA — plan de réalisation, Review Focus, Task 10 (optionnelle, après Task 9): Le coup de cœur d'Uriel, Task 1: Relevé de départ des dix recherches, Task 2: Département propre et pays, Task 6: `llms.txt` (+2 more)
+
+### Community 254 - "ref_vitest"
+Cohesion: 0.27
+Nodes (3): pkg, versionFile, pkg
+
+### Community 255 - "Gotchas BDD — Fellowship"
+Cohesion: 0.18
+Nodes (11): Backfill : couper les triggers, Couplages front ↔ DB à surveiller, Functions et RPCs, Gotchas BDD — Fellowship, Le slug d'un tag doit exister côté frontend, Lire avant de réécrire — procédure obligatoire, Ne jamais retirer un champ du retour d'une RPC sans greper son nom, `STABLE` avale les écritures en silence (+3 more)
+
+### Community 256 - "Migrations SQL — workflow Fellowship"
+Cohesion: 0.18
+Nodes (11): Application — canal unique : `db push`, Après une modification SQL, Avant un backfill massif, Création d'un fichier, La base est la PRODUCTION, ✅ Lecture — libre, et même encouragée, MCP Supabase : lecture oui, écriture non, Migrations SQL — workflow Fellowship (+3 more)
+
+### Community 257 - "0004 — Le badge « Certifié » comme levier d'abonnement Pro"
+Cohesion: 0.18
+Nodes (11): 0004 — Le badge « Certifié » comme levier d'abonnement Pro, Cas à trancher dans la spec technique, Ce qui fait que ça convertit (sinon le badge est creux), Conséquences, Contexte, Décision, Garde-fous (à respecter dans le pitch et l'UI), Le modèle (+3 more)
+
+### Community 258 - "Page Carte des événements — Implementation Plan"
+Cohesion: 0.18
+Nodes (10): File structure, Finalisation, Notes d'exécution, Page Carte des événements — Implementation Plan, Task 1 : Plomberie (dep, nav, route, page stub), Task 2 : `map-data.ts` — transforms purs (TDD), Task 3 : `map-style.ts` — recoloration (palettes testées), Task 4 : `use-map-events.ts` — chargement des données (+2 more)
+
+### Community 259 - "Review Focus"
+Cohesion: 0.18
+Nodes (10): Après les tâches, Global Constraints, Lot 10b — Ajouter une date (V2) Implementation Plan, Review Focus, Task 1: Les doublons rendent l'affiche, les catégories et les inscrits (migration), Task 2: Les adresses (`lib/geocode.ts`), Task 3: Les phrases de la création (`lib/create-event.ts`), Task 6: L'aperçu et les textes des étapes (+2 more)
+
+### Community 260 - "Review Focus"
+Cohesion: 0.18
+Nodes (10): Global Constraints, Review Focus, Task 1 : la sélection des prochains festivals et le hook de la landing, Task 2 : la route, la page, la barre du haut et le pied, Task 3 : l'accroche, la recherche et le défilé des catégories, Task 4 : les prochains festivals, Task 5 : « Pourquoi Fellowship » et les six fonctions, Task 6 : la communauté, le Pro, les organisateurs, les festivaliers (+2 more)
+
+### Community 261 - "Bilan enrichi + section « Mes bilans » — design"
+Cohesion: 0.18
+Nodes (11): Architecture (composition), Bilan enrichi + section « Mes bilans » — design, Bucket privé `bilan-media`, Données, Décisions de périmètre (cette session), Explicitement différé (V1.1), Migration `event_reports`, Objectif (+3 more)
+
+### Community 262 - "Géolocalisation mondiale + sélecteur de point sur carte"
+Cohesion: 0.18
+Nodes (10): 1. Couche géocodage — `src/lib/geocode.ts` (étendu), 2. Carte de sélection — `src/components/map/PointPickerMap.tsx` (nouveau), 3. Champ localisation partagé — `src/components/events/LocationField.tsx` (nouveau), Architecture, Critères d'acceptation, Décisions (validées), Flux de données, Géolocalisation mondiale + sélecteur de point sur carte (+2 more)
+
+### Community 263 - "Fellowship — la méthode de Runes de Chêne, et la V2 en monorepo (design)"
+Cohesion: 0.18
+Nodes (10): 1. Le but, 2. L'architecture du dépôt, 3. Le déploiement, 4. La couche Claude, 5. La méthode de travail, 6. Ce qui disparaît, 7. L'ordre des opérations, 8. Comment on sait que c'est fini (+2 more)
+
+### Community 264 - "Lot 7a — Mes bilans et Bilan d'une date (V2)"
+Cohesion: 0.18
+Nodes (10): Bilan d'une date, Ce que le lot livre, Deux adresses, Hors de ce lot, Les maquettes — elles font foi, Lot 7a — Mes bilans et Bilan d'une date (V2), Mes bilans, Pourquoi (+2 more)
+
+### Community 265 - "Lot 10a — La connexion et l'arrivée d'un exposant (V2)"
+Cohesion: 0.18
+Nodes (10): 1. La connexion (`/connexion`), 3. Créer un compte exposant, 4. Ce qui ne change pas, Ce que le lot livre, Décisions (Uriel, 11/10/2026), Hors de ce lot, Les maquettes — elles font foi, Lot 10a — La connexion et l'arrivée d'un exposant (V2) (+2 more)
+
+### Community 266 - "Pages lisibles par les IA — conception"
+Cohesion: 0.18
+Nodes (10): Anti-objectifs, Ce qui est décidé, Comment on saura que ça marche, Contraintes, Hors périmètre, Laissé au builder, Objectifs, Pages lisibles par les IA — conception (+2 more)
+
+### Community 267 - "Géocodage des événements — design"
+Cohesion: 0.20
+Nodes (9): createEvent(), 3. Capture dans le formulaire — `AddressAutocomplete.tsx`, Contexte, Décisions validées, Fichiers touchés, Flux de données, Gestion d'erreurs, Géocodage des événements — design (+1 more)
+
+### Community 268 - "canEdit"
+Cohesion: 0.22
+Nodes (9): canEdit(), isSolved(), Tests, Audit de propreté de la V2 — 07/10/2026, Mineurs — relevés par la relecture du 07/10, Propreté — du code en trop, Solidité — ce qui casse un jour, Statut au 07/10/2026 (+1 more)
+
+### Community 269 - "ThreadCard.tsx"
+Cohesion: 0.33
+Nodes (7): DELIVERY, MessageBody(), meta(), ThreadCard(), writtenPart(), ThreadMessage, splitQuoted()
+
+### Community 270 - "useOrigin"
+Cohesion: 0.24
+Nodes (8): useOrigin(), originFor(), Après les tâches, Global Constraints, Lot 13 — La carte d'un événement — Implementation Plan, Review Focus, Task 4: Le point de départ (pur + hook), Comment c'est construit
+
+### Community 271 - "0007 — DA V2 « Parchemin »"
+Cohesion: 0.20
+Nodes (10): 0007 — DA V2 « Parchemin », Ce qui est banni, Ce qui reste ouvert, Conséquences, Contexte, Décision, Le clair est le défaut, Le langage (+2 more)
+
+### Community 272 - "Décision d'architecture (validée avec Uriel, 2026-05-25)"
+Cohesion: 0.20
+Nodes (10): Décision d'architecture (validée avec Uriel, 2026-05-25), File Structure, Le modèle cible, Pourquoi on prend le risque d'une migration plus lourde, Pourquoi PAS le polymorphe à propriétaire unique (modèle abandonné), Pré-requis (avant toute exécution), Refonte des comptes — Fondation — Implementation Plan, Règle de validité par type d'acteur (le point clé d'Uriel) (+2 more)
+
+### Community 273 - "Plan 4 — Retrait des colonnes legacy (phase *contract* du modèle acteur)"
+Cohesion: 0.20
+Nodes (9): Phase 0 — Filet de sécurité (OBLIGATOIRE avant toute phase destructive), Phase 1 — `events.created_by` (slice tied to today's bug), Phase 2 — Sous-système notifications (`notifications.user_id`), Phase 3 — `follows.follower_id` / `following_id`, Phase 4 — `participations` / `reviews` / `notes` / `event_reports` (`*.user_id`), Phase 5 — Retrait de la table `profiles`, Plan 4 — Retrait des colonnes legacy (phase *contract* du modèle acteur), Récap chiffrage honnête (+1 more)
+
+### Community 274 - "Review Focus"
+Cohesion: 0.20
+Nodes (9): Global Constraints, Lot 8b — Les éditions d'un festival — plan d'implémentation, Review Focus, Task 1 : migrations, Task 2 : `new_edition` dans `lib/notifications.ts`, Task 3 : « Repérer » dans la cloche, Task 4 : la création relie l'édition, Task 5 : la carte sur la fiche (+1 more)
+
+### Community 275 - "Review Focus"
+Cohesion: 0.20
+Nodes (9): Global Constraints, Lot 8d — Les suggestions « Pour toi » — plan d'exécution, Review Focus, Task 1: La base — table, type, calcul, notification planifiée, Task 2: `lib/suggestions.ts` — lire la réponse, dire la raison, Task 3: La cloche et le téléphone, Task 4: Le bloc « Pour toi » du tableau de bord, Task 5: L'offre Pro et la version (+1 more)
+
+### Community 276 - "Review Focus"
+Cohesion: 0.20
+Nodes (9): Fin, Global Constraints, Les fiches pour Google — plan d'intégration, Review Focus, Task 1: Les slugs en base, Task 2: `eventPath` et les routes `/evenements`, Task 3: Les liens vers une fiche, Task 4: La tête de la fiche servie par Netlify (+1 more)
+
+### Community 277 - "Badge « Certifié » sur la vitrine — design (lot 1)"
+Cohesion: 0.20
+Nodes (9): Badge « Certifié » sur la vitrine — design (lot 1), Composant `CertifiedBadge`, Fichiers touchés (lot 1), Hors-scope (→ lot 2), Le nudge (déclencheur d'upgrade), Modèle d'affichage, Objectif, Placement (lot 1) (+1 more)
+
+### Community 278 - "Embed mini — largeur fluide + en-tête recentré"
+Cohesion: 0.20
+Nodes (9): 1. Largeur fluide, 2. En-tête mini recentré (épuré), 3. Lignes d'événements (mini), Design validé (compagnon visuel, mock `mini-v4`), Embed mini — largeur fluide + en-tête recentré, Fichiers touchés, Hors périmètre (YAGNI), Problème (+1 more)
+
+### Community 279 - "EventPage — re-skin DA « sci-fi chaud » — Design"
+Cohesion: 0.20
+Nodes (9): Contextes (à recetter tous les deux), EventPage — re-skin DA « sci-fi chaud » — Design, Fond & ambiance (§1), Global Constraints, Goal, Mapping de tokens (ancien → nouveau), Non-goals (YAGNI), Re-skin section par section (+1 more)
+
+### Community 280 - "V2 — Lot 11a : la landing publique"
+Cohesion: 0.20
+Nodes (9): Découpage, Hors périmètre, La page, La route, Les données, Les liens, Pourquoi, Tests (+1 more)
+
+### Community 281 - "L'exposeur : brancher un agent ou un tableau de bord sur son Fellowship"
+Cohesion: 0.20
+Nodes (9): Ce que l'exposeur rend, Côté plugin Accueil, En attendant l'écran, L'exposeur : brancher un agent ou un tableau de bord sur son Fellowship, L'écran, La clé, Livraison, Portée plateforme (31/10/2026) (+1 more)
+
+### Community 282 - "Maquettes « 2027 » — ce qu'elles demandent au code"
+Cohesion: 0.20
+Nodes (9): Arrivée et landing (07/10/2026), Base de données — migrations à prévoir, Le langage visuel — à réécrire dans `docs/v2/DESIGN-SYSTEM.md`, Le Pro (décidé le 07/10/2026), Les écrans, Maquettes « 2027 » — ce qu'elles demandent au code, Points ouverts, Thème sombre (validé par Uriel le 08/10/2026) (+1 more)
+
+### Community 283 - "compress-bucket-images.cjs"
+Cohesion: 0.22
+Nodes (9): env, envContent, envPath, main(), supabase, { createClient }, { readFileSync }, { resolve } (+1 more)
+
+### Community 285 - "ToolsCompare.tsx"
+Cohesion: 0.33
+Nodes (7): GuestPitch(), asset(), PLATFORMS, Tool, TOOLS, ToolsCompare(), Task 5: La barre claire et le concept en bas de fiche
+
+### Community 286 - "deletion-plan.test.ts"
+Cohesion: 0.36
+Nodes (6): DeletionPlan, deletionPlan(), ENDED, inChunks(), Membership, shouldCancel()
+
+### Community 287 - "regions.ts"
+Cohesion: 0.33
+Nodes (7): BY_DEPARTMENT, COUNTRIES, REGIONS, zoneOf(), zoneSlug(), Task 3: Le score et la sélection (fonctions pures), Task 8: La page de sélection, dans l'application et servie lisible
+
+### Community 288 - "Développement — tests, hooks, débogage"
+Cohesion: 0.22
+Nodes (8): Deno réécrit le `package.json` du dépôt, Développement — tests, hooks, débogage, project_bg_purify_landing_only, React hooks lint gotchas, React test infra constraints (Fellowship), reference_headless_screenshot, reference_local_dev_data, reference_security_hook_innerhtml
+
+### Community 289 - "Review Focus"
+Cohesion: 0.22
+Nodes (8): Global Constraints, Lot 8a — La cloche et les discussions — plan d'implémentation, Review Focus, Task 1 : les migrations, Task 2 : `lib/notifications.ts`, Task 3 : la cloche et son panneau, Task 4 : la sourdine sur la fiche, Task 5 : relecture, déploiement, coche
+
+### Community 290 - "Embed = design exact des dates de la Vitrine"
+Cohesion: 0.22
+Nodes (8): Design des cartes (port exact de `.v-escale`), Décisions validées, Embed = design exact des dates de la Vitrine, Fichiers touchés, Hors périmètre (YAGNI), Intention, Tokens portés dans l'embed (scopés par `data-theme`), Vérification
+
+### Community 291 - "Les fiches pour Google — conception"
+Cohesion: 0.22
+Nodes (8): Anti-buts, Comment (choix techniques de Claude, à relire), Décidé avec Uriel, Laissé au constructeur, Les fiches pour Google — conception, Non-buts, Pourquoi, Réglé après la relecture du constructeur (choix de Claude)
+
+### Community 292 - "Notifications des nouveaux messages — conception courte"
+Cohesion: 0.22
+Nodes (8): Approches, Ce qu'Uriel a décidé (02/12/2026), Hors de ce lot, Mes choix (à corriger), Notifications des nouveaux messages — conception courte, Parties, Pourquoi, Reste au constructeur
+
+### Community 293 - "Design System Refonte Plan"
 Cohesion: 0.25
-Nodes (0): 
+Nodes (9): CSS Tokens (Flat warm design), Netflix-style EventCard Component, Filter Chips (tags + temporal + geo), HeroBanner Component, PRIMARY_TAGS Constants, Prospection Mode (exposants only), SlideRow Component (slideshow rows), Design System Refonte Plan (+1 more)
 
-### Community 38 - "Community 38"
+### Community 294 - "Event Page Redesign v2 (Lu.ma 2-cols)"
+Cohesion: 0.22
+Nodes (9): EventDashboard (sticky private), EventHero Component, Mon Suivi Inline Block, Payment Tracking (total_cost, payments JSONB), participation_status enum (interesse, en_cours, inscrit), Event Page Redesign Plan (v1, cockpit), Event Page Redesign v2 (Lu.ma 2-cols), Participation System Refonte Plan (+1 more)
+
+### Community 295 - "QRCodeModal.tsx"
 Cohesion: 0.25
-Nodes (0): 
+Nodes (4): qrcode.react@^4.2.0, QRCodeModal(), QRCodeModalProps, qrcode.react
 
-### Community 39 - "Community 39"
-Cohesion: 0.25
-Nodes (0): 
-
-### Community 40 - "Community 40"
-Cohesion: 0.29
-Nodes (2): AuthProvider(), useAuth()
-
-### Community 41 - "Community 41"
+### Community 296 - "LandingV2Page"
 Cohesion: 0.32
-Nodes (3): goToApropos(), goToTarifs(), scrollToHash()
+Nodes (4): LandingV2Page(), filterByUniverse(), switchAudience(), scrollBehavior()
 
-### Community 42 - "Community 42"
+### Community 297 - "UpdateBanner.tsx"
+Cohesion: 0.54
+Nodes (5): readServedVersion(), UpdateBanner(), check(), isOutdated(), servedVersion()
+
+### Community 298 - "NotificationPanel.tsx"
+Cohesion: 0.36
+Nodes (7): ICONS, MarkButton(), NotificationPanel(), NotificationPanelProps, groupByDay(), NotificationIcon, NotificationView
+
+### Community 299 - "Déploiement et diffusion"
+Cohesion: 0.25
+Nodes (7): Deux sessions qui déploient s'effacent l'une l'autre, Déploiement et diffusion, Le service worker de la V1, remplacé à la bascule, Le site et le cycle de déploiement, reference_contact_email, reference_netlify_header_order, reference_pwa_sw_breaks_embeds
+
+### Community 300 - "Fellowship V1 Implementation Plan"
+Cohesion: 0.25
+Nodes (8): Source Architecture (lib, components, pages), Netlify Deployment (PWA, SPA fallback), Fellowship Project Overview, Supabase Auth via Magic Link OTP, Tech Stack (React 19, TS 5.9, Vite 7, Tailwind v4, Supabase), Fellowship V1 Implementation Plan, Phase 0 Cleanup (Remove Tauri), Test Infrastructure (Vitest + RTL)
+
+### Community 301 - "9. Direction artistique — **« Nuit de Festival »** (FONDATRICE)"
+Cohesion: 0.25
+Nodes (8): 9. Direction artistique — **« Nuit de Festival »** (FONDATRICE), Composants clés de la landing, Gotchas jour/nuit au port de maquette (appris en intégrant landing + onboarding, 2026-05-25), Logo — DÉCISION + ACTION, Note d'implémentation, Palette, Thèmes, Typographie
+
+### Community 302 - "0005 — Les avis de festival, bien commun des exposants (et non plus levier Pro)"
+Cohesion: 0.25
+Nodes (8): 0005 — Les avis de festival, bien commun des exposants (et non plus levier Pro), Addendum 2026-07-21 — Identité protégée (anti-représailles), Ce que le Pro garde comme leviers, Conséquence sur la matrice freemium, Contexte, Décision, Hors périmètre, Justification
+
+### Community 303 - "Global Constraints"
+Cohesion: 0.25
+Nodes (7): Global Constraints, Notes de couverture du spec, Recette live (Uriel, Stripe test mode — après déploiement), SIREN + raison sociale sur les factures — Implementation Plan, Task 1: Migration — colonnes de facturation sur `entities`, Task 2: Lib pure `siren.ts` — validation Luhn + activation du formulaire (TDD), Task 3: Helper Stripe partagé + extension de `stripe-checkout-session`
+
+### Community 304 - "Global Constraints"
+Cohesion: 0.25
+Nodes (7): App shell → scroll document — Implementation Plan, Global Constraints, Self-Review, Task 1: Variable CSS `--sidebar-w` (offset dynamique de la sidebar), Task 2: Pages immersives auto-portantes en hauteur (`100dvh`), Task 3: Bascule du shell en scroll document (tâche atomique), Task 4: Coutures fonds & hauteurs + recette
+
+### Community 305 - "Design system « 2027 » — spec"
+Cohesion: 0.25
+Nodes (7): Ce qui change, Ce qui ne change pas, Design system « 2027 » — spec, Le but, Le périmètre de ce lot, Risques, Vérification
+
+### Community 306 - "Les recettes chiffrées du bilan"
+Cohesion: 0.25
+Nodes (7): Ce que voit l'exposant, En base, L'Exposeur et le plugin Accueil, Le chiffrement, Les recettes chiffrées du bilan, Les règles, Pourquoi
+
+### Community 307 - "Les sujets et Messages — conception"
+Cohesion: 0.25
+Nodes (7): Ce que voit l'exposant, Données, Hors de ce lot, Les sujets et Messages — conception, Pourquoi, Règles métier, Vérifier que c'est juste
+
+### Community 308 - "Le compte officiel Fellowship — conception"
+Cohesion: 0.25
+Nodes (7): Ce que voit l'exposant, Données, Hors de ce lot, Le compte officiel Fellowship — conception, Pourquoi, Règles métier, Vérifier que c'est juste
+
+### Community 309 - "scripts"
+Cohesion: 0.29
+Nodes (7): scripts, build, dev, lint, preview, test, test:watch
+
+### Community 310 - "AddressAutocomplete.tsx"
+Cohesion: 0.38
+Nodes (6): AddressAutocomplete(), pick(), AddressAutocompleteProps, departmentFromCitycode(), Task 3 : Composant `AddressAutocomplete`, Task 4 : `AddressAutocomplete` — département selon le pays
+
+### Community 311 - "FriendRow.tsx"
+Cohesion: 0.33
+Nodes (6): FriendOnEvent, FriendRow(), FriendRowProps, GRADIENTS, hashName(), STATUS_LABELS
+
+### Community 312 - "AbonnementPage"
+Cohesion: 0.33
+Nodes (6): openCustomerPortal(), updateBillingInfo(), AbonnementPage(), handlePortal(), handleSaveBilling(), Task 5: Edge function `stripe-update-billing` + carte éditable (Abonnement)
+
+### Community 313 - "TabBar.tsx"
+Cohesion: 0.38
+Nodes (3): TabBar(), TABS, LegalLink()
+
+### Community 314 - "useFaq.ts"
 Cohesion: 0.43
-Nodes (6): burst(), celebrate(), reducedMotion(), shake(), slideUnder(), wait()
+Nodes (5): LandingFaq(), FaqEntry, loadFaq(), useFaq(), run()
 
-### Community 43 - "Community 43"
+### Community 315 - "`docs/db/` — Référence BDD Fellowship"
+Cohesion: 0.33
+Nodes (4): Contenu, `docs/db/` — Référence BDD Fellowship, Le rappel qui compte, Pour tout le reste
+
+### Community 316 - "Schema DB — ne jamais deviner un nom de colonne"
 Cohesion: 0.29
-Nodes (2): publishUpdate(), sendUpdateEmail()
+Nodes (7): Le modèle acteur, Schema DB — ne jamais deviner un nom de colonne, Table `entities`, Table `event_ledger_entries` — la source des montants, Table `event_reports`, Table `users`, Tables `revenue_keys` et `report_secrets` — les recettes chiffrées (31/10/2026)
 
-### Community 44 - "Community 44"
-Cohesion: 0.32
-Nodes (4): create(), run(), sendImages(), submit()
-
-### Community 45 - "Community 45"
-Cohesion: 0.25
-Nodes (0): 
-
-### Community 46 - "Community 46"
+### Community 317 - "0003 — Roadmap : retours de la 1ʳᵉ cliente"
 Cohesion: 0.29
-Nodes (2): calendarHeadline(), countLabel()
+Nodes (7): 0003 — Roadmap : retours de la 1ʳᵉ cliente, Conséquences, Contexte, Décision — ordre d'exécution, Le retour stratégique (#9) — lisibilité, Les 9 retours, triés, Lié à
 
-### Community 47 - "Community 47"
-Cohesion: 0.25
-Nodes (0): 
+### Community 318 - "Global Constraints"
+Cohesion: 0.29
+Nodes (6): DA Fondation — fix token + primitives — Implementation Plan, Global Constraints, Self-Review, Task 1: Fix collision `--accent` → `--accent-app`, Task 2: Primitives DA — boutons, eyebrow mono, statut point+label, Task 3: Migrer le Cockpit pour consommer les primitives (dédup + non-régression)
 
-### Community 48 - "Community 48"
-Cohesion: 0.25
-Nodes (0): 
+### Community 319 - "Review Focus"
+Cohesion: 0.29
+Nodes (6): Global Constraints, Lot 8c — Les alertes planifiées — Implementation Plan, Review Focus, Task 1: La base, Task 2: La cloche sait dire les trois alertes, Task 4: Livrer
 
-### Community 49 - "Community 49"
-Cohesion: 0.57
+### Community 320 - "Mobile Calendar Redesign Plan"
+Cohesion: 0.29
+Nodes (7): MobileMonthView (event pills), useIsMobile Hook (640px breakpoint), MobileYearGrid (3x4 months), Mobile Calendar Redesign Plan, Rationale: Mobile 12 months too long to scroll, Dashboard & Calendar Spec, Dashboard Sections (Prochaines dates, Amis bougent, Derniers ajouts)
+
+### Community 321 - "Fellowship V1 Design Spec"
+Cohesion: 0.29
+Nodes (7): Bilan Post-Événement (privé), Calendrier Communautaire (vue annuelle/mensuelle), Fellowship V1 Design Spec, Notes Privées + Notes Amis (friend-of-friend), Relations Sociales (follow → friends auto), Three User Segments (Exposant/Public/Organisateur), Vision: Netflix de l'événementiel
+
+### Community 322 - "Admin Hub Plan"
+Cohesion: 0.33
+Nodes (6): Admin Dashboard Metrics, role column on profiles, AdminRoute Guard (role===admin), Tags Supabase table (dynamic), Admin Hub Plan, Rationale: role vs user_type separation
+
+### Community 324 - "MonthPicker.tsx"
+Cohesion: 0.33
+Nodes (3): MonthOption, MonthPicker(), MonthPickerProps
+
+### Community 325 - ".prettierrc.json"
+Cohesion: 0.33
+Nodes (5): endOfLine, printWidth, semi, singleQuote, trailingComma
+
+### Community 326 - "web-v2/public/embed.js"
+Cohesion: 0.60
 Nodes (5): hello(), hostThemeFor(), iframes(), init(), sendTheme()
 
-### Community 50 - "Community 50"
-Cohesion: 0.29
-Nodes (0): 
-
-### Community 51 - "Community 51"
-Cohesion: 0.29
-Nodes (0): 
-
-### Community 52 - "Community 52"
-Cohesion: 0.29
-Nodes (0): 
-
-### Community 53 - "Community 53"
+### Community 328 - "API Supabase JS (côté frontend)"
 Cohesion: 0.33
-Nodes (2): actorCan(), presenceNature()
+Nodes (6): API Supabase JS (côté frontend), Chaque RPC a sa propre forme de retour, RPC : toujours destructurer `{ data, error }`, `.single()` ne lève pas d'exception, Toute requête dont on prend « le premier résultat » doit être TRIÉE, Une RPC neuve n'est pas dans les types générés
 
-### Community 54 - "Community 54"
-Cohesion: 0.29
-Nodes (0): 
-
-### Community 55 - "Community 55"
-Cohesion: 0.29
-Nodes (0): 
-
-### Community 56 - "Community 56"
-Cohesion: 0.29
-Nodes (0): 
-
-### Community 57 - "Community 57"
-Cohesion: 0.29
-Nodes (0): 
-
-### Community 58 - "Community 58"
-Cohesion: 0.29
-Nodes (0): 
-
-### Community 59 - "Community 59"
-Cohesion: 0.57
-Nodes (6): attempt(), onLabelKey(), onNoteKey(), start(), submitLabel(), submitNote()
-
-### Community 60 - "Community 60"
+### Community 329 - "2. Partie 1 — Sélecteur + nav cible + gating"
 Cohesion: 0.33
-Nodes (2): actorOf(), saveTestimonial()
+Nodes (6): 2. Partie 1 — Sélecteur + nav cible + gating, Gating (cadenas Pro), Nav par type d'acteur, Placeholder « Bientôt disponible », Sélecteur d'entité, États des entrées (exposant)
 
-### Community 61 - "Community 61"
-Cohesion: 0.43
-Nodes (4): changedFields(), eventToDraft(), sent(), text()
-
-### Community 62 - "Community 62"
-Cohesion: 0.52
-Nodes (5): countBeyond(), eventsInWindow(), placeOf(), searchEvents(), zoneArgs()
-
-### Community 63 - "Community 63"
+### Community 330 - "3. Partie 2 — Recâblage data layer sur `actor_id`"
 Cohesion: 0.33
-Nodes (2): placeOf(), toEvent()
+Nodes (6): 3. Partie 2 — Recâblage data layer sur `actor_id`, Lectures « profil » d'affichage, Principe, Résolution slug vitrine, Tables & colonnes cibles, Vues / RPC sociales (réécriture en place sur `*_actor`)
 
-### Community 64 - "Community 64"
-Cohesion: 0.43
-Nodes (5): emptyProspect(), fieldOf(), planImport(), readRow(), simplify()
-
-### Community 65 - "Community 65"
-Cohesion: 0.57
-Nodes (6): readPhone(), registration(), remember(), subscribe(), thisPhone(), unsubscribe()
-
-### Community 66 - "Community 66"
-Cohesion: 0.43
-Nodes (4): cleanRichText(), descriptionExcerpt(), htmlToText(), isRichTextEmpty()
-
-### Community 67 - "Community 67"
+### Community 331 - "Lot 9a — La page Communauté (V2)"
 Cohesion: 0.33
-Nodes (2): datesLabel(), entityLine()
+Nodes (5): Décisions (Uriel, 10/10/2026), Hors de ce lot, La maquette — elle fait foi, Lot 9a — La page Communauté (V2), Pourquoi
 
-### Community 68 - "Community 68"
+### Community 332 - "Ce que le lot livre"
 Cohesion: 0.33
-Nodes (0): 
+Nodes (6): 1. Le fil — `community_feed(p_actor uuid)`, 2. « Ça se rassemble » — dans la même lecture, 3. « Où vous vous croiserez » — `crossing_dates(p_actor uuid)`, 4. « À suivre » — `accounts_to_follow(p_actor uuid)`, 5. L'écran `/communaute`, Ce que le lot livre
 
-### Community 69 - "Community 69"
+### Community 333 - "Flyer Fellowship — A6 recto-verso"
 Cohesion: 0.33
-Nodes (0): 
+Nodes (5): Aperçus, Flyer Fellowship — A6 recto-verso, Le fichier à envoyer à l'imprimeur, Modifier / régénérer, QR code
 
-### Community 70 - "Community 70"
-Cohesion: 0.33
-Nodes (0): 
+### Community 334 - "utils.ts"
+Cohesion: 0.40
+Nodes (4): clsx@^2.1.1, tailwind-merge@^3.4.0, clsx, tailwind-merge
 
-### Community 71 - "Community 71"
-Cohesion: 0.33
-Nodes (0): 
+### Community 335 - "web/public/embed.js"
+Cohesion: 0.70
+Nodes (4): hostThemeFor(), iframes(), init(), sendTheme()
 
-### Community 72 - "Community 72"
-Cohesion: 0.33
-Nodes (0): 
-
-### Community 73 - "Community 73"
-Cohesion: 0.47
-Nodes (3): handleCodeChange(), handlePaste(), handleVerify()
-
-### Community 74 - "Community 74"
-Cohesion: 0.4
-Nodes (2): handleSubmit(), update()
-
-### Community 75 - "Community 75"
-Cohesion: 0.33
-Nodes (0): 
-
-### Community 76 - "Community 76"
-Cohesion: 0.33
-Nodes (0): 
-
-### Community 77 - "Community 77"
-Cohesion: 0.53
-Nodes (4): avatarOf(), editing(), slugOf(), vitrineOf()
-
-### Community 78 - "Community 78"
-Cohesion: 0.33
-Nodes (0): 
-
-### Community 79 - "Community 79"
-Cohesion: 0.6
-Nodes (4): enrich(), horizonOf(), loadHome(), loadSearch()
-
-### Community 80 - "Community 80"
-Cohesion: 0.6
-Nodes (4): jump(), moveTo(), onPointerUp(), step()
-
-### Community 81 - "Community 81"
-Cohesion: 0.53
-Nodes (5): billingNote(), billingReady(), sirenDigits(), spaced(), validSiren()
-
-### Community 82 - "Community 82"
-Cohesion: 0.4
-Nodes (2): distanceKm(), radians()
-
-### Community 83 - "Community 83"
-Cohesion: 0.47
-Nodes (3): detailOf(), dossierView(), toneOf()
-
-### Community 84 - "Community 84"
-Cohesion: 0.33
-Nodes (0): 
-
-### Community 85 - "Community 85"
-Cohesion: 0.47
-Nodes (3): compress(), reportPhotoPath(), uploadReportPhoto()
-
-### Community 86 - "Community 86"
-Cohesion: 0.33
-Nodes (0): 
-
-### Community 87 - "Community 87"
-Cohesion: 0.47
-Nodes (3): checkoutOutcome(), openPortal(), startCheckout()
-
-### Community 88 - "Community 88"
-Cohesion: 0.4
-Nodes (1): ErrorBoundary
-
-### Community 89 - "Community 89"
-Cohesion: 0.5
-Nodes (2): hexToHsl(), hexToTagColors()
-
-### Community 90 - "Community 90"
-Cohesion: 0.4
-Nodes (0): 
-
-### Community 91 - "Community 91"
-Cohesion: 0.4
-Nodes (0): 
-
-### Community 92 - "Community 92"
-Cohesion: 0.5
-Nodes (2): getTagIcon(), TagBadge()
-
-### Community 93 - "Community 93"
-Cohesion: 0.4
-Nodes (0): 
-
-### Community 94 - "Community 94"
-Cohesion: 0.4
-Nodes (0): 
-
-### Community 95 - "Community 95"
-Cohesion: 0.4
-Nodes (0): 
-
-### Community 96 - "Community 96"
-Cohesion: 0.4
-Nodes (0): 
-
-### Community 97 - "Community 97"
-Cohesion: 0.4
-Nodes (0): 
-
-### Community 98 - "Community 98"
-Cohesion: 0.4
-Nodes (0): 
-
-### Community 99 - "Community 99"
-Cohesion: 0.4
-Nodes (1): categoryLabel()
-
-### Community 100 - "Community 100"
-Cohesion: 0.5
-Nodes (2): resolveUniqueHandle(), slugify()
-
-### Community 101 - "Community 101"
-Cohesion: 0.5
-Nodes (2): hashName(), networkListItemDisplay()
-
-### Community 102 - "Community 102"
-Cohesion: 0.4
-Nodes (0): 
-
-### Community 103 - "Community 103"
-Cohesion: 0.4
-Nodes (0): 
-
-### Community 104 - "Community 104"
-Cohesion: 0.4
-Nodes (0): 
-
-### Community 105 - "Community 105"
-Cohesion: 0.7
-Nodes (4): erase(), focus(), paste(), type()
-
-### Community 106 - "Community 106"
-Cohesion: 0.4
-Nodes (0): 
-
-### Community 107 - "Community 107"
-Cohesion: 0.4
-Nodes (0): 
-
-### Community 108 - "Community 108"
-Cohesion: 0.4
-Nodes (0): 
-
-### Community 109 - "Community 109"
-Cohesion: 0.4
-Nodes (0): 
-
-### Community 110 - "Community 110"
-Cohesion: 0.6
-Nodes (4): addImage(), run(), set(), submit()
-
-### Community 111 - "Community 111"
-Cohesion: 0.6
-Nodes (3): onPointerDown(), onPointerMove(), ratioAt()
-
-### Community 112 - "Community 112"
-Cohesion: 0.5
-Nodes (2): followable(), followTarget()
-
-### Community 113 - "Community 113"
-Cohesion: 0.6
-Nodes (3): fetchDossiers(), fetchReports(), loadDashboard()
-
-### Community 114 - "Community 114"
-Cohesion: 0.4
-Nodes (0): 
-
-### Community 115 - "Community 115"
-Cohesion: 0.6
-Nodes (3): leave(), pickPhoto(), write()
-
-### Community 116 - "Community 116"
-Cohesion: 0.6
-Nodes (3): countEntities(), isFollowing(), loadVitrine()
-
-### Community 117 - "Community 117"
-Cohesion: 0.5
-Nodes (2): readDraft(), storedReferral()
-
-### Community 118 - "Community 118"
-Cohesion: 0.4
-Nodes (0): 
-
-### Community 119 - "Community 119"
-Cohesion: 0.4
-Nodes (0): 
-
-### Community 120 - "Community 120"
-Cohesion: 0.6
-Nodes (3): at(), line(), row()
-
-### Community 121 - "Community 121"
-Cohesion: 0.8
-Nodes (4): dates(), duplicateLine(), place(), previewPlace()
-
-### Community 122 - "Community 122"
-Cohesion: 0.8
-Nodes (4): fetchActorProfiles(), fetchCompanions(), fetchFriendsByEvent(), fetchMutualFriendIds()
-
-### Community 123 - "Community 123"
-Cohesion: 0.6
-Nodes (3): fitWithin(), resizeImage(), toBlob()
-
-### Community 124 - "Community 124"
-Cohesion: 0.4
-Nodes (0): 
-
-### Community 125 - "Community 125"
-Cohesion: 0.4
-Nodes (0): 
-
-### Community 126 - "Community 126"
-Cohesion: 0.6
-Nodes (3): isFilled(), reportFigures(), yearSummary()
-
-### Community 127 - "Community 127"
-Cohesion: 0.6
-Nodes (5): Branding Mismatch (SVG placeholder vs PNG branded), PWA Icon 192x192 (PNG, branded Fellowship logo), PWA Icon 192x192 (SVG, placeholder F on black), PWA Icon 512x512 (PNG, branded Fellowship logo), PWA Icon 512x512 (SVG, placeholder F on black)
-
-### Community 128 - "Community 128"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 129 - "Community 129"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 130 - "Community 130"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 131 - "Community 131"
-Cohesion: 0.67
-Nodes (2): datesLabel(), shortDate()
-
-### Community 132 - "Community 132"
-Cohesion: 0.67
-Nodes (2): addTag(), handleKeyDown()
-
-### Community 133 - "Community 133"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 134 - "Community 134"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 135 - "Community 135"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 136 - "Community 136"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 137 - "Community 137"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 138 - "Community 138"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 139 - "Community 139"
-Cohesion: 0.67
-Nodes (2): useCommunityFeed(), useNetworkActivityMini()
-
-### Community 140 - "Community 140"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 141 - "Community 141"
-Cohesion: 0.83
+### Community 336 - "community-seen.ts"
+Cohesion: 0.90
 Nodes (3): getLastSeen(), markSeenNow(), seenKey()
 
-### Community 142 - "Community 142"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 143 - "Community 143"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 144 - "Community 144"
-Cohesion: 0.83
-Nodes (3): billingFormReady(), luhnValid(), validateSiren()
-
-### Community 145 - "Community 145"
-Cohesion: 0.67
-Nodes (2): openCustomerPortal(), startCheckout()
-
-### Community 146 - "Community 146"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 147 - "Community 147"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 148 - "Community 148"
-Cohesion: 0.5
-Nodes (1): LoadBoundary
-
-### Community 149 - "Community 149"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 150 - "Community 150"
-Cohesion: 0.83
-Nodes (3): attempt(), finish(), give()
-
-### Community 151 - "Community 151"
-Cohesion: 0.67
-Nodes (2): readable(), save()
-
-### Community 152 - "Community 152"
-Cohesion: 0.67
-Nodes (2): readable(), save()
-
-### Community 153 - "Community 153"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 154 - "Community 154"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 155 - "Community 155"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 156 - "Community 156"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 157 - "Community 157"
-Cohesion: 0.67
-Nodes (2): remove(), startNew()
-
-### Community 158 - "Community 158"
-Cohesion: 0.67
-Nodes (2): pick(), settle()
-
-### Community 159 - "Community 159"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 160 - "Community 160"
-Cohesion: 0.67
-Nodes (2): loadCommunity(), withMutual()
-
-### Community 161 - "Community 161"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 162 - "Community 162"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 163 - "Community 163"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 164 - "Community 164"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 165 - "Community 165"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 166 - "Community 166"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 167 - "Community 167"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 168 - "Community 168"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 169 - "Community 169"
-Cohesion: 0.67
-Nodes (2): load(), loadFestivals()
-
-### Community 170 - "Community 170"
-Cohesion: 0.67
-Nodes (2): load(), loadPeople()
-
-### Community 171 - "Community 171"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 172 - "Community 172"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 173 - "Community 173"
-Cohesion: 0.67
-Nodes (2): clampedInt(), parseEmbedParams()
-
-### Community 174 - "Community 174"
-Cohesion: 0.67
-Nodes (2): at(), row()
-
-### Community 175 - "Community 175"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 176 - "Community 176"
-Cohesion: 0.5
-Nodes (1): PosterError
-
-### Community 177 - "Community 177"
-Cohesion: 0.67
-Nodes (2): isFilter(), readProspectsQuery()
-
-### Community 178 - "Community 178"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 179 - "Community 179"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 180 - "Community 180"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 181 - "Community 181"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 182 - "Community 182"
-Cohesion: 0.5
-Nodes (0): 
-
-### Community 183 - "Community 183"
-Cohesion: 0.67
-Nodes (2): check(), onCode()
-
-### Community 184 - "Community 184"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 185 - "Community 185"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 186 - "Community 186"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 187 - "Community 187"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 188 - "Community 188"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 189 - "Community 189"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 190 - "Community 190"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 191 - "Community 191"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 192 - "Community 192"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 193 - "Community 193"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 194 - "Community 194"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 195 - "Community 195"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 196 - "Community 196"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 197 - "Community 197"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 198 - "Community 198"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 199 - "Community 199"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 200 - "Community 200"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 201 - "Community 201"
-Cohesion: 1.0
-Nodes (2): avatarGradient(), hashName()
-
-### Community 202 - "Community 202"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 203 - "Community 203"
-Cohesion: 1.0
-Nodes (2): seasonSummary(), startOfDay()
-
-### Community 204 - "Community 204"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 205 - "Community 205"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 206 - "Community 206"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 207 - "Community 207"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 208 - "Community 208"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 209 - "Community 209"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 210 - "Community 210"
-Cohesion: 1.0
-Nodes (2): eventPath(), eventShareUrl()
-
-### Community 211 - "Community 211"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 212 - "Community 212"
-Cohesion: 1.0
-Nodes (2): readLandingV2(), resolveLandingV2()
-
-### Community 213 - "Community 213"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 214 - "Community 214"
-Cohesion: 1.0
-Nodes (2): applyParchmentColors(), paletteFor()
-
-### Community 215 - "Community 215"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 216 - "Community 216"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 217 - "Community 217"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 218 - "Community 218"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 219 - "Community 219"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 220 - "Community 220"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 221 - "Community 221"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 222 - "Community 222"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 223 - "Community 223"
-Cohesion: 1.0
-Nodes (2): close(), release()
-
-### Community 224 - "Community 224"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 225 - "Community 225"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 226 - "Community 226"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 227 - "Community 227"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 228 - "Community 228"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 229 - "Community 229"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 230 - "Community 230"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 231 - "Community 231"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 232 - "Community 232"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 233 - "Community 233"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 234 - "Community 234"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 235 - "Community 235"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 236 - "Community 236"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 237 - "Community 237"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 238 - "Community 238"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 239 - "Community 239"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 240 - "Community 240"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 241 - "Community 241"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 242 - "Community 242"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 243 - "Community 243"
-Cohesion: 1.0
-Nodes (2): newProspect(), run()
-
-### Community 244 - "Community 244"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 245 - "Community 245"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 246 - "Community 246"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 247 - "Community 247"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 248 - "Community 248"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 249 - "Community 249"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 250 - "Community 250"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 251 - "Community 251"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 252 - "Community 252"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 253 - "Community 253"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 254 - "Community 254"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 255 - "Community 255"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 256 - "Community 256"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 257 - "Community 257"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 258 - "Community 258"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 259 - "Community 259"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 260 - "Community 260"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 261 - "Community 261"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 262 - "Community 262"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 263 - "Community 263"
-Cohesion: 1.0
-Nodes (2): onKeyDown(), pick()
-
-### Community 264 - "Community 264"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 265 - "Community 265"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 266 - "Community 266"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 267 - "Community 267"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 268 - "Community 268"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 269 - "Community 269"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 270 - "Community 270"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 271 - "Community 271"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 272 - "Community 272"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 273 - "Community 273"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 274 - "Community 274"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 275 - "Community 275"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 276 - "Community 276"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 277 - "Community 277"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 278 - "Community 278"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 279 - "Community 279"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 280 - "Community 280"
-Cohesion: 1.0
-Nodes (2): line(), sampleReports()
-
-### Community 281 - "Community 281"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 282 - "Community 282"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 283 - "Community 283"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 284 - "Community 284"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 285 - "Community 285"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 286 - "Community 286"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 287 - "Community 287"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 288 - "Community 288"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 289 - "Community 289"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 290 - "Community 290"
-Cohesion: 1.0
-Nodes (2): publicUrl(), share()
-
-### Community 291 - "Community 291"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 292 - "Community 292"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 293 - "Community 293"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 294 - "Community 294"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 295 - "Community 295"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 296 - "Community 296"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 297 - "Community 297"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 298 - "Community 298"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 299 - "Community 299"
-Cohesion: 1.0
-Nodes (2): useTransitionNavigate(), useViewTransition()
-
-### Community 300 - "Community 300"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 301 - "Community 301"
-Cohesion: 1.0
-Nodes (2): departmentCode(), regionOf()
-
-### Community 302 - "Community 302"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 303 - "Community 303"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 304 - "Community 304"
-Cohesion: 1.0
-Nodes (2): useCategoryColors(), useTagStyles()
-
-### Community 305 - "Community 305"
-Cohesion: 1.0
-Nodes (2): d(), item()
-
-### Community 306 - "Community 306"
-Cohesion: 0.67
-Nodes (0): 
-
-### Community 307 - "Community 307"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 308 - "Community 308"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 309 - "Community 309"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 310 - "Community 310"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 311 - "Community 311"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 312 - "Community 312"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 313 - "Community 313"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 314 - "Community 314"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 315 - "Community 315"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 316 - "Community 316"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 317 - "Community 317"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 318 - "Community 318"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 319 - "Community 319"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 320 - "Community 320"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 321 - "Community 321"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 322 - "Community 322"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 323 - "Community 323"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 324 - "Community 324"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 325 - "Community 325"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 326 - "Community 326"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 327 - "Community 327"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 328 - "Community 328"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 329 - "Community 329"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 330 - "Community 330"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 331 - "Community 331"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 332 - "Community 332"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 333 - "Community 333"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 334 - "Community 334"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 335 - "Community 335"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 336 - "Community 336"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 337 - "Community 337"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 338 - "Community 338"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 339 - "Community 339"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 340 - "Community 340"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 341 - "Community 341"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 342 - "Community 342"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 343 - "Community 343"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 344 - "Community 344"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 345 - "Community 345"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 346 - "Community 346"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 347 - "Community 347"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 348 - "Community 348"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 349 - "Community 349"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 350 - "Community 350"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 351 - "Community 351"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 352 - "Community 352"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 353 - "Community 353"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 354 - "Community 354"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 355 - "Community 355"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 356 - "Community 356"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 357 - "Community 357"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 358 - "Community 358"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 359 - "Community 359"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 360 - "Community 360"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 361 - "Community 361"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 362 - "Community 362"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 363 - "Community 363"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 364 - "Community 364"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 365 - "Community 365"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 366 - "Community 366"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 367 - "Community 367"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 368 - "Community 368"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 369 - "Community 369"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 370 - "Community 370"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 371 - "Community 371"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 372 - "Community 372"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 373 - "Community 373"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 374 - "Community 374"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 375 - "Community 375"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 376 - "Community 376"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 377 - "Community 377"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 378 - "Community 378"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 379 - "Community 379"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 380 - "Community 380"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 381 - "Community 381"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 382 - "Community 382"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 383 - "Community 383"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 384 - "Community 384"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 385 - "Community 385"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 386 - "Community 386"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 387 - "Community 387"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 388 - "Community 388"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 389 - "Community 389"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 390 - "Community 390"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 391 - "Community 391"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 392 - "Community 392"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 393 - "Community 393"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 394 - "Community 394"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 395 - "Community 395"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 396 - "Community 396"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 397 - "Community 397"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 398 - "Community 398"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 399 - "Community 399"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 400 - "Community 400"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 401 - "Community 401"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 402 - "Community 402"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 403 - "Community 403"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 404 - "Community 404"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 405 - "Community 405"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 406 - "Community 406"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 407 - "Community 407"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 408 - "Community 408"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 409 - "Community 409"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 410 - "Community 410"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 411 - "Community 411"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 412 - "Community 412"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 413 - "Community 413"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 414 - "Community 414"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 415 - "Community 415"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 416 - "Community 416"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 417 - "Community 417"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 418 - "Community 418"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 419 - "Community 419"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 420 - "Community 420"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 421 - "Community 421"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 422 - "Community 422"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 423 - "Community 423"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 424 - "Community 424"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 425 - "Community 425"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 426 - "Community 426"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 427 - "Community 427"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 428 - "Community 428"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 429 - "Community 429"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 430 - "Community 430"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 431 - "Community 431"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 432 - "Community 432"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 433 - "Community 433"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 434 - "Community 434"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 435 - "Community 435"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 436 - "Community 436"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 437 - "Community 437"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 438 - "Community 438"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 439 - "Community 439"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 440 - "Community 440"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 441 - "Community 441"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 442 - "Community 442"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 443 - "Community 443"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 444 - "Community 444"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 445 - "Community 445"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 446 - "Community 446"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 447 - "Community 447"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 448 - "Community 448"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 449 - "Community 449"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 450 - "Community 450"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 451 - "Community 451"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 452 - "Community 452"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 453 - "Community 453"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 454 - "Community 454"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 455 - "Community 455"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 456 - "Community 456"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 457 - "Community 457"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 458 - "Community 458"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 459 - "Community 459"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 460 - "Community 460"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 461 - "Community 461"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 462 - "Community 462"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 463 - "Community 463"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 464 - "Community 464"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 465 - "Community 465"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 466 - "Community 466"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 467 - "Community 467"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 468 - "Community 468"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 469 - "Community 469"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 470 - "Community 470"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 471 - "Community 471"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 472 - "Community 472"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 473 - "Community 473"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 474 - "Community 474"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 475 - "Community 475"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 476 - "Community 476"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 477 - "Community 477"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 478 - "Community 478"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 479 - "Community 479"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 480 - "Community 480"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 481 - "Community 481"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 482 - "Community 482"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 483 - "Community 483"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 484 - "Community 484"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 485 - "Community 485"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 486 - "Community 486"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 487 - "Community 487"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 488 - "Community 488"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 489 - "Community 489"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 490 - "Community 490"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 491 - "Community 491"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 492 - "Community 492"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 493 - "Community 493"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 494 - "Community 494"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 495 - "Community 495"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 496 - "Community 496"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 497 - "Community 497"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 498 - "Community 498"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 499 - "Community 499"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 500 - "Community 500"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 501 - "Community 501"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 502 - "Community 502"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 503 - "Community 503"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 504 - "Community 504"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 505 - "Community 505"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 506 - "Community 506"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 507 - "Community 507"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 508 - "Community 508"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 509 - "Community 509"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 510 - "Community 510"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 511 - "Community 511"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 512 - "Community 512"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 513 - "Community 513"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 514 - "Community 514"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 515 - "Community 515"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 516 - "Community 516"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 517 - "Community 517"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 518 - "Community 518"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 519 - "Community 519"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 520 - "Community 520"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 521 - "Community 521"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 522 - "Community 522"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 523 - "Community 523"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 524 - "Community 524"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 525 - "Community 525"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 526 - "Community 526"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 527 - "Community 527"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 528 - "Community 528"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 529 - "Community 529"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 530 - "Community 530"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 531 - "Community 531"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 532 - "Community 532"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 533 - "Community 533"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 534 - "Community 534"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 535 - "Community 535"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 536 - "Community 536"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 537 - "Community 537"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 538 - "Community 538"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 539 - "Community 539"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 540 - "Community 540"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 541 - "Community 541"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 542 - "Community 542"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 543 - "Community 543"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 544 - "Community 544"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 545 - "Community 545"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 546 - "Community 546"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 547 - "Community 547"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 548 - "Community 548"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 549 - "Community 549"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 550 - "Community 550"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 551 - "Community 551"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 552 - "Community 552"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 553 - "Community 553"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 554 - "Community 554"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 555 - "Community 555"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 556 - "Community 556"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 557 - "Community 557"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 558 - "Community 558"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 559 - "Community 559"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 560 - "Community 560"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 561 - "Community 561"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 562 - "Community 562"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 563 - "Community 563"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 564 - "Community 564"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 565 - "Community 565"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 566 - "Community 566"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 567 - "Community 567"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 568 - "Community 568"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 569 - "Community 569"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 570 - "Community 570"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 571 - "Community 571"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 572 - "Community 572"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 573 - "Community 573"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 574 - "Community 574"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 575 - "Community 575"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 576 - "Community 576"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 577 - "Community 577"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 578 - "Community 578"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 579 - "Community 579"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 580 - "Community 580"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 581 - "Community 581"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 582 - "Community 582"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 583 - "Community 583"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 584 - "Community 584"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 585 - "Community 585"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 586 - "Community 586"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 587 - "Community 587"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 588 - "Community 588"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 589 - "Community 589"
-Cohesion: 1.0
-Nodes (2): Flat Surfaces (no shadows, lin background), Rationale: Inverted Surfaces (warm white / lin cards)
-
-### Community 590 - "Community 590"
-Cohesion: 1.0
-Nodes (2): Boilerplate Leftover (scaffold artifact to clean up), Vite Default Logo (lightning bolt)
-
-### Community 591 - "Community 591"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 592 - "Community 592"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 593 - "Community 593"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 594 - "Community 594"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 595 - "Community 595"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 596 - "Community 596"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 597 - "Community 597"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 598 - "Community 598"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 599 - "Community 599"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 600 - "Community 600"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 601 - "Community 601"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 602 - "Community 602"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 603 - "Community 603"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 604 - "Community 604"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 605 - "Community 605"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 606 - "Community 606"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 607 - "Community 607"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 608 - "Community 608"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 609 - "Community 609"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 610 - "Community 610"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 611 - "Community 611"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 612 - "Community 612"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 613 - "Community 613"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 614 - "Community 614"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 615 - "Community 615"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 616 - "Community 616"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 617 - "Community 617"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 618 - "Community 618"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 619 - "Community 619"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 620 - "Community 620"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 621 - "Community 621"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 622 - "Community 622"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 623 - "Community 623"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 624 - "Community 624"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 625 - "Community 625"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 626 - "Community 626"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 627 - "Community 627"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 628 - "Community 628"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 629 - "Community 629"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 630 - "Community 630"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 631 - "Community 631"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 632 - "Community 632"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 633 - "Community 633"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 634 - "Community 634"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 635 - "Community 635"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 636 - "Community 636"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 637 - "Community 637"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 638 - "Community 638"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 639 - "Community 639"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 640 - "Community 640"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 641 - "Community 641"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 642 - "Community 642"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 643 - "Community 643"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 644 - "Community 644"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 645 - "Community 645"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 646 - "Community 646"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 647 - "Community 647"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 648 - "Community 648"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 649 - "Community 649"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 650 - "Community 650"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 651 - "Community 651"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 652 - "Community 652"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 653 - "Community 653"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 654 - "Community 654"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 655 - "Community 655"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 656 - "Community 656"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 657 - "Community 657"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 658 - "Community 658"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 659 - "Community 659"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 660 - "Community 660"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 661 - "Community 661"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 662 - "Community 662"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 663 - "Community 663"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 664 - "Community 664"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 665 - "Community 665"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 666 - "Community 666"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 667 - "Community 667"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 668 - "Community 668"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 669 - "Community 669"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 670 - "Community 670"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 671 - "Community 671"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 672 - "Community 672"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 673 - "Community 673"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 674 - "Community 674"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 675 - "Community 675"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 676 - "Community 676"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 677 - "Community 677"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 678 - "Community 678"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 679 - "Community 679"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 680 - "Community 680"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 681 - "Community 681"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 682 - "Community 682"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 683 - "Community 683"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 684 - "Community 684"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 685 - "Community 685"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 686 - "Community 686"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 687 - "Community 687"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 688 - "Community 688"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 689 - "Community 689"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 690 - "Community 690"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 691 - "Community 691"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 692 - "Community 692"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 693 - "Community 693"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 694 - "Community 694"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 695 - "Community 695"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 696 - "Community 696"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 697 - "Community 697"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 698 - "Community 698"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 699 - "Community 699"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 700 - "Community 700"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 701 - "Community 701"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 702 - "Community 702"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 703 - "Community 703"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 704 - "Community 704"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 705 - "Community 705"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 706 - "Community 706"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 707 - "Community 707"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 708 - "Community 708"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 709 - "Community 709"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 710 - "Community 710"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 711 - "Community 711"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 712 - "Community 712"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 713 - "Community 713"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 714 - "Community 714"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 715 - "Community 715"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 716 - "Community 716"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 717 - "Community 717"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 718 - "Community 718"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 719 - "Community 719"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 720 - "Community 720"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 721 - "Community 721"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 722 - "Community 722"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 723 - "Community 723"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 724 - "Community 724"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 725 - "Community 725"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 726 - "Community 726"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 727 - "Community 727"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 728 - "Community 728"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 729 - "Community 729"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 730 - "Community 730"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 731 - "Community 731"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 732 - "Community 732"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 733 - "Community 733"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 734 - "Community 734"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 735 - "Community 735"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 736 - "Community 736"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 737 - "Community 737"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 738 - "Community 738"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 739 - "Community 739"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 740 - "Community 740"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 741 - "Community 741"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 742 - "Community 742"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 743 - "Community 743"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 744 - "Community 744"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 745 - "Community 745"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 746 - "Community 746"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 747 - "Community 747"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 748 - "Community 748"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 749 - "Community 749"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 750 - "Community 750"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 751 - "Community 751"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 752 - "Community 752"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 753 - "Community 753"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 754 - "Community 754"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 755 - "Community 755"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 756 - "Community 756"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 757 - "Community 757"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 758 - "Community 758"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 759 - "Community 759"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 760 - "Community 760"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 761 - "Community 761"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 762 - "Community 762"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 763 - "Community 763"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 764 - "Community 764"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 765 - "Community 765"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 766 - "Community 766"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 767 - "Community 767"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 768 - "Community 768"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 769 - "Community 769"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 770 - "Community 770"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 771 - "Community 771"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 772 - "Community 772"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 773 - "Community 773"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 774 - "Community 774"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 775 - "Community 775"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 776 - "Community 776"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 777 - "Community 777"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 778 - "Community 778"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 779 - "Community 779"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 780 - "Community 780"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 781 - "Community 781"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 782 - "Community 782"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 783 - "Community 783"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 784 - "Community 784"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 785 - "Community 785"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 786 - "Community 786"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 787 - "Community 787"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 788 - "Community 788"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 789 - "Community 789"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 790 - "Community 790"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 791 - "Community 791"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 792 - "Community 792"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 793 - "Community 793"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 794 - "Community 794"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 795 - "Community 795"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 796 - "Community 796"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 797 - "Community 797"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 798 - "Community 798"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 799 - "Community 799"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 800 - "Community 800"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 801 - "Community 801"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 802 - "Community 802"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 803 - "Community 803"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 804 - "Community 804"
-Cohesion: 1.0
-Nodes (0): 
-
-### Community 805 - "Community 805"
-Cohesion: 1.0
-Nodes (1): Vite + React + TS Template
-
-### Community 806 - "Community 806"
-Cohesion: 1.0
-Nodes (1): Pastel Tag System
-
-## Ambiguous Edges - Review These
-- `PWA Icon 192x192 (SVG, placeholder F on black)` → `Branding Mismatch (SVG placeholder vs PNG branded)`  [AMBIGUOUS]
-  public/pwa-192x192.svg · relation: conceptually_related_to
-- `PWA Icon 512x512 (SVG, placeholder F on black)` → `Branding Mismatch (SVG placeholder vs PNG branded)`  [AMBIGUOUS]
-  public/pwa-512x512.svg · relation: conceptually_related_to
-- `Vite Default Logo (lightning bolt)` → `Boilerplate Leftover (scaffold artifact to clean up)`  [AMBIGUOUS]
-  public/vite.svg · relation: conceptually_related_to
+### Community 338 - "Reporting (e-reporting, e-mail au comptable, flux)"
+Cohesion: 0.40
+Nodes (4): Construit n'est pas en marche, L'adresse remplie n'est pas forcément celle du comptable, Les fonctions se vérifient avant de partir, Reporting (e-reporting, e-mail au comptable, flux)
+
+### Community 339 - "RLS et droits"
+Cohesion: 0.40
+Nodes (5): Cacher des colonnes : révoquer la TABLE d'abord, Lire les données d'un TIERS exige une RPC `SECURITY DEFINER`, RLS et droits, Une policy ne lit pas une table en direct, Une policy sans clause `TO` s'applique à `anon`
+
+### Community 340 - "V2 — abonnement complet et parrainage (chantier 3 avant la bascule)"
+Cohesion: 0.40
+Nodes (4): Ce qui marche déjà (rien à faire), Ce qui se construit, Hors périmètre, V2 — abonnement complet et parrainage (chantier 3 avant la bascule)
+
+### Community 341 - "Recette du parcours exposant — V2 (chantier 4, avant la bascule)"
+Cohesion: 0.40
+Nodes (4): Ce que la relecture a trouvé (19/10/2026), Partie A — faite par Claude le 19/10/2026 (lecture seule), Partie B — Uriel, sur son téléphone, avec un compte de test, Recette du parcours exposant — V2 (chantier 4, avant la bascule)
+
+### Community 342 - "Visibilité de Fellowship auprès des IA"
+Cohesion: 0.40
+Nodes (4): Les dix recherches, Relevé de départ — 04/11/2026, avant la mise en ligne des fiches lisibles, Visibilité de Fellowship auprès des IA, Visites venues des IA
+
+### Community 343 - "Notifications Redesign Plan"
+Cohesion: 0.40
+Nodes (5): Friend Detection Logic (avatar+glow), New Notification Types (event_created, event_updated, etc.), SidebarActivity Section, NotificationSlidePanel, Notifications Redesign Plan
+
+### Community 344 - "@eslint/js@^9.39.1"
+Cohesion: 0.33
+Nodes (4): @eslint/js@^9.39.1, @testing-library/jest-dom@^6.9.1, @eslint/js, @testing-library/jest-dom
+
+### Community 345 - "Storage"
+Cohesion: 0.50
+Nodes (4): Le check admin passe par `public.is_admin()`, Les buckets ne se créent pas en migration, Storage, Un bucket = un jeu COMPLET de policies, SELECT compris
+
+### Community 346 - "Lot 1 — Design system « 2027 » — plan"
+Cohesion: 0.50
+Nodes (3): Carnet, Lot 1 — Design system « 2027 » — plan, Tâches
+
+### Community 347 - "3. Logique de flux"
+Cohesion: 0.50
+Nodes (4): 3. Logique de flux, Cas A — la personne a déjà ≥ 1 entité (exposant migré), Cas B — 0 entité, choix « Je découvre des festivals » (festivalier), Cas C — 0 entité, choix « Je suis exposant / créateur »
+
+### Community 355 - "Plus Jakarta Sans + Inter Typography"
+Cohesion: 1.00
+Nodes (3): Terre & Feu Color Palette, Plus Jakarta Sans + Inter Typography, Rationale: Lu.ma Rigor + Artisan Warmth
 
 ## Knowledge Gaps
-- **37 isolated node(s):** `Netlify Deployment (PWA, SPA fallback)`, `Supabase Auth via Magic Link OTP`, `Vite + React + TS Template`, `Phase 0 Cleanup (Remove Tauri)`, `Test Infrastructure (Vitest + RTL)` (+32 more)
-  These have ≤1 connection - possible missing edges or undocumented components.
-- **Thin community `Community 307`** (2 nodes): `ProtectedRoute.tsx`, `ProtectedRoute()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 308`** (2 nodes): `ReferralCard.tsx`, `ReferralCard()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 309`** (2 nodes): `AdminDashboard()`, `AdminDashboard.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 310`** (2 nodes): `handleDelete()`, `AdminEvents.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 311`** (2 nodes): `AdminLayout()`, `AdminLayout.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 312`** (2 nodes): `AdminRoute()`, `AdminRoute.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 313`** (2 nodes): `toggleSuspend()`, `AdminUsers.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 314`** (2 nodes): `ResolveReportModal.tsx`, `submit()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 315`** (2 nodes): `CalendarFriendsModal.tsx`, `hashName()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 316`** (2 nodes): `MonthBanner.tsx`, `MonthBanner()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 317`** (2 nodes): `MonthCell.tsx`, `getTagColor()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 318`** (2 nodes): `SeasonGlyph.tsx`, `SeasonGlyph()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 319`** (2 nodes): `DossiersRefuses.tsx`, `save()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 320`** (2 nodes): `MesBilans.tsx`, `fmtDate()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 321`** (2 nodes): `ProchainFestival.tsx`, `daysUntil()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 322`** (2 nodes): `ProchainsFestivals.tsx`, `chipToStatusVar()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 323`** (2 nodes): `SaisonFrise.tsx`, `cap()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 324`** (2 nodes): `ago()`, `ActivityItem.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 325`** (2 nodes): `ActorAvatar()`, `ActorLinks.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 326`** (2 nodes): `ConvergenceCard.tsx`, `fmtRange()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 327`** (2 nodes): `SidebarNetworkActivity.tsx`, `miniText()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 328`** (2 nodes): `SuggestionsCard.tsx`, `SuggestionsCard()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 329`** (2 nodes): `pick()`, `AddressAutocomplete.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 330`** (2 nodes): `DeduplicateSuggestions.tsx`, `formatDate()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 331`** (2 nodes): `EventHero.tsx`, `formatDate()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 332`** (2 nodes): `FriendRow.tsx`, `hashName()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 333`** (2 nodes): `HeroBanner.tsx`, `formatDate()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 334`** (2 nodes): `HowToApplyModal.tsx`, `copyEmail()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 335`** (2 nodes): `SlideRow.tsx`, `SlideRow()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 336`** (2 nodes): `Bgfx.tsx`, `Bgfx()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 337`** (2 nodes): `BottomBar.tsx`, `initials()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 338`** (2 nodes): `ComingSoon.tsx`, `ComingSoon()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 339`** (2 nodes): `NotifBell.tsx`, `handleClick()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 340`** (2 nodes): `ProGate.tsx`, `ProGate()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 341`** (2 nodes): `ProTeaser.tsx`, `ProTeaser()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 342`** (2 nodes): `SearchBar.tsx`, `SearchBar()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 343`** (2 nodes): `LegalLayout.tsx`, `LegalLayout()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 344`** (2 nodes): `PointPickerMap.tsx`, `PointPickerMap()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 345`** (2 nodes): `NoteForm.tsx`, `NoteForm()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 346`** (2 nodes): `NotificationItem.tsx`, `hashName()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 347`** (2 nodes): `FellowshipFooter.tsx`, `FellowshipFooter()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 348`** (2 nodes): `FollowButton.tsx`, `FollowButton()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 349`** (2 nodes): `FollowersModal.tsx`, `handleFollowBack()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 350`** (2 nodes): `BilanCard.tsx`, `handleDelete()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 351`** (2 nodes): `ReportContentModal.tsx`, `submit()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 352`** (2 nodes): `ReviewList.tsx`, `ago()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 353`** (2 nodes): `ReviewModal.tsx`, `ReviewModal()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 354`** (2 nodes): `AmbassadeurBadge()`, `AmbassadeurBadge.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 355`** (2 nodes): `CertifiedBadge.tsx`, `CertifiedBadge()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 356`** (2 nodes): `MonthPicker.tsx`, `MonthPicker()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 357`** (2 nodes): `RichTextEditor.tsx`, `RichTextEditor()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 358`** (2 nodes): `toast.tsx`, `Toast()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 359`** (2 nodes): `VitrineCertifyNudge.tsx`, `VitrineCertifyNudge()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 360`** (2 nodes): `VitrineEscales.tsx`, `tagOf()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 361`** (2 nodes): `VitrineNetworkModal.tsx`, `onKey()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 362`** (2 nodes): `VitrineQRModal.tsx`, `VitrineQRModal()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 363`** (2 nodes): `VitrineSocialStrip.tsx`, `VitrineSocialStrip()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 364`** (2 nodes): `VitrineTampons.tsx`, `VitrineTampons()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 365`** (2 nodes): `VitrineEditModal.tsx`, `VitrineEditModal()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 366`** (2 nodes): `use-calendar.test.ts`, `part()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 367`** (2 nodes): `use-community-badge.ts`, `useCommunityBadge()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 368`** (2 nodes): `use-date-quota.ts`, `useDateQuota()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 369`** (2 nodes): `use-following-ids.ts`, `useFollowingIds()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 370`** (2 nodes): `use-friends-by-event.ts`, `useFriendsByEvent()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 371`** (2 nodes): `use-map-events.ts`, `useMapEvents()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 372`** (2 nodes): `use-map-friends.ts`, `useMapFriends()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 373`** (2 nodes): `use-notifications.ts`, `useNotifications()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 374`** (2 nodes): `use-public-events.ts`, `usePublicEvents()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 375`** (2 nodes): `use-referral.ts`, `useReferral()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 376`** (2 nodes): `use-season-companions.ts`, `useSeasonCompanions()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 377`** (2 nodes): `use-tags.ts`, `useTags()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 378`** (2 nodes): `use-vitrine-edit.ts`, `useVitrineEdit()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 379`** (2 nodes): `use-waitlist.ts`, `useWaitlist()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 380`** (2 nodes): `ev()`, `annuaire.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 381`** (2 nodes): `calendar-format.ts`, `formatDateRange()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 382`** (2 nodes): `cockpit.test.ts`, `part()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 383`** (2 nodes): `compress-image.ts`, `compressImage()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 384`** (2 nodes): `date-quota.test.ts`, `part()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 385`** (2 nodes): `embed-params.test.ts`, `P()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 386`** (2 nodes): `embed-params.ts`, `parseEmbedParams()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 387`** (2 nodes): `embed-snippet.ts`, `buildEmbedSnippet()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 388`** (2 nodes): `event-image.ts`, `uploadEventImage()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 389`** (2 nodes): `festival.test.ts`, `base()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 390`** (2 nodes): `map-data.test.ts`, `ev()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 391`** (2 nodes): `map-data.ts`, `eventsToGeoJSON()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 392`** (2 nodes): `nav-back.ts`, `canGoBackInApp()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 393`** (2 nodes): `profile-network.test.ts`, `make()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 394`** (2 nodes): `search.ts`, `isSearchableActor()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 395`** (2 nodes): `user-sex.ts`, `normalizeSex()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 396`** (2 nodes): `utils.ts`, `cn()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 397`** (2 nodes): `vitrine.test.ts`, `ev()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 398`** (2 nodes): `AuthCallback.tsx`, `AuthCallbackPage()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 399`** (2 nodes): `Calendar.tsx`, `handler()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 400`** (2 nodes): `Following.tsx`, `FollowingPage()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 401`** (2 nodes): `Profile.tsx`, `ProfilePage()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 402`** (2 nodes): `CGV.tsx`, `CGVPage()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 403`** (2 nodes): `MentionsLegales.tsx`, `MentionsLegalesPage()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 404`** (2 nodes): `GuestShell.tsx`, `GuestShell()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 405`** (2 nodes): `IdentityError.tsx`, `IdentityError()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 406`** (2 nodes): `PosterWall.tsx`, `PosterWall()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 407`** (2 nodes): `Sidebar.tsx`, `navFor()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 408`** (2 nodes): `Topbar.tsx`, `leave()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 409`** (2 nodes): `VersionLine.tsx`, `VersionLine()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 410`** (2 nodes): `ActivityCard()`, `ActivityCard.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 411`** (2 nodes): `AddPoster()`, `AddPoster.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 412`** (2 nodes): `AdminCard()`, `AdminCard.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 413`** (2 nodes): `AdminSearch()`, `AdminSearch.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 414`** (2 nodes): `AdminStats()`, `AdminStats.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 415`** (2 nodes): `Button.tsx`, `Button()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 416`** (2 nodes): `Chip.tsx`, `Chip()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 417`** (2 nodes): `ConfirmDialog.tsx`, `ConfirmDialog()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 418`** (2 nodes): `DateCard.tsx`, `DateCard()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 419`** (2 nodes): `DeletionDialog.tsx`, `close()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 420`** (2 nodes): `DeviceIcon.tsx`, `DeviceIcon()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 421`** (2 nodes): `DraftInput.tsx`, `DraftInput()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 422`** (2 nodes): `IconTile.tsx`, `IconTile()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 423`** (2 nodes): `InstagramIcon.tsx`, `InstagramIcon()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 424`** (2 nodes): `OfferBadge.tsx`, `OfferBadge()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 425`** (2 nodes): `PersonCard.tsx`, `PersonCard()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 426`** (2 nodes): `ProBadge.tsx`, `ProBadge()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 427`** (2 nodes): `ProBubble.tsx`, `ProBubble()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 428`** (2 nodes): `ProVeil.tsx`, `ProVeil()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 429`** (2 nodes): `RichText.tsx`, `RichText()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 430`** (2 nodes): `Segmented.tsx`, `Segmented()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 431`** (2 nodes): `Select.tsx`, `Select()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 432`** (2 nodes): `SheetRow.tsx`, `SheetRow()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 433`** (2 nodes): `Stars.tsx`, `Stars()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 434`** (2 nodes): `Tag.tsx`, `Tag()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 435`** (2 nodes): `ThemeSwitch.tsx`, `ThemeSwitch()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 436`** (2 nodes): `TrendLine.tsx`, `TrendLine()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 437`** (2 nodes): `TypeChip.tsx`, `TypeChip()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 438`** (2 nodes): `Wordmark.tsx`, `Wordmark()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 439`** (2 nodes): `AccountsStats()`, `AccountsStats.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 440`** (2 nodes): `AccountsTools()`, `AccountsTools.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 441`** (2 nodes): `activityLabel()`, `activity.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 442`** (2 nodes): `DeckTable.tsx`, `DeckTable()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 443`** (2 nodes): `IdeaNotes.tsx`, `submit()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 444`** (2 nodes): `TeamDecks.tsx`, `TeamDeck()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 445`** (2 nodes): `useDropZone.ts`, `useDropZone()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 446`** (2 nodes): `CategoriesPage.tsx`, `remove()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 447`** (2 nodes): `GiftMonths.tsx`, `gift()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 448`** (2 nodes): `MembersCard.tsx`, `MembersCard()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 449`** (2 nodes): `HomeCard.tsx`, `HomeCard()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 450`** (2 nodes): `ModerationPage.tsx`, `pending()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 451`** (2 nodes): `ResolveDialog.tsx`, `ResolveDialog()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 452`** (2 nodes): `usePendingReports.ts`, `usePendingReports()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 453`** (2 nodes): `AccessCard()`, `AccessCard.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 454`** (2 nodes): `DeletePersonDialog.tsx`, `DeletePersonDialog()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 455`** (2 nodes): `PersonEntitiesCard.tsx`, `roleLabel()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 456`** (2 nodes): `PersonInfoCard.tsx`, `notifications()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 457`** (2 nodes): `PersonPage.tsx`, `PersonPage()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 458`** (2 nodes): `roles.ts`, `personRoleLabel()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 459`** (2 nodes): `MatchBanner.tsx`, `MatchBanner()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 460`** (2 nodes): `MatchDialog.tsx`, `link()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 461`** (2 nodes): `OwnerMenu.tsx`, `OwnerMenu()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 462`** (2 nodes): `ProspectSideCards.tsx`, `save()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 463`** (2 nodes): `ProspectsStats.tsx`, `ProspectsStats()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 464`** (2 nodes): `SenderDialog.tsx`, `SenderDialog()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 465`** (2 nodes): `SendersCard.tsx`, `SendersCard()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 466`** (2 nodes): `TemplatesPage.tsx`, `closeEditor()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 467`** (2 nodes): `TestimonialDialog.tsx`, `TestimonialDialog()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 468`** (2 nodes): `CompanionCard.tsx`, `CompanionCard()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 469`** (2 nodes): `MonthColumn.tsx`, `MonthColumn()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 470`** (2 nodes): `PosterCard.tsx`, `PosterCard()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 471`** (2 nodes): `ProMonth.tsx`, `ProMonth()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 472`** (2 nodes): `useEasedScroll.ts`, `useEasedScroll()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 473`** (2 nodes): `Gathering.tsx`, `mark()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 474`** (2 nodes): `useNetwork.ts`, `useNetwork()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 475`** (2 nodes): `ActionBanner()`, `ActionBanner.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 476`** (2 nodes): `FirstDateCard.tsx`, `FirstDateCard()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 477`** (2 nodes): `ReportsSection.tsx`, `formatFullDate()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 478`** (2 nodes): `SeasonChart.tsx`, `barRatio()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 479`** (2 nodes): `SuggestionsSection.tsx`, `refuse()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 480`** (2 nodes): `EmbedPage.tsx`, `EmbedFrame()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 481`** (2 nodes): `DeadlineReminder.tsx`, `DeadlineReminder()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 482`** (2 nodes): `EventMapPanel.tsx`, `onKey()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 483`** (2 nodes): `EventReviews.tsx`, `Quote()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 484`** (2 nodes): `EventStatus.tsx`, `chosen()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 485`** (2 nodes): `GuestPitch.tsx`, `GuestPitch()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 486`** (2 nodes): `MyReportCard.tsx`, `LedgerRow()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 487`** (2 nodes): `useDeadlineReminder.ts`, `useDeadlineReminder()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 488`** (2 nodes): `useDiscussionMute.ts`, `useDiscussionMute()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 489`** (2 nodes): `useOrigin.ts`, `useOrigin()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 490`** (2 nodes): `ApplyFields()`, `ApplyFields.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 491`** (2 nodes): `CreateEvent.tsx`, `submit()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 492`** (2 nodes): `MissingHighlight.tsx`, `MissingHighlight()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 493`** (2 nodes): `useSimilarEvents.ts`, `useSimilarEvents()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 494`** (2 nodes): `useTags.ts`, `useTags()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 495`** (2 nodes): `EditSections.tsx`, `Section()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 496`** (2 nodes): `useCityPoint.ts`, `useCityPoint()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 497`** (2 nodes): `HistoryPage.tsx`, `versionWhen()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 498`** (2 nodes): `EventRail.tsx`, `slide()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 499`** (2 nodes): `ProEndCard.tsx`, `ProEndCard()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 500`** (2 nodes): `FinalCall.tsx`, `FinalCall()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 501`** (2 nodes): `LandingBand.tsx`, `LandingBand()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 502`** (2 nodes): `LandingPage.tsx`, `LandingPage()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 503`** (2 nodes): `LandingSearch.tsx`, `LandingSearch()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 504`** (2 nodes): `ProBand.tsx`, `Advantages()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 505`** (2 nodes): `SoonBand.tsx`, `Seal()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 506`** (2 nodes): `Stories.tsx`, `Stories()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 507`** (2 nodes): `ToolsCompare.tsx`, `asset()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 508`** (2 nodes): `useLandingNav.ts`, `useLandingNav()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 509`** (2 nodes): `AppWindow.tsx`, `AppWindow()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 510`** (2 nodes): `CalendarScreen.tsx`, `formatDateRange()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 511`** (2 nodes): `DemoStatus.tsx`, `DemoStatus()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 512`** (2 nodes): `PdfSheet.tsx`, `PdfSheet()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 513`** (2 nodes): `WhoGoesScreen.tsx`, `WhoGoesScreen()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 514`** (2 nodes): `NotificationPanel.tsx`, `open()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 515`** (2 nodes): `ProPage.tsx`, `bannerText()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 516`** (2 nodes): `useCheckoutReturn.ts`, `useCheckoutReturn()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 517`** (2 nodes): `PublicEventCard.tsx`, `PublicEventCard()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 518`** (2 nodes): `MonthlyChart.tsx`, `thousands()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 519`** (2 nodes): `ReportGoal.tsx`, `ReportGoal()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 520`** (2 nodes): `ReportNote.tsx`, `ReportNote()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 521`** (2 nodes): `ReportsInvitation.tsx`, `ReportsInvitation()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 522`** (2 nodes): `ReportsPage.tsx`, `yearFrom()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 523`** (2 nodes): `ReportsTable.tsx`, `formatDayMonthShort()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 524`** (2 nodes): `TagList.tsx`, `commit()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 525`** (2 nodes): `useReport.ts`, `useReport()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 526`** (2 nodes): `AccountSection()`, `AccountSection.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 527`** (2 nodes): `BillingRow.tsx`, `BillingRow()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 528`** (2 nodes): `ContactSection.tsx`, `ContactSection()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 529`** (2 nodes): `DeleteEntityDialog.tsx`, `DeleteEntityDialog()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 530`** (2 nodes): `SettingsPage.tsx`, `useVisibleSection()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 531`** (2 nodes): `useAccountDeletion.ts`, `useAccountDeletion()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 532`** (2 nodes): `useEntityBase.ts`, `useEntityBase()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 533`** (2 nodes): `useProfileSave.ts`, `useProfileSave()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 534`** (2 nodes): `UpdatesPage.tsx`, `UpdatesPage()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 535`** (2 nodes): `useUpdatesUnread.ts`, `useUpdatesUnread()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 536`** (2 nodes): `EditableLinks.tsx`, `EditableLinks()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 537`** (2 nodes): `EditBar.tsx`, `EditBar()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 538`** (2 nodes): `EscaleCard.tsx`, `EscaleCard()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 539`** (2 nodes): `Stamps.tsx`, `Stamps()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 540`** (2 nodes): `VitrineEditor.tsx`, `useLeaveGuard()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 541`** (2 nodes): `VitrinePage.tsx`, `onSaved()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 542`** (2 nodes): `ActivityPreview()`, `ActivityPreview.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 543`** (2 nodes): `useReferralOwner.ts`, `useReferralOwner()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 544`** (2 nodes): `useSlugFree.ts`, `useSlugFree()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 545`** (2 nodes): `useToggles.ts`, `useToggles()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 546`** (2 nodes): `useWelcomeImages.ts`, `useWelcomeImages()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 547`** (2 nodes): `WelcomePreview.tsx`, `avatarUrl()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 548`** (2 nodes): `WelcomeStepFields.tsx`, `Field()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 549`** (2 nodes): `hiddenFromVisitor()`, `access.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 550`** (2 nodes): `isAdminPath()`, `admin-mode.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 551`** (2 nodes): `c()`, `app-updates.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 552`** (2 nodes): `calendar.test.ts`, `d()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 553`** (2 nodes): `csv-text.ts`, `decodeCsv()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 554`** (2 nodes): `dates.test.ts`, `d()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 555`** (2 nodes): `deletion-plan.test.ts`, `m()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 556`** (2 nodes): `dossiers.test.ts`, `row()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 557`** (2 nodes): `editions.ts`, `canBePreviousEdition()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 558`** (2 nodes): `entity-type.ts`, `entityTypeOf()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 559`** (2 nodes): `image-resize.test.ts`, `file()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 560`** (2 nodes): `landing.test.ts`, `row()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 561`** (2 nodes): `network.test.ts`, `member()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 562`** (2 nodes): `offer.ts`, `offerOf()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 563`** (2 nodes): `phone.ts`, `phoneKey()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 564`** (2 nodes): `plan.test.ts`, `entity()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 565`** (2 nodes): `poster-thumb.ts`, `posterThumb()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 566`** (2 nodes): `prospect-template.test.ts`, `out()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 567`** (2 nodes): `quoted.ts`, `splitQuoted()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 568`** (2 nodes): `renewal.ts`, `renewalAhead()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 569`** (2 nodes): `reports.test.ts`, `date()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 570`** (2 nodes): `session.ts`, `shouldLoadIdentity()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 571`** (2 nodes): `supabase.ts`, `must()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 572`** (2 nodes): `testimonials.test.ts`, `row()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 573`** (2 nodes): `useAdminSheet.ts`, `useAdminSheet()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 574`** (2 nodes): `useDragScroll.ts`, `useDragScroll()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 575`** (2 nodes): `usePhonePush.ts`, `usePhonePush()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 576`** (2 nodes): `usePushMuted.ts`, `usePushMuted()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 577`** (2 nodes): `welcome-guard.ts`, `welcomeKind()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 578`** (2 nodes): `write-queue.test.ts`, `deferred()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 579`** (2 nodes): `write-queue.ts`, `createWriteQueue()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 580`** (2 nodes): `Unsubscribe.tsx`, `confirm()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 581`** (2 nodes): `LegalFrame.tsx`, `LegalFrame()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 582`** (2 nodes): `LegalNotice.tsx`, `LegalNotice()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 583`** (2 nodes): `LegalPrivacy.tsx`, `LegalPrivacy()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 584`** (2 nodes): `LegalRoute.tsx`, `LegalRoute()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 585`** (2 nodes): `LegalTerms.tsx`, `LegalTerms()`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 586`** (2 nodes): `syncCustomerBilling()`, `billing.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 587`** (2 nodes): `getStripe()`, `stripe.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 588`** (2 nodes): `getSupabaseAdmin()`, `supabase-admin.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 589`** (2 nodes): `Flat Surfaces (no shadows, lin background)`, `Rationale: Inverted Surfaces (warm white / lin cards)`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 590`** (2 nodes): `Boilerplate Leftover (scaffold artifact to clean up)`, `Vite Default Logo (lightning bolt)`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 591`** (1 nodes): `eslint.config.js`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 592`** (1 nodes): `vite.config.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 593`** (1 nodes): `vitest.config.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 594`** (1 nodes): `version.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 595`** (1 nodes): `ErrorFallback.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 596`** (1 nodes): `theme-toggle.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 597`** (1 nodes): `AdminReports.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 598`** (1 nodes): `BillingInfoForm.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 599`** (1 nodes): `BillingInfoModal.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 600`** (1 nodes): `YearView.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 601`** (1 nodes): `BilanBanner.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 602`** (1 nodes): `CompagnonsDeRoute.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 603`** (1 nodes): `ConvergenceList.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 604`** (1 nodes): `EventDashboardMobile.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 605`** (1 nodes): `EventGrid.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 606`** (1 nodes): `EventGridCard.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 607`** (1 nodes): `AppLayout.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 608`** (1 nodes): `DebugPlanSwitch.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 609`** (1 nodes): `FloatingActions.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 610`** (1 nodes): `Sidebar.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 611`** (1 nodes): `DateQuotaModal.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 612`** (1 nodes): `EmailSignupPlaceholder.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 613`** (1 nodes): `FriendsModal.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 614`** (1 nodes): `NetworkListItem.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 615`** (1 nodes): `ProfileNetworkStats.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 616`** (1 nodes): `BilanModal.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 617`** (1 nodes): `ReportButton.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 618`** (1 nodes): `ReviewAvatar.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 619`** (1 nodes): `button.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 620`** (1 nodes): `VitrineEmptyRoad.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 621`** (1 nodes): `VitrineHeader.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 622`** (1 nodes): `actorModel.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 623`** (1 nodes): `avatar-gradient.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 624`** (1 nodes): `bilan-snooze.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 625`** (1 nodes): `calendar-format.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 626`** (1 nodes): `community-seen.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 627`** (1 nodes): `content-reports.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 628`** (1 nodes): `embed-snippet.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 629`** (1 nodes): `event-link.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 630`** (1 nodes): `event-threads.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 631`** (1 nodes): `landing-v2.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 632`** (1 nodes): `ledger.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 633`** (1 nodes): `map-style.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 634`** (1 nodes): `nav-back.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 635`** (1 nodes): `navModel.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 636`** (1 nodes): `onboarding.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 637`** (1 nodes): `referral.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 638`** (1 nodes): `review-replies.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 639`** (1 nodes): `review-visibility.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 640`** (1 nodes): `search.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 641`** (1 nodes): `siren.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 642`** (1 nodes): `supabase.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 643`** (1 nodes): `theme.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 644`** (1 nodes): `user-sex.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 645`** (1 nodes): `vitrine-edit.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 646`** (1 nodes): `legal.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 647`** (1 nodes): `Notifications.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 648`** (1 nodes): `PublicProfile.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 649`** (1 nodes): `CGU.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 650`** (1 nodes): `Charte.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 651`** (1 nodes): `Confidentialite.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 652`** (1 nodes): `setup.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 653`** (1 nodes): `smoke.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 654`** (1 nodes): `database.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 655`** (1 nodes): `supabase.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 656`** (1 nodes): `eslint.config.js`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 657`** (1 nodes): `vite.config.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 658`** (1 nodes): `vitest.config.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 659`** (1 nodes): `main.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 660`** (1 nodes): `vite-env.d.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 661`** (1 nodes): `AdminPager.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 662`** (1 nodes): `Poster.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 663`** (1 nodes): `PosterArt.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 664`** (1 nodes): `EntitiesTable.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 665`** (1 nodes): `PeopleTable.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 666`** (1 nodes): `SignupDate.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 667`** (1 nodes): `DoneArchive.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 668`** (1 nodes): `EntityInfoCard.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 669`** (1 nodes): `EntityPage.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 670`** (1 nodes): `PaymentsCard.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 671`** (1 nodes): `HomeActivity.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 672`** (1 nodes): `HomePage.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 673`** (1 nodes): `HomeTodo.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 674`** (1 nodes): `RecentVisitors.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 675`** (1 nodes): `ProspectPage.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 676`** (1 nodes): `TemplatesCard.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 677`** (1 nodes): `CrossingCard.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 678`** (1 nodes): `FeedItem.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 679`** (1 nodes): `NetworkCard.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 680`** (1 nodes): `NetworkPage.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 681`** (1 nodes): `ToFollowCard.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 682`** (1 nodes): `CommunitySummary.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 683`** (1 nodes): `Dashboard.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 684`** (1 nodes): `DossiersSection.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 685`** (1 nodes): `EmptyInvite.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 686`** (1 nodes): `NextDateCard.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 687`** (1 nodes): `PaymentBanner.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 688`** (1 nodes): `UpcomingCard.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 689`** (1 nodes): `Applying.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 690`** (1 nodes): `Breadcrumb.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 691`** (1 nodes): `DiscussionBlock.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 692`** (1 nodes): `GuestReviews.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 693`** (1 nodes): `MyReportBlock.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 694`** (1 nodes): `PlaceDistance.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 695`** (1 nodes): `WhoGoesDialog.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 696`** (1 nodes): `CreateBar.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 697`** (1 nodes): `DuplicateList.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 698`** (1 nodes): `EventPreview.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 699`** (1 nodes): `PlaceFields.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 700`** (1 nodes): `Steps.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 701`** (1 nodes): `useEventDraft.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 702`** (1 nodes): `EditPreview.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 703`** (1 nodes): `TagPicker.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 704`** (1 nodes): `CategoryChips.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 705`** (1 nodes): `FriendsInviteCard.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 706`** (1 nodes): `SearchResults.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 707`** (1 nodes): `AssistantBand.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 708`** (1 nodes): `CommunityBand.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 709`** (1 nodes): `LandingFoot.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 710`** (1 nodes): `LandingTopBar.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 711`** (1 nodes): `Opening.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 712`** (1 nodes): `OrganizersBox.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 713`** (1 nodes): `PosterWall.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 714`** (1 nodes): `ProSoon.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 715`** (1 nodes): `DashboardScreen.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 716`** (1 nodes): `ForYouScreen.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 717`** (1 nodes): `OneClickCard.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 718`** (1 nodes): `LoginWall.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 719`** (1 nodes): `NetworkBlock.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 720`** (1 nodes): `PanelFoot.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 721`** (1 nodes): `PublicSearchPage.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 722`** (1 nodes): `ClearReport.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 723`** (1 nodes): `ReportPage.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 724`** (1 nodes): `ReportPhotos.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 725`** (1 nodes): `ReportSummary.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 726`** (1 nodes): `DeleteAccount.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 727`** (1 nodes): `EntitiesSection.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 728`** (1 nodes): `EntityBase.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 729`** (1 nodes): `NotificationSettings.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 730`** (1 nodes): `PhoneCard.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 731`** (1 nodes): `UpdateCard.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 732`** (1 nodes): `EditableAddress.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 733`** (1 nodes): `EditableBanner.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 734`** (1 nodes): `EditableLogo.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 735`** (1 nodes): `EditableText.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 736`** (1 nodes): `access.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 737`** (1 nodes): `admin-board.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 738`** (1 nodes): `admin-events.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 739`** (1 nodes): `admin-home.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 740`** (1 nodes): `admin-list.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 741`** (1 nodes): `admin-members.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 742`** (1 nodes): `apercu.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 743`** (1 nodes): `app-version.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 744`** (1 nodes): `billing.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 745`** (1 nodes): `category-icons.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 746`** (1 nodes): `create-event.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 747`** (1 nodes): `csv-text.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 748`** (1 nodes): `deletion-preview.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 749`** (1 nodes): `distance.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 750`** (1 nodes): `editions.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 751`** (1 nodes): `event-edit.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 752`** (1 nodes): `event-history.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 753`** (1 nodes): `event-search.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 754`** (1 nodes): `explorer.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 755`** (1 nodes): `geocode.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 756`** (1 nodes): `landing-demo.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 757`** (1 nodes): `legal.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 758`** (1 nodes): `map-style.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 759`** (1 nodes): `moderation.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 760`** (1 nodes): `money.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 761`** (1 nodes): `name-line.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 762`** (1 nodes): `offer.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 763`** (1 nodes): `origin.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 764`** (1 nodes): `phone.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 765`** (1 nodes): `poster-thumb.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 766`** (1 nodes): `pricing.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 767`** (1 nodes): `prospect-import.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 768`** (1 nodes): `prospect-inbound.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 769`** (1 nodes): `prospect-list.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 770`** (1 nodes): `prospect-mail.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 771`** (1 nodes): `prospect.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 772`** (1 nodes): `push-copy.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 773`** (1 nodes): `push-device.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 774`** (1 nodes): `push-lines.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 775`** (1 nodes): `quoted.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 776`** (1 nodes): `referral.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 777`** (1 nodes): `regions.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 778`** (1 nodes): `renewal.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 779`** (1 nodes): `report-writes.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 780`** (1 nodes): `reviews.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 781`** (1 nodes): `rich-text.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 782`** (1 nodes): `session.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 783`** (1 nodes): `settings.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 784`** (1 nodes): `stripe.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 785`** (1 nodes): `suggestions.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 786`** (1 nodes): `supabase.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 787`** (1 nodes): `tags.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 788`** (1 nodes): `theme.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 789`** (1 nodes): `threads.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 790`** (1 nodes): `trend-line.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 791`** (1 nodes): `update-mail.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 792`** (1 nodes): `vitrine-edit.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 793`** (1 nodes): `welcome-guard.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 794`** (1 nodes): `welcome.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 795`** (1 nodes): `who-goes.test.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 796`** (1 nodes): `LegalCharter.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 797`** (1 nodes): `LegalSales.tsx`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 798`** (1 nodes): `setup.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 799`** (1 nodes): `database.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 800`** (1 nodes): `supabase.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 801`** (1 nodes): `index.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 802`** (1 nodes): `index.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 803`** (1 nodes): `app-url.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 804`** (1 nodes): `cors.ts`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 805`** (1 nodes): `Vite + React + TS Template`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 806`** (1 nodes): `Pastel Tag System`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **36 isolated node(s):** `stylelint-config-standard`, `Netlify Deployment (PWA, SPA fallback)`, `Supabase Auth via Magic Link OTP`, `Vite + React + TS Template`, `Phase 0 Cleanup (Remove Tauri)` (+31 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 3201 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **78 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **What is the exact relationship between `PWA Icon 192x192 (SVG, placeholder F on black)` and `Branding Mismatch (SVG placeholder vs PNG branded)`?**
-  _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
-- **What is the exact relationship between `PWA Icon 512x512 (SVG, placeholder F on black)` and `Branding Mismatch (SVG placeholder vs PNG branded)`?**
-  _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
-- **What is the exact relationship between `Vite Default Logo (lightning bolt)` and `Boilerplate Leftover (scaffold artifact to clean up)`?**
-  _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
-- **What connects `Netlify Deployment (PWA, SPA fallback)`, `Supabase Auth via Magic Link OTP`, `Vite + React + TS Template` to the rest of the system?**
-  _37 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Community 0` be split into smaller, more focused modules?**
-  _Cohesion score 0.03 - nodes in this community are weakly interconnected._
-- **Should `Community 1` be split into smaller, more focused modules?**
-  _Cohesion score 0.14 - nodes in this community are weakly interconnected._
-- **Should `Community 2` be split into smaller, more focused modules?**
-  _Cohesion score 0.14 - nodes in this community are weakly interconnected._
+- **Why does `getSupabaseAdmin()` connect `getSupabaseAdmin` to `Review Focus`, `supabase-admin.ts`, `alerte.ts`, `send-push/index.ts`, `reporting-quotidien/index.ts`, `Global Constraints`, `app-update-email/index.ts`, `reporting-recap.ts`, `reporting-ventes.ts`, `prospect-inbound/index.ts`?**
+  _High betweenness centrality (0.031) - this node is a cross-community bridge._
+- **Are the 2 inferred relationships involving `must()` (e.g. with `loadAdminUpdates()` and `useEvent()`) actually correct?**
+  _`must()` has 2 INFERRED edges - model-reasoned connections that need verification._
+- **What connects `stylelint-config-standard`, `Netlify Deployment (PWA, SPA fallback)`, `Supabase Auth via Magic Link OTP` to the rest of the system?**
+  _36 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `revenue-key.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.04222946747399472 - nodes in this community are weakly interconnected._
+- **Why does `useAuth()` connect `useAuth` to `planForActor`, `pages/EventPage.tsx`, `use-reviews.ts`, `DiscussionFestival.tsx`, `Explorer.tsx`, `web/src/lib/auth.tsx`, `ThreadReplies.tsx`, `web/src/types/database.ts`, `Button`, `EventReportForm.tsx`, `Cockpit.tsx`, `useCommunityFeed`, `Carte.tsx`, `web/src/lib/vitrine.ts`, `NetworkMember`, `AbonnementPage`, `web/src/pages/Login.tsx`, `Onboarding.tsx`, `Abonnement.tsx`, `Calendar.tsx`, `PublicProfile.tsx`, `useFriendsParticipations`, `Boutique.tsx`, `Settings.tsx`, `useFriendsOnEvent`, `use-follows.ts`?**
+  _High betweenness centrality (0.029) - this node is a cross-community bridge._
+- **Should `ref_react` be split into smaller, more focused modules?**
+  _Cohesion score 0.042035029190992494 - nodes in this community are weakly interconnected._
+- **Why does `useAuth()` connect `useAuth` to `revenue-key.tsx`, `ref_react`, `ModerationPage.tsx`, `formatFullDate`, `money.ts`, `BoardPage.tsx`, `ref_react_router_dom`, `web-v2/src/lib/community.ts`, `useOrigin`, `parseSqlDate`, `ProspectSideCards.tsx`, `VitrineHead.tsx`, `lib/dates.ts`, `useTransitionNavigate`, `WelcomePage.tsx`, `friends.ts`, `lib/stripe.ts`, `ProfileSection.tsx`, `discussion-api.ts`, `ProPage.tsx`, `MomentCard.tsx`, `EventReviews.tsx`, `NotificationPanel.tsx`, `EntitiesSection.tsx`, `useEditEvent.ts`, `useExplorer.ts`, `Dashboard.tsx`, `BillingDialog.tsx`, `Conversation.tsx`, `AppShell.tsx`, `usePlan`, `TabBar.tsx`, `DiscussionThread.tsx`, `HomePage.tsx`, `ExplorerPage.tsx`, `ReportingSettingsPage.tsx`, `app-updates.ts`, `page-chrome.tsx`, `CodeInput`, `SearchOverlay.tsx`, `CreateEvent.tsx`, `CalendarPage.tsx`, `ref_lucide_react`, `web-v2/src/components/layout/Sidebar.tsx`, `lib/notifications.ts`, `EventMapPanel.tsx`, `SujetComposer.tsx`, `StoryBar.tsx`, `useMentions`, `web-v2/src/lib/auth.tsx`?**
+  _High betweenness centrality (0.026) - this node is a cross-community bridge._
