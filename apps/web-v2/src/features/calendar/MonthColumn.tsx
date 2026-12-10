@@ -22,7 +22,10 @@ interface MonthColumnProps {
 export function MonthColumn({ month, current, showFriends, showInterested }: MonthColumnProps) {
   const engaged = month.dates.filter((date) => date.status !== 'interesse')
   const shown = showInterested ? month.dates : engaged
-  const companions = showFriends ? month.companions : []
+  // Un « Intéressé » affiché porte déjà ses amis : pas de doublon dans les compagnons.
+  const companions = showFriends
+    ? month.companions.filter((c) => !shown.some((date) => date.eventId === c.eventId))
+    : []
 
   return (
     <section className="month-column" id={`mois-${month.key}`} aria-label={month.label}>

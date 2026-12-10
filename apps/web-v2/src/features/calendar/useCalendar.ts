@@ -83,11 +83,17 @@ async function loadCalendar(actorId: string, today: Date): Promise<CalendarData>
       .gte('events.end_date', fromSql)
       .lt('events.start_date', toSql),
   )
-  const myEventIds = new Set(rows.map((row) => row.event_id))
+  // Un « Intéressé » est masqué par défaut : il ne doit pas cacher les compagnons de cette date.
+  const engagedEventIds = new Set(
+    rows.filter((row) => isEngaged(row.status)).map((row) => row.event_id),
+  )
 
   const [friendsByEvent, companions] = await Promise.all([
-    fetchFriendsByEvent(actorId, [...myEventIds]),
-    fetchCompanions(actorId, fromSql, toSql, myEventIds),
+    fetchFriendsByEvent(
+      actorId,
+      rows.map((row) => row.event_id),
+    ),
+    fetchCompanions(actorId, fromSql, toSql, engagedEventIds),
   ])
 
   const dates = rows.map<CalendarDate>((row) => {
