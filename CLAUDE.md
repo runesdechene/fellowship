@@ -12,7 +12,7 @@
 | V1 — plus servie depuis la bascule (19/10/2026), code gardé | `apps/web/` — voir son `CLAUDE.md`                        |
 | V2 en production (`flw.sh`, à la racine, pour tous)       | `apps/web-v2/` — carnet : `docs/v2/`                      |
 | Design system de la V2                                   | `docs/v2/DESIGN-SYSTEM.md`                                |
-| Maquette de la V2 — **fait foi**                         | Figma, lien dans `apps/web-v2/README.md`                  |
+| Maquette de la V2 — **fait foi**                         | Claude Design (Figma abandonné, 11/12/2026) |
 | Base, migrations, fonctions                              | `supabase/`                                               |
 | Pièges DB, workflow migrations                           | `docs/db/`                                                |
 | Décisions produit historiques                            | `docs/decisions/`                                         |
@@ -39,7 +39,7 @@ Un nom de colonne ou une signature de RPC ne se devine jamais : graph, `docs/db/
 - **Le code est un chef-d'œuvre de simplicité** : simple, compréhensible, propre, épuré. L'outil
   standard avant le code maison. Si c'est compliqué à lire, c'est à réécrire. Détail : la section
   « Coder » de `_Socle/Méthode.md` du vault.
-- **Le périmètre de la V2 est la maquette Figma.** Ce qui n'y est pas n'existe pas. **Le design
+- **Le périmètre de la V2 est la maquette Claude Design.** Ce qui n'y est pas n'existe pas. **Le design
   appartient à Uriel** : on intègre, on n'améliore pas d'office — toute proposition graphique se
   discute avant. **Toute maquette ou proposition graphique commence par le skill
   `frontend-design`**, chargé d'office, sans attendre qu'on le demande (Uriel, 22/10/2026).
