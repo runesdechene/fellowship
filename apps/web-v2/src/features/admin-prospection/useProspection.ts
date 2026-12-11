@@ -26,6 +26,17 @@ export interface Draft extends Who {
   body: string
   email: string | null
   source: string | null
+  activity: string | null
+  city: string | null
+  gender: string | null
+}
+
+export interface LotTemplate {
+  id: string
+  name: string
+  subject: string
+  body: string
+  body_feminine: string | null
 }
 
 export interface Relance extends Who {
@@ -36,13 +47,14 @@ export interface Relance extends Who {
 export interface Prospection {
   replies: Reply[]
   drafts: Draft[]
+  templates: LotTemplate[]
   relances: Relance[]
   unclassified: number
   left: number
 }
 
 async function loadProspection(): Promise<Prospection> {
-  const [messages, drafts, relances, unclassified, left] = await Promise.all([
+  const [messages, drafts, templates, relances, unclassified, left] = await Promise.all([
     // shortcut: les 500 derniers messages suffisent à trouver les réponses en attente ; une RPC au-delà.
     supabase
       .from('prospect_messages')
@@ -55,9 +67,17 @@ async function loadProspection(): Promise<Prospection> {
       .limit(500),
     supabase
       .from('prospect_brouillons')
-      .select('id, prospect_id, template_id, subject, body, prospects(name, brand, email, source)')
+      .select(
+        'id, prospect_id, template_id, subject, body, prospects(name, brand, email, source, activity, city, gender)',
+      )
       .order('created_at')
       .order('id'),
+    supabase
+      .from('prospect_templates')
+      .select('id, name, subject, body, body_feminine')
+      .eq('kind', 'premier_contact')
+      .is('archived_at', null)
+      .order('name'),
     supabase
       .from('prospects')
       .select('id, name, brand, contacted_on')
@@ -91,7 +111,11 @@ async function loadProspection(): Promise<Prospection> {
       brand: prospects.brand ?? null,
       email: prospects.email ?? null,
       source: prospects.source ?? null,
+      activity: prospects.activity ?? null,
+      city: prospects.city ?? null,
+      gender: prospects.gender ?? null,
     })),
+    templates: must(templates),
     relances: must(relances),
     unclassified: must(unclassified).length,
     left: left.count ?? 0,

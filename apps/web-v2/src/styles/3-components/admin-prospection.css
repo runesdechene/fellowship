@@ -224,7 +224,7 @@
   display: grid;
   grid-template-columns:
     var(--prospection-check-cell) var(--prospection-avatar) minmax(0, 1.4fr)
-    minmax(0, 1.2fr) minmax(0, 1fr);
+    minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--space-12);
   align-items: center;
   padding: var(--space-6) var(--space-24) var(--space-6) var(--space-12);
@@ -300,6 +300,7 @@
   }
 
   .prospection-lot__email,
+  .prospection-lot__row > .select,
   .prospection-lot__row > .prospection-soft {
     grid-column: 3;
   }

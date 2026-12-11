@@ -2,7 +2,8 @@
  * QUOI     — « Le lot du jour » : les premiers mails préparés par le Prospecteur, le texte une fois,
  *            une case par exposant, et l'envoi des cochés.
  * POURQUOI — Uriel valide le lot ici chaque matin (11/12/2026). Chaque mail part par prospect-send,
- *            sous son nom, et son brouillon s'efface une fois parti.
+ *            sous son nom, et son brouillon s'efface une fois parti. Le modèle se change ligne par
+ *            ligne : « Démarchage » par défaut, « Connaissance » pour qui Uriel connaît.
  * ATTENTION — l'envoi est un à un et s'arrête à la première erreur : un mail parti n'est jamais
  *            renvoyé, puisque son brouillon est déjà effacé.
  */
@@ -10,17 +11,20 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Avatar } from '@/components/ui/Avatar'
 import { Button } from '@/components/ui/Button'
+import { Select } from '@/components/ui/Select'
 import { sendProspectEmail } from '@/lib/admin-functions'
+import { fillTemplate, templateBody, templateValues } from '@/lib/prospect-template'
 import { lotFlag, toneOf } from '@/lib/prospection'
 import { must, supabase } from '@/lib/supabase'
-import type { Draft } from './useProspection'
+import type { Draft, LotTemplate } from './useProspection'
 
 interface LotCardProps {
   drafts: Draft[]
-  onSent: () => void
+  templates: LotTemplate[]
+  onChange: () => void
 }
 
-export function LotCard({ drafts, onSent }: LotCardProps) {
+export function LotCard({ drafts, templates, onChange }: LotCardProps) {
   const [off, setOff] = useState<ReadonlySet<string>>(new Set())
   const [open, setOpen] = useState(false)
   const [sending, setSending] = useState(false)
@@ -54,7 +58,22 @@ export function LotCard({ drafts, onSent }: LotCardProps) {
       setError(failure instanceof Error ? failure.message : 'Un mail n’est pas parti')
     }
     setSending(false)
-    onSent()
+    onChange()
+  }
+
+  // Le brouillon est réécrit avec l'autre modèle, rempli pour ce prospect.
+  async function retemplate(draft: Draft, template: LotTemplate) {
+    const values = templateValues(draft)
+    const { error: failure } = await supabase
+      .from('prospect_brouillons')
+      .update({
+        template_id: template.id,
+        subject: fillTemplate(template.subject, values),
+        body: fillTemplate(templateBody(template, draft.gender), values),
+      })
+      .eq('id', draft.id)
+    if (failure) setError(failure.message)
+    else onChange()
   }
 
   if (!first) {
@@ -112,6 +131,19 @@ export function LotCard({ drafts, onSent }: LotCardProps) {
                 {flag && <span className="prospection-lot__flag">{flag}</span>}
               </span>
               <span className="prospection-lot__email">{draft.email}</span>
+              <Select
+                label={`Modèle pour ${draft.name ?? draft.brand ?? 'ce prospect'}`}
+                value={draft.template_id ?? ''}
+                options={templates.map((t) => ({
+                  value: t.id,
+                  label: t.name.replace(/^Premier contact - /, ''),
+                }))}
+                disabled={sending}
+                onChange={(id) => {
+                  const template = templates.find((t) => t.id === id)
+                  if (template) void retemplate(draft, template)
+                }}
+              />
               <span className="prospection-soft">{draft.source}</span>
             </li>
           )
