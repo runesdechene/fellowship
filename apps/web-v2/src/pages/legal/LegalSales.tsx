@@ -1,7 +1,7 @@
 /**
- * QUOI     — les conditions générales de vente (offre Pro).
+ * QUOI     — les conditions générales de vente (abonnements Éclaireur et Conquérant).
  * POURQUOI — repris mot pour mot de la V1 à la bascule (lot 12) : le texte engage Fellowship, il
- *            ne se réécrit pas en passant. Prix et rythme passés à l'annuel le 11/12/2026.
+ *            ne se réécrit pas en passant. Annuel, deux formules, depuis le 11/12/2026.
  */
 import { LEGAL } from '@/lib/legal'
 import { LegalFrame } from './LegalFrame'
@@ -11,7 +11,7 @@ export function LegalSales() {
     <LegalFrame title="Conditions générales de vente" slug="cgv">
       <p>
         Les présentes Conditions Générales de Vente (« CGV ») régissent la fourniture par{' '}
-        {LEGAL.company} de l'abonnement Éclaireur de l'application Fellowship.
+        {LEGAL.company} des abonnements Éclaireur et Conquérant de l'application Fellowship.
       </p>
 
       <h2>1. Identification de l'éditeur</h2>
@@ -24,7 +24,7 @@ export function LegalSales() {
       <h2>2. Objet</h2>
       <p>
         Les présentes CGV ont pour objet de définir les conditions dans lesquelles {LEGAL.company}{' '}
-        fournit à ses clients professionnels l'abonnement Éclaireur de Fellowship.
+        fournit à ses clients professionnels les abonnements Éclaireur et Conquérant de Fellowship.
       </p>
 
       <h2>3. Public visé — clause expresse</h2>
@@ -35,7 +35,7 @@ export function LegalSales() {
         relatives au droit de rétractation (articles L221-18 et suivants) ne s'appliquent pas.
       </blockquote>
 
-      <h2>4. Description du service Éclaireur</h2>
+      <h2>4. Description des abonnements</h2>
       <p>
         L'abonnement Éclaireur donne accès, pour l'entité professionnelle qui en bénéficie, à
         l'ensemble des fonctionnalités marquées « Éclaireur » dans l'application : Calendrier
@@ -43,13 +43,23 @@ export function LegalSales() {
         ultérieurement par l'éditeur. Le plan Éclaireur est attaché à l'entité professionnelle, non
         à la personne qui la gère.
       </p>
+      <p>
+        L'abonnement Conquérant comprend l'abonnement Éclaireur et donne accès, en plus, aux
+        objectifs de chiffre d'affaires et au bilan de chaque festival, ainsi qu'aux fonctionnalités
+        marquées « Conquérant » publiées ultérieurement. Les fonctionnalités présentées comme « à
+        venir » le sont sans date : l'éditeur ne s'engage sur aucun délai de mise à disposition, et
+        leur absence ne justifie ni remboursement ni réduction de prix.
+      </p>
 
       <h2>5. Prix</h2>
       <p>
-        <strong>49,17 € HT par an</strong>, soit <strong>59 € TTC</strong> après application de la
-        TVA française au taux de 20 %. Les prix peuvent évoluer ; toute modification fera l'objet
-        d'un préavis d'au moins 30 jours par courriel. Des tarifs annuels, packs spéciaux ou
-        promotions ponctuelles peuvent être proposés par l'éditeur.
+        Éclaireur : <strong>49,17 € HT par an</strong>, soit <strong>59 € TTC</strong>. Conquérant :{' '}
+        <strong>99,17 € HT par an</strong>, soit <strong>119 € TTC</strong>. Les prix TTC
+        s'entendent après application de la TVA française au taux de 20 %. Le prix de Conquérant est
+        un prix de lancement : il est maintenu pour l'abonné tant que son abonnement n'est pas
+        résilié. Les autres prix peuvent évoluer ; toute modification fera l'objet d'un préavis d'au
+        moins 30 jours par courriel. Des tarifs annuels, packs spéciaux ou promotions ponctuelles
+        peuvent être proposés par l'éditeur.
       </p>
 
       <h2>6. Souscription et paiement</h2>
@@ -76,8 +86,8 @@ export function LegalSales() {
       <h2>9. Suspension pour incident de paiement</h2>
       <p>
         En cas d'échec de prélèvement, l'éditeur pourra suspendre l'accès aux fonctionnalités
-        Éclaireur après notification écrite et un délai de 15 jours pour régularisation. Le compte
-        de l'entité reste actif en plan gratuit pendant cette suspension.
+        payantes après notification écrite et un délai de 15 jours pour régularisation. Le compte de
+        l'entité reste actif en plan gratuit pendant cette suspension.
       </p>
 
       <h2>10. Disponibilité du service</h2>
@@ -89,17 +99,17 @@ export function LegalSales() {
 
       <h2>11. Résiliation pour manquement</h2>
       <p>
-        L'éditeur peut résilier l'abonnement Éclaireur en cas de manquement grave du client aux
-        présentes CGV, aux CGU ou à la Charte communautaire, avec préavis de 15 jours notifié par
-        courriel. Aucun remboursement n'est dû en cas de résiliation pour manquement.
+        L'éditeur peut résilier l'abonnement en cas de manquement grave du client aux présentes CGV,
+        aux CGU ou à la Charte communautaire, avec préavis de 15 jours notifié par courriel. Aucun
+        remboursement n'est dû en cas de résiliation pour manquement.
       </p>
 
       <h2>12. Sort des données après résiliation</h2>
       <p>
-        À la résiliation de l'abonnement Éclaireur, les données de l'entité sont conservées 30 jours
-        (période permettant une réactivation), puis le compte retombe en plan gratuit. Si le client
-        supprime intégralement son compte, ses données sont purgées dans les conditions définies par
-        la <a href="/legal/confidentialite">Politique de confidentialité</a>. Les factures sont
+        À la résiliation de l'abonnement, les données de l'entité sont conservées 30 jours (période
+        permettant une réactivation), puis le compte retombe en plan gratuit. Si le client supprime
+        intégralement son compte, ses données sont purgées dans les conditions définies par la{' '}
+        <a href="/legal/confidentialite">Politique de confidentialité</a>. Les factures sont
         conservées 10 ans conformément à la loi.
       </p>
 
