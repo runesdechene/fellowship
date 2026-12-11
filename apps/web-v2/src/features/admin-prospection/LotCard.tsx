@@ -9,7 +9,7 @@
  */
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Send } from 'lucide-react'
+import { Eye, Send } from 'lucide-react'
 import { Avatar } from '@/components/ui/Avatar'
 import { Button } from '@/components/ui/Button'
 import { DraftInput } from '@/components/ui/DraftInput'
@@ -174,7 +174,7 @@ export function LotCard({ drafts, templates, onChange }: LotCardProps) {
                 }}
               />
               <Button
-                variant="bare"
+                icon={<Eye size={16} strokeWidth={1.75} />}
                 aria-expanded={preview === draft.id}
                 onClick={() => {
                   setPreview(preview === draft.id ? null : draft.id)
