@@ -160,6 +160,7 @@ export function LotCard({ drafts, templates, onChange }: LotCardProps) {
                 {flag && <span className="prospection-lot__flag">{flag}</span>}
               </span>
               <span className="prospection-lot__email">{draft.email}</span>
+              <span className="prospection-soft">{draft.source}</span>
               <Select
                 label={`Modèle pour ${draft.name ?? draft.brand ?? 'ce prospect'}`}
                 value={draft.template_id ?? ''}
@@ -211,7 +212,6 @@ export function LotCard({ drafts, templates, onChange }: LotCardProps) {
                   />
                 </div>
               )}
-              <span className="prospection-soft">{draft.source}</span>
             </li>
           )
         })}
