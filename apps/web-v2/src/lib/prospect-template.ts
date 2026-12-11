@@ -57,6 +57,18 @@ export function templateBody(template: Bodies, gender: string | null): string {
   return gender === 'femme' && template.body_feminine ? template.body_feminine : template.body
 }
 
+/** L'objet et le texte d'un premier mail : le modèle, rempli et accordé pour ce prospect. */
+export function fillDraft(
+  template: Bodies & { subject: string },
+  prospect: Known & { gender: string | null },
+): { subject: string; body: string } {
+  const values = templateValues(prospect)
+  return {
+    subject: fillTemplate(template.subject, values),
+    body: fillTemplate(templateBody(template, prospect.gender), values),
+  }
+}
+
 /** Le modèle s'accorde, mais on ne sait pas comment écrire à ce prospect. */
 export function genderMissing(template: Bodies, gender: string | null): boolean {
   return Boolean(template.body_feminine) && !gender

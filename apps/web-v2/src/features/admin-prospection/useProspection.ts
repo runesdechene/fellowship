@@ -5,6 +5,7 @@
  */
 import { useCallback, useEffect, useState } from 'react'
 import { addDays } from '@/lib/dates'
+import { fillDraft } from '@/lib/prospect-template'
 import { awaitingReply, progressOf } from '@/lib/prospection'
 import { must, supabase } from '@/lib/supabase'
 
@@ -25,6 +26,7 @@ export interface Draft extends Who {
   template_id: string | null
   subject: string
   body: string
+  retouche_le: string | null
   email: string | null
   source: string | null
   activity: string | null
@@ -79,7 +81,7 @@ async function loadProspection(): Promise<Prospection> {
     supabase
       .from('prospect_brouillons')
       .select(
-        'id, prospect_id, template_id, subject, body, prospects(name, brand, email, source, activity, city, gender)',
+        'id, prospect_id, template_id, subject, body, retouche_le, prospects(name, brand, email, source, activity, city, gender)',
       )
       .order('created_at')
       .order('id'),
@@ -107,6 +109,7 @@ async function loadProspection(): Promise<Prospection> {
       .order('id', { ascending: false }),
     supabase.rpc('admin_prospects_non_classes'),
   ])
+  const live = must(templates)
   const states = must(suivi)
   const etatOf = new Map(states.map((row) => [row.prospect_id, row.etat]))
   const waiting = awaitingReply(
@@ -120,17 +123,22 @@ async function loadProspection(): Promise<Prospection> {
       name: m.prospects?.name ?? null,
       brand: m.prospects?.brand ?? null,
     })),
-    drafts: must(drafts).map(({ prospects, ...d }) => ({
-      ...d,
-      name: prospects.name ?? null,
-      brand: prospects.brand ?? null,
-      email: prospects.email ?? null,
-      source: prospects.source ?? null,
-      activity: prospects.activity ?? null,
-      city: prospects.city ?? null,
-      gender: prospects.gender ?? null,
-    })),
-    templates: must(templates),
+    drafts: must(drafts).map(({ prospects, ...d }) => {
+      const prospect = {
+        name: prospects.name ?? null,
+        brand: prospects.brand ?? null,
+        email: prospects.email ?? null,
+        source: prospects.source ?? null,
+        activity: prospects.activity ?? null,
+        city: prospects.city ?? null,
+        gender: prospects.gender ?? null,
+      }
+      // Un brouillon intact suit la version actuelle de son modèle ; retouché, il garde son texte.
+      const template = live.find((t) => t.id === d.template_id)
+      const text = !d.retouche_le && template ? fillDraft(template, prospect) : d
+      return { ...d, ...prospect, subject: text.subject, body: text.body }
+    }),
+    templates: live,
     relances: states.flatMap((row) =>
       row.etat === 'a_relancer' && row.prospect_id
         ? [{ ...row, prospect_id: row.prospect_id }]

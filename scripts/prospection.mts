@@ -11,7 +11,7 @@
  *   node --env-file=.env scripts/prospection.mts
  */
 import { createClient } from '@supabase/supabase-js'
-import { festivalOf, fillTemplate, genderMissing, templateBody, templateValues } from '../apps/web-v2/src/lib/prospect-template.ts'
+import { festivalOf, fillDraft, genderMissing } from '../apps/web-v2/src/lib/prospect-template.ts'
 
 // Le modèle généraliste d'Uriel, par son nom dans « Modèles et expéditeurs ».
 const DEMARCHAGE = 'Premier contact - Démarchage Festival (général)'
@@ -62,10 +62,7 @@ if (manque <= 0) {
     .filter((p) => !demarchage.body.includes('{festival}') || festivalOf(p.source) !== '')
     .slice(0, manque)
     .map((p) => {
-      const values = templateValues(p)
-      const modele = demarchage
-      return { prospect_id: p.id, template_id: modele.id, subject: fillTemplate(modele.subject, values),
-        body: fillTemplate(templateBody(modele, p.gender), values) }
+      return { prospect_id: p.id, template_id: demarchage.id, ...fillDraft(demarchage, p) }
     })
   // Le prospect est unique dans la table : une seconde course ne double rien.
   const { error: iErr } = await db.from('prospect_brouillons').upsert(lot, { onConflict: 'prospect_id', ignoreDuplicates: true })

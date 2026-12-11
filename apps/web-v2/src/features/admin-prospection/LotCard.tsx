@@ -15,7 +15,7 @@ import { Button } from '@/components/ui/Button'
 import { DraftInput } from '@/components/ui/DraftInput'
 import { Select } from '@/components/ui/Select'
 import { sendProspectEmail } from '@/lib/admin-functions'
-import { fillTemplate, templateBody, templateValues } from '@/lib/prospect-template'
+import { fillDraft } from '@/lib/prospect-template'
 import { lotFlag, toneOf } from '@/lib/prospection'
 import { must, supabase } from '@/lib/supabase'
 import type { Draft, LotTemplate } from './useProspection'
@@ -51,19 +51,21 @@ export function LotCard({ drafts, templates, onChange }: LotCardProps) {
     setError(null)
     try {
       await saving.current
-      // Le texte part tel qu'il est dans la base, avec les dernières retouches.
+      // Les dernières retouches sont dans la base : on la relit après l'enregistrement en cours.
       const saved = must(
         await supabase
           .from('prospect_brouillons')
-          .select('id, subject, body')
+          .select('id, subject, body, retouche_le')
           .in(
             'id',
             list.map((d) => d.id),
           ),
       )
       for (const draft of list) {
-        const text = saved.find((d) => d.id === draft.id)
-        if (!text) continue
+        const stored = saved.find((d) => d.id === draft.id)
+        if (!stored) continue
+        // Retouché : le texte de la base ; intact : le modèle actuel, rempli au chargement.
+        const text = stored.retouche_le ? stored : draft
         await sendProspectEmail({
           prospectId: draft.prospect_id,
           templateId: draft.template_id,
@@ -81,7 +83,7 @@ export function LotCard({ drafts, templates, onChange }: LotCardProps) {
 
   async function save(
     draft: Draft,
-    fields: Partial<Pick<Draft, 'template_id' | 'subject' | 'body'>>,
+    fields: Partial<Pick<Draft, 'template_id' | 'subject' | 'body' | 'retouche_le'>>,
   ) {
     // `.then` une seule fois : attendre deux fois le constructeur relancerait la requête.
     const request = supabase
@@ -97,12 +99,7 @@ export function LotCard({ drafts, templates, onChange }: LotCardProps) {
 
   // Le brouillon est réécrit avec l'autre modèle, rempli pour ce prospect.
   function retemplate(draft: Draft, template: LotTemplate) {
-    const values = templateValues(draft)
-    void save(draft, {
-      template_id: template.id,
-      subject: fillTemplate(template.subject, values),
-      body: fillTemplate(templateBody(template, draft.gender), values),
-    })
+    void save(draft, { template_id: template.id, retouche_le: null, ...fillDraft(template, draft) })
   }
 
   if (!first) {
@@ -198,7 +195,7 @@ export function LotCard({ drafts, templates, onChange }: LotCardProps) {
                     label="Objet"
                     value={draft.subject}
                     onSave={(subject) => {
-                      void save(draft, { subject })
+                      void save(draft, { subject, retouche_le: new Date().toISOString() })
                     }}
                   />
                   <DraftInput
@@ -207,7 +204,7 @@ export function LotCard({ drafts, templates, onChange }: LotCardProps) {
                     multiline
                     value={draft.body}
                     onSave={(body) => {
-                      void save(draft, { body })
+                      void save(draft, { body, retouche_le: new Date().toISOString() })
                     }}
                   />
                 </div>

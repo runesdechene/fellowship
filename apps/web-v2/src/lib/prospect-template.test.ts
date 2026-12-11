@@ -11,6 +11,7 @@ import {
   relayIntro,
   templateBody,
   festivalOf,
+  fillDraft,
   templateValues,
 } from './prospect-template'
 
@@ -115,5 +116,27 @@ describe('festivalOf', () => {
     expect(festivalOf('Site web yggdrasil')).toBe('Yggdrasil')
     expect(festivalOf('Connaissance | Dernier contact Magic Odyssey')).toBe('')
     expect(festivalOf(null)).toBe('')
+  })
+})
+
+describe('fillDraft', () => {
+  it('remplit l’objet et prend le texte féminin pour une femme', () => {
+    const template = {
+      subject: 'Bonjour {prénom}',
+      body: 'Cher {marque}',
+      body_feminine: 'Chère {marque}',
+    }
+    const prospect = {
+      name: 'Manon Leclerc',
+      brand: 'Cuir de Lune',
+      activity: null,
+      city: null,
+      source: null,
+    }
+    expect(fillDraft(template, { ...prospect, gender: 'femme' })).toEqual({
+      subject: 'Bonjour Manon',
+      body: 'Chère Cuir de Lune',
+    })
+    expect(fillDraft(template, { ...prospect, gender: null }).body).toBe('Cher Cuir de Lune')
   })
 })

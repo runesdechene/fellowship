@@ -1720,6 +1720,7 @@ export type Database = {
           created_at: string
           id: string
           prospect_id: string
+          retouche_le: string | null
           subject: string
           template_id: string | null
         }
@@ -1729,6 +1730,7 @@ export type Database = {
           created_at?: string
           id?: string
           prospect_id: string
+          retouche_le?: string | null
           subject: string
           template_id?: string | null
         }
@@ -1737,6 +1739,7 @@ export type Database = {
           created_at?: string
           id?: string
           prospect_id?: string
+          retouche_le?: string | null
           subject?: string
           template_id?: string | null
         }
