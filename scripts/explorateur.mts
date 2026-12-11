@@ -22,6 +22,7 @@
  */
 import { readFileSync } from 'node:fs'
 import { randomUUID } from 'node:crypto'
+import { lookup } from 'node:dns/promises'
 import { createClient } from '@supabase/supabase-js'
 import sharp from 'sharp'
 import { locateCity } from '../apps/web-v2/src/lib/geocode.ts'
@@ -47,11 +48,28 @@ function must<T>({ data, error }: { data: T | null; error: unknown }): T {
   return data as T
 }
 
+const PRIVEE = /^(10\.|127\.|0\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.|::1$|::$|f[cd]|fe[89ab]|::ffff:(10|127|192\.168|169\.254)\.)/i
+
+/** Une adresse https qui mène à Internet, jamais au PC ni au réseau local d'Uriel. */
+async function chercherPublic(adresse: string): Promise<Response> {
+  const cible = new URL(adresse)
+  if (cible.protocol !== 'https:') throw new Error('Image : une adresse https est attendue.')
+  const ips = await lookup(cible.hostname, { all: true })
+  // shortcut: la résolution DNS précède le fetch (un rebinding reste possible), assez pour un script local.
+  if (!ips.length || ips.some((ip) => PRIVEE.test(ip.address))) throw new Error('Image : adresse privée refusée.')
+  return fetch(cible, { redirect: 'manual', signal: AbortSignal.timeout(20_000) })
+}
+
 /** Télécharge une image du web, la réduit et la range chez nous : un lien externe finit toujours par casser. */
 async function rangerImage(source: string): Promise<string> {
   if (source.startsWith(`${url}/storage/`)) return source // déjà chez nous
-  if (!/^https:\/\//.test(source)) throw new Error('Image : une adresse https est attendue.')
-  const reponse = await fetch(source, { signal: AbortSignal.timeout(20_000) })
+  let reponse = await chercherPublic(source)
+  // Chaque redirection est revérifiée : un site public ne doit pas renvoyer vers le réseau local.
+  for (let saut = 0; reponse.status >= 300 && reponse.status < 400; saut++) {
+    const suite = reponse.headers.get('location')
+    if (!suite || saut === 3) throw new Error('Image : trop de redirections.')
+    reponse = await chercherPublic(new URL(suite, reponse.url || source).href)
+  }
   if (!reponse.ok) throw new Error(`Image : le site répond ${reponse.status}.`)
   if (!reponse.headers.get('content-type')?.startsWith('image/')) throw new Error("Image : ce lien n'est pas une image.")
   const brut = Buffer.from(await reponse.arrayBuffer())
