@@ -17,7 +17,7 @@ import { TEMPLATE_KINDS } from '@/lib/prospect'
 import { archiveTemplate, saveTemplate } from './prospect-writes'
 import type { Template } from './useProspect'
 
-const PLACES = ['{prénom}', '{marque}', '{activité}', '{ville}', '{source}'] as const
+const PLACES = ['{prénom}', '{marque}', '{activité}', '{ville}', '{festival}', '{source}'] as const
 
 type Kind = (typeof TEMPLATE_KINDS)[number]['value']
 

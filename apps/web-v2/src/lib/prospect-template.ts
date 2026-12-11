@@ -12,6 +12,17 @@ interface Known {
   source: string | null
 }
 
+/**
+ * Le festival où le prospect a été repéré, tiré de sa source : « Site web : Echos & Merveilles |
+ * Pas de contact » donne « Echos & Merveilles ». La source est une note de classement (Mathéo,
+ * 11/2026), jamais une phrase de mail ; hors « Site web… », pas de festival.
+ */
+export function festivalOf(source: string | null): string {
+  const match = /^site web\s*:?\s*([^|]+)/i.exec(source ?? '')
+  const name = match?.[1]?.trim() ?? ''
+  return name.charAt(0).toUpperCase() + name.slice(1)
+}
+
 export function templateValues(p: Known): Record<string, string> {
   return {
     prénom: (p.name ?? '').trim().split(/\s+/)[0] ?? '',
@@ -19,6 +30,7 @@ export function templateValues(p: Known): Record<string, string> {
     activité: p.activity ?? '',
     ville: p.city ?? '',
     source: p.source ?? '',
+    festival: festivalOf(p.source),
   }
 }
 

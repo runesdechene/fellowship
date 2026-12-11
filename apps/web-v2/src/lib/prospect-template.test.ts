@@ -10,6 +10,7 @@ import {
   previousWriter,
   relayIntro,
   templateBody,
+  festivalOf,
   templateValues,
 } from './prospect-template'
 
@@ -105,5 +106,14 @@ describe('templateBody', () => {
     expect(genderMissing(both, null)).toBe(true)
     expect(genderMissing(both, 'homme')).toBe(false)
     expect(genderMissing(neutral, null)).toBe(false)
+  })
+})
+
+describe('festivalOf', () => {
+  it('garde le seul nom du festival, sans « Site web » ni les remarques', () => {
+    expect(festivalOf('Site web : Echos & Merveilles | Pas de contact')).toBe('Echos & Merveilles')
+    expect(festivalOf('Site web yggdrasil')).toBe('Yggdrasil')
+    expect(festivalOf('Connaissance | Dernier contact Magic Odyssey')).toBe('')
+    expect(festivalOf(null)).toBe('')
   })
 })

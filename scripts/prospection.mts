@@ -11,7 +11,7 @@
  *   node --env-file=.env scripts/prospection.mts
  */
 import { createClient } from '@supabase/supabase-js'
-import { fillTemplate, genderMissing, templateBody, templateValues } from '../apps/web-v2/src/lib/prospect-template.ts'
+import { festivalOf, fillTemplate, genderMissing, templateBody, templateValues } from '../apps/web-v2/src/lib/prospect-template.ts'
 
 // Le modèle généraliste d'Uriel, par son nom dans « Modèles et expéditeurs ».
 const DEMARCHAGE = 'Premier contact - Démarchage Festival (général)'
@@ -58,6 +58,8 @@ if (manque <= 0) {
   const pris = new Set(deja.map((d) => d.prospect_id))
   const lot = (data as Prospect[])
     .filter((p) => !pris.has(p.id) && !genderMissing(demarchage, p.gender))
+    // Le modèle nomme le festival : on n'écrit pas à qui n'en a pas (une « Connaissance », par ex.).
+    .filter((p) => !demarchage.body.includes('{festival}') || festivalOf(p.source) !== '')
     .slice(0, manque)
     .map((p) => {
       const values = templateValues(p)
