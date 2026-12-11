@@ -4,33 +4,27 @@
  * POURQUOI — deux festivals par jour (Uriel, 11/12/2026) : les éditions 2027 des festivals connus
  *            d'abord, puis des festivals absents de la base. Uriel répond dans le tchat ; rien
  *            n'est en ligne avant son « oui ».
- * ATTENTION — une édition reprend la fiche de la précédente (ville, position, catégories, liens),
- *            pas son affiche : celle de l'an passé porte les dates de l'an passé. L'image est
- *            téléchargée, réduite et rangée dans `event-images`, comme à la création d'un festival.
- *            Jamais plus de deux propositions par jour.
+ * ATTENTION — une édition reprend la fiche de la précédente (ville, position, catégories, liens).
+ *            Aucune image (Uriel, 11/12/2026) : l'affiche de l'an passé porte de fausses dates, celle
+ *            de 2027 n'existe pas encore, une photo ne vaut pas une affiche. Jamais plus de deux
+ *            propositions par jour.
  *
  *   node --env-file=.env scripts/explorateur.mts a-faire
  *   node --env-file=.env scripts/explorateur.mts proposer <fichier.json>
  *     { "fiche": { "previous_edition_id": "…", "start_date": "2027-…", "end_date": "2027-…" },
- *       "image": "https://…/affiche.jpg", "sources": ["https://…"] }
+ *       "sources": ["https://…"] }
  *     ou, pour un festival absent : une fiche complète (name, city, department, start_date, end_date…).
  *   node --env-file=.env scripts/explorateur.mts rapport
- *   node --env-file=.env scripts/explorateur.mts corriger <id> <fichier.json>   (les champs qui changent, « image » compris)
+ *   node --env-file=.env scripts/explorateur.mts corriger <id> <fichier.json>   (les champs qui changent)
  *   node --env-file=.env scripts/explorateur.mts valider <id>
  *   node --env-file=.env scripts/explorateur.mts refuser <id>
  *   (<id> : les premiers caractères suffisent, tels que les donne le rapport)
  */
 import { readFileSync } from 'node:fs'
-import { randomUUID } from 'node:crypto'
-import { lookup } from 'node:dns/promises'
 import { createClient } from '@supabase/supabase-js'
-import sharp from 'sharp'
 import { locateCity } from '../apps/web-v2/src/lib/geocode.ts'
 
 const PAR_JOUR = 2
-const BUCKET = 'event-images'
-const LARGEUR = 1200 // la même que l'affiche envoyée depuis l'app (lib/poster-upload.ts)
-const POIDS_MAX = 15_000_000
 // Ce qu'une édition reprend de la précédente ; l'affiche n'en est pas.
 const REPRIS = 'name, description, city, department, country, address, registration_url, external_url, contact_email, tags, opening_hours, expected_attendance, stand_size, stand_price, latitude, longitude, geo_precision'
 
@@ -40,7 +34,7 @@ if (!url || !key) throw new Error('VITE_SUPABASE_URL et SUPABASE_SERVICE_ROLE_KE
 const db = createClient(url, key, { auth: { persistSession: false } })
 
 type Fiche = Record<string, unknown> & { name?: string; city?: string; department?: string
-  start_date?: string; end_date?: string; previous_edition_id?: string; image_url?: string }
+  start_date?: string; end_date?: string; previous_edition_id?: string }
 type Proposition = { id: string; fiche: Fiche; sources: string[]; refusee_le: string | null; created_at: string }
 
 function must<T>({ data, error }: { data: T | null; error: unknown }): T {
@@ -48,41 +42,10 @@ function must<T>({ data, error }: { data: T | null; error: unknown }): T {
   return data as T
 }
 
-const PRIVEE = /^(10\.|127\.|0\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.|::1$|::$|f[cd]|fe[89ab]|::ffff:(10|127|192\.168|169\.254)\.)/i
-
-/** Une adresse https qui mène à Internet, jamais au PC ni au réseau local d'Uriel. */
-async function chercherPublic(adresse: string): Promise<Response> {
-  const cible = new URL(adresse)
-  if (cible.protocol !== 'https:') throw new Error('Image : une adresse https est attendue.')
-  const ips = await lookup(cible.hostname, { all: true })
-  // shortcut: la résolution DNS précède le fetch (un rebinding reste possible), assez pour un script local.
-  if (!ips.length || ips.some((ip) => PRIVEE.test(ip.address))) throw new Error('Image : adresse privée refusée.')
-  return fetch(cible, { redirect: 'manual', signal: AbortSignal.timeout(20_000) })
-}
-
-/** Télécharge une image du web, la réduit et la range chez nous : un lien externe finit toujours par casser. */
-async function rangerImage(source: string): Promise<string> {
-  if (source.startsWith(`${url}/storage/`)) return source // déjà chez nous
-  let reponse = await chercherPublic(source)
-  // Chaque redirection est revérifiée : un site public ne doit pas renvoyer vers le réseau local.
-  for (let saut = 0; reponse.status >= 300 && reponse.status < 400; saut++) {
-    const suite = reponse.headers.get('location')
-    if (!suite || saut === 3) throw new Error('Image : trop de redirections.')
-    reponse = await chercherPublic(new URL(suite, reponse.url || source).href)
-  }
-  if (!reponse.ok) throw new Error(`Image : le site répond ${reponse.status}.`)
-  if (!reponse.headers.get('content-type')?.startsWith('image/')) throw new Error("Image : ce lien n'est pas une image.")
-  const brut = Buffer.from(await reponse.arrayBuffer())
-  if (brut.length > POIDS_MAX) throw new Error('Image : plus de 15 Mo.')
-  const webp = await sharp(brut).rotate().resize({ width: LARGEUR, withoutEnlargement: true }).webp({ quality: 80 }).toBuffer()
-  const chemin = `${randomUUID()}.webp`
-  const { error } = await db.storage.from(BUCKET).upload(chemin, webp, { contentType: 'image/webp' })
-  if (error) throw error
-  return db.storage.from(BUCKET).getPublicUrl(chemin).data.publicUrl
-}
-
 function lire(fichier: string) {
-  return JSON.parse(readFileSync(fichier, 'utf8')) as { fiche?: Fiche; image?: string; sources?: string[] }
+  const lu = JSON.parse(readFileSync(fichier, 'utf8')) as { fiche?: Fiche; sources?: string[] }
+  const { image_url: _sansImage, ...fiche } = lu.fiche ?? {} // aucune image, même glissée dans la fiche
+  return { fiche, sources: lu.sources }
 }
 
 const minuit = new Date(new Date().toDateString()).toISOString()
@@ -119,7 +82,7 @@ if (commande === 'a-faire') {
     prochaines: editions.slice(0, 15), connus }, null, 1))
 } else if (commande === 'proposer' && arg1) {
   if (duJour.length >= PAR_JOUR) throw new Error(`Déjà ${PAR_JOUR} propositions aujourd'hui : on s'arrête.`)
-  const { fiche: donnee = {}, image, sources } = lire(arg1)
+  const { fiche: donnee, sources } = lire(arg1)
   if (!sources?.length) throw new Error('Une proposition sans source est refusée.')
   let fiche: Fiche = donnee
   if (fiche.previous_edition_id) {
@@ -138,13 +101,12 @@ if (commande === 'a-faire') {
     const lieu = await locateCity(fiche.city!, fiche.department!)
     if (lieu) fiche = { ...fiche, ...lieu, geo_precision: 'city' }
   }
-  if (image) fiche.image_url = await rangerImage(image)
   must(await db.from('festival_propositions').insert({ fiche, sources }).select('id'))
-  console.log(`Proposé : ${fiche.name}, ${fiche.city}, du ${fiche.start_date} au ${fiche.end_date}${fiche.image_url ? ', avec image' : ', sans image'}.`)
+  console.log(`Proposé : ${fiche.name}, ${fiche.city}, du ${fiche.start_date} au ${fiche.end_date}.`)
 } else if (commande === 'corriger' && arg1 && arg2) {
   const p = trouver(arg1)
-  const { fiche: champs = {}, image, sources } = lire(arg2)
-  const fiche = { ...p.fiche, ...champs, ...(image ? { image_url: await rangerImage(image) } : {}) }
+  const { fiche: champs, sources } = lire(arg2)
+  const fiche = { ...p.fiche, ...champs }
   must(await db.from('festival_propositions')
     .update({ fiche, sources: [...p.sources, ...(sources ?? [])] }).eq('id', p.id).select('id'))
   console.log(`Corrigé : ${fiche.name}.`)
@@ -162,7 +124,7 @@ if (commande === 'a-faire') {
   for (const p of enAttente) {
     const f = p.fiche
     console.log(`- [${p.id.slice(0, 8)}] ${f.name} (${f.city}, ${f.department}), du ${f.start_date} au ${f.end_date}` +
-      `${f.previous_edition_id ? ', édition suivante' : ', nouveau'}, ${f.image_url ? `image : ${f.image_url}` : 'sans image'}` +
+      `${f.previous_edition_id ? ', édition suivante' : ', nouveau'}` +
       `${f.registration_url ? `, inscriptions : ${f.registration_url}` : ''} — sources : ${p.sources.join(' ')}`)
   }
 } else {
