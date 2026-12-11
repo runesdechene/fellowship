@@ -3,14 +3,15 @@
  *            une case par exposant, et l'envoi des cochés.
  * POURQUOI — Uriel valide le lot ici chaque matin (11/12/2026). Chaque mail part par prospect-send,
  *            sous son nom, et son brouillon s'efface une fois parti. Le modèle se change ligne par
- *            ligne : « Démarchage » par défaut, « Connaissance » pour qui Uriel connaît.
+ *            ligne (« Démarchage » par défaut), et l'aperçu se réécrit sur place avant l'envoi.
  * ATTENTION — l'envoi est un à un et s'arrête à la première erreur : un mail parti n'est jamais
  *            renvoyé, puisque son brouillon est déjà effacé.
  */
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Avatar } from '@/components/ui/Avatar'
 import { Button } from '@/components/ui/Button'
+import { DraftInput } from '@/components/ui/DraftInput'
 import { Select } from '@/components/ui/Select'
 import { sendProspectEmail } from '@/lib/admin-functions'
 import { fillTemplate, templateBody, templateValues } from '@/lib/prospect-template'
@@ -30,6 +31,8 @@ export function LotCard({ drafts, templates, onChange }: LotCardProps) {
   const [preview, setPreview] = useState<string | null>(null)
   const [sending, setSending] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  // Quitter le champ pour cliquer « Envoyer » enregistre en même temps : l'envoi attend la fin.
+  const saving = useRef<PromiseLike<unknown>>(Promise.resolve())
   const chosen = drafts.filter((d) => !off.has(d.id))
   const first = drafts[0]
 
@@ -46,12 +49,25 @@ export function LotCard({ drafts, templates, onChange }: LotCardProps) {
     setSending(true)
     setError(null)
     try {
+      await saving.current
+      // Le texte part tel qu'il est dans la base, avec les dernières retouches.
+      const saved = must(
+        await supabase
+          .from('prospect_brouillons')
+          .select('id, subject, body')
+          .in(
+            'id',
+            chosen.map((d) => d.id),
+          ),
+      )
       for (const draft of chosen) {
+        const text = saved.find((d) => d.id === draft.id)
+        if (!text) continue
         await sendProspectEmail({
           prospectId: draft.prospect_id,
           templateId: draft.template_id,
-          subject: draft.subject,
-          body: draft.body,
+          subject: text.subject,
+          body: text.body,
         })
         must(await supabase.from('prospect_brouillons').delete().eq('id', draft.id))
       }
@@ -62,19 +78,30 @@ export function LotCard({ drafts, templates, onChange }: LotCardProps) {
     onChange()
   }
 
-  // Le brouillon est réécrit avec l'autre modèle, rempli pour ce prospect.
-  async function retemplate(draft: Draft, template: LotTemplate) {
-    const values = templateValues(draft)
-    const { error: failure } = await supabase
+  async function save(
+    draft: Draft,
+    fields: Partial<Pick<Draft, 'template_id' | 'subject' | 'body'>>,
+  ) {
+    // `.then` une seule fois : attendre deux fois le constructeur relancerait la requête.
+    const request = supabase
       .from('prospect_brouillons')
-      .update({
-        template_id: template.id,
-        subject: fillTemplate(template.subject, values),
-        body: fillTemplate(templateBody(template, draft.gender), values),
-      })
+      .update(fields)
       .eq('id', draft.id)
+      .then(({ error }) => error)
+    saving.current = request
+    const failure = await request
     if (failure) setError(failure.message)
     else onChange()
+  }
+
+  // Le brouillon est réécrit avec l'autre modèle, rempli pour ce prospect.
+  function retemplate(draft: Draft, template: LotTemplate) {
+    const values = templateValues(draft)
+    void save(draft, {
+      template_id: template.id,
+      subject: fillTemplate(template.subject, values),
+      body: fillTemplate(templateBody(template, draft.gender), values),
+    })
   }
 
   if (!first) {
@@ -142,7 +169,7 @@ export function LotCard({ drafts, templates, onChange }: LotCardProps) {
                 disabled={sending}
                 onChange={(id) => {
                   const template = templates.find((t) => t.id === id)
-                  if (template) void retemplate(draft, template)
+                  if (template) retemplate(draft, template)
                 }}
               />
               <Button
@@ -155,11 +182,24 @@ export function LotCard({ drafts, templates, onChange }: LotCardProps) {
                 Aperçu
               </Button>
               {preview === draft.id && (
-                <p className="prospection-lot__text prospection-lot__preview">
-                  <strong>Objet : {draft.subject}</strong>
-                  {'\n\n'}
-                  {draft.body}
-                </p>
+                <div className="prospection-lot__text prospection-lot__preview">
+                  <DraftInput
+                    label="Objet"
+                    value={draft.subject}
+                    onSave={(subject) => {
+                      void save(draft, { subject })
+                    }}
+                  />
+                  <DraftInput
+                    label="Texte du mail"
+                    className="prospection-lot__body"
+                    multiline
+                    value={draft.body}
+                    onSave={(body) => {
+                      void save(draft, { body })
+                    }}
+                  />
+                </div>
               )}
               <span className="prospection-soft">{draft.source}</span>
             </li>

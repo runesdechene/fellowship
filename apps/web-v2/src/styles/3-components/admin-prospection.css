@@ -232,8 +232,18 @@
 }
 
 .prospection-lot__preview {
+  display: grid;
+  gap: var(--space-12);
   grid-column: 1 / -1;
   border-bottom: 0;
+  white-space: normal;
+}
+
+/* Le texte entier se lit d'un coup : la zone prend la hauteur du mail, sans scroll interne. */
+.prospection-lot__body {
+  field-sizing: content;
+  font: var(--type-prospection-body);
+  resize: none;
 }
 
 .prospection-lot__row + .prospection-lot__row {
