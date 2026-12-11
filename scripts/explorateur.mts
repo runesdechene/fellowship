@@ -64,7 +64,8 @@ if (commande === 'a-faire') {
   let fiche: Fiche = donnee
   if (fiche.previous_edition_id) {
     if (dejaVus.has(fiche.previous_edition_id)) throw new Error('Cette édition est déjà proposée ou refusée.')
-    const avant = must(await db.from('events').select(REPRIS).eq('id', fiche.previous_edition_id).single())
+    // Jamais une fiche privée : elle deviendrait publique à la validation.
+    const avant = must(await db.from('events').select(REPRIS).eq('id', fiche.previous_edition_id).eq('is_private', false).single())
     fiche = { ...avant, ...fiche }
   }
   for (const champ of ['name', 'city', 'department', 'start_date', 'end_date'] as const)
