@@ -1,18 +1,13 @@
 /**
- * QUOI     — le gratuit et le Pro côte à côte, avec le choix de la facturation du Pro.
+ * QUOI     — le gratuit et le Pro côte à côte.
  * POURQUOI — maquette du 26/11/2026 : on doit voir d'un coup d'œil qu'il y a une partie gratuite.
  * ATTENTION — prix et listes viennent de lib/pricing.ts et lib/pro-offer.ts, jamais écrits ici.
  */
 import { Check } from 'lucide-react'
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { annualSaving, proPriceLines, type Formula } from '@/lib/pricing'
+import { proPriceLines } from '@/lib/pricing'
 import { FREE, PRO_ADDS } from '@/lib/pro-offer'
 
-const FORMULAS: { formula: Formula; label: string }[] = [
-  { formula: 'mensuel', label: 'Mensuel' },
-  { formula: 'annuel', label: 'Annuel' },
-]
 const TRIAL = '14 jours d’essai, annulable en un clic.'
 
 interface PlanProps {
@@ -56,8 +51,7 @@ function Plan({ tone, name, tagline, price, unit, note, cta, items }: PlanProps)
 }
 
 export function Pricing() {
-  const [formula, setFormula] = useState<Formula>('annuel')
-  const pro = proPriceLines(formula)
+  const pro = proPriceLines()
 
   return (
     <section id="tarif" className="discover-pricing">
@@ -65,22 +59,6 @@ export function Pricing() {
       <p className="discover-pricing__lead">
         Tu peux tenir ta saison sans jamais payer. Ou investir en toi.
       </p>
-      <div className="discover-pricing__billing" role="group" aria-label="Facturation du Pro">
-        {FORMULAS.map(({ formula: value, label }) => (
-          <button
-            key={value}
-            type="button"
-            className={value === formula ? 'is-on' : undefined}
-            aria-pressed={value === formula}
-            onClick={() => {
-              setFormula(value)
-            }}
-          >
-            {label}
-            {value === 'annuel' && <span> -{annualSaving()} %</span>}
-          </button>
-        ))}
-      </div>
       <div className="discover-pricing__plans">
         <Plan
           tone="free"
@@ -98,7 +76,7 @@ export function Pricing() {
           tagline="Pour ne plus rater les bons festivals"
           price={pro.big}
           unit={pro.unit}
-          note={formula === 'annuel' ? `${pro.note}. ${TRIAL}` : TRIAL}
+          note={`${pro.note}. ${TRIAL}`}
           cta={{ label: 'Essayer le Pro 14 jours', to: '/pro' }}
           items={PRO_ADDS}
         />

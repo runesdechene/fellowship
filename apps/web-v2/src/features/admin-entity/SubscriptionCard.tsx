@@ -10,10 +10,9 @@ import { CreditCard, Gift, Percent, Star } from 'lucide-react'
 import { AdminCard } from '@/components/ui/AdminCard'
 import { Button } from '@/components/ui/Button'
 import { formatFullDate } from '@/lib/dates'
-import { formatPrice } from '@/lib/money'
 import { offerOf, type Offer } from '@/lib/offer'
 import { billingAction } from '@/lib/plan'
-import { PRICES } from '@/lib/pricing'
+import { subscriptionPrice } from '@/lib/pricing'
 import { renewalAhead } from '@/lib/renewal'
 import { supabase } from '@/lib/supabase'
 import { SheetRow } from '@/components/ui/SheetRow'
@@ -27,10 +26,8 @@ function offerTitle(entity: EntityFields, offer: Offer): { title: string; price:
   if (offer.kind === 'essai') return { title: 'Essai', price: offer.detail }
   if (offer.kind === 'gratuit') return { title: 'Gratuit', price: NONE }
   if (entity.plan !== 'pro') return { title: 'Pro offert', price: NONE }
-  if (entity.billing_interval === 'year') {
-    return { title: 'Pro annuel', price: `${formatPrice(PRICES.yearly)} HT / an` }
-  }
-  return { title: 'Pro mensuel', price: `${formatPrice(PRICES.monthly)} HT / mois` }
+  const title = entity.billing_interval === 'year' ? 'Pro annuel' : 'Pro mensuel'
+  return { title, price: subscriptionPrice(entity.billing_interval) }
 }
 
 function renewal(entity: EntityFields, now: Date): { date: string; ahead: string } {

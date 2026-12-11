@@ -8,7 +8,7 @@
 import { ArrowRight, Check } from 'lucide-react'
 import { useState } from 'react'
 import { formatFullDate } from '@/lib/dates'
-import { billingInterval, proPriceLines, type Formula } from '@/lib/pricing'
+import { proPriceLines } from '@/lib/pricing'
 import { openPortal, startCheckout } from '@/lib/stripe'
 import { BillingDialog } from '../settings/BillingDialog'
 
@@ -73,7 +73,6 @@ export function FreeCard({ current }: { current: boolean }) {
 }
 
 interface ProCardProps {
-  formula: Formula
   /** L'enseigne active est déjà Pro (payée, ou offerte par le parrainage). */
   pro: boolean
   /** null : compte personnel, le Pro vit sur une enseigne. */
@@ -93,19 +92,11 @@ function ctaLabel(action: ProCardProps['action'], pro: boolean, trialUsed: boole
   return pro || trialUsed ? 'M’abonner' : 'Essayer 14 jours gratuitement'
 }
 
-export function ProCard({
-  formula,
-  pro,
-  entityId,
-  action,
-  compedUntil,
-  settling,
-  trialUsed,
-}: ProCardProps) {
+export function ProCard({ pro, entityId, action, compedUntil, settling, trialUsed }: ProCardProps) {
   const [opening, setOpening] = useState(false)
   const [failed, setFailed] = useState(false)
   const [askBilling, setAskBilling] = useState(false)
-  const { big, unit, note } = proPriceLines(formula)
+  const { big, unit, note } = proPriceLines()
 
   async function launch(id: string) {
     setOpening(true)
@@ -113,7 +104,7 @@ export function ProCard({
     try {
       if (action === 'portal') {
         await openPortal(id)
-      } else if ((await startCheckout(id, billingInterval(formula))) === 'missing-billing') {
+      } else if ((await startCheckout(id)) === 'missing-billing') {
         setOpening(false)
         setAskBilling(true)
       }

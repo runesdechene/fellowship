@@ -1,7 +1,7 @@
 /**
  * QUOI     — les conditions générales de vente (offre Pro).
  * POURQUOI — repris mot pour mot de la V1 à la bascule (lot 12) : le texte engage Fellowship, il
- *            ne se réécrit pas en passant.
+ *            ne se réécrit pas en passant. Prix et rythme passés à l'annuel le 11/12/2026.
  */
 import { LEGAL } from '@/lib/legal'
 import { LegalFrame } from './LegalFrame'
@@ -45,8 +45,8 @@ export function LegalSales() {
 
       <h2>5. Prix</h2>
       <p>
-        <strong>9,99 € HT par mois</strong>, soit <strong>11,99 € TTC</strong> après application de
-        la TVA française au taux de 20 %. Les prix peuvent évoluer ; toute modification fera l'objet
+        <strong>49 € HT par an</strong>, soit <strong>58,80 € TTC</strong> après application de la
+        TVA française au taux de 20 %. Les prix peuvent évoluer ; toute modification fera l'objet
         d'un préavis d'au moins 30 jours par courriel. Des tarifs annuels, packs spéciaux ou
         promotions ponctuelles peuvent être proposés par l'éditeur.
       </p>
@@ -61,8 +61,8 @@ export function LegalSales() {
 
       <h2>7. Reconduction et résiliation</h2>
       <p>
-        L'abonnement est mensuel et reconduit tacitement à chaque échéance. Le client peut résilier
-        à tout moment depuis les Réglages de son compte ; la résiliation prend effet à la fin de la
+        L'abonnement est annuel et reconduit tacitement à chaque échéance. Le client peut résilier à
+        tout moment depuis les Réglages de son compte ; la résiliation prend effet à la fin de la
         période en cours. Aucun remboursement au prorata n'est dû.
       </p>
 

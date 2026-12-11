@@ -8,8 +8,7 @@
 import { ArrowRight, Check } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import type { Showcase } from '@/lib/landing'
-import { formatPrice } from '@/lib/money'
-import { PRICES } from '@/lib/pricing'
+import { proPriceLines } from '@/lib/pricing'
 import { FREE, PRO_ADDS } from '@/lib/pro-offer'
 import { LandingBand } from './LandingBand'
 import { ForYouScreen } from './screens/ForYouScreen'
@@ -28,6 +27,7 @@ function Advantages({ items }: { items: string[] }) {
 }
 
 export function ProBand({ showcase }: { showcase: Showcase | null }) {
+  const pro = proPriceLines()
   return (
     <LandingBand
       tone="earth"
@@ -50,10 +50,10 @@ export function ProBand({ showcase }: { showcase: Showcase | null }) {
               <Advantages items={FREE} />
             </div>
             <div>
-              <p className="landing-pro__big">{formatPrice(PRICES.monthly)}</p>
-              <p className="landing-pro__label">Le Pro, HT par mois</p>
+              <p className="landing-pro__big">{pro.big}</p>
+              <p className="landing-pro__label">Le Pro, HT par an</p>
               <p className="landing-pro__note">
-                Ou {formatPrice(PRICES.yearly)} par an. 14 jours d’essai, annulable en un clic.
+                {pro.note}. 14 jours d’essai, annulable en un clic.
               </p>
               <Advantages items={PRO_ADDS} />
             </div>

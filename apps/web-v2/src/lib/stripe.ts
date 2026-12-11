@@ -58,12 +58,9 @@ export async function updateBilling(entityId: string, draft: BillingDraft): Prom
 }
 
 /** Part vers Stripe, ou rend 'missing-billing' : pas d'abonnement sans SIREN. */
-export async function startCheckout(
-  entityId: string,
-  interval: 'month' | 'year',
-): Promise<'left' | 'missing-billing'> {
+export async function startCheckout(entityId: string): Promise<'left' | 'missing-billing'> {
   const response = await supabase.functions.invoke<FunctionReply>('stripe-checkout-session', {
-    body: { entityId, billingInterval: interval },
+    body: { entityId },
   })
   if (response.error) throw new Error('checkout')
   const outcome = checkoutOutcome(response.data)

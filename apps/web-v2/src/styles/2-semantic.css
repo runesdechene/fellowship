@@ -2077,7 +2077,6 @@
   --discover-dot: var(--paper-600);
   --discover-note: var(--paper-note);
   --discover-tape: color-mix(in srgb, var(--terre-400) 40%, transparent);
-  --discover-saving: var(--sauge-700);
   --discover-brand: linear-gradient(100deg, var(--terre-700), var(--terre-650));
   --discover-mark: linear-gradient(
     transparent 66%,

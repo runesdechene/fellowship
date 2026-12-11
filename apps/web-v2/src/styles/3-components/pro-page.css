@@ -44,45 +44,6 @@
   color: var(--ink-soft);
 }
 
-/* --- Mensuel / Annuel ---------------------------------------------------- */
-.formula-switch {
-  display: flex;
-  gap: var(--space-2);
-  margin-top: var(--space-12);
-  padding: var(--space-4);
-  border-radius: var(--radius-control);
-  background: var(--surface-chip-neutral);
-}
-
-.formula-switch__option {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-8);
-  padding: var(--space-8) var(--space-16);
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
-  font: var(--type-segmented);
-  color: var(--ink-soft);
-  cursor: pointer;
-  transition:
-    background-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
-}
-
-.formula-switch__option--on {
-  border-color: var(--line-card);
-  background: var(--surface-card);
-  color: var(--ink-title);
-}
-
-.formula-switch__saving {
-  padding: 0 var(--space-6);
-  border-radius: var(--radius-xs);
-  background: var(--surface-chip-neutral);
-  font: var(--type-pro-badge);
-  color: var(--ink-title);
-}
-
 /* --- Les cartes ---------------------------------------------------------- */
 .pro-page__plans {
   display: grid;
@@ -285,7 +246,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .formula-switch__option,
   .plan-card__cta {
     transition: none;
   }

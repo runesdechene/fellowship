@@ -13,12 +13,11 @@ import { APP_URL } from '../_shared/app-url.ts'
 import { corsHeaders } from '../_shared/cors.ts'
 import { syncCustomerBilling, validSiren } from '../_shared/billing.ts'
 
-const STRIPE_PRICE_MONTHLY = Deno.env.get('STRIPE_PRICE_MONTHLY')!
+// Le Pro est annuel seulement depuis le 11/12/2026 : les abonnements mensuels en cours courent encore.
 const STRIPE_PRICE_YEARLY = Deno.env.get('STRIPE_PRICE_YEARLY')!
 
 interface Body {
   entityId: string
-  billingInterval: 'month' | 'year'
   legalName?: string
   siren?: string | null
 }
@@ -44,7 +43,7 @@ Deno.serve(async (req) => {
     if (!user) return json({ error: 'unauthorized' }, 401)
 
     const body = (await req.json()) as Body
-    if (!body.entityId || !['month', 'year'].includes(body.billingInterval)) {
+    if (!body.entityId) {
       return json({ error: 'invalid_body' }, 400)
     }
 
@@ -142,12 +141,10 @@ Deno.serve(async (req) => {
     const earlier = await stripe.subscriptions.list({ customer: customerId, status: 'all', limit: 1 })
     const trialDays = earlier.data.length > 0 ? 0 : pendingRef ? 30 : 14
 
-    const price = body.billingInterval === 'month' ? STRIPE_PRICE_MONTHLY : STRIPE_PRICE_YEARLY
-
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
       customer: customerId,
-      line_items: [{ price, quantity: 1 }],
+      line_items: [{ price: STRIPE_PRICE_YEARLY, quantity: 1 }],
       subscription_data: {
         ...(trialDays > 0 && { trial_period_days: trialDays }),
         metadata: { entity_actor_id: entity.actor_id, paid_by_user: user.id },

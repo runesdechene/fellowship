@@ -1,50 +1,27 @@
 /**
- * QUOI     — les prix du Pro et ce que la page de l'offre en dit.
+ * QUOI     — le prix du Pro et ce que la page de l'offre en dit.
  * POURQUOI — un seul endroit : un changement de prix ne touche que ce fichier, en même temps que
- *            Stripe.
- * ATTENTION — ces montants DOIVENT être ceux que Stripe facture (prix STRIPE_PRICE_MONTHLY et
- *            STRIPE_PRICE_YEARLY des fonctions serveur) : afficher un prix et en facturer un autre
- *            est le pire des bugs.
+ *            Stripe. Le Pro est annuel seulement depuis le 11/12/2026 (Uriel : les exposants
+ *            saturent d'abonnements mensuels).
+ * ATTENTION — ce montant DOIT être celui que Stripe facture (prix STRIPE_PRICE_YEARLY des
+ *            fonctions serveur) : afficher un prix et en facturer un autre est le pire des bugs.
+ *            Les anciens abonnements (9,99 €/mois, 99,90 €/an) courent encore : on n'en affiche
+ *            jamais le montant, que seul Stripe connaît.
  */
-import { formatPrice } from './money'
+import { formatEuros, formatPrice } from './money'
 
-export type Formula = 'annuel' | 'mensuel'
+/** En centimes HT, par an. */
+export const PRICE_YEARLY = 4900
 
-/** En centimes HT. */
-export const PRICES = { monthly: 999, yearly: 9990 } as const
-
-export function formulaFrom(raw: string | null): Formula {
-  return raw === 'mensuel' ? 'mensuel' : 'annuel'
-}
-
-/** L'économie de l'annuel sur douze mensualités, en pourcentage arrondi. */
-export function annualSaving(): number {
-  return Math.round((1 - PRICES.yearly / (PRICES.monthly * 12)) * 100)
-}
-
-export function proPriceLines(formula: Formula): { big: string; unit: string; note: string } {
-  const perMonthYearly = Math.round(PRICES.yearly / 12)
-  if (formula === 'annuel') {
-    return {
-      big: formatPrice(perMonthYearly),
-      unit: 'HT / mois',
-      note: `Facturé ${formatPrice(PRICES.yearly)} HT par an · ou ${formatPrice(PRICES.monthly)} HT en mensuel`,
-    }
-  }
+export function proPriceLines(): { big: string; unit: string; note: string } {
   return {
-    big: formatPrice(PRICES.monthly),
-    unit: 'HT / mois',
-    note: `ou ${formatPrice(perMonthYearly)} HT par mois en annuel`,
+    big: formatEuros(PRICE_YEARLY / 100),
+    unit: 'HT / an',
+    note: `Soit ${formatPrice(Math.round(PRICE_YEARLY / 12))} HT par mois, en un seul paiement`,
   }
 }
 
-/** Le prix d'un abonnement en cours, selon son intervalle Stripe (`year` ou `month`). */
+/** Le rythme d'un abonnement en cours, selon son intervalle Stripe (`year` ou `month`). */
 export function subscriptionPrice(interval: string | null): string {
-  return interval === 'year'
-    ? `${formatPrice(PRICES.yearly)} HT par an`
-    : `${formatPrice(PRICES.monthly)} HT par mois`
-}
-
-export function billingInterval(formula: Formula): 'month' | 'year' {
-  return formula === 'annuel' ? 'year' : 'month'
+  return interval === 'year' ? 'Facturé chaque année' : 'Facturé chaque mois'
 }

@@ -167,31 +167,6 @@
   text-align: center;
 }
 
-.discover-pricing__billing {
-  display: flex;
-  width: fit-content;
-  margin: 0 auto var(--space-28);
-  padding: var(--space-4);
-  border-radius: var(--round-full);
-  background: var(--discover-deep);
-}
-
-.discover-pricing__billing button {
-  padding: var(--space-8) var(--space-18);
-  border-radius: var(--round-full);
-  font: var(--type-discover-label);
-  cursor: pointer;
-  transition: background var(--duration-medium) var(--ease-soft);
-}
-
-.discover-pricing__billing button.is-on {
-  background: var(--discover-cream);
-}
-
-.discover-pricing__billing span {
-  color: var(--discover-saving);
-}
-
 .discover-pricing__plans {
   display: flex;
   flex-wrap: wrap;
@@ -267,8 +242,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .discover-helper__choice,
-  .discover-helper__lines p,
-  .discover-pricing__billing button {
+  .discover-helper__lines p {
     transition: none;
   }
 }
