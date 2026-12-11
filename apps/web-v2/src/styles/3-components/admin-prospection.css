@@ -316,7 +316,7 @@
 
   .prospection-lot__email,
   .prospection-lot__row > .select,
-  .prospection-lot__row > .button--bare,
+  .prospection-lot__row > .button,
   .prospection-lot__row > .prospection-soft {
     grid-column: 3;
   }
