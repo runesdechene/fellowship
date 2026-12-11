@@ -15,13 +15,13 @@ import { formatEuros, formatPrice } from './money'
 export type Formule = 'eclaireur' | 'conquerant'
 export type Tax = 'HT' | 'TTC'
 
-/** En centimes, par an. Conquérant : prix de lancement, garanti tant qu'on reste abonné. */
+/** En centimes, par an : 12 fois 4,90 € et 9,90 € TTC, soit 49 € et 99 € HT pile. Conquérant : prix de lancement, garanti tant qu'on reste abonné. */
 export const PRICES: Record<Formule, Record<Tax, number>> = {
-  eclaireur: { HT: 4917, TTC: 5900 },
-  conquerant: { HT: 9917, TTC: 11900 },
+  eclaireur: { HT: 4900, TTC: 5880 },
+  conquerant: { HT: 9900, TTC: 11880 },
 }
 
-/** « 59 € » pour un compte rond, « 49,17 € » sinon. */
+/** « 49 € » pour un compte rond, « 58,80 € » sinon. */
 function amount(cents: number): string {
   return cents % 100 === 0 ? formatEuros(cents / 100) : formatPrice(cents)
 }

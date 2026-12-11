@@ -53,8 +53,8 @@ export function LegalSales() {
 
       <h2>5. Prix</h2>
       <p>
-        Éclaireur : <strong>49,17 € HT par an</strong>, soit <strong>59 € TTC</strong>. Conquérant :{' '}
-        <strong>99,17 € HT par an</strong>, soit <strong>119 € TTC</strong>. Les prix TTC
+        Éclaireur : <strong>49 € HT par an</strong>, soit <strong>58,80 € TTC</strong>. Conquérant :{' '}
+        <strong>99 € HT par an</strong>, soit <strong>118,80 € TTC</strong>. Les prix TTC
         s'entendent après application de la TVA française au taux de 20 %. Le prix de Conquérant est
         un prix de lancement : il est maintenu pour l'abonné tant que son abonnement n'est pas
         résilié. Les autres prix peuvent évoluer ; toute modification fera l'objet d'un préavis d'au

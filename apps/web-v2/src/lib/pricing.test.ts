@@ -8,18 +8,18 @@ import { PRICES, priceLines, subscriptionPrice, taxFrom } from './pricing'
 describe('priceLines', () => {
   it('Éclaireur : le mois en gros, l’année facturée dessous', () => {
     expect(priceLines('eclaireur', 'HT')).toEqual({
-      big: '4,10 €',
+      big: '4,08 €',
       unit: 'HT / mois',
-      note: 'Facturé 49,17 € HT par an',
+      note: 'Facturé 49 € HT par an',
     })
-    expect(priceLines('eclaireur', 'TTC').note).toBe('Facturé 59 € TTC par an')
+    expect(priceLines('eclaireur', 'TTC').note).toBe('Facturé 58,80 € TTC par an')
   })
-  it('Conquérant : 8,26 € HT ou 9,92 € TTC par mois', () => {
-    expect(priceLines('conquerant', 'HT').big).toBe('8,26 €')
+  it('Conquérant : 8,25 € HT ou 9,90 € TTC par mois', () => {
+    expect(priceLines('conquerant', 'HT').big).toBe('8,25 €')
     expect(priceLines('conquerant', 'TTC')).toEqual({
-      big: '9,92 €',
+      big: '9,90 €',
       unit: 'TTC / mois',
-      note: 'Facturé 119 € TTC par an',
+      note: 'Facturé 118,80 € TTC par an',
     })
   })
   it('le HT donne le TTC avec la TVA à 20 %, comme le calcule Stripe', () => {
