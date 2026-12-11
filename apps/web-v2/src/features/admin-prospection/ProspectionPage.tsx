@@ -113,6 +113,8 @@ export function ProspectionPage() {
         <LotCard drafts={drafts} templates={templates} onChange={reload} />
       </section>
 
+      <RecentSection recent={data.recent} now={now} />
+
       {relances.length > 0 && (
         <section className="prospection-section" aria-labelledby="prospection-relances">
           <div>
@@ -132,7 +134,6 @@ export function ProspectionPage() {
         </section>
       )}
 
-      <RecentSection recent={data.recent} now={now} />
       <ProgressSection progress={data.progress} />
     </div>
   )
