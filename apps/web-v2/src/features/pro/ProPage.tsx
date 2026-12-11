@@ -20,11 +20,11 @@ import { useCheckoutReturn, type ReturnState } from './useCheckoutReturn'
  *  Elle ne se lit qu'une fois le Pro arrivé : avant, `trial_end` peut être celui d'un ancien essai. */
 function bannerText(state: Exclude<ReturnState, 'none'>, trialEnd: string | null): string {
   if (state === 'late')
-    return 'Ton paiement est enregistré ; ton compte passe au Pro dans quelques instants. Recharge la page si rien ne change.'
+    return 'Ton paiement est enregistré ; ton compte passe en Éclaireur dans quelques instants. Recharge la page si rien ne change.'
   // Sans essai (un seul par enseigne), `trial_end` est vide ou passé : rien à annoncer.
   return state === 'welcome' && trialEnd && new Date(trialEnd) > new Date()
-    ? `Bienvenue dans le Pro. Ton essai court jusqu’au ${formatFullDate(new Date(trialEnd))}.`
-    : 'Bienvenue dans le Pro.'
+    ? `Bienvenue parmi les Éclaireurs. Ton essai court jusqu’au ${formatFullDate(new Date(trialEnd))}.`
+    : 'Bienvenue parmi les Éclaireurs.'
 }
 
 export function ProPage() {

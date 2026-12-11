@@ -151,7 +151,7 @@ export function TabBar({
           {!pro && (
             <NavLink to="/pro" className="tab-sheet__item tab-sheet__link" onClick={close}>
               <ProBadge />
-              <span>Passer Pro</span>
+              <span>Devenir Éclaireur</span>
             </NavLink>
           )}
           <NavLink to="/bilans" className="tab-sheet__item tab-sheet__link" onClick={close}>

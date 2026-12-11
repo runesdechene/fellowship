@@ -11,7 +11,7 @@ export function LegalSales() {
     <LegalFrame title="Conditions générales de vente" slug="cgv">
       <p>
         Les présentes Conditions Générales de Vente (« CGV ») régissent la fourniture par{' '}
-        {LEGAL.company} de l'abonnement Pro de l'application Fellowship.
+        {LEGAL.company} de l'abonnement Éclaireur de l'application Fellowship.
       </p>
 
       <h2>1. Identification de l'éditeur</h2>
@@ -24,7 +24,7 @@ export function LegalSales() {
       <h2>2. Objet</h2>
       <p>
         Les présentes CGV ont pour objet de définir les conditions dans lesquelles {LEGAL.company}{' '}
-        fournit à ses clients professionnels l'abonnement Pro de Fellowship.
+        fournit à ses clients professionnels l'abonnement Éclaireur de Fellowship.
       </p>
 
       <h2>3. Public visé — clause expresse</h2>
@@ -35,12 +35,13 @@ export function LegalSales() {
         relatives au droit de rétractation (articles L221-18 et suivants) ne s'appliquent pas.
       </blockquote>
 
-      <h2>4. Description du service Pro</h2>
+      <h2>4. Description du service Éclaireur</h2>
       <p>
-        L'abonnement Pro donne accès, pour l'entité professionnelle qui en bénéficie, à l'ensemble
-        des fonctionnalités marquées « Pro » dans l'application : Calendrier complet, Communauté,
-        Cockpit, et toute fonctionnalité Pro qui pourrait être publiée ultérieurement par l'éditeur.
-        Le plan Pro est attaché à l'entité professionnelle, non à la personne qui la gère.
+        L'abonnement Éclaireur donne accès, pour l'entité professionnelle qui en bénéficie, à
+        l'ensemble des fonctionnalités marquées « Éclaireur » dans l'application : Calendrier
+        complet, Communauté, Cockpit, et toute fonctionnalité Éclaireur qui pourrait être publiée
+        ultérieurement par l'éditeur. Le plan Éclaireur est attaché à l'entité professionnelle, non
+        à la personne qui la gère.
       </p>
 
       <h2>5. Prix</h2>
@@ -74,9 +75,9 @@ export function LegalSales() {
 
       <h2>9. Suspension pour incident de paiement</h2>
       <p>
-        En cas d'échec de prélèvement, l'éditeur pourra suspendre l'accès aux fonctionnalités Pro
-        après notification écrite et un délai de 15 jours pour régularisation. Le compte de l'entité
-        reste actif en plan gratuit pendant cette suspension.
+        En cas d'échec de prélèvement, l'éditeur pourra suspendre l'accès aux fonctionnalités
+        Éclaireur après notification écrite et un délai de 15 jours pour régularisation. Le compte
+        de l'entité reste actif en plan gratuit pendant cette suspension.
       </p>
 
       <h2>10. Disponibilité du service</h2>
@@ -88,14 +89,14 @@ export function LegalSales() {
 
       <h2>11. Résiliation pour manquement</h2>
       <p>
-        L'éditeur peut résilier l'abonnement Pro en cas de manquement grave du client aux présentes
-        CGV, aux CGU ou à la Charte communautaire, avec préavis de 15 jours notifié par courriel.
-        Aucun remboursement n'est dû en cas de résiliation pour manquement.
+        L'éditeur peut résilier l'abonnement Éclaireur en cas de manquement grave du client aux
+        présentes CGV, aux CGU ou à la Charte communautaire, avec préavis de 15 jours notifié par
+        courriel. Aucun remboursement n'est dû en cas de résiliation pour manquement.
       </p>
 
       <h2>12. Sort des données après résiliation</h2>
       <p>
-        À la résiliation de l'abonnement Pro, les données de l'entité sont conservées 30 jours
+        À la résiliation de l'abonnement Éclaireur, les données de l'entité sont conservées 30 jours
         (période permettant une réactivation), puis le compte retombe en plan gratuit. Si le client
         supprime intégralement son compte, ses données sont purgées dans les conditions définies par
         la <a href="/legal/confidentialite">Politique de confidentialité</a>. Les factures sont

@@ -12,7 +12,7 @@ import { CONFIRMED_STATUSES } from '@/lib/friends'
 import { buildShowcase, pickFaces, type Showcase, type ShowcaseRow } from '@/lib/landing'
 import { supabase } from '@/lib/supabase'
 
-const UPCOMING = 120 /* les douze mois du calendrier Pro */
+const UPCOMING = 120 /* les douze mois du calendrier Éclaireur */
 const PAST = 3
 const RECENT = 3
 /** Le plafond du serveur (max-rows) : au-delà, la lecture serait tronquée sans le dire. */

@@ -115,7 +115,7 @@ export function SuggestionsSection() {
       ) : (
         <EmptyInvite
           title={foundLabel(suggestions.count)}
-          note="Proches de ceux que tu fais, dans ta zone. Le Pro te les montre, et te prévient quand il en trouve un nouveau."
+          note="Proches de ceux que tu fais, dans ta zone. L’Éclaireur te les montre, et te prévient quand il en trouve un nouveau."
           pro={false}
           preview="cards"
         />

@@ -85,7 +85,7 @@ export function ReportsSection({ reports, seasonNet, seasonRevenue, locked }: Re
           invitation={
             <button type="button" className="reports__invite" onClick={() => go('/bilans')}>
               <ProBadge />
-              Tes bilans avec le Pro
+              Tes bilans avec l’Éclaireur
               <ArrowRight size={14} strokeWidth={2} />
             </button>
           }

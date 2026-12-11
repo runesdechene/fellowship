@@ -47,7 +47,7 @@ export function EmptyInvite({ title, note, pro, preview }: EmptyInviteProps) {
       )}
       {!pro && (
         <Button variant="pro" onClick={() => go('/pro')}>
-          Découvrir le Pro
+          Découvrir l’Éclaireur
           <ArrowRight size={14} strokeWidth={2} />
         </Button>
       )}

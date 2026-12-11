@@ -55,7 +55,7 @@ export function Pricing() {
 
   return (
     <section id="tarif" className="discover-pricing">
-      <h2 className="discover-title">Fellowship est gratuit. Le Pro voit plus loin.</h2>
+      <h2 className="discover-title">Fellowship est gratuit. L’Éclaireur voit plus loin.</h2>
       <p className="discover-pricing__lead">
         Tu peux tenir ta saison sans jamais payer. Ou investir en toi.
       </p>
@@ -72,12 +72,12 @@ export function Pricing() {
         />
         <Plan
           tone="pro"
-          name="Pro"
+          name="Éclaireur"
           tagline="Pour ne plus rater les bons festivals"
           price={pro.big}
           unit={pro.unit}
           note={`${pro.note}. ${TRIAL}`}
-          cta={{ label: 'Essayer le Pro 14 jours', to: '/pro' }}
+          cta={{ label: 'Essayer l’Éclaireur 14 jours', to: '/pro' }}
           items={PRO_ADDS}
         />
       </div>

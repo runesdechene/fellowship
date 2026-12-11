@@ -40,7 +40,7 @@ export function ProBubble({ title, text, onClose, className }: ProBubbleProps) {
       <p className="pro-bubble__title">{title}</p>
       <p className="pro-bubble__text">{text}</p>
       <Button variant="pro" onClick={() => go('/pro')}>
-        Découvrir le Pro
+        Découvrir l’Éclaireur
         <ArrowRight size={14} strokeWidth={2} />
       </Button>
     </div>

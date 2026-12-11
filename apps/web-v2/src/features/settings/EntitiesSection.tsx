@@ -106,7 +106,7 @@ export function EntitiesSection() {
                     go('/pro')
                   }}
                 >
-                  Passer Pro
+                  Devenir Éclaireur
                 </Button>
               )}
             </SettingRow>

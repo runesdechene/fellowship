@@ -80,8 +80,8 @@ export function LegalPrivacy() {
           Signalements résolus : 2 ans, à des fins de preuve en cas de contestation de modération.
         </li>
         <li>
-          Documents comptables (factures Pro) : 10 ans (obligation légale, art. L123-22 du Code de
-          commerce).
+          Documents comptables (factures Éclaireur) : 10 ans (obligation légale, art. L123-22 du
+          Code de commerce).
         </li>
       </ul>
 
@@ -105,8 +105,8 @@ export function LegalPrivacy() {
         </li>
         <li>
           <strong>{LEGAL.payment.name}</strong> ({LEGAL.payment.address}) — traitement des paiements
-          de l'abonnement Pro. Conforme PCI-DSS. Fellowship n'accède jamais aux numéros de carte.
-          Politique :{' '}
+          de l'abonnement Éclaireur. Conforme PCI-DSS. Fellowship n'accède jamais aux numéros de
+          carte. Politique :{' '}
           <a href={LEGAL.payment.privacy} target="_blank" rel="noopener noreferrer">
             {LEGAL.payment.privacy}
           </a>
@@ -151,7 +151,7 @@ export function LegalPrivacy() {
       <ul>
         <li>Cookies de session Supabase Auth — maintenir votre connexion.</li>
         <li>
-          Cookies Stripe — sécurité du paiement lorsqu'une transaction d'abonnement Pro est en
+          Cookies Stripe — sécurité du paiement lorsqu'une transaction d'abonnement Éclaireur est en
           cours.
         </li>
       </ul>

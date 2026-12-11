@@ -60,7 +60,7 @@ export function HomePage() {
             detail: `+${figures.comptes_semaine} cette semaine`,
           },
           {
-            label: 'Enseignes Pro',
+            label: 'Enseignes Éclaireur',
             Icon: Sparkles,
             tone: 'terre',
             value: figures.pro,

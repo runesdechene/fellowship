@@ -102,7 +102,7 @@ describe('referralNote', () => {
       tone: 'problem',
     })
     expect(referralNote('RUNESDECHENE', 'Runes de Chêne').text).toBe(
-      '✓ Code de Runes de Chêne : ton essai Pro passe à 30 jours si tu l’actives dans tes réglages.',
+      '✓ Code de Runes de Chêne : ton essai Éclaireur passe à 30 jours si tu l’actives dans tes réglages.',
     )
     expect(referralNote('', undefined).tone).toBeNull()
   })

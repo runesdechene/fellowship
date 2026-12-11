@@ -112,7 +112,7 @@ export function Dashboard() {
           <h2 className="dashboard__section-title">Mes bilans</h2>
           <EmptyInvite
             title="Ton bénéfice, festival par festival"
-            note={`Après chaque date, note tes ventes et tes frais : ${pro ? 'Fellowship' : 'le Pro'} calcule ce que chaque festival t’a vraiment rapporté.`}
+            note={`Après chaque date, note tes ventes et tes frais : ${pro ? 'Fellowship' : 'l’Éclaireur'} calcule ce que chaque festival t’a vraiment rapporté.`}
             pro={pro}
             preview="chart"
           />

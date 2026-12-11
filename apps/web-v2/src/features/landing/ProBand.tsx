@@ -39,8 +39,8 @@ export function ProBand({ showcase }: { showcase: Showcase | null }) {
       <div className="landing-pro__main">
         <div className="landing-pro__text">
           <p className="landing-statement">
-            <strong>Ne rate plus les bons festivals.</strong> Le Pro te dit lesquels rapportent, te
-            prévient avant chaque clôture et tient le bilan de ta saison.
+            <strong>Ne rate plus les bons festivals.</strong> L’Éclaireur te dit lesquels
+            rapportent, te prévient avant chaque clôture et tient le bilan de ta saison.
           </p>
           <div className="landing-pro__offers">
             <div>
@@ -51,7 +51,7 @@ export function ProBand({ showcase }: { showcase: Showcase | null }) {
             </div>
             <div>
               <p className="landing-pro__big">{pro.big}</p>
-              <p className="landing-pro__label">Le Pro, HT par an</p>
+              <p className="landing-pro__label">L’Éclaireur, HT par an</p>
               <p className="landing-pro__note">
                 {pro.note}. 14 jours d’essai, annulable en un clic.
               </p>
@@ -67,7 +67,7 @@ export function ProBand({ showcase }: { showcase: Showcase | null }) {
               <ArrowRight size={17} strokeWidth={2} aria-hidden />
             </Link>
             <Link className="landing-pro__more" to="/pro">
-              Essayer le Pro 14 jours
+              Essayer l’Éclaireur 14 jours
               <ArrowRight size={17} strokeWidth={2} aria-hidden />
             </Link>
           </div>

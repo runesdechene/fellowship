@@ -6,7 +6,7 @@
 const QUESTIONS = [
   {
     q: 'Puis-je arrêter quand je veux ?',
-    a: 'Oui. Tu gardes le Pro jusqu’à la fin de la période payée, puis ton compte repasse en gratuit sans rien perdre de tes dates.',
+    a: 'Oui. Tu gardes l’Éclaireur jusqu’à la fin de la période payée, puis ton compte repasse en gratuit sans rien perdre de tes dates.',
   },
   {
     q: 'Mes bilans sont-ils vraiment privés ?',

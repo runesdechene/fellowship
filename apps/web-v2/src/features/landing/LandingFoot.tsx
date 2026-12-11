@@ -41,7 +41,7 @@ export function LandingFoot({
             <p className="landing-foot__head">L’application</p>
             <Link to="/festivals">Explorer</Link>
             <Link to="/connexion">Calendrier</Link>
-            <Link to="/pro">Le Pro</Link>
+            <Link to="/pro">L’Éclaireur</Link>
           </div>
           <div>
             <p className="landing-foot__head">Fellowship</p>

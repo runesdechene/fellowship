@@ -131,11 +131,11 @@ export function referralNote(
   owner: string | null | undefined,
 ): { text: string; tone: 'free' | 'problem' | null } {
   if (code === '' || owner === undefined) {
-    return { text: 'Le parrain et toi gagnez un mois de Pro.', tone: null }
+    return { text: 'Le parrain et toi gagnez un mois d’Éclaireur.', tone: null }
   }
   if (owner === null) return { text: 'Aucun code de parrainage trouvé.', tone: 'problem' }
   return {
-    text: `✓ Code de ${owner} : ton essai Pro passe à 30 jours si tu l’actives dans tes réglages.`,
+    text: `✓ Code de ${owner} : ton essai Éclaireur passe à 30 jours si tu l’actives dans tes réglages.`,
     tone: 'free',
   }
 }

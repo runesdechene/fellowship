@@ -32,9 +32,9 @@ export function LegalTerms() {
       <h2>3. Acteurs personnels et entités professionnelles</h2>
       <p>
         Un utilisateur peut, en plus de son profil personnel, créer une ou plusieurs entités
-        professionnelles (exposants). L'abonnement Pro de Fellowship est attaché à l'entité, et non
-        à la personne. Une même personne peut donc administrer plusieurs entités, chacune avec son
-        propre plan.
+        professionnelles (exposants). L'abonnement Éclaireur de Fellowship est attaché à l'entité,
+        et non à la personne. Une même personne peut donc administrer plusieurs entités, chacune
+        avec son propre plan.
       </p>
 
       <h2>4. Comportements interdits</h2>

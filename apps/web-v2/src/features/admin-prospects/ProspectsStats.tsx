@@ -43,7 +43,7 @@ export function ProspectsStats({ stats }: { stats: ProspectStats }) {
       Icon: CircleCheck,
       tone: 'terre',
       value: stats.comptes,
-      detail: `dont ${stats.comptes_pro} en Pro`,
+      detail: `dont ${stats.comptes_pro} en Éclaireur`,
     },
   ]
   return (

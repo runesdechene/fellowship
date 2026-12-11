@@ -123,7 +123,7 @@ export function ProCard({ pro, entityId, action, compedUntil, settling, trialUse
   return (
     <article className="plan-card plan-card--pro">
       <div className="plan-card__head">
-        <span className="plan-card__name">Pro</span>
+        <span className="plan-card__name">Éclaireur</span>
         <span className="plan-card__price">
           <span className="plan-card__big">{big}</span>
           <span className="plan-card__unit">{unit}</span>
@@ -143,12 +143,12 @@ export function ProCard({ pro, entityId, action, compedUntil, settling, trialUse
       </button>
       {compedUntil && action === 'checkout' && (
         <p className="plan-card__hint">
-          Ton Pro offert court jusqu’au {formatFullDate(new Date(compedUntil))}.
+          Ton Éclaireur offert court jusqu’au {formatFullDate(new Date(compedUntil))}.
         </p>
       )}
       {action === 'none' && (
         <p className="plan-card__hint" id="plan-card-hint">
-          Le Pro vit sur une enseigne : passe sur ton compte exposant.
+          L’Éclaireur vit sur une enseigne : passe sur ton compte exposant.
         </p>
       )}
       {failed && (

@@ -56,7 +56,7 @@ describe('cleanProfileValue', () => {
 })
 
 describe('entityLine', () => {
-  test('gratuit : le nombre de dates à venir, et Passer Pro', () => {
+  test('gratuit : le nombre de dates à venir, et Passer Éclaireur', () => {
     expect(entityLine(free, now, 2)).toEqual({
       text: 'Gratuit · 2 dates à venir',
       action: 'upgrade',
@@ -66,7 +66,7 @@ describe('entityLine', () => {
     expect(entityLine(free, now, 1).text).toBe('Gratuit · 1 date à venir')
     expect(entityLine(free, now, 0).text).toBe('Gratuit · aucune date à venir')
   })
-  test('Pro payé : rythme, renouvellement, facture', () => {
+  test('Éclaireur payé : rythme, renouvellement, facture', () => {
     const pro = {
       ...free,
       plan: 'pro',
@@ -76,13 +76,13 @@ describe('entityLine', () => {
       legal_name: 'SARL Runes de Chêne',
     }
     expect(entityLine(pro, now, 5)).toEqual({
-      text: 'Pro annuel · renouvelé le 12 mars 2027',
+      text: 'Éclaireur annuel · renouvelé le 12 mars 2027',
       action: 'portal',
       pro: true,
       status: { state: 'paid', label: 'À jour' },
     })
     expect(entityLine({ ...pro, billing_interval: 'month', legal_name: null }, now, 5).text).toBe(
-      'Pro mensuel · renouvelé le 12 mars 2027',
+      'Éclaireur mensuel · renouvelé le 12 mars 2027',
     )
   })
   test('essai et paiement en attente', () => {
@@ -94,7 +94,7 @@ describe('entityLine', () => {
       trial_end: '2026-10-25T10:00:00Z',
     }
     expect(entityLine(trial, now, 0)).toMatchObject({
-      text: 'Pro mensuel · essai jusqu’au 25 octobre 2026',
+      text: 'Éclaireur mensuel · essai jusqu’au 25 octobre 2026',
       status: { state: 'trial', label: 'Encore 14 jours d’essai' },
     })
     const lastDays = (trial_end: string) =>
@@ -103,7 +103,7 @@ describe('entityLine', () => {
     expect(lastDays('2026-10-11T18:00:00Z')).toBe('Dernier jour d’essai')
     const late = { ...trial, subscription_status: 'past_due', trial_end: null }
     expect(entityLine(late, now, 0)).toMatchObject({
-      text: 'Pro mensuel · mets ta carte à jour',
+      text: 'Éclaireur mensuel · mets ta carte à jour',
       action: 'portal',
       status: { state: 'refused', label: 'Paiement refusé' },
     })
@@ -117,31 +117,31 @@ describe('entityLine', () => {
       current_period_end: '2026-11-12T10:00:00Z',
     }
     expect(entityLine({ ...pro, cancel_at: '2026-11-12T10:00:00Z' }, now, 0)).toMatchObject({
-      text: 'Pro mensuel · tu as résilié, la vitrine reste Pro jusque-là',
+      text: 'Éclaireur mensuel · tu as résilié, la vitrine reste Éclaireur jusque-là',
       status: { state: 'ending', label: 'S’arrête le 12 nov.' },
     })
     const promo = { ...pro, discount_end: '2026-12-01T00:00:00Z', discount_label: 'RUNE-2026' }
     expect(entityLine(promo, now, 0).text).toBe(
-      'Pro mensuel · offert jusqu’au 1 décembre 2026 (RUNE-2026)',
+      'Éclaireur mensuel · offert jusqu’au 1 décembre 2026 (RUNE-2026)',
     )
     // Un code promo échu ne dit plus rien : la facture normale a repris.
     expect(entityLine({ ...promo, discount_end: '2026-10-01T00:00:00Z' }, now, 0).text).toBe(
-      'Pro mensuel · renouvelé le 12 novembre 2026',
+      'Éclaireur mensuel · renouvelé le 12 novembre 2026',
     )
   })
-  test('Pro offert : la date de fin, aucun bouton', () => {
+  test('Éclaireur offert : la date de fin, aucun bouton', () => {
     const comped = { ...free, comped_pro_until: '2027-01-31T00:00:00Z' }
     expect(entityLine(comped, now, 3)).toEqual({
-      text: 'Pro offert jusqu’au 31 janvier 2027',
+      text: 'Éclaireur offert jusqu’au 31 janvier 2027',
       action: 'none',
       pro: true,
       status: null,
     })
   })
-  test('Pro accordé sans abonnement ni date de fin : « Pro », aucun bouton', () => {
+  test('Éclaireur accordé sans abonnement ni date de fin : « Éclaireur », aucun bouton', () => {
     const granted = { ...free, plan: 'pro', subscription_status: 'canceled' }
     expect(entityLine(granted, now, 4)).toEqual({
-      text: 'Pro',
+      text: 'Éclaireur',
       action: 'none',
       pro: true,
       status: null,
@@ -156,7 +156,7 @@ describe('entityLine', () => {
         text: 'Le paiement n’a pas abouti : la vitrine est repassée en gratuit',
         action: 'upgrade',
         pro: false,
-        status: { state: 'suspended', label: 'Pro suspendu' },
+        status: { state: 'suspended', label: 'Éclaireur suspendu' },
       })
     }
   })
@@ -178,7 +178,7 @@ describe('confirmsDeletion', () => {
 describe('keptNote', () => {
   test('une enseigne gardée avec un abonnement : il s’arrête en fin de période', () => {
     expect(keptNote('2026-11-12T10:00:00Z')).toBe(
-      ' — son abonnement Pro s’arrête le 12 novembre 2026',
+      ' — son abonnement Éclaireur s’arrête le 12 novembre 2026',
     )
     expect(keptNote(null)).toBe('')
   })

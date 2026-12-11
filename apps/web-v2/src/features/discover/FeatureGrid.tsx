@@ -45,7 +45,7 @@ export function FeatureGrid() {
                 {title}
                 <ArrowRight size={15} strokeWidth={2} aria-hidden />
               </Link>
-              {pro && <span className="discover-card__pro">Pro</span>}
+              {pro && <span className="discover-card__pro">Éclaireur</span>}
             </h3>
             <p className="discover-card__text">{text}</p>
             <Shot crop={crop} title={title} />

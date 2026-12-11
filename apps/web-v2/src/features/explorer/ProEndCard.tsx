@@ -23,9 +23,9 @@ export function ProEndCard({ count }: { count: number }) {
       <p className="pro-month__title">
         {count} {count === 1 ? 'festival t’attend' : 'festivals t’attendent'} après {lastMonth}
       </p>
-      <p className="pro-month__text">Le Pro te les ouvre, pour candidater avant les autres.</p>
+      <p className="pro-month__text">L’Éclaireur te les ouvre, pour candidater avant les autres.</p>
       <Button variant="pro" onClick={() => go('/pro')}>
-        Découvrir le Pro
+        Découvrir l’Éclaireur
         <ArrowRight size={14} strokeWidth={2} />
       </Button>
     </article>

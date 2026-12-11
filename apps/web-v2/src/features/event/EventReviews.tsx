@@ -129,7 +129,7 @@ export function EventReviews({ viewerId, ...date }: EventReviewsProps) {
               <ProVeil
                 invitation={
                   <button type="button" className="reports__invite" onClick={() => go('/pro')}>
-                    Voir le détail avec le Pro
+                    Voir le détail avec l’Éclaireur
                     <ArrowRight size={14} strokeWidth={2} />
                   </button>
                 }

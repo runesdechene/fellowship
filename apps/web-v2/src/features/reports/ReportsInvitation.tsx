@@ -28,8 +28,8 @@ export function ReportsInvitation() {
         Sache ce que chaque festival t’a vraiment apporté
       </h2>
       <p className="reports-invitation__text">
-        Avec le Pro, tu fixes un objectif pour chaque date et tu le compares à ce que tu as fait.
-        Tes bilans restent visibles par toi seul.
+        Avec l’Éclaireur, tu fixes un objectif pour chaque date et tu le compares à ce que tu as
+        fait. Tes bilans restent visibles par toi seul.
       </p>
       <ul className="reports-invitation__list">
         {ADVANTAGES.map((advantage) => (
@@ -41,7 +41,7 @@ export function ReportsInvitation() {
       </ul>
       <div className="reports-invitation__actions">
         <Button variant="pro" onClick={() => go('/pro')}>
-          Découvrir le Pro
+          Découvrir l’Éclaireur
           <ArrowRight size={15} strokeWidth={2} />
         </Button>
         <button type="button" className="reports-invitation__later" onClick={() => go('/')}>

@@ -78,7 +78,7 @@ export function entityLine(
   const subscribed =
     entity.subscription_status !== null && SUBSCRIBED.includes(entity.subscription_status)
   if (subscribed) {
-    const parts = [entity.billing_interval === 'year' ? 'Pro annuel' : 'Pro mensuel']
+    const parts = [entity.billing_interval === 'year' ? 'Éclaireur annuel' : 'Éclaireur mensuel']
     let status: EntityLine['status'] = { state: 'paid', label: 'À jour' }
     if (entity.subscription_status === 'past_due') {
       status = { state: 'refused', label: 'Paiement refusé' }
@@ -88,7 +88,7 @@ export function entityLine(
         state: 'ending',
         label: `S’arrête le ${formatDayMonthShort(new Date(entity.cancel_at))}`,
       }
-      parts.push('tu as résilié, la vitrine reste Pro jusque-là')
+      parts.push('tu as résilié, la vitrine reste Éclaireur jusque-là')
     } else if (entity.discount_end && new Date(entity.discount_end) > now)
       parts.push(
         `offert jusqu’au ${formatFullDate(new Date(entity.discount_end))}` +
@@ -105,8 +105,8 @@ export function entityLine(
   if (isPro(entity, now)) {
     // Pro sans abonnement en cours : offert jusqu'à une date, ou accordé par Fellowship.
     const text = entity.comped_pro_until
-      ? `Pro offert jusqu’au ${formatFullDate(new Date(entity.comped_pro_until))}`
-      : 'Pro'
+      ? `Éclaireur offert jusqu’au ${formatFullDate(new Date(entity.comped_pro_until))}`
+      : 'Éclaireur'
     return { text, action: 'none', pro: true, status: null }
   }
   if (entity.subscription_status !== null && SUSPENDED.includes(entity.subscription_status))
@@ -114,7 +114,7 @@ export function entityLine(
       text: 'Le paiement n’a pas abouti : la vitrine est repassée en gratuit',
       action: 'upgrade',
       pro: false,
-      status: { state: 'suspended', label: 'Pro suspendu' },
+      status: { state: 'suspended', label: 'Éclaireur suspendu' },
     }
   return {
     text: upcomingDates === null ? 'Gratuit' : `Gratuit · ${datesLabel(upcomingDates)} à venir`,
@@ -127,7 +127,7 @@ export function entityLine(
 /** Ce que l'aperçu dit d'une enseigne partagée qui reste : son abonnement s'arrête en fin de
  *  période (Uriel, 11/10/2026) — personne n'est prélevé après son départ. */
 export function keptNote(endsOn: string | null): string {
-  return endsOn ? ` — son abonnement Pro s’arrête le ${formatFullDate(new Date(endsOn))}` : ''
+  return endsOn ? ` — son abonnement Éclaireur s’arrête le ${formatFullDate(new Date(endsOn))}` : ''
 }
 
 export function confirmsDeletion(typed: string): boolean {

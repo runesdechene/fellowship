@@ -31,7 +31,7 @@ export function ReferralCard({ entityId, brandName }: { entityId: string; brandN
         <span className="plan-card__note">Offre un mois, gagne un mois</span>
       </div>
       <p className="plan-card__hint">
-        Ton filleul essaie le Pro 30 jours au lieu de 14. Tu gagnes un mois dès qu’il paie sa
+        Ton filleul essaie l’Éclaireur 30 jours au lieu de 14. Tu gagnes un mois dès qu’il paie sa
         première facture.
       </p>
       {failed && (

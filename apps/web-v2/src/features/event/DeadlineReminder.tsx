@@ -71,7 +71,7 @@ export function DeadlineReminder(props: DeadlineReminderProps) {
       {inviting && (
         <ProBubble
           title="Ne rate plus une candidature"
-          text="Le Pro te prévient 7 jours avant la clôture des candidatures."
+          text="L’Éclaireur te prévient 7 jours avant la clôture des candidatures."
           onClose={() => {
             setInviting(false)
           }}

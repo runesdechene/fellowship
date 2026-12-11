@@ -16,7 +16,7 @@ export function AccountsStats({ stats }: { stats: Stats }) {
       detail: `+${stats.comptes_semaine} cette semaine`,
     },
     {
-      label: 'Enseignes Pro',
+      label: 'Enseignes Éclaireur',
       Icon: Sparkles,
       tone: 'terre',
       value: stats.pro,

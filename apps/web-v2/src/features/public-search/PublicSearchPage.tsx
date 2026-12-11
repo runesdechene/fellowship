@@ -92,7 +92,7 @@ export function PublicSearchPage() {
                 <ArrowRight size={18} strokeWidth={2} aria-hidden />
               </Link>
               <Link className="landing-pro__more" to="/pro">
-                Découvrir le Pro
+                Découvrir l’Éclaireur
                 <ArrowRight size={18} strokeWidth={2} aria-hidden />
               </Link>
             </div>

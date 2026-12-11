@@ -26,7 +26,7 @@ export function PaymentBanner({ entityId }: { entityId: string }) {
           <p className="action-banner__note">
             {failed
               ? 'L’espace Stripe ne s’est pas ouvert. Réessaie.'
-              : 'Mets à jour ta carte pour garder le Pro.'}
+              : 'Mets à jour ta carte pour garder l’Éclaireur.'}
           </p>
         </div>
         <div className="action-banner__actions">

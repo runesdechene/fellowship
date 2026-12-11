@@ -82,7 +82,7 @@ export function DeletionDialog(props: Props) {
               {preview.deleted.map((entity) => (
                 <li key={entity.entityActorId}>
                   <b>{entity.brandName}</b>
-                  {entity.subscribed && ' — son abonnement Pro est résilié'}
+                  {entity.subscribed && ' — son abonnement Éclaireur est résilié'}
                 </li>
               ))}
             </ul>

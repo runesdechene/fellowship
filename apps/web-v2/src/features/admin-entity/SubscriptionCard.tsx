@@ -25,8 +25,8 @@ const NONE = '—'
 function offerTitle(entity: EntityFields, offer: Offer): { title: string; price: string } {
   if (offer.kind === 'essai') return { title: 'Essai', price: offer.detail }
   if (offer.kind === 'gratuit') return { title: 'Gratuit', price: NONE }
-  if (entity.plan !== 'pro') return { title: 'Pro offert', price: NONE }
-  const title = entity.billing_interval === 'year' ? 'Pro annuel' : 'Pro mensuel'
+  if (entity.plan !== 'pro') return { title: 'Éclaireur offert', price: NONE }
+  const title = entity.billing_interval === 'year' ? 'Éclaireur annuel' : 'Éclaireur mensuel'
   return { title, price: subscriptionPrice(entity.billing_interval) }
 }
 

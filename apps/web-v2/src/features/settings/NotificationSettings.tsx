@@ -71,7 +71,7 @@ export function NotificationSettings() {
       {inviting && (
         <ProBubble
           title="Ne rate plus une candidature"
-          text="Le Pro te prévient de la clôture des candidatures et des nouvelles éditions."
+          text="L’Éclaireur te prévient de la clôture des candidatures et des nouvelles éditions."
           onClose={() => {
             setInviting(false)
           }}

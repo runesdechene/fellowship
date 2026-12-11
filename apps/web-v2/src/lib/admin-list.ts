@@ -18,7 +18,7 @@ export const PAGE_SIZE = 50
 const FILTERS: Record<AccountsView, readonly { value: string; label: string }[]> = {
   enseignes: [
     { value: 'toutes', label: 'Toutes' },
-    { value: 'pro', label: 'Pro' },
+    { value: 'pro', label: 'Éclaireur' },
     { value: 'essai', label: 'Essai' },
     { value: 'gratuit', label: 'Gratuit' },
     { value: 'exposants', label: 'Exposants' },
@@ -26,7 +26,7 @@ const FILTERS: Record<AccountsView, readonly { value: string; label: string }[]>
   ],
   personnes: [
     { value: 'tous', label: 'Tous' },
-    { value: 'pro', label: 'Pro' },
+    { value: 'pro', label: 'Éclaireur' },
     { value: 'essai', label: 'Essai' },
     { value: 'gratuit', label: 'Gratuit' },
     { value: 'sans_enseigne', label: 'Sans enseigne' },
