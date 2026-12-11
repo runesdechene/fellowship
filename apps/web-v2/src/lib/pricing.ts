@@ -1,25 +1,46 @@
 /**
- * QUOI     — le prix du Pro et ce que la page de l'offre en dit.
+ * QUOI     — les prix des deux formules payantes, Éclaireur et Conquérant, et ce que la page de
+ *            l'offre en dit, hors taxes ou TTC.
  * POURQUOI — un seul endroit : un changement de prix ne touche que ce fichier, en même temps que
- *            Stripe. L'Éclaireur est annuel seulement depuis le 11/12/2026 (Uriel : les exposants
- *            saturent d'abonnements mensuels).
- * ATTENTION — ce montant DOIT être celui que Stripe facture (prix STRIPE_PRICE_YEARLY des
- *            fonctions serveur) : afficher un prix et en facturer un autre est le pire des bugs.
- *            Les anciens abonnements (9,99 €/mois, 99,90 €/an) courent encore : on n'en affiche
- *            jamais le montant, que seul Stripe connaît.
+ *            Stripe. Annuel seulement depuis le 11/12/2026 (Uriel : les exposants saturent
+ *            d'abonnements mensuels). La page parle à des pros : HT par défaut, ramené au mois ;
+ *            l'annuel facturé s'écrit dessous.
+ * ATTENTION — ces montants DOIVENT être ceux que Stripe facture (STRIPE_PRICE_ECLAIREUR et
+ *            STRIPE_PRICE_CONQUERANT, saisis TTC, taxes incluses) : afficher un prix et en facturer
+ *            un autre est le pire des bugs. Les anciens abonnements (9,99 €/mois, 99,90 €/an)
+ *            courent encore : on n'en affiche jamais le montant, que seul Stripe connaît.
  */
 import { formatEuros, formatPrice } from './money'
 
-/** En centimes, par an. Le prix se pense TTC (Uriel, 11/12/2026) : la plupart des exposants, en
- *  franchise de TVA, paient le TTC. Stripe facture le HT, qui donne 49,00 € avec la TVA à 20 %. */
-export const PRICE_YEARLY = { ht: 4083, ttc: 4900 } as const
+export type Formule = 'eclaireur' | 'conquerant'
+export type Tax = 'HT' | 'TTC'
 
-export function proPriceLines(): { big: string; unit: string; note: string } {
+/** En centimes, par an. Conquérant : prix de lancement, garanti tant qu'on reste abonné. */
+export const PRICES: Record<Formule, Record<Tax, number>> = {
+  eclaireur: { HT: 4083, TTC: 4900 },
+  conquerant: { HT: 8250, TTC: 9900 },
+}
+
+/** « 49 € » pour un compte rond, « 40,83 € » sinon. */
+function amount(cents: number): string {
+  return cents % 100 === 0 ? formatEuros(cents / 100) : formatPrice(cents)
+}
+
+export function priceLines(
+  formule: Formule,
+  tax: Tax,
+): { big: string; unit: string; note: string } {
+  const yearly = PRICES[formule][tax]
   return {
-    big: formatEuros(PRICE_YEARLY.ttc / 100),
-    unit: 'TTC / an',
-    note: `Soit ${formatPrice(PRICE_YEARLY.ht)} HT, en un seul paiement`,
+    big: formatPrice(Math.round(yearly / 12)),
+    unit: `${tax} / mois`,
+    note: `Facturé ${amount(yearly)} ${tax} par an`,
   }
+}
+
+/** `?prix=ttc` affiche les prix TTC ; tout le reste, hors taxes. */
+export function taxFrom(raw: string | null): Tax {
+  return raw === 'ttc' ? 'TTC' : 'HT'
 }
 
 /** Le rythme d'un abonnement en cours, selon son intervalle Stripe (`year` ou `month`). */

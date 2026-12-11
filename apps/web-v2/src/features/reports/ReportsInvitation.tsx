@@ -23,12 +23,12 @@ export function ReportsInvitation() {
 
   return (
     <div className="reports-invitation">
-      <ProBadge />
+      <ProBadge formule="conquerant" />
       <h2 className="reports-invitation__title">
         Sache ce que chaque festival t’a vraiment apporté
       </h2>
       <p className="reports-invitation__text">
-        Avec l’Éclaireur, tu fixes un objectif pour chaque date et tu le compares à ce que tu as
+        Avec Conquérant, tu fixes un objectif pour chaque date et tu le compares à ce que tu as
         fait. Tes bilans restent visibles par toi seul.
       </p>
       <ul className="reports-invitation__list">
@@ -41,7 +41,7 @@ export function ReportsInvitation() {
       </ul>
       <div className="reports-invitation__actions">
         <Button variant="pro" onClick={() => go('/pro')}>
-          Découvrir l’Éclaireur
+          Découvrir Conquérant
           <ArrowRight size={15} strokeWidth={2} />
         </Button>
         <button type="button" className="reports-invitation__later" onClick={() => go('/')}>

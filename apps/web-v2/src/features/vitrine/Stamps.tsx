@@ -16,7 +16,7 @@ import { usePlan } from '@/lib/usePlan'
 const MAX_STAMPS = 8
 
 export function Stamps({ past, own }: { past: VitrineDate[]; own: boolean }) {
-  const { pro } = usePlan()
+  const { conquerant: pro } = usePlan() // les Bilans sont réservés à Conquérant
   const oldest = past[past.length - 1]
   if (!oldest) return null
   const shown = past.slice(0, MAX_STAMPS)

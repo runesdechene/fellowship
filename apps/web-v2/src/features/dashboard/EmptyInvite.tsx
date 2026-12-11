@@ -17,15 +17,23 @@ interface EmptyInviteProps {
   pro: boolean
   /** Des festivals (`cards`) ou des chiffres (`chart`). */
   preview: 'cards' | 'chart'
+  /** La formule qui ouvre le bloc : Éclaireur par défaut, Conquérant pour les Bilans. */
+  formule?: 'eclaireur' | 'conquerant'
 }
 
-export function EmptyInvite({ title, note, pro, preview }: EmptyInviteProps) {
+export function EmptyInvite({
+  title,
+  note,
+  pro,
+  preview,
+  formule = 'eclaireur',
+}: EmptyInviteProps) {
   const go = useTransitionNavigate()
 
   return (
     <div className="empty-invite skeleton-card">
       <div className="empty-invite__text">
-        {!pro && <ProBadge />}
+        {!pro && <ProBadge formule={formule} />}
         <p className="empty-invite__title">{title}</p>
         <p className="empty-invite__note">{note}</p>
       </div>
@@ -47,7 +55,7 @@ export function EmptyInvite({ title, note, pro, preview }: EmptyInviteProps) {
       )}
       {!pro && (
         <Button variant="pro" onClick={() => go('/pro')}>
-          Découvrir l’Éclaireur
+          {formule === 'conquerant' ? 'Découvrir Conquérant' : 'Découvrir l’Éclaireur'}
           <ArrowRight size={14} strokeWidth={2} />
         </Button>
       )}

@@ -13,11 +13,15 @@ import { APP_URL } from '../_shared/app-url.ts'
 import { corsHeaders } from '../_shared/cors.ts'
 import { syncCustomerBilling, validSiren } from '../_shared/billing.ts'
 
-// Le Pro est annuel seulement depuis le 11/12/2026 : les abonnements mensuels en cours courent encore.
-const STRIPE_PRICE_YEARLY = Deno.env.get('STRIPE_PRICE_YEARLY')!
+// Deux formules annuelles depuis le 11/12/2026 : les abonnements mensuels en cours courent encore.
+const PRICES = {
+  eclaireur: Deno.env.get('STRIPE_PRICE_ECLAIREUR')!,
+  conquerant: Deno.env.get('STRIPE_PRICE_CONQUERANT')!,
+}
 
 interface Body {
   entityId: string
+  formule?: 'eclaireur' | 'conquerant'
   legalName?: string
   siren?: string | null
 }
@@ -144,7 +148,7 @@ Deno.serve(async (req) => {
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
       customer: customerId,
-      line_items: [{ price: STRIPE_PRICE_YEARLY, quantity: 1 }],
+      line_items: [{ price: PRICES[body.formule === 'conquerant' ? 'conquerant' : 'eclaireur'], quantity: 1 }],
       subscription_data: {
         ...(trialDays > 0 && { trial_period_days: trialDays }),
         metadata: { entity_actor_id: entity.actor_id, paid_by_user: user.id },

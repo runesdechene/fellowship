@@ -1271,7 +1271,8 @@
   --pro-veil-opacity: 0.7;
   --reports-veil-height: 720px; /* Mes bilans flouté : un bloc borné, jamais toute la page */
   --pro-invitation-width: 563px;
-  --pro-page-width: calc(960px + 2 * var(--page-gutter));
+  --pro-page-width: calc(1100px + 2 * var(--page-gutter));
+  --plan-card-min: 280px; /* trois cartes côte à côte, puis elles passent à la ligne */
   --pro-card-border: 1.5px;
   --type-pro-page-title: var(--weight-regular) var(--size-64) / 1.05 var(--family-display);
   --type-pro-page-title-mobile: var(--weight-regular) var(--size-48) / 1.05 var(--family-display);
@@ -1285,6 +1286,17 @@
   --type-pro-invitation-title: var(--weight-regular) var(--size-36) / 1.1 var(--family-display);
   --type-pro-invitation-text: var(--weight-regular) var(--size-15) / 1.55 var(--family-sans);
   --pro-check-ink: var(--status-ok-ink);
+  /* Conquérant, la carte sombre (maquette « l'offre à trois formules », variante B). */
+  --conquerant-surface: var(--ink-950);
+  --conquerant-line: var(--ink-950);
+  --conquerant-ink: var(--cream-50);
+  --conquerant-soft: var(--cream-500);
+  --conquerant-rule: var(--ink-800);
+  --conquerant-accent: var(--terre-400);
+  --conquerant-chip: var(--terre-900);
+  --conquerant-cta-surface: var(--cream-50);
+  --conquerant-cta-hover: var(--cream-200);
+  --conquerant-cta-ink: var(--ink-950);
   --radius-invitation: var(--round-20);
 
   /* --- Le rappel de clôture des candidatures (features/event/DeadlineReminder.tsx, lot 8c) --- */
@@ -2150,6 +2162,11 @@
    se voit la nuit. L'attribut `data-theme` est posé par lib/theme.ts : le choix de l'interrupteur,
    ou à défaut le réglage de l'appareil. */
 :root[data-theme='dark'] {
+  /* La carte sombre ne se fond pas dans la nuit : une terre profonde. */
+  --conquerant-surface: var(--terre-900);
+  --conquerant-line: var(--terre-850);
+  --conquerant-rule: var(--terre-850);
+
   /* Le fond de carte, la nuit (lot 13). */
   --map-land: var(--carte-terre-nuit);
   --map-land-alt: var(--carte-terre-2-nuit);

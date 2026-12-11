@@ -16,6 +16,15 @@ export function isPro(entity: PlanFields | null, now: Date): boolean {
   return entity.comped_pro_until !== null && new Date(entity.comped_pro_until) > now
 }
 
+/** Conquérant : payant, sur la formule haute. Les Bilans lui sont réservés (Uriel, 11/12/2026). Un
+ *  Pro offert (parrainage, mois offerts) reste en Éclaireur. */
+export function isConquerant(
+  entity: (PlanFields & { formule: string }) | null,
+  now: Date,
+): boolean {
+  return isPro(entity, now) && entity?.formule === 'conquerant'
+}
+
 export function isCertified(entity: PlanFields | null, now: Date): boolean {
   return isPro(entity, now) || entity?.verified === true
 }

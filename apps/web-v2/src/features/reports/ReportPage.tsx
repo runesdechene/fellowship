@@ -31,7 +31,7 @@ export function ReportPage() {
   const { eventId } = useParams<{ eventId: string }>()
   const { actor } = useAuth()
   const go = useTransitionNavigate()
-  const { pro } = usePlan()
+  const { conquerant: pro } = usePlan() // les Bilans sont réservés à Conquérant
   // En gratuit, le bilan d'une date ne se lit pas : rien n'est chargé, on renvoie à Mes bilans.
   const { status, detail, saving, failures, writeError, actions } = useReport(
     pro ? eventId : undefined,

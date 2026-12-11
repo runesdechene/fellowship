@@ -1,5 +1,6 @@
 /**
- * QUOI     — ce que donne le gratuit et ce que le Pro ajoute, en une ligne par avantage.
+ * QUOI     — ce que donne le gratuit et ce qu'Éclaireur ajoute, en une ligne par avantage.
+ *            Les objectifs et les bilans sont à Conquérant (Uriel, 11/12/2026).
  * POURQUOI — la landing et /decouvrir-v2 annoncent la même offre : une seule liste pour les deux.
  */
 
@@ -19,7 +20,5 @@ export const PRO_ADDS = [
   'Un rappel avant chaque clôture de candidature',
   'Des festivals trouvés pour toi',
   'L’alerte de chaque nouvelle édition',
-  'Tes objectifs de chiffre d’affaires',
-  'Le bilan de chaque festival',
   'Le badge Certifié sur ta vitrine',
 ]

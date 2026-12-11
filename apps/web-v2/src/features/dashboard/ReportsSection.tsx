@@ -84,8 +84,8 @@ export function ReportsSection({ reports, seasonNet, seasonRevenue, locked }: Re
         <ProVeil
           invitation={
             <button type="button" className="reports__invite" onClick={() => go('/bilans')}>
-              <ProBadge />
-              Tes bilans avec l’Éclaireur
+              <ProBadge formule="conquerant" />
+              Tes bilans avec Conquérant
               <ArrowRight size={14} strokeWidth={2} />
             </button>
           }

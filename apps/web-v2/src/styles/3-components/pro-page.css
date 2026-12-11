@@ -1,8 +1,9 @@
 /**
  * QUOI     — les styles de la page de l'offre /pro (features/pro : ProPage, PlanCard, ProFaq,
  *            ReferralCard).
- * POURQUOI — maquettes `2027 — Offre Pro` et `2027 mobile — Offre Pro` : deux cartes côte à côte,
- *            le Pro au liseré terre ; sur téléphone, l'une sous l'autre, le Pro d'abord.
+ * POURQUOI — maquette Claude Design « l'offre à trois formules », variante B (11/12/2026) : trois
+ *            cartes côte à côte, Éclaireur au liseré terre, Conquérant en carte sombre ; sur
+ *            téléphone, l'une sous l'autre, Éclaireur d'abord.
  */
 
 .pro-page {
@@ -47,7 +48,7 @@
 /* --- Les cartes ---------------------------------------------------------- */
 .pro-page__plans {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(var(--plan-card-min), 1fr));
   gap: var(--space-20);
   align-items: start;
   width: 100%;
@@ -66,6 +67,117 @@
 
 .plan-card--pro {
   border: var(--pro-card-border) solid var(--status-ok-ink);
+}
+
+.plan-card--conquerant {
+  border-color: var(--conquerant-line);
+  background: var(--conquerant-surface);
+  color: var(--conquerant-ink);
+}
+
+.plan-card--conquerant .plan-card__name,
+.plan-card--conquerant .plan-card__big,
+.plan-card--conquerant .plan-card__list {
+  color: var(--conquerant-ink);
+}
+
+.plan-card--conquerant .plan-card__unit,
+.plan-card--conquerant .plan-card__note,
+.plan-card--conquerant .plan-card__group,
+.plan-card--conquerant .plan-card__hint {
+  color: var(--conquerant-soft);
+}
+
+.plan-card--conquerant .plan-card__rule {
+  border-top-color: var(--conquerant-rule);
+}
+
+.plan-card--conquerant .plan-card__list svg {
+  color: var(--conquerant-accent);
+}
+
+.plan-card--conquerant .plan-card__cta {
+  background: var(--conquerant-cta-surface);
+  color: var(--conquerant-cta-ink);
+}
+
+.plan-card--conquerant .plan-card__cta:hover:not(:disabled) {
+  background: var(--conquerant-cta-hover);
+}
+
+.plan-card__launch,
+.plan-card__soon {
+  width: fit-content;
+  border-radius: var(--round-full);
+  background: var(--conquerant-chip);
+  color: var(--conquerant-accent);
+  font: var(--type-pro-badge);
+}
+
+.plan-card__launch {
+  margin-top: var(--space-6);
+  padding: var(--space-2) var(--space-10);
+}
+
+.plan-card__soon {
+  padding: var(--space-2) var(--space-8);
+}
+
+.plan-card__coming {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  font: var(--type-pro-list);
+}
+
+.plan-card__coming li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.plan-card__support {
+  display: flex;
+  gap: var(--space-10);
+  font: var(--type-report-line);
+  color: var(--conquerant-accent);
+}
+
+.plan-card__support svg {
+  flex: none;
+  margin-top: var(--space-2);
+}
+
+.plan-card__list--limits li {
+  color: var(--reports-pale-ink);
+}
+
+/* --- HT / TTC ------------------------------------------------------------ */
+.tax-switch {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-12);
+  padding: var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--surface-chip-neutral);
+}
+
+.tax-switch__option {
+  padding: var(--space-8) var(--space-16);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font: var(--type-segmented);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.tax-switch__option--on {
+  border-color: var(--line-card);
+  background: var(--surface-card);
+  color: var(--ink-title);
 }
 
 .plan-card__head,
@@ -246,6 +358,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .tax-switch__option,
   .plan-card__cta {
     transition: none;
   }

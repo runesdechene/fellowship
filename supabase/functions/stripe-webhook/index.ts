@@ -215,6 +215,9 @@ async function syncSubscriptionToDB(entityActorId: string, sub: Stripe.Subscript
   // plan='pro' tant que la sub est active/trialing/past_due (grace), sinon 'free'.
   const plan = LIVE_STATUSES.includes(status) ? 'pro' : 'free'
   const interval = sub.items.data[0]?.price.recurring?.interval ?? null
+  // Conquérant se lit au montant : 99 € TTC, 149 € plus tard, et les anciens annuels (150 € TTC)
+  // y passent d'office (Uriel, 11/12/2026). Éclaireur (49 €) et les anciens mensuels restent dessous.
+  const formule = (sub.items.data[0]?.price.unit_amount ?? 0) >= 9900 ? 'conquerant' : 'eclaireur'
   const trialEnd = sub.trial_end ? new Date(sub.trial_end * 1000).toISOString() : null
   const periodEnd = new Date(sub.current_period_end * 1000).toISOString()
 
@@ -238,6 +241,7 @@ async function syncSubscriptionToDB(entityActorId: string, sub: Stripe.Subscript
       stripe_subscription_id: sub.id,
       subscription_status: status,
       billing_interval: interval,
+      formule,
       trial_end: trialEnd,
       current_period_end: periodEnd,
       discount_end: discountEnd,

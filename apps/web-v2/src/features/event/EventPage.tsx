@@ -91,7 +91,7 @@ export function EventPage() {
   const { user, actor, person, entities } = useAuth()
   // Sans compte (lot 11b) : la fiche se lit, elle ne se pilote pas.
   const member = Boolean(user)
-  const { pro } = usePlan()
+  const { conquerant } = usePlan()
   const { hash } = useLocation()
   const map = useUrlFlag('carte')
   const apply = useUrlFlag('candidater')
@@ -418,7 +418,7 @@ export function EventPage() {
             net={net}
             revenue={revenue}
             masked={revenueMasked}
-            pro={pro}
+            pro={conquerant}
           />
         )}
         <div className="event-page__closing">

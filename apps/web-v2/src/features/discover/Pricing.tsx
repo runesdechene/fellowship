@@ -5,7 +5,7 @@
  */
 import { Check } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { proPriceLines } from '@/lib/pricing'
+import { priceLines } from '@/lib/pricing'
 import { FREE, PRO_ADDS } from '@/lib/pro-offer'
 
 const TRIAL = '14 jours d’essai, annulable en un clic.'
@@ -51,7 +51,7 @@ function Plan({ tone, name, tagline, price, unit, note, cta, items }: PlanProps)
 }
 
 export function Pricing() {
-  const pro = proPriceLines()
+  const pro = priceLines('eclaireur', 'HT')
 
   return (
     <section id="tarif" className="discover-pricing">

@@ -611,6 +611,7 @@ export type Database = {
           department: string | null
           discount_end: string | null
           discount_label: string | null
+          formule: string
           is_ambassador: boolean
           legal_name: string | null
           links: NonNullable<Json>
@@ -648,6 +649,7 @@ export type Database = {
           department?: string | null
           discount_end?: string | null
           discount_label?: string | null
+          formule?: string
           is_ambassador?: boolean
           legal_name?: string | null
           links?: NonNullable<Json>
@@ -684,6 +686,7 @@ export type Database = {
           department?: string | null
           discount_end?: string | null
           discount_label?: string | null
+          formule?: string
           is_ambassador?: boolean
           legal_name?: string | null
           links?: NonNullable<Json>
@@ -3921,6 +3924,7 @@ export type Database = {
           department: string | null
           discount_end: string | null
           discount_label: string | null
+          formule: string
           is_ambassador: boolean
           legal_name: string | null
           links: NonNullable<Json>

@@ -38,7 +38,7 @@ export function ReportsPage() {
   const [params, setParams] = useSearchParams()
   const year = yearFrom(params.get('annee'))
   const { status, years, dates, previousYearRevenue } = useReports(actor?.id, year)
-  const { pro } = usePlan()
+  const { conquerant: pro } = usePlan() // les Bilans sont réservés à Conquérant
   const { status: keyStatus } = useRevenueKey()
   useDeclarePageChrome({ poster: null, lead: null, back: '/' })
 

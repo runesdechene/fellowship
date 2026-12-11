@@ -1,14 +1,17 @@
 /**
- * QUOI     — les deux cartes de l'offre : Gratuit et Pro, leur prix, leur bouton, leurs avantages.
- * POURQUOI — maquette « Offre Pro » : on compare d'un coup d'œil, le Pro porte le liseré terre.
+ * QUOI     — les trois cartes de l'offre : Gratuit (et ce qu'il ne fait pas), Éclaireur et
+ *            Conquérant, leur prix, leur bouton, leurs avantages.
+ * POURQUOI — maquette Claude Design « l'offre à trois formules », variante B (Uriel, 11/12/2026) :
+ *            Éclaireur porte le liseré terre ; Conquérant, en carte sombre, au prix de lancement,
+ *            pousse vers Éclaireur par contraste et dit ce qui vient sans promettre de date.
  * ATTENTION — le prix vient de lib/pricing.ts (celui que Stripe facture). Le bouton ne se reclique
  *            pas pendant l'ouverture du paiement : un seul appel part. Sans SIREN, le serveur
  *            refuse le paiement : la fenêtre de facturation s'ouvre, puis le paiement repart.
  */
-import { ArrowRight, Check } from 'lucide-react'
+import { ArrowRight, Check, Heart, Minus } from 'lucide-react'
 import { useState } from 'react'
 import { formatFullDate } from '@/lib/dates'
-import { proPriceLines } from '@/lib/pricing'
+import { priceLines, type Formule, type Tax } from '@/lib/pricing'
 import { openPortal, startCheckout } from '@/lib/stripe'
 import { BillingDialog } from '../settings/BillingDialog'
 
@@ -20,25 +23,31 @@ const FREE = [
   'Ta vitrine, et son intégration sur ton site avec la mention Fellowship',
 ]
 
-const PRO = [
-  {
-    title: 'Anticiper',
-    items: [
-      'Fouille l’Explorer sur toute l’année',
-      'Un rappel avant chaque clôture de candidature',
-      'Prévenu dès qu’un festival que tu as fait annonce sa nouvelle édition',
-      'Fellowship te trouve des festivals faits pour toi, et te prévient',
-      'Les notes détaillées de chaque festival : affluence, organisation, rentabilité',
-    ],
-  },
-  {
-    title: 'Tenir le cap',
-    items: ['Un objectif de chiffre d’affaires par festival', 'Tes bilans, visibles par toi seul'],
-  },
-  {
-    title: 'Être reconnu',
-    items: ['Le badge Certifié sur ta vitrine', 'L’intégration sans la marque, à tes couleurs'],
-  },
+const FREE_LIMITS = [
+  'Rien au-delà de 6 mois dans l’Explorer',
+  'Aucun rappel avant une clôture de candidature',
+  'Aucune alerte quand un festival annonce sa nouvelle édition',
+  'Notes détaillées et bilans masqués',
+]
+
+const ECLAIREUR = [
+  'L’Explorer sur toute l’année',
+  'Un rappel avant chaque clôture de candidature',
+  'Prévenu dès qu’un festival que tu as fait annonce sa nouvelle édition',
+  'Des festivals faits pour toi, trouvés par Fellowship',
+  'Les notes détaillées : affluence, organisation, rentabilité',
+  'Le badge Certifié et l’intégration à tes couleurs',
+]
+
+const CONQUERANT = [
+  'Un objectif de chiffre d’affaires par festival',
+  'Le bilan de chaque festival, visible par toi seul',
+]
+
+const COMING = [
+  'Tes dossiers de candidature remplis pour toi',
+  'L’inscription à un festival en un clic',
+  'Tes frais kilométriques calculés pour chaque date',
 ]
 
 function Advantages({ items }: { items: string[] }) {
@@ -68,18 +77,31 @@ export function FreeCard({ current }: { current: boolean }) {
       {current && <span className="plan-card__current">Ton offre actuelle</span>}
       <hr className="plan-card__rule" />
       <Advantages items={FREE} />
+      <span className="plan-card__group">Ce que le gratuit ne fait pas :</span>
+      <ul className="plan-card__list plan-card__list--limits">
+        {FREE_LIMITS.map((item) => (
+          <li key={item}>
+            <Minus size={15} strokeWidth={2} />
+            {item}
+          </li>
+        ))}
+      </ul>
     </article>
   )
 }
 
-interface ProCardProps {
-  /** L'enseigne active est déjà Pro (payée, ou offerte par le parrainage). */
+interface PaidCardProps {
+  formule: Formule
+  tax: Tax
+  /** L'enseigne active est sur cette formule (payée, ou offerte pour Éclaireur). */
+  current: boolean
+  /** L'enseigne active est déjà payante, quelle que soit la formule. */
   pro: boolean
-  /** null : compte personnel, le Pro vit sur une enseigne. */
+  /** null : compte personnel, l'offre vit sur une enseigne. */
   entityId: string | null
   /** S'abonner, gérer son abonnement Stripe, ou rien (lib/plan.ts, billingAction). */
   action: 'checkout' | 'portal' | 'none'
-  /** Un Pro offert, sans abonnement : jusqu'à quand il court. */
+  /** Un Éclaireur offert, sans abonnement : jusqu'à quand il court. */
   compedUntil: string | null
   /** Juste après un paiement, le temps que Stripe prévienne la base : on ne propose rien. */
   settling: boolean
@@ -87,16 +109,20 @@ interface ProCardProps {
   trialUsed: boolean
 }
 
-function ctaLabel(action: ProCardProps['action'], pro: boolean, trialUsed: boolean): string {
+function ctaLabel({ formule, action, pro, trialUsed }: PaidCardProps): string {
   if (action === 'portal') return 'Gérer mon abonnement'
+  if (formule === 'conquerant') return 'Devenir Conquérant'
   return pro || trialUsed ? 'M’abonner' : 'Essayer 14 jours gratuitement'
 }
 
-export function ProCard({ pro, entityId, action, compedUntil, settling, trialUsed }: ProCardProps) {
+export function PaidCard(props: PaidCardProps) {
+  const { formule, tax, current, entityId, action, compedUntil, settling } = props
   const [opening, setOpening] = useState(false)
   const [failed, setFailed] = useState(false)
   const [askBilling, setAskBilling] = useState(false)
-  const { big, unit, note } = proPriceLines()
+  const { big, unit, note } = priceLines(formule, tax)
+  const conquerant = formule === 'conquerant'
+  const hintId = `plan-card-hint-${formule}`
 
   async function launch(id: string) {
     setOpening(true)
@@ -104,7 +130,7 @@ export function ProCard({ pro, entityId, action, compedUntil, settling, trialUse
     try {
       if (action === 'portal') {
         await openPortal(id)
-      } else if ((await startCheckout(id)) === 'missing-billing') {
+      } else if ((await startCheckout(id, formule)) === 'missing-billing') {
         setOpening(false)
         setAskBilling(true)
       }
@@ -121,34 +147,41 @@ export function ProCard({ pro, entityId, action, compedUntil, settling, trialUse
   }
 
   return (
-    <article className="plan-card plan-card--pro">
+    <article
+      className={conquerant ? 'plan-card plan-card--conquerant' : 'plan-card plan-card--pro'}
+    >
       <div className="plan-card__head">
-        <span className="plan-card__name">Éclaireur</span>
+        <span className="plan-card__name">{conquerant ? 'Conquérant' : 'Éclaireur'}</span>
         <span className="plan-card__price">
           <span className="plan-card__big">{big}</span>
           <span className="plan-card__unit">{unit}</span>
         </span>
         <span className="plan-card__note">{note}</span>
+        {conquerant && (
+          <span className="plan-card__launch">
+            Prix de lancement, garanti tant que tu restes abonné
+          </span>
+        )}
       </div>
-      {pro && <span className="plan-card__current">Ton offre actuelle</span>}
+      {current && <span className="plan-card__current">Ton offre actuelle</span>}
       <button
         type="button"
         className="plan-card__cta"
         disabled={action === 'none' || opening || settling}
-        aria-describedby={action === 'none' ? 'plan-card-hint' : undefined}
+        aria-describedby={action === 'none' ? hintId : undefined}
         onClick={open}
       >
-        {opening ? 'Ouverture…' : ctaLabel(action, pro, trialUsed)}
+        {opening ? 'Ouverture…' : ctaLabel(props)}
         {!opening && <ArrowRight size={15} strokeWidth={2} />}
       </button>
-      {compedUntil && action === 'checkout' && (
+      {!conquerant && compedUntil && action === 'checkout' && (
         <p className="plan-card__hint">
           Ton Éclaireur offert court jusqu’au {formatFullDate(new Date(compedUntil))}.
         </p>
       )}
       {action === 'none' && (
-        <p className="plan-card__hint" id="plan-card-hint">
-          L’Éclaireur vit sur une enseigne : passe sur ton compte exposant.
+        <p className="plan-card__hint" id={hintId}>
+          Les formules vivent sur une enseigne : passe sur ton compte exposant.
         </p>
       )}
       {failed && (
@@ -169,13 +202,35 @@ export function ProCard({ pro, entityId, action, compedUntil, settling, trialUse
         />
       )}
       <hr className="plan-card__rule" />
-      <span className="plan-card__group">Tout le gratuit, et :</span>
-      {PRO.map((group) => (
-        <div key={group.title} className="plan-card__section">
-          <span className="plan-card__group">{group.title}</span>
-          <Advantages items={group.items} />
-        </div>
-      ))}
+      {conquerant ? (
+        <>
+          <span className="plan-card__group">Tout l’Éclaireur, et :</span>
+          <Advantages items={CONQUERANT} />
+          <span className="plan-card__group">Les grosses nouveautés, dès leur sortie :</span>
+          <ul className="plan-card__coming">
+            {COMING.map((item) => (
+              <li key={item}>
+                <span className="plan-card__soon">À venir</span>
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p className="plan-card__hint">
+            Les nouveautés arrivent au fil des mises à jour, sans date annoncée. Tu en profites dès
+            leur sortie, sans rien payer de plus.
+          </p>
+          <p className="plan-card__support">
+            <Heart size={16} strokeWidth={2} />
+            Et tu soutiens Fellowship : ton abonnement finance les prochaines nouveautés. Pour ceux
+            qui y croient à fond.
+          </p>
+        </>
+      ) : (
+        <>
+          <span className="plan-card__group">Tout le gratuit, et :</span>
+          <Advantages items={ECLAIREUR} />
+        </>
+      )}
     </article>
   )
 }

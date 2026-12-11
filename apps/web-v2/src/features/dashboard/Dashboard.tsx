@@ -28,7 +28,7 @@ export function Dashboard() {
     (entity) => entity.actor_id === actor?.id && entity.subscription_status === 'past_due',
   )
   // En gratuit, les bilans se devinent sous un voile et la bande qui les réclame se tait.
-  const { pro } = usePlan()
+  const { conquerant: pro } = usePlan() // les Bilans sont réservés à Conquérant
   const {
     programmedCount,
     months,
@@ -112,9 +112,10 @@ export function Dashboard() {
           <h2 className="dashboard__section-title">Mes bilans</h2>
           <EmptyInvite
             title="Ton bénéfice, festival par festival"
-            note={`Après chaque date, note tes ventes et tes frais : ${pro ? 'Fellowship' : 'l’Éclaireur'} calcule ce que chaque festival t’a vraiment rapporté.`}
+            note={`Après chaque date, note tes ventes et tes frais : ${pro ? 'Fellowship' : 'Conquérant'} calcule ce que chaque festival t’a vraiment rapporté.`}
             pro={pro}
             preview="chart"
+            formule="conquerant"
           />
         </section>
       )}

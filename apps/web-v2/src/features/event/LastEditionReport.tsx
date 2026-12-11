@@ -15,7 +15,7 @@ import type { LastEditionReport as Report } from './useLastEditionReport'
 import { MaskedAmount } from '@/components/ui/MaskedAmount'
 
 export function LastEditionReport({ report }: { report: Report }) {
-  const { pro } = usePlan()
+  const { conquerant: pro } = usePlan() // les Bilans sont réservés à Conquérant
 
   return (
     <aside className="last-year" aria-label="Ton bilan de l’an passé">
