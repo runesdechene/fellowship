@@ -11,7 +11,7 @@
 import { createClient } from '@supabase/supabase-js'
 import { fillTemplate, genderMissing, templateBody, templateValues } from '../apps/web-v2/src/lib/prospect-template.ts'
 
-const MODELE = 'Premier contact - Uriel' // le modèle d'Uriel, par son nom dans « Modèles et expéditeurs »
+const MODELE = 'Premier contact - Démarchage Festival (général)' // le modèle d'Uriel, par son nom dans « Modèles et expéditeurs »
 const EXPEDITEUR = 'uriel' // uriel@equipe.flw.sh : on ne prend pas les prospects suivis par un autre
 const TAILLE_LOT = 10
 

@@ -105,7 +105,7 @@ export function ProspectionPage() {
             Le lot du jour
           </h2>
           <p className="prospection-soft">
-            Préparé chaque matin par le Prospecteur avec ton modèle « Premier contact - Uriel ».
+            Préparé chaque matin par le Prospecteur avec ton modèle « Démarchage Festival (général) ».
             Envoyé depuis uriel@equipe.flw.sh.
           </p>
         </div>
