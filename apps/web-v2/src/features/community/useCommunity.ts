@@ -15,9 +15,11 @@ import {
   defaultScope,
   pageCursor,
   readFeed,
+  TAB_KINDS,
   readFollowReason,
   readPeople,
   readTags,
+  type CommunityTab,
   type FeedLine,
   type FeedScope,
   type FeedPerson,
@@ -56,6 +58,8 @@ const PAGE_SIZE = 40
 interface CommunityData {
   /** Le fil lu (le demandé, ou celui de defaultScope) : un autre fil demandé ne montre jamais l'ancien. */
   scope: FeedScope
+  /** L'onglet lu : la base pagine ses seules lignes (un avis ancien n'attend pas « Afficher plus »). */
+  tab: CommunityTab
   lines: FeedLine[]
   /** Une page pleine : il en reste peut-être d'autres, plus anciennes. */
   hasMore: boolean
@@ -64,7 +68,11 @@ interface CommunityData {
   followed: Set<string>
 }
 
-async function loadCommunity(actorId: string, requested: FeedScope | null): Promise<CommunityData> {
+async function loadCommunity(
+  actorId: string,
+  requested: FeedScope | null,
+  tab: CommunityTab,
+): Promise<CommunityData> {
   const [crossing, toFollow, follows] = await Promise.all([
     supabase.rpc('crossing_dates', { p_actor: actorId }),
     supabase.rpc('accounts_to_follow', { p_actor: actorId }),
@@ -79,11 +87,13 @@ async function loadCommunity(actorId: string, requested: FeedScope | null): Prom
         p_actor: actorId,
         p_limit: PAGE_SIZE,
         p_scope: scope,
+        p_kinds: [...TAB_KINDS[tab]],
       }),
     ),
   )
   return {
     scope,
+    tab,
     lines,
     hasMore: lines.filter((line) => line.kind !== 'gathering').length >= PAGE_SIZE,
     crossing: must(crossing).map((row) => ({
@@ -134,6 +144,7 @@ async function withMutual(
 
 const EMPTY: CommunityData = {
   scope: 'reseau',
+  tab: 'tout',
   lines: [],
   hasMore: false,
   crossing: [],
@@ -141,7 +152,11 @@ const EMPTY: CommunityData = {
   followed: new Set(),
 }
 
-export function useCommunity(actorId: string | undefined, requested: FeedScope | null) {
+export function useCommunity(
+  actorId: string | undefined,
+  requested: FeedScope | null,
+  tab: CommunityTab,
+) {
   const { person } = useAuth()
   const [data, setData] = useState<CommunityData>(EMPTY)
   const [loading, setLoading] = useState(true)
@@ -190,7 +205,7 @@ export function useCommunity(actorId: string | undefined, requested: FeedScope |
     async function load(id: string) {
       let result: CommunityData | null
       try {
-        result = await loadCommunity(id, requested)
+        result = await loadCommunity(id, requested, tab)
       } catch {
         result = null
       }
@@ -203,7 +218,7 @@ export function useCommunity(actorId: string | undefined, requested: FeedScope |
     return () => {
       cancelled = true
     }
-  }, [actorId, requested, version])
+  }, [actorId, requested, tab, version])
 
   /** « Afficher plus » : la page d'avant la plus ancienne nouvelle, ajoutée au bout. */
   const loadMore = useCallback(async () => {
@@ -219,6 +234,7 @@ export function useCommunity(actorId: string | undefined, requested: FeedScope |
             p_before: before,
             p_limit: PAGE_SIZE,
             p_scope: data.scope,
+            p_kinds: [...TAB_KINDS[data.tab]],
           }),
         ),
       )
@@ -228,7 +244,7 @@ export function useCommunity(actorId: string | undefined, requested: FeedScope |
     } finally {
       setLoadingMore(false)
     }
-  }, [actorId, data.lines, data.scope])
+  }, [actorId, data.lines, data.scope, data.tab])
 
   /** Suivre : le bouton disparaît aussitôt ; si l'écriture échoue, il revient, et rend faux. */
   /** `welcome` : l'abonné souhaite la bienvenue ; la base l'annonce ainsi au nouveau venu. */
@@ -270,7 +286,7 @@ export function useCommunity(actorId: string | undefined, requested: FeedScope |
   )
 
   // Sans fil demandé, le fil lu est le bon ; le défaut écrit ensuite dans l'adresse ne vide rien.
-  const current = requested === null || data.scope === requested
+  const current = (requested === null || data.scope === requested) && data.tab === tab
   return {
     ...data,
     seen,

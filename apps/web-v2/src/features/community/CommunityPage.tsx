@@ -80,7 +80,7 @@ function CommunityScreen() {
     loadMore,
     follow,
     mark,
-  } = useCommunity(actor?.id, requested)
+  } = useCommunity(actor?.id, requested, tab)
 
   // Le fil choisi par défaut s'écrit dans l'adresse : un premier Suivre ne fait pas basculer la page.
   useEffect(() => {

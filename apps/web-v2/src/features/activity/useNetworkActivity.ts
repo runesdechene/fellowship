@@ -1,20 +1,14 @@
 /**
- * QUOI     — charge « Activité de la plateforme » : les quatre dernières nouvelles de tout le
+ * QUOI     — charge « Activité de la plateforme » : les six dernières nouvelles de tout le
  *            monde — arrivées, dates publiques, festivals ajoutés — et les visites des amis.
  * POURQUOI — la même source que « Toute la plateforme » dans Ma communauté
  *            (community_feed, portée « plateforme »), sans les avis, dont l'identité est protégée.
  */
 import { useEffect, useState } from 'react'
-import {
-  activityLines,
-  activityText,
-  readFeed,
-  type ActivityText,
-  type FeedPerson,
-} from '@/lib/community'
+import { activityText, readFeed, type ActivityText, type FeedPerson } from '@/lib/community'
 import { must, supabase } from '@/lib/supabase'
 
-const LIMIT = 4
+const LIMIT = 6
 
 export interface ActivityItem {
   id: string
@@ -29,11 +23,13 @@ async function loadActivity(me: string): Promise<ActivityItem[]> {
     must(await supabase.rpc('community_feed', { p_actor: me, p_scope: 'plateforme' })),
   )
   // Une visite par personne au plus : la base ne rend que la dernière.
-  return activityLines(lines, LIMIT).flatMap((line) => {
-    const text = activityText(line)
-    if (!text || !line.who) return []
-    return [{ id: line.id, occurredAt: line.at, actor: line.who, text }]
-  })
+  return lines
+    .flatMap((line) => {
+      const text = activityText(line)
+      if (!text || !line.who) return []
+      return [{ id: line.id, occurredAt: line.at, actor: line.who, text }]
+    })
+    .slice(0, LIMIT)
 }
 
 export interface NetworkActivity {

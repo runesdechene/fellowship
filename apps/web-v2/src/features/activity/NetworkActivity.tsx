@@ -1,6 +1,6 @@
 /**
  * QUOI     — le fil « Activité de la plateforme » en bas de la barre latérale (sur l'accueil en
- *            mode admin) : quatre nouvelles de toute la plateforme, la plus récente en haut, avec leur âge.
+ *            mode admin) : six nouvelles de toute la plateforme, la plus récente en haut, avec leur âge.
  * POURQUOI — voir le réseau bouger donne envie de revenir ; c'est le seul vert de l'interface,
  *            le point « en direct ». Tout le monde, pas seulement le réseau, pour croiser des
  *            inconnus (Uriel, 01/11/2026). « Tout voir » ouvre « Toute la plateforme » de Ma communauté.

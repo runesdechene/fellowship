@@ -3591,6 +3591,7 @@ export type Database = {
         Args: {
           p_actor: string
           p_before?: string
+          p_kinds?: string[]
           p_limit?: number
           p_scope?: string
         }
