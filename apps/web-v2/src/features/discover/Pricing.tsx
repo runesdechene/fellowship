@@ -1,17 +1,18 @@
 /**
- * QUOI     — le gratuit et le Pro côte à côte.
+ * QUOI     — le gratuit, l'Éclaireur et Conquérant côte à côte.
  * POURQUOI — maquette du 26/11/2026 : on doit voir d'un coup d'œil qu'il y a une partie gratuite.
+ *            Conquérant ajouté le 11/12/2026, sombre comme sur /pro, pour pousser vers l'Éclaireur.
  * ATTENTION — prix et listes viennent de lib/pricing.ts et lib/pro-offer.ts, jamais écrits ici.
  */
 import { Check } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { priceLines } from '@/lib/pricing'
-import { FREE, PRO_ADDS } from '@/lib/pro-offer'
+import { COMING, CONQUERANT, FREE, PRO_ADDS } from '@/lib/pro-offer'
 
 const TRIAL = '14 jours d’essai, annulable en un clic.'
 
 interface PlanProps {
-  tone: 'free' | 'pro'
+  tone: 'free' | 'pro' | 'conquerant'
   name: string
   tagline: string
   price: string
@@ -52,6 +53,7 @@ function Plan({ tone, name, tagline, price, unit, note, cta, items }: PlanProps)
 
 export function Pricing() {
   const pro = priceLines('eclaireur', 'TTC')
+  const conquerant = priceLines('conquerant', 'TTC')
 
   return (
     <section id="tarif" className="discover-pricing">
@@ -79,6 +81,20 @@ export function Pricing() {
           note={`${pro.note}. ${TRIAL}`}
           cta={{ label: 'Essayer l’Éclaireur 14 jours', to: '/pro' }}
           items={PRO_ADDS}
+        />
+        <Plan
+          tone="conquerant"
+          name="Conquérant"
+          tagline="Pour ceux qui y croient à fond"
+          price={conquerant.big}
+          unit={conquerant.unit}
+          note={`${conquerant.note}. Prix de lancement, garanti tant que tu restes abonné.`}
+          cta={{ label: 'Devenir Conquérant', to: '/pro' }}
+          items={[
+            'Tout l’Éclaireur',
+            ...CONQUERANT,
+            ...COMING.map((item) => `Bientôt : ${item.charAt(0).toLowerCase()}${item.slice(1)}`),
+          ]}
         />
       </div>
     </section>

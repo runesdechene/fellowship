@@ -179,7 +179,7 @@
   --plan-cta-ink: var(--discover-cream);
 
   display: flex;
-  flex: 1 1 380px;
+  flex: 1 1 300px;
   flex-direction: column;
   gap: var(--space-22);
   min-width: 0;
@@ -195,6 +195,15 @@
 
   background: var(--discover-accent);
   color: var(--discover-cream);
+}
+
+.discover-plan--conquerant {
+  --plan-soft: var(--conquerant-soft);
+  --plan-cta-bg: var(--conquerant-cta-surface);
+  --plan-cta-ink: var(--conquerant-cta-ink);
+
+  background: var(--conquerant-surface);
+  color: var(--conquerant-ink);
 }
 
 .discover-plan h3 {

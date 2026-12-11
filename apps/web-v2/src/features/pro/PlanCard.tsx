@@ -12,6 +12,7 @@ import { ArrowRight, Check, Heart, Minus } from 'lucide-react'
 import { useState } from 'react'
 import { formatFullDate } from '@/lib/dates'
 import { priceLines, type Formule, type Tax } from '@/lib/pricing'
+import { CONQUERANT, COMING } from '@/lib/pro-offer'
 import { openPortal, startCheckout } from '@/lib/stripe'
 import { BillingDialog } from '../settings/BillingDialog'
 
@@ -37,17 +38,6 @@ const ECLAIREUR = [
   'Des festivals faits pour toi, trouvés par Fellowship',
   'Les notes détaillées : affluence, organisation, rentabilité',
   'Le badge Certifié et l’intégration à tes couleurs',
-]
-
-const CONQUERANT = [
-  'Un objectif de chiffre d’affaires par festival',
-  'Le bilan de chaque festival, visible par toi seul',
-]
-
-const COMING = [
-  'Tes dossiers de candidature remplis pour toi',
-  'L’inscription à un festival en un clic',
-  'Tes frais kilométriques calculés pour chaque date',
 ]
 
 function Advantages({ items }: { items: string[] }) {
