@@ -1,5 +1,6 @@
 /**
- * QUOI     — le lot du Prospecteur : prépare en brouillons les prochains premiers mails, jusqu'à dix
+ * QUOI     — le lot du Prospecteur : prépare en brouillons, avec le modèle « Connaissance » pour les
+ *            gens qu'Uriel connaît et « Démarchage » pour les autres, les prochains premiers mails, jusqu'à dix
  *            en attente, et dit combien il en a posé.
  * POURQUOI — remplacer les dix mails par jour de Mathéo. Uriel les relit et les envoie depuis la page
  *            Prospection de l'admin, par prospect-send, sous son nom (11/12/2026).
@@ -11,7 +12,9 @@
 import { createClient } from '@supabase/supabase-js'
 import { fillTemplate, genderMissing, templateBody, templateValues } from '../apps/web-v2/src/lib/prospect-template.ts'
 
-const MODELE = 'Premier contact - Démarchage Festival (général)' // le modèle d'Uriel, par son nom dans « Modèles et expéditeurs »
+// Les modèles d'Uriel, par leur nom dans « Modèles et expéditeurs » : ceux qu'il connaît, et les autres.
+const CONNAISSANCE = 'Premier contact - Connaissance - Uriel'
+const DEMARCHAGE = 'Premier contact - Démarchage Festival (général)'
 const EXPEDITEUR = 'uriel' // uriel@equipe.flw.sh : on ne prend pas les prospects suivis par un autre
 const TAILLE_LOT = 10
 
@@ -23,10 +26,18 @@ const db = createClient(url, key, { auth: { persistSession: false } })
 type Prospect = { id: string; name: string | null; gender: string | null; brand: string | null
   activity: string | null; city: string | null; source: string | null }
 
-const { data: modele, error: mErr } = await db.from('prospect_templates')
-  .select('id, subject, body, body_feminine').eq('name', MODELE).is('archived_at', null).maybeSingle()
+const { data: modeles, error: mErr } = await db.from('prospect_templates')
+  .select('id, name, subject, body, body_feminine').is('archived_at', null)
 if (mErr) throw mErr
-if (!modele) throw new Error(`Modèle « ${MODELE} » introuvable : Uriel doit le créer dans l'admin.`)
+// Le nom se compare sans les espaces des bords : un nom tapé dans l'admin peut en garder un.
+function trouver(nom: string) {
+  const m = modeles.find((t) => t.name.trim() === nom)
+  if (!m) throw new Error(`Modèle « ${nom} » introuvable : Uriel doit le créer dans l'admin.`)
+  return m
+}
+const connaissance = trouver(CONNAISSANCE)
+const demarchage = trouver(DEMARCHAGE)
+const modeleDe = (p: Prospect) => (/connaissance/i.test(p.source ?? '') ? connaissance : demarchage)
 
 const { data: sender, error: sErr } = await db.from('prospect_senders')
   .select('user_id').eq('alias', EXPEDITEUR).eq('active', true).single()
@@ -48,10 +59,11 @@ if (manque <= 0) {
   if (error) throw error
   const pris = new Set(deja.map((d) => d.prospect_id))
   const lot = (data as Prospect[])
-    .filter((p) => !pris.has(p.id) && !genderMissing(modele, p.gender))
+    .filter((p) => !pris.has(p.id) && !genderMissing(modeleDe(p), p.gender))
     .slice(0, manque)
     .map((p) => {
       const values = templateValues(p)
+      const modele = modeleDe(p)
       return { prospect_id: p.id, template_id: modele.id, subject: fillTemplate(modele.subject, values),
         body: fillTemplate(templateBody(modele, p.gender), values) }
     })

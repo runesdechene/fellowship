@@ -105,8 +105,8 @@ export function ProspectionPage() {
             Le lot du jour
           </h2>
           <p className="prospection-soft">
-            Préparé chaque matin par le Prospecteur avec ton modèle « Démarchage Festival (général) ».
-            Envoyé depuis uriel@equipe.flw.sh.
+            Préparé chaque matin par le Prospecteur avec tes modèles « Connaissance » ou «
+            Démarchage », selon la source. Envoyé depuis uriel@equipe.flw.sh.
           </p>
         </div>
         <LotCard drafts={drafts} onSent={reload} />
