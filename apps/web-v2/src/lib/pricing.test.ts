@@ -30,9 +30,9 @@ describe('priceLines', () => {
 })
 
 describe('taxFrom', () => {
-  it('hors taxes par défaut', () => {
-    expect(taxFrom(null)).toBe('HT')
-    expect(taxFrom('ttc')).toBe('TTC')
+  it('TTC par défaut', () => {
+    expect(taxFrom(null)).toBe('TTC')
+    expect(taxFrom('ht')).toBe('HT')
   })
 })
 

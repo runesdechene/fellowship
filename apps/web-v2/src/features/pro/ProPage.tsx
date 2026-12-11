@@ -2,7 +2,7 @@
  * QUOI     — /pro, la page de l'offre : l'accroche, le choix HT / TTC, les cartes Gratuit,
  *            Éclaireur et Conquérant, le parrainage, la FAQ ; et le bandeau du retour de Stripe.
  * POURQUOI — toutes les invitations du gratuit mènent ici (maquette « Offre Pro »). Le Pro est
- *            annuel seulement (11/12/2026). Le choix HT / TTC vit dans l'adresse (`?prix=ttc`).
+ *            annuel seulement (11/12/2026). Le choix HT / TTC vit dans l'adresse (`?prix=ht`).
  * ATTENTION — sur téléphone, la carte Pro passe en premier (ordre CSS).
  */
 import { useSearchParams } from 'react-router-dom'
@@ -32,7 +32,7 @@ function bannerText(state: Exclude<ReturnState, 'none'>, trialEnd: string | null
 function TaxSwitch({ value, onChange }: { value: Tax; onChange: (next: Tax) => void }) {
   return (
     <div className="tax-switch" role="group" aria-label="Afficher les prix">
-      {(['HT', 'TTC'] as const).map((tax) => (
+      {(['TTC', 'HT'] as const).map((tax) => (
         <button
           key={tax}
           type="button"
@@ -85,7 +85,7 @@ export function ProPage() {
             // L'autre paramètre (le retour de Stripe) reste : on ne coupe pas sa relecture.
             setParams((current) => {
               const params = new URLSearchParams(current)
-              if (next === 'TTC') params.set('prix', 'ttc')
+              if (next === 'HT') params.set('prix', 'ht')
               else params.delete('prix')
               return params
             })

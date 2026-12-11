@@ -51,7 +51,7 @@ function Plan({ tone, name, tagline, price, unit, note, cta, items }: PlanProps)
 }
 
 export function Pricing() {
-  const pro = priceLines('eclaireur', 'HT')
+  const pro = priceLines('eclaireur', 'TTC')
 
   return (
     <section id="tarif" className="discover-pricing">

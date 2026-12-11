@@ -3,7 +3,7 @@
  *            l'offre en dit, hors taxes ou TTC.
  * POURQUOI — un seul endroit : un changement de prix ne touche que ce fichier, en même temps que
  *            Stripe. Annuel seulement depuis le 11/12/2026 (Uriel : les exposants saturent
- *            d'abonnements mensuels). La page parle à des pros : HT par défaut, ramené au mois ;
+ *            d'abonnements mensuels). Prix TTC d'office (Uriel, 11/12/2026), ramenés au mois ;
  *            l'annuel facturé s'écrit dessous.
  * ATTENTION — ces montants DOIVENT être ceux que Stripe facture (STRIPE_PRICE_ECLAIREUR et
  *            STRIPE_PRICE_CONQUERANT, saisis TTC, taxes incluses) : afficher un prix et en facturer
@@ -38,9 +38,9 @@ export function priceLines(
   }
 }
 
-/** `?prix=ttc` affiche les prix TTC ; tout le reste, hors taxes. */
+/** TTC d'office (Uriel, 11/12/2026) ; `?prix=ht` affiche les prix hors taxes. */
 export function taxFrom(raw: string | null): Tax {
-  return raw === 'ttc' ? 'TTC' : 'HT'
+  return raw === 'ht' ? 'HT' : 'TTC'
 }
 
 /** Le rythme d'un abonnement en cours, selon son intervalle Stripe (`year` ou `month`). */

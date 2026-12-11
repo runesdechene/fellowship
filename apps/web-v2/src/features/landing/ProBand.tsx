@@ -27,7 +27,7 @@ function Advantages({ items }: { items: string[] }) {
 }
 
 export function ProBand({ showcase }: { showcase: Showcase | null }) {
-  const pro = priceLines('eclaireur', 'HT')
+  const pro = priceLines('eclaireur', 'TTC')
   return (
     <LandingBand
       tone="earth"
@@ -51,7 +51,7 @@ export function ProBand({ showcase }: { showcase: Showcase | null }) {
             </div>
             <div>
               <p className="landing-pro__big">{pro.big}</p>
-              <p className="landing-pro__label">L’Éclaireur, HT par mois</p>
+              <p className="landing-pro__label">L’Éclaireur, TTC par mois</p>
               <p className="landing-pro__note">
                 {pro.note}. 14 jours d’essai, annulable en un clic.
               </p>
