@@ -4,8 +4,8 @@
  * POURQUOI — Uriel valide le lot ici chaque matin (11/12/2026). Chaque mail part par prospect-send,
  *            sous son nom, et son brouillon s'efface une fois parti. Le modèle se change ligne par
  *            ligne (« Démarchage » par défaut), et l'aperçu se réécrit sur place avant l'envoi.
- * ATTENTION — l'envoi est un à un et s'arrête à la première erreur : un mail parti n'est jamais
- *            renvoyé, puisque son brouillon est déjà effacé.
+ * ATTENTION — l'envoi (une ligne, ou tous les cochés) est un à un et s'arrête à la première
+ *            erreur : un mail parti n'est jamais renvoyé, puisque son brouillon est déjà effacé.
  */
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -45,7 +45,7 @@ export function LotCard({ drafts, templates, onChange }: LotCardProps) {
     })
   }
 
-  async function send() {
+  async function send(list: Draft[]) {
     setSending(true)
     setError(null)
     try {
@@ -57,10 +57,10 @@ export function LotCard({ drafts, templates, onChange }: LotCardProps) {
           .select('id, subject, body')
           .in(
             'id',
-            chosen.map((d) => d.id),
+            list.map((d) => d.id),
           ),
       )
-      for (const draft of chosen) {
+      for (const draft of list) {
         const text = saved.find((d) => d.id === draft.id)
         if (!text) continue
         await sendProspectEmail({
@@ -181,6 +181,15 @@ export function LotCard({ drafts, templates, onChange }: LotCardProps) {
               >
                 Aperçu
               </Button>
+              <Button
+                variant="bare"
+                disabled={sending}
+                onClick={() => {
+                  void send([draft])
+                }}
+              >
+                Envoyer
+              </Button>
               {preview === draft.id && (
                 <div className="prospection-lot__text prospection-lot__preview">
                   <DraftInput
@@ -216,7 +225,7 @@ export function LotCard({ drafts, templates, onChange }: LotCardProps) {
           variant="action"
           disabled={sending || chosen.length === 0}
           onClick={() => {
-            void send()
+            void send(chosen)
           }}
         >
           {sending ? 'Envoi en cours…' : `Envoyer les ${String(chosen.length)} mails`}
