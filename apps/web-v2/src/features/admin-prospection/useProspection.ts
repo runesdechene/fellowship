@@ -46,7 +46,9 @@ async function loadProspection(): Promise<Prospection> {
     // shortcut: les 500 derniers messages suffisent à trouver les réponses en attente ; une RPC au-delà.
     supabase
       .from('prospect_messages')
-      .select('prospect_id, direction, body_text, created_at, prospects(name, brand)')
+      .select(
+        'prospect_id, direction, body_text, created_at, prospects!prospect_messages_prospect_id_fkey(name, brand)',
+      )
       .not('prospect_id', 'is', null)
       .order('created_at', { ascending: false })
       .order('id', { ascending: false })
