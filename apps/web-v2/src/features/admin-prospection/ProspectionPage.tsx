@@ -62,6 +62,8 @@ export function ProspectionPage() {
         <p className="admin-page__lede">{morningLine(steps.filter((s) => !s.done).length)}</p>
       </header>
 
+      <ProgressSection progress={data.progress} />
+
       <ol className="prospection-steps">
         {steps.map((step) => (
           <li key={step.pill} className="prospection-step" data-done={step.done || undefined}>
@@ -133,8 +135,6 @@ export function ProspectionPage() {
           </ul>
         </section>
       )}
-
-      <ProgressSection progress={data.progress} />
     </div>
   )
 }
