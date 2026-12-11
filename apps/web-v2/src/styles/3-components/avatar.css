@@ -29,3 +29,29 @@
 .avatar-stack > .avatar + .avatar {
   margin-left: var(--avatar-overlap);
 }
+
+/* Une initiale teintée quand il n'y a pas de photo : la teinte suit le nom (lib/prospection, toneOf). */
+.avatar--tone-terre {
+  background: var(--tone-terre-surface);
+  color: var(--tone-terre-ink);
+}
+
+.avatar--tone-prune {
+  background: var(--tone-prune-surface);
+  color: var(--tone-prune-ink);
+}
+
+.avatar--tone-bleu {
+  background: var(--tone-bleu-surface);
+  color: var(--tone-bleu-ink);
+}
+
+.avatar--tone-sauge {
+  background: var(--tone-sauge-surface);
+  color: var(--tone-sauge-ink);
+}
+
+.avatar--tone-ocre {
+  background: var(--tone-ocre-surface);
+  color: var(--tone-ocre-ink);
+}

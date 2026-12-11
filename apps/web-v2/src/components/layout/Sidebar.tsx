@@ -27,6 +27,7 @@ import {
   House,
   Store,
   Tag,
+  Sunrise,
   Target,
   Telescope,
   Users,
@@ -84,6 +85,12 @@ const ADMIN_ITEMS = [
     label: 'Comptes',
     Icon: Users,
     prefixes: ['/admin/comptes', '/admin/enseignes', '/admin/personnes'],
+  },
+  {
+    to: '/admin/prospection',
+    label: 'Prospection',
+    Icon: Sunrise,
+    prefixes: ['/admin/prospection'],
   },
   { to: '/admin/prospects', label: 'Prospects', Icon: Target, prefixes: ['/admin/prospects'] },
   {

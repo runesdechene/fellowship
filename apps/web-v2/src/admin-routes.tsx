@@ -6,6 +6,7 @@ import type { ReactNode } from 'react'
 import { AccountsPage } from '@/features/admin-accounts/AccountsPage'
 import { BoardPage } from '@/features/admin-board/BoardPage'
 import { HomePage } from '@/features/admin-home/HomePage'
+import { ProspectionPage } from '@/features/admin-prospection/ProspectionPage'
 import { ProspectPage } from '@/features/admin-prospects/ProspectPage'
 import { ProspectsPage } from '@/features/admin-prospects/ProspectsPage'
 import { TemplatesPage } from '@/features/admin-prospects/TemplatesPage'
@@ -23,6 +24,7 @@ export const ADMIN_ROUTES: [string, ReactNode][] = [
   ['/admin/accueil', <HomePage />],
   ['/admin/taches', <BoardPage />],
   ['/admin/comptes', <AccountsPage />],
+  ['/admin/prospection', <ProspectionPage />],
   ['/admin/prospects', <ProspectsPage />],
   ['/admin/prospects/modeles', <TemplatesPage />],
   ['/admin/prospects/non-classes', <UnclassifiedPage />],

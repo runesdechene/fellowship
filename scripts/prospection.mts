@@ -1,18 +1,18 @@
 /**
- * QUOI     — le lot du Prospecteur : `lot` montre les prochains mails, `envoyer <id…>` les envoie.
- * POURQUOI — remplacer les dix mails par jour de Mathéo. L'agent prépare, Uriel valide dans le canal
- *            Prospectage, puis l'envoi passe par prospect-send, au nom d'Uriel, comme depuis l'admin.
- * ATTENTION — le texte vient du modèle d'Uriel, rempli ici à l'identique au moment de montrer et au
- *            moment d'envoyer : ce qu'il a validé est ce qui part. La clé de service reste dans `.env`.
+ * QUOI     — le lot du Prospecteur : prépare en brouillons les prochains premiers mails, jusqu'à dix
+ *            en attente, et dit combien il en a posé.
+ * POURQUOI — remplacer les dix mails par jour de Mathéo. Uriel les relit et les envoie depuis la page
+ *            Prospection de l'admin, par prospect-send, sous son nom (11/12/2026).
+ * ATTENTION — le texte est le modèle d'Uriel, rempli ici ; rien n'est écrit à la main. Un lot non
+ *            envoyé ne s'empile pas : on complète jusqu'à dix, jamais plus.
  *
- *   node --env-file=.env scripts/prospection.mts lot
- *   node --env-file=.env scripts/prospection.mts envoyer <id> <id> …
+ *   node --env-file=.env scripts/prospection.mts
  */
 import { createClient } from '@supabase/supabase-js'
 import { fillTemplate, genderMissing, templateBody, templateValues } from '../apps/web-v2/src/lib/prospect-template.ts'
 
 const MODELE = 'Premier contact - Uriel' // le modèle d'Uriel, par son nom dans « Modèles et expéditeurs »
-const EXPEDITEUR = 'uriel' // uriel@equipe.flw.sh
+const EXPEDITEUR = 'uriel' // uriel@equipe.flw.sh : on ne prend pas les prospects suivis par un autre
 const TAILLE_LOT = 10
 
 const url = process.env.VITE_SUPABASE_URL
@@ -20,72 +20,43 @@ const key = process.env.SUPABASE_SERVICE_ROLE_KEY
 if (!url || !key) throw new Error('VITE_SUPABASE_URL et SUPABASE_SERVICE_ROLE_KEY manquent (--env-file=.env)')
 const db = createClient(url, key, { auth: { persistSession: false } })
 
-const COLONNES = 'id, name, gender, brand, activity, city, source, email'
-
-async function modele() {
-  const { data, error } = await db.from('prospect_templates')
-    .select('id, subject, body, body_feminine').eq('name', MODELE).is('archived_at', null).maybeSingle()
-  if (error) throw error
-  if (!data) throw new Error(`Modèle « ${MODELE} » introuvable : Uriel doit le créer dans l'admin.`)
-  return data
-}
-
-async function expediteur(): Promise<string> {
-  const { data, error } = await db.from('prospect_senders')
-    .select('user_id').eq('alias', EXPEDITEUR).eq('active', true).single()
-  if (error) throw error
-  return data.user_id
-}
-
 type Prospect = { id: string; name: string | null; gender: string | null; brand: string | null
-  activity: string | null; city: string | null; source: string | null; email: string | null }
+  activity: string | null; city: string | null; source: string | null }
 
-function remplir(m: Awaited<ReturnType<typeof modele>>, p: Prospect) {
-  const values = templateValues(p)
-  return { subject: fillTemplate(m.subject, values), body: fillTemplate(templateBody(m, p.gender), values) }
-}
+const { data: modele, error: mErr } = await db.from('prospect_templates')
+  .select('id, subject, body, body_feminine').eq('name', MODELE).is('archived_at', null).maybeSingle()
+if (mErr) throw mErr
+if (!modele) throw new Error(`Modèle « ${MODELE} » introuvable : Uriel doit le créer dans l'admin.`)
 
-async function lot() {
-  const [m, moi] = await Promise.all([modele(), expediteur()])
-  // Jamais contacté, joignable, pas déjà inscrit, et pas suivi par un autre ; les plus anciens d'abord.
-  const { data, error } = await db.from('prospects').select(COLONNES)
+const { data: sender, error: sErr } = await db.from('prospect_senders')
+  .select('user_id').eq('alias', EXPEDITEUR).eq('active', true).single()
+if (sErr) throw sErr
+
+const { data: deja, error: dErr } = await db.from('prospect_brouillons').select('prospect_id')
+if (dErr) throw dErr
+const manque = TAILLE_LOT - deja.length
+
+if (manque <= 0) {
+  console.log(`Rien à préparer : ${deja.length} brouillons attendent déjà sur la page Prospection.`)
+} else {
+  // Jamais contacté, joignable, pas déjà inscrit, pas suivi par un autre ; les plus anciens d'abord.
+  const { data, error } = await db.from('prospects').select('id, name, gender, brand, activity, city, source')
     .not('email', 'is', null).is('unsubscribed_at', null).is('contacted_on', null)
     .eq('email_status', 'pas_envoye').is('user_id', null)
-    .or(`owner_id.is.null,owner_id.eq.${moi}`)
+    .or(`owner_id.is.null,owner_id.eq.${sender.user_id}`)
     .order('created_at').order('id').limit(TAILLE_LOT * 3)
   if (error) throw error
-  const prets = (data as Prospect[]).filter((p) => !genderMissing(m, p.gender)).slice(0, TAILLE_LOT)
-  const { count } = await db.from('prospects').select('id', { count: 'exact', head: true })
-    .not('email', 'is', null).is('contacted_on', null).is('unsubscribed_at', null).is('user_id', null)
-  console.log(JSON.stringify({
-    modele: MODELE, restants: count,
-    // Le texte entier une fois, sur le premier ; chaque ligne n'en montre que ce qui change.
-    exemple: prets[0] ? remplir(m, prets[0]) : null,
-    lot: prets.map((p) => ({ id: p.id, email: p.email, prenom: templateValues(p).prénom, marque: p.brand,
-      source: p.source, objet: remplir(m, p).subject })),
-  }, null, 2))
-}
-
-async function envoyer(ids: string[]) {
-  const [m, moi] = await Promise.all([modele(), expediteur()])
-  const { data, error } = await db.from('prospects').select(COLONNES).in('id', ids)
-  if (error) throw error
-  for (const id of ids) {
-    const p = (data as Prospect[]).find((x) => x.id === id)
-    if (!p) { console.log(`${id} : introuvable`); continue }
-    const res = await fetch(`${url}/functions/v1/prospect-send`, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${key}`, apikey: key!, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ prospectId: id, templateId: m.id, asUserId: moi, ...remplir(m, p) }),
+  const pris = new Set(deja.map((d) => d.prospect_id))
+  const lot = (data as Prospect[])
+    .filter((p) => !pris.has(p.id) && !genderMissing(modele, p.gender))
+    .slice(0, manque)
+    .map((p) => {
+      const values = templateValues(p)
+      return { prospect_id: p.id, template_id: modele.id, subject: fillTemplate(modele.subject, values),
+        body: fillTemplate(templateBody(modele, p.gender), values) }
     })
-    const out = await res.json().catch(() => ({}))
-    console.log(`${p.email} : ${res.ok ? 'parti' : `refusé (${JSON.stringify(out)})`}`)
-    // Un refus du serveur (clé, Resend) arrête le lot : mieux vaut un lot à moitié qu'une série d'échecs.
-    if (!res.ok && res.status !== 400 && res.status !== 409) process.exit(1)
-  }
+  // Le prospect est unique dans la table : une seconde course ne double rien.
+  const { error: iErr } = await db.from('prospect_brouillons').upsert(lot, { onConflict: 'prospect_id', ignoreDuplicates: true })
+  if (iErr) throw iErr
+  console.log(`${lot.length} brouillons préparés ; ${deja.length + lot.length} attendent sur la page Prospection.`)
 }
-
-const [commande, ...args] = process.argv.slice(2)
-if (commande === 'lot') await lot()
-else if (commande === 'envoyer' && args.length) await envoyer(args)
-else console.log('Usage : lot | envoyer <id> <id> …')

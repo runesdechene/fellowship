@@ -1711,6 +1711,49 @@ export type Database = {
           },
         ]
       }
+      prospect_brouillons: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          prospect_id: string
+          subject: string
+          template_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          created_at?: string
+          id?: string
+          prospect_id: string
+          subject: string
+          template_id?: string | null
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          prospect_id?: string
+          subject?: string
+          template_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "prospect_brouillons_prospect_id_fkey"
+            columns: ["prospect_id"]
+            isOneToOne: true
+            referencedRelation: "prospects"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "prospect_brouillons_template_id_fkey"
+            columns: ["template_id"]
+            isOneToOne: false
+            referencedRelation: "prospect_templates"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       prospect_messages: {
         Row: {
           body_text: string
@@ -3881,6 +3924,20 @@ export type Database = {
         Args: { p_actor: string; p_message: string }
         Returns: string
       }
+      messages_a_envoyer: {
+        Args: { p_delai?: string }
+        Returns: {
+          author_name: string
+          conversation_id: string
+          member_actor: string
+          title: string
+          unread: number
+        }[]
+      }
+      messages_lancer_emails: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       modifier_evenement: {
         Args: {
           p_as_entity?: string
@@ -3920,6 +3977,10 @@ export type Database = {
         Returns: boolean
       }
       phone_key: { Args: { p_tel: string }; Returns: string }
+      prevenir_destinataires: {
+        Args: { p_message: string }
+        Returns: undefined
+      }
       prevenir_mentions: {
         Args: { p_before: Json; p_message: string }
         Returns: undefined

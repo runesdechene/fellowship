@@ -1465,6 +1465,14 @@
   --admin-home-pulse-height: 120px;
   --admin-home-mini-height: 64px;
   --admin-home-avatar: 28px;
+  /* La page Prospection de l'admin (11/12/2026) */
+  --prospection-avatar: 32px;
+  --prospection-step-mark: 22px;
+  --prospection-check: 18px;
+  --prospection-check-cell: 44px;
+  --prospection-steps-min: 200px;
+  --prospection-text-width: 68ch;
+  --type-prospection-body: var(--weight-regular) var(--size-14) / 1.5 var(--family-sans);
 
   /* --- ZONE REPORTING (maquettes 2795:233 et 2803:233) --- */
   --type-reporting-month: var(--weight-regular) var(--size-30) / 1 var(--family-display);

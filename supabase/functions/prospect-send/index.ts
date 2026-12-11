@@ -1,6 +1,5 @@
 // prospect-send : envoyer un e-mail de prospection depuis l'adresse @equipe.flw.sh de l'admin appelant.
-// Auth : verify_jwt = true, puis is_admin() — ou la clé de service du Prospecteur (agent local).
-// Seul le suiveur du prospect envoie (ou celui qui lui
+// Auth : verify_jwt = true, puis is_admin(). Seul le suiveur du prospect envoie (ou celui qui lui
 // écrit en premier, qui en devient le suiveur). Le fil : In-Reply-To / References du dernier message.
 // Spec : docs/superpowers/specs/2026-10-16-v2-admin-messagerie-prospection-design.md.
 
@@ -17,25 +16,15 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
   if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405)
 
-  const raw = (await req.json().catch(() => null)) as Record<string, unknown> | null
-  // Le Prospecteur (agent local, lot validé par Uriel) appelle avec la clé de service et nomme
-  // l'admin au nom duquel il écrit ; tout autre appel est celui d'un admin connecté.
-  const authorization = req.headers.get('Authorization') ?? ''
-  let callerId: string
-  if (authorization === `Bearer ${Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')}`) {
-    if (typeof raw?.asUserId !== 'string') return json({ error: 'invalid_body' }, 400)
-    callerId = raw.asUserId
-  } else {
-    const userClient = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!, {
-      global: { headers: { Authorization: authorization } },
-    })
-    const { data: { user } } = await userClient.auth.getUser()
-    if (!user) return json({ error: 'unauthorized' }, 401)
-    const { data: isAdmin } = await userClient.rpc('is_admin')
-    if (isAdmin !== true) return json({ error: 'forbidden' }, 403)
-    callerId = user.id
-  }
+  const userClient = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!, {
+    global: { headers: { Authorization: req.headers.get('Authorization') ?? '' } },
+  })
+  const { data: { user } } = await userClient.auth.getUser()
+  if (!user) return json({ error: 'unauthorized' }, 401)
+  const { data: isAdmin } = await userClient.rpc('is_admin')
+  if (isAdmin !== true) return json({ error: 'forbidden' }, 403)
 
+  const raw = (await req.json().catch(() => null)) as Record<string, unknown> | null
   const prospectId = typeof raw?.prospectId === 'string' ? raw.prospectId : ''
   const templateId = typeof raw?.templateId === 'string' ? raw.templateId : null
   const subject = typeof raw?.subject === 'string' ? raw.subject : ''
@@ -51,18 +40,18 @@ Deno.serve(async (req) => {
     if (!prospect) return json({ error: 'invalid_body' }, 400)
     const { data: sender, error: sErr } = await admin.from('prospect_senders')
       .select('id, alias, display_name, signature, active')
-      .eq('user_id', callerId).eq('active', true).order('created_at').limit(1).maybeSingle()
+      .eq('user_id', user.id).eq('active', true).order('created_at').limit(1).maybeSingle()
     if (sErr) throw sErr
 
     const refusal = sendRefusal({
       email: prospect.email, unsubscribedAt: prospect.unsubscribed_at, ownerId: prospect.owner_id,
-      callerId, senderActive: Boolean(sender), subject, body,
+      callerId: user.id, senderActive: Boolean(sender), subject, body,
     })
     if (refusal || !sender) return json({ error: refusal ?? 'no_sender' }, 400)
 
     // Réclamer le prospect en une seule écriture : si un autre admin l'a pris entre-temps, rien ne part.
-    const { data: claimed, error: cErr } = await admin.from('prospects').update({ owner_id: callerId })
-      .eq('id', prospectId).or(`owner_id.is.null,owner_id.eq.${callerId}`)
+    const { data: claimed, error: cErr } = await admin.from('prospects').update({ owner_id: user.id })
+      .eq('id', prospectId).or(`owner_id.is.null,owner_id.eq.${user.id}`)
       .select('id').maybeSingle()
     if (cErr) throw cErr
     if (!claimed) return json({ error: 'not_owner' }, 409)
