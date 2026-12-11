@@ -27,6 +27,7 @@ interface LotCardProps {
 export function LotCard({ drafts, templates, onChange }: LotCardProps) {
   const [off, setOff] = useState<ReadonlySet<string>>(new Set())
   const [open, setOpen] = useState(false)
+  const [preview, setPreview] = useState<string | null>(null)
   const [sending, setSending] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const chosen = drafts.filter((d) => !off.has(d.id))
@@ -144,6 +145,22 @@ export function LotCard({ drafts, templates, onChange }: LotCardProps) {
                   if (template) void retemplate(draft, template)
                 }}
               />
+              <Button
+                variant="bare"
+                aria-expanded={preview === draft.id}
+                onClick={() => {
+                  setPreview(preview === draft.id ? null : draft.id)
+                }}
+              >
+                Aperçu
+              </Button>
+              {preview === draft.id && (
+                <p className="prospection-lot__text prospection-lot__preview">
+                  <strong>Objet : {draft.subject}</strong>
+                  {'\n\n'}
+                  {draft.body}
+                </p>
+              )}
               <span className="prospection-soft">{draft.source}</span>
             </li>
           )
