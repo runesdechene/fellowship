@@ -109,14 +109,6 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
       .update({ legal_name: collectedName })
       .eq('actor_id', entityActorId)
   }
-
-  // Cadeau filleul (essai 30j) consommé : on le verrouille pour ne pas le ré-octroyer
-  // si le filleul résilie pendant l'essai puis se réabonne.
-  await getSupabaseAdmin()
-    .from('referrals')
-    .update({ filleul_gift_granted: true })
-    .eq('filleul_entity_id', entityActorId)
-    .eq('status', 'attributed')
 }
 
 async function handleSubscriptionUpdated(sub: Stripe.Subscription) {
@@ -280,43 +272,9 @@ async function rewardReferrerIfAny(filleulEntityId: string, invoice: Stripe.Invo
     .maybeSingle()
   if (!claimed) return // déjà récompensé par un autre passage
 
-  // Charge le parrain (entité).
-  const { data: parrain } = await admin
-    .from('entities')
-    .select('actor_id, plan, stripe_customer_id, stripe_subscription_id, comped_pro_until')
-    .eq('actor_id', ref.parrain_entity_id)
-    .maybeSingle()
-  if (!parrain) return
-
-  const parrainIsPro = parrain.plan === 'pro' && !!parrain.stripe_subscription_id
-  if (parrainIsPro) {
-    // Parrain Pro → crédit d'un mois de son plan sur son customer balance (négatif = crédit).
-    const sub = await getStripe().subscriptions.retrieve(parrain.stripe_subscription_id as string)
-    const price = sub.items.data[0]?.price
-    const unit = price?.unit_amount ?? 0
-    const interval = price?.recurring?.interval ?? 'month'
-    // monthlyCreditCents (cf. src/lib/referral.ts, dupliqué ici : edge runtime isolé).
-    const creditCents = unit <= 0 ? 0 : (interval === 'year' ? Math.round(unit / 12) : unit)
-    if (creditCents > 0 && parrain.stripe_customer_id) {
-      await getStripe().customers.createBalanceTransaction(parrain.stripe_customer_id, {
-        amount: -creditCents,
-        currency: price?.currency ?? 'eur',
-        description: 'Parrainage Fellowship — 1 mois offert',
-      })
-    }
-  } else {
-    // Parrain gratuit → 1 mois de Pro offert (hors Stripe) via comped_pro_until.
-    const base = parrain.comped_pro_until && new Date(parrain.comped_pro_until) > new Date()
-      ? new Date(parrain.comped_pro_until)
-      : new Date()
-    base.setMonth(base.getMonth() + 1)
-    await admin.from('entities')
-      .update({ comped_pro_until: base.toISOString() })
-      .eq('actor_id', parrain.actor_id)
-  }
-
-  // Badge Ambassadeur permanent (1er filleul payant).
+  // Le parrainage n'offre plus que le badge (Uriel, 11/12/2026) : plus de mois offert, ni au
+  // parrain ni au filleul, depuis que l'abonnement est annuel.
   await admin.from('entities')
     .update({ is_ambassador: true })
-    .eq('actor_id', parrain.actor_id)
+    .eq('actor_id', ref.parrain_entity_id)
 }

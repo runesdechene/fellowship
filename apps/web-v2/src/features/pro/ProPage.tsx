@@ -18,7 +18,7 @@ import { ProFaq } from './ProFaq'
 import { ReferralCard } from './ReferralCard'
 import { useCheckoutReturn, type ReturnState } from './useCheckoutReturn'
 
-/** L'essai dure 14 jours, 30 pour un filleul : la date vient de Stripe, jamais d'un nombre écrit ici.
+/** L'essai dure 14 jours : la date vient de Stripe, jamais d'un nombre écrit ici.
  *  Elle ne se lit qu'une fois le Pro arrivé : avant, `trial_end` peut être celui d'un ancien essai. */
 function bannerText(state: Exclude<ReturnState, 'none'>, trialEnd: string | null): string {
   if (state === 'late')

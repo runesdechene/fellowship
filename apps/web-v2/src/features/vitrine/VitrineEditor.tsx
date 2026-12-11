@@ -95,8 +95,14 @@ export function VitrineEditor({ vitrine, onClose, onSaved }: VitrineEditorProps)
                 Certifié
               </span>
             )}
-            {vitrine.ambassador && (
-              <span className="vitrine-badge vitrine-badge--soft">Ambassadeur</span>
+            {vitrine.recruits > 0 && (
+              <span
+                className="vitrine-badge vitrine-badge--soft"
+                title={`${String(vitrine.recruits)} ${vitrine.recruits > 1 ? 'exposants ramenés' : 'exposant ramené'} sur Fellowship`}
+              >
+                Ambassadeur
+                <span className="vitrine-badge__count">{vitrine.recruits}</span>
+              </span>
             )}
           </div>
 

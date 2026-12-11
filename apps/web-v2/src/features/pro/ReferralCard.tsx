@@ -28,11 +28,11 @@ export function ReferralCard({ entityId, brandName }: { entityId: string; brandN
     <section className="plan-card referral-card">
       <div className="plan-card__head">
         <h2 className="plan-card__name">Parraine un exposant</h2>
-        <span className="plan-card__note">Offre un mois, gagne un mois</span>
+        <span className="plan-card__note">Deviens Ambassadeur</span>
       </div>
       <p className="plan-card__hint">
-        Ton filleul essaie l’Éclaireur 30 jours au lieu de 14. Tu gagnes un mois dès qu’il paie sa
-        première facture.
+        Fais connaître Fellowship aux exposants que tu croises. Chacun qui s’inscrit avec ton code
+        s’ajoute au badge Ambassadeur de ta vitrine.
       </p>
       {failed && (
         <p className="plan-card__hint">Ton code n’a pas pu se charger. Recharge la page.</p>
@@ -59,10 +59,7 @@ export function ReferralCard({ entityId, brandName }: { entityId: string; brandN
             </Button>
           </div>
           <hr className="plan-card__rule" />
-          <p className="plan-card__hint">
-            {referralStats(referral.rewarded, referral.pending)}
-            {referral.ambassador && ' · Ambassadeur Fellowship'}
-          </p>
+          <p className="plan-card__hint">{referralStats(referral.rewarded + referral.pending)}</p>
         </>
       )}
     </section>

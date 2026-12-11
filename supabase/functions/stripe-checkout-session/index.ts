@@ -131,19 +131,10 @@ Deno.serve(async (req) => {
     // Le nom définitif sera celui collecté au Checkout (customer_update[name]=auto).
     await syncCustomerBilling(stripe, customerId, { legalName: effLegalName || entity.brand_name || '', siren: effSiren })
 
-    // Parrainage : le filleul parrainé (rattachement en attente, cadeau non encore consommé)
-    // bénéficie d'un essai de 30 jours au lieu de 14. Pas de coupon (qui buggerait sur l'annuel).
-    const { data: pendingRef } = await admin
-      .from('referrals')
-      .select('id')
-      .eq('filleul_entity_id', entity.actor_id)
-      .eq('status', 'attributed')
-      .eq('filleul_gift_granted', false)
-      .maybeSingle()
     // Un seul essai par enseigne (Uriel, 19/10/2026) : un client Stripe qui a déjà eu un
     // abonnement, quel qu'en soit l'état, se réabonne sans essai. Stripe fait foi, pas notre base.
     const earlier = await stripe.subscriptions.list({ customer: customerId, status: 'all', limit: 1 })
-    const trialDays = earlier.data.length > 0 ? 0 : pendingRef ? 30 : 14
+    const trialDays = earlier.data.length > 0 ? 0 : 14
 
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',

@@ -1,6 +1,6 @@
 /**
- * QUOI     — le parrainage d'une enseigne : son code (créé à la première visite), ses filleuls payants
- *            et en attente, son badge Ambassadeur.
+ * QUOI     — le parrainage d'une enseigne : son code (créé à la première visite), ses filleuls, payants
+ *            ou non.
  * POURQUOI — chantier 3 (19/10/2026) : la carte « Parraine un exposant » de /pro.
  * ATTENTION — le code naît du nom de l'enseigne ; la base règle les doublons (RUNES, RUNES2…).
  */
@@ -12,7 +12,6 @@ export interface Referral {
   code: string
   rewarded: number
   pending: number
-  ambassador: boolean
 }
 
 async function loadReferral(entityId: string, brandName: string): Promise<Referral | null> {
@@ -29,7 +28,6 @@ async function loadReferral(entityId: string, brandName: string): Promise<Referr
     code: row.code,
     rewarded: row.rewarded_count,
     pending: row.pending_count,
-    ambassador: row.is_ambassador,
   }
 }
 

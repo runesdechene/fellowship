@@ -20,11 +20,9 @@ describe('referralLink', () => {
 })
 
 describe('referralStats', () => {
-  test('payants, mois gagnés, puis en attente', () => {
-    expect(referralStats(0, 0)).toBe('Aucun filleul payant pour l’instant')
-    expect(referralStats(1, 0)).toBe('1 filleul payant · 1 mois gagné')
-    expect(referralStats(3, 2)).toBe(
-      '3 filleuls payants · 3 mois gagnés · 2 en attente de leur première facture',
-    )
+  test('le nombre d’exposants ramenés', () => {
+    expect(referralStats(0)).toBe('Personne pour l’instant : ton badge apparaît au premier.')
+    expect(referralStats(1)).toBe('1 exposant ramené')
+    expect(referralStats(3)).toBe('3 exposants ramenés')
   })
 })

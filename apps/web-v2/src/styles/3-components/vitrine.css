@@ -125,6 +125,10 @@
   background: var(--surface-chip-neutral);
 }
 
+.vitrine-badge__count {
+  font: var(--type-chip-strong);
+}
+
 .vitrine-head__meta {
   display: flex;
   align-items: center;

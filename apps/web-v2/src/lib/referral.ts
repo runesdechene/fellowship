@@ -23,17 +23,10 @@ export function referralLink(origin: string, code: string): string {
   return `${origin}/?r=${code}`
 }
 
-function months(count: number): string {
-  return count === 1 ? '1 mois gagné' : `${String(count)} mois gagnés`
-}
-
-/** Un filleul rapporte un mois quand il paie sa première facture ; avant, il est « en attente ». */
-export function referralStats(rewarded: number, pending: number): string {
-  const paid =
-    rewarded === 0
-      ? 'Aucun filleul payant pour l’instant'
-      : `${String(rewarded)} filleul${rewarded > 1 ? 's' : ''} payant${rewarded > 1 ? 's' : ''} · ${months(rewarded)}`
-  return pending === 0 ? paid : `${paid} · ${String(pending)} en attente de leur première facture`
+/** Les exposants ramenés, payants ou non : le nombre que porte le badge Ambassadeur. */
+export function referralStats(recruits: number): string {
+  if (recruits === 0) return 'Personne pour l’instant : ton badge apparaît au premier.'
+  return `${String(recruits)} ${recruits > 1 ? 'exposants ramenés' : 'exposant ramené'}`
 }
 
 /** Garde le code d'une adresse d'arrivée (`?r=`) jusqu'à l'inscription, qui passe par la connexion. */

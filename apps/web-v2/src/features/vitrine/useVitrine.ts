@@ -56,7 +56,8 @@ export interface Vitrine {
   avatarUrl: string | null
   place: string | null
   certified: boolean
-  ambassador: boolean
+  /** Les exposants qu'il a ramenés avec son code : le badge Ambassadeur, absent à zéro. */
+  recruits: number
   followerCount: number
   followerFaces: Friend[]
   companionCount: number
@@ -116,20 +117,22 @@ async function loadVitrine(
   if (!entity) return null
   const id = entity.actor_id
 
-  const [participations, followers, friendIds, following, canWrite] = await Promise.all([
-    supabase
-      .from('participations')
-      .select(
-        'event_id, events!inner(name, start_date, end_date, city, department, image_url, tags)',
-      )
-      .eq('actor_id', id)
-      .in('status', CONFIRMED_STATUSES)
-      .eq('events.is_private', false),
-    supabase.rpc('get_followers_with_dates', { p_actor_id: id }),
-    supabase.rpc('get_friend_ids', { p_user_id: id }),
-    viewerId ? isFollowing(viewerId, id) : false,
-    viewerId && viewerId !== id ? canWriteTo(viewerId, id) : false,
-  ])
+  const [participations, followers, friendIds, following, canWrite, recruitCount] =
+    await Promise.all([
+      supabase
+        .from('participations')
+        .select(
+          'event_id, events!inner(name, start_date, end_date, city, department, image_url, tags)',
+        )
+        .eq('actor_id', id)
+        .in('status', CONFIRMED_STATUSES)
+        .eq('events.is_private', false),
+      supabase.rpc('get_followers_with_dates', { p_actor_id: id }),
+      supabase.rpc('get_friend_ids', { p_user_id: id }),
+      viewerId ? isFollowing(viewerId, id) : false,
+      viewerId && viewerId !== id ? canWriteTo(viewerId, id) : false,
+      supabase.rpc('nombre_filleuls', { p_entity_id: id }),
+    ])
 
   const followerRows = must(followers)
   const companions = must(friendIds)
@@ -179,7 +182,7 @@ async function loadVitrine(
       : null,
     // Même règle que partout (lib/plan.ts) : le Pro offert par le parrainage compte aussi.
     certified: isCertified(entity, new Date()),
-    ambassador: entity.is_ambassador,
+    recruits: must(recruitCount),
     followerCount: followerRows.length,
     followerFaces: [...faces.values()],
     companionCount: companionEntities,

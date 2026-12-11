@@ -3996,6 +3996,7 @@ export type Database = {
         }[]
       }
       my_actor_ids: { Args: Record<PropertyKey, never>; Returns: string[] }
+      nombre_filleuls: { Args: { p_entity_id: string }; Returns: number }
       normalized_department: { Args: { raw: string }; Returns: string }
       noter_visite: { Args: Record<PropertyKey, never>; Returns: undefined }
       ouvrir_conversation: {
