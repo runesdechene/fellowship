@@ -51,7 +51,7 @@ export function ProBand({ showcase }: { showcase: Showcase | null }) {
             </div>
             <div>
               <p className="landing-pro__big">{pro.big}</p>
-              <p className="landing-pro__label">L’Éclaireur, HT par an</p>
+              <p className="landing-pro__label">L’Éclaireur, TTC par an</p>
               <p className="landing-pro__note">
                 {pro.note}. 14 jours d’essai, annulable en un clic.
               </p>

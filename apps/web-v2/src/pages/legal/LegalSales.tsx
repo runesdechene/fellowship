@@ -46,7 +46,7 @@ export function LegalSales() {
 
       <h2>5. Prix</h2>
       <p>
-        <strong>49 € HT par an</strong>, soit <strong>58,80 € TTC</strong> après application de la
+        <strong>40,83 € HT par an</strong>, soit <strong>49 € TTC</strong> après application de la
         TVA française au taux de 20 %. Les prix peuvent évoluer ; toute modification fera l'objet
         d'un préavis d'au moins 30 jours par courriel. Des tarifs annuels, packs spéciaux ou
         promotions ponctuelles peuvent être proposés par l'éditeur.
