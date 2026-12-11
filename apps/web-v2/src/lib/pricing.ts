@@ -17,11 +17,11 @@ export type Tax = 'HT' | 'TTC'
 
 /** En centimes, par an. Conquérant : prix de lancement, garanti tant qu'on reste abonné. */
 export const PRICES: Record<Formule, Record<Tax, number>> = {
-  eclaireur: { HT: 4083, TTC: 4900 },
-  conquerant: { HT: 8250, TTC: 9900 },
+  eclaireur: { HT: 4917, TTC: 5900 },
+  conquerant: { HT: 9917, TTC: 11900 },
 }
 
-/** « 49 € » pour un compte rond, « 40,83 € » sinon. */
+/** « 59 € » pour un compte rond, « 49,17 € » sinon. */
 function amount(cents: number): string {
   return cents % 100 === 0 ? formatEuros(cents / 100) : formatPrice(cents)
 }
