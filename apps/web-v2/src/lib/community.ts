@@ -283,6 +283,17 @@ export function activityText(line: FeedLine): ActivityText | null {
   }
 }
 
+/** Deux visites d'amis au plus : le reste du fil est l'activité de tout le monde (Uriel, 11/12/2026). */
+const MAX_VISITS = 2
+
+/** Les lignes de « Activité de la plateforme », dans l'ordre du fil, `limit` au plus. */
+export function activityLines(lines: FeedLine[], limit: number): FeedLine[] {
+  let visits = 0
+  return lines
+    .filter((line) => activityText(line) && (line.kind !== 'visit' || ++visits <= MAX_VISITS))
+    .slice(0, limit)
+}
+
 export type FollowReason =
   | { kind: 'followed_by'; name: string; others: number }
   | { kind: 'shared_dates'; count: number }

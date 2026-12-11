@@ -5,7 +5,13 @@
  *            (community_feed, portée « plateforme »), sans les avis, dont l'identité est protégée.
  */
 import { useEffect, useState } from 'react'
-import { activityText, readFeed, type ActivityText, type FeedPerson } from '@/lib/community'
+import {
+  activityLines,
+  activityText,
+  readFeed,
+  type ActivityText,
+  type FeedPerson,
+} from '@/lib/community'
 import { must, supabase } from '@/lib/supabase'
 
 const LIMIT = 4
@@ -23,13 +29,11 @@ async function loadActivity(me: string): Promise<ActivityItem[]> {
     must(await supabase.rpc('community_feed', { p_actor: me, p_scope: 'plateforme' })),
   )
   // Une visite par personne au plus : la base ne rend que la dernière.
-  return lines
-    .flatMap((line) => {
-      const text = activityText(line)
-      if (!text || !line.who) return []
-      return [{ id: line.id, occurredAt: line.at, actor: line.who, text }]
-    })
-    .slice(0, LIMIT)
+  return activityLines(lines, LIMIT).flatMap((line) => {
+    const text = activityText(line)
+    if (!text || !line.who) return []
+    return [{ id: line.id, occurredAt: line.at, actor: line.who, text }]
+  })
 }
 
 export interface NetworkActivity {

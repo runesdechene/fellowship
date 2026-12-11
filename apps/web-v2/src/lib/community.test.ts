@@ -5,6 +5,7 @@
  */
 import { describe, expect, test } from 'vitest'
 import {
+  activityLines,
   activityText,
   canFollow,
   countSince,
@@ -261,6 +262,12 @@ describe('activityText (barre latérale)', () => {
     expect(
       activityText(line('follow', { target_id: 't1', target_name: 'Forge Lugdunum' }))?.object,
     ).toEqual({ name: 'Forge Lugdunum', to: null })
+  })
+
+  test('deux visites au plus, le reste à toute la plateforme', () => {
+    const visit = (n: number) => line('visit', { id: `visit:${n}` })
+    const lines = [visit(1), visit(2), visit(3), line('review', event), line('arrival'), visit(4)]
+    expect(activityLines(lines, 4).map((l) => l.id)).toEqual(['visit:1', 'visit:2', 'arrival:1'])
   })
 
   test('ni avis, ni rassemblement, ni auteur inconnu', () => {
