@@ -1742,6 +1742,13 @@ export type Database = {
             foreignKeyName: "prospect_brouillons_prospect_id_fkey"
             columns: ["prospect_id"]
             isOneToOne: true
+            referencedRelation: "prospect_suivi"
+            referencedColumns: ["prospect_id"]
+          },
+          {
+            foreignKeyName: "prospect_brouillons_prospect_id_fkey"
+            columns: ["prospect_id"]
+            isOneToOne: true
             referencedRelation: "prospects"
             referencedColumns: ["id"]
           },
@@ -1817,6 +1824,13 @@ export type Database = {
           to_email?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "prospect_messages_prospect_id_fkey"
+            columns: ["prospect_id"]
+            isOneToOne: false
+            referencedRelation: "prospect_suivi"
+            referencedColumns: ["prospect_id"]
+          },
           {
             foreignKeyName: "prospect_messages_prospect_id_fkey"
             columns: ["prospect_id"]
@@ -2978,6 +2992,18 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      prospect_suivi: {
+        Row: {
+          brand: string | null
+          dernier_envoi: string | null
+          envois: number | null
+          etat: string | null
+          name: string | null
+          prospect_id: string | null
+        }
+        ComputedFields: never
+        Relationships: []
       }
     }
     Functions: {

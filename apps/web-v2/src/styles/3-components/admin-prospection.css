@@ -342,3 +342,116 @@
     transition: none;
   }
 }
+
+/* Envoyés récemment : l'état d'un mail */
+.prospection-pill--gris {
+  background: var(--tone-gris-surface);
+  color: var(--tone-gris-ink);
+}
+
+.prospection-pill--brique {
+  display: inline-flex;
+  gap: var(--space-4);
+  align-items: center;
+  background: var(--tone-brique-surface);
+  color: var(--tone-brique-ink);
+}
+
+/* Où on en est */
+.prospection-progress {
+  display: grid;
+  gap: var(--space-18);
+  padding: var(--space-20) var(--space-24);
+}
+
+.prospection-progress__lede {
+  max-width: var(--prospection-text-width);
+  font: var(--type-prospection-body);
+  color: var(--ink-body);
+}
+
+.prospection-progress__bar {
+  display: flex;
+  height: var(--space-10);
+  overflow: hidden;
+  border-radius: var(--radius-chip);
+  background: var(--line-card);
+}
+
+.prospection-progress__part {
+  flex: var(--share) 0 0;
+}
+
+.prospection-progress__legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--prospection-steps-min), 1fr));
+  gap: var(--space-10) var(--space-20);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: var(--type-admin-home-hint);
+  color: var(--ink-body);
+}
+
+.prospection-progress__legend li {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.prospection-progress__swatch {
+  flex: none;
+  width: var(--space-10);
+  height: var(--space-10);
+  border-radius: var(--radius-sm);
+}
+
+.prospection-progress__part--compte {
+  background: var(--tone-sauge-ink);
+}
+
+.prospection-progress__part--a-repondu {
+  background: var(--tone-bleu-ink);
+}
+
+.prospection-progress__part--envoye {
+  background: var(--tone-terre-ink);
+}
+
+.prospection-progress__part--a-relancer {
+  background: var(--tone-ocre-ink);
+}
+
+.prospection-progress__part--jamais-repondu {
+  background: var(--tone-gris-ink);
+}
+
+.prospection-progress__part--a-contacter {
+  background: var(--line-card);
+}
+
+.prospection-progress__part--ecartes {
+  background: var(--tone-brique-surface);
+}
+
+.prospection-progress__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12) var(--space-24);
+  justify-content: space-between;
+  padding-top: var(--space-16);
+  border-top: 1px solid var(--line-card);
+  font: var(--type-prospection-body);
+  color: var(--ink-soft);
+}
+
+.prospection-progress__foot strong {
+  color: var(--ink-title);
+}
+
+.prospection-progress__alert {
+  display: inline-flex;
+  gap: var(--space-6);
+  align-items: center;
+  color: var(--tone-brique-ink);
+}

@@ -43,3 +43,57 @@ export function morningLine(left: number): string {
   if (left === 0) return 'Tout est fait pour aujourd’hui.'
   return `Trois choses ce matin, il en reste ${String(left)}. Compte un quart d’heure.`
 }
+
+/** Le nom court d'un modèle : « Premier contact - Démarchage… » se lit « Démarchage… ». */
+export function templateLabel(name: string): string {
+  return name.replace(/^Premier contact - /, '').trim()
+}
+
+/** Où en est un mail récent : il a eu une réponse, il est remis, ou l'adresse a échoué. */
+export function recentState(
+  delivery: string | null,
+  etat: string | null,
+): { label: string; tone: 'gris' | 'bleu' | 'brique' } {
+  if (etat === 'a_repondu' || etat === 'compte') return { label: 'A répondu', tone: 'bleu' }
+  if (delivery === 'rebond' || etat === 'echec')
+    return { label: 'Adresse en échec', tone: 'brique' }
+  return { label: delivery === 'delivre' ? 'Remis' : 'Envoyé', tone: 'gris' }
+}
+
+/** Les parts de la barre « Où on en est », dans l'ordre où un prospect les traverse. */
+export const PROGRESS_PARTS = [
+  { key: 'compte', one: 'compte créé', many: 'comptes créés' },
+  { key: 'a_repondu', one: 'a répondu', many: 'ont répondu' },
+  { key: 'envoye', one: 'mail de la semaine', many: 'mails de la semaine' },
+  { key: 'a_relancer', one: 'à relancer', many: 'à relancer' },
+  { key: 'jamais_repondu', one: 'n’a jamais répondu', many: 'n’ont jamais répondu' },
+  { key: 'a_contacter', one: 'pas encore contacté', many: 'pas encore contactés' },
+  {
+    key: 'ecartes',
+    one: 'sans adresse, désinscrit ou en échec',
+    many: 'sans adresse, désinscrits ou en échec',
+  },
+] as const
+
+export type ProgressKey = (typeof PROGRESS_PARTS)[number]['key']
+
+/** Le compte de chaque part, et le reste à contacter en semaines de dix mails par jour ouvré. */
+export function progressOf(rows: readonly { etat: string | null; envois: number | null }[]) {
+  const counts = Object.fromEntries(PROGRESS_PARTS.map((p) => [p.key, 0])) as Record<
+    ProgressKey,
+    number
+  >
+  let contacted = 0
+  for (const row of rows) {
+    if ((row.envois ?? 0) > 0) contacted += 1
+    const known = PROGRESS_PARTS.some((p) => p.key === row.etat)
+    counts[known ? (row.etat as ProgressKey) : 'ecartes'] += 1
+  }
+  return {
+    total: rows.length,
+    contacted,
+    counts,
+    bounced: rows.filter((r) => r.etat === 'echec').length,
+    weeksLeft: Math.ceil(counts.a_contacter / 50),
+  }
+}

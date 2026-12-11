@@ -1,17 +1,18 @@
 /**
  * QUOI     — la page Prospection (`/admin/prospection`) : la date, les trois choses du matin, les
- *            réponses qui attendent, le lot du jour, les relances, et ce qu'il reste à contacter.
+ *            réponses qui attendent, le lot du jour, les relances, les envois de la semaine et où on en est.
  * POURQUOI — « on se connecte le matin, on sait exactement ce qu'on doit faire » (Uriel,
  *            11/12/2026, maquette Claude Design « Prospection — la page du matin »). La page
  *            Prospects ne sert plus qu'à voir chacun en détail.
  */
 import { Check } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { Avatar } from '@/components/ui/Avatar'
 import { counted } from '@/lib/admin-home'
-import { formatDayMonth, formatWeekdayDayMonth, parseSqlDate, timeAgo } from '@/lib/dates'
-import { morningLine, toneOf } from '@/lib/prospection'
+import { formatDayMonth, formatWeekdayDayMonth, timeAgo } from '@/lib/dates'
+import { morningLine } from '@/lib/prospection'
 import { LotCard } from './LotCard'
+import { ProgressSection, RecentSection } from './ProspectionOverview'
+import { Who } from './Who'
 import { useProspection, type Reply, type Relance } from './useProspection'
 
 interface Step {
@@ -118,36 +119,22 @@ export function ProspectionPage() {
             <h2 id="prospection-relances" className="prospection-section__title">
               À relancer
             </h2>
-            <p className="prospection-soft">Marqués « à relancer » sur leur fiche.</p>
+            <p className="prospection-soft">
+              Sans réponse 7 jours après le premier mail. Une seule relance : sans réponse 7 jours
+              plus tard, la fiche passe dans « N’a jamais répondu ».
+            </p>
           </div>
           <ul className="admin-card prospection-list">
             {relances.map((relance) => (
-              <RelanceRow key={relance.id} relance={relance} />
+              <RelanceRow key={relance.prospect_id} relance={relance} />
             ))}
           </ul>
         </section>
       )}
 
-      <p className="prospection-foot">
-        Restent {counted(data.left, 'exposant', 'exposants')} à contacter. Le détail de chacun est
-        dans <Link to="/admin/prospects">Prospects</Link>.
-      </p>
+      <RecentSection recent={data.recent} now={now} />
+      <ProgressSection progress={data.progress} />
     </div>
-  )
-}
-
-function Who({ name, brand }: { name: string | null; brand: string | null }) {
-  return (
-    <>
-      <Avatar
-        name={name ?? brand}
-        className={`prospection-avatar avatar--tone-${toneOf(brand ?? name ?? '')}`}
-      />
-      <span className="prospection-row__who">
-        <span className="prospection-name">{name ?? brand ?? 'Sans nom'}</span>{' '}
-        {name && <span className="prospection-soft">{brand}</span>}
-      </span>
-    </>
   )
 }
 
@@ -169,12 +156,12 @@ function RelanceRow({ relance }: { relance: Relance }) {
     <li className="prospection-row">
       <Who name={relance.name} brand={relance.brand} />
       <p className="prospection-row__excerpt">
-        {relance.contacted_on
-          ? `Premier mail le ${formatDayMonth(parseSqlDate(relance.contacted_on))}`
+        {relance.dernier_envoi
+          ? `Premier mail le ${formatDayMonth(new Date(relance.dernier_envoi))}`
           : 'Jamais contacté'}
       </p>
       <Link
-        to={`/admin/prospects/${relance.id}?modele=relance`}
+        to={`/admin/prospects/${relance.prospect_id}?modele=relance`}
         className="button prospection-row__go"
       >
         Relancer

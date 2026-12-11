@@ -4,7 +4,8 @@
  * POURQUOI — la page du matin dit tout d'un coup (Uriel, 11/12/2026) ; `reload` relance après un envoi.
  */
 import { useCallback, useEffect, useState } from 'react'
-import { awaitingReply } from '@/lib/prospection'
+import { addDays } from '@/lib/dates'
+import { awaitingReply, progressOf } from '@/lib/prospection'
 import { must, supabase } from '@/lib/supabase'
 
 interface Who {
@@ -40,8 +41,17 @@ export interface LotTemplate {
 }
 
 export interface Relance extends Who {
+  prospect_id: string
+  dernier_envoi: string | null
+}
+
+export interface Sent extends Who {
   id: string
-  contacted_on: string | null
+  prospect_id: string
+  at: string
+  delivery: string | null
+  template: string | null
+  etat: string | null
 }
 
 export interface Prospection {
@@ -49,12 +59,13 @@ export interface Prospection {
   drafts: Draft[]
   templates: LotTemplate[]
   relances: Relance[]
+  recent: Sent[]
+  progress: ReturnType<typeof progressOf>
   unclassified: number
-  left: number
 }
 
 async function loadProspection(): Promise<Prospection> {
-  const [messages, drafts, templates, relances, unclassified, left] = await Promise.all([
+  const [messages, drafts, templates, suivi, recent, unclassified] = await Promise.all([
     // shortcut: les 500 derniers messages suffisent à trouver les réponses en attente ; une RPC au-delà.
     supabase
       .from('prospect_messages')
@@ -78,22 +89,26 @@ async function loadProspection(): Promise<Prospection> {
       .eq('kind', 'premier_contact')
       .is('archived_at', null)
       .order('name'),
+    // shortcut: tous les prospects d'un coup (quelques centaines) ; une RPC qui compte au-delà de 1 000.
     supabase
-      .from('prospects')
-      .select('id, name, brand, contacted_on')
-      .eq('a_relancer', true)
-      .order('contacted_on', { nullsFirst: true })
-      .order('id'),
+      .from('prospect_suivi')
+      .select('prospect_id, name, brand, envois, dernier_envoi, etat')
+      .order('dernier_envoi')
+      .order('prospect_id'),
+    supabase
+      .from('prospect_messages')
+      .select(
+        'id, prospect_id, created_at, sent_at, delivery, prospect_templates(name), prospects!prospect_messages_prospect_id_fkey(name, brand)',
+      )
+      .eq('direction', 'out')
+      .not('prospect_id', 'is', null)
+      .gte('created_at', addDays(new Date(), -7).toISOString())
+      .order('created_at', { ascending: false })
+      .order('id', { ascending: false }),
     supabase.rpc('admin_prospects_non_classes'),
-    supabase
-      .from('prospects')
-      .select('id', { count: 'exact', head: true })
-      .not('email', 'is', null)
-      .is('contacted_on', null)
-      .is('unsubscribed_at', null)
-      .is('user_id', null),
   ])
-  if (left.error) throw new Error(left.error.message)
+  const states = must(suivi)
+  const etatOf = new Map(states.map((row) => [row.prospect_id, row.etat]))
   const waiting = awaitingReply(
     must(messages).flatMap((m) => (m.prospect_id ? [{ ...m, prospect_id: m.prospect_id }] : [])),
   )
@@ -116,9 +131,29 @@ async function loadProspection(): Promise<Prospection> {
       gender: prospects.gender ?? null,
     })),
     templates: must(templates),
-    relances: must(relances),
+    relances: states.flatMap((row) =>
+      row.etat === 'a_relancer' && row.prospect_id
+        ? [{ ...row, prospect_id: row.prospect_id }]
+        : [],
+    ),
+    recent: must(recent).flatMap((m) =>
+      m.prospect_id
+        ? [
+            {
+              id: m.id,
+              prospect_id: m.prospect_id,
+              at: m.sent_at ?? m.created_at,
+              delivery: m.delivery,
+              template: m.prospect_templates?.name ?? null,
+              etat: etatOf.get(m.prospect_id) ?? null,
+              name: m.prospects?.name ?? null,
+              brand: m.prospects?.brand ?? null,
+            },
+          ]
+        : [],
+    ),
+    progress: progressOf(states),
     unclassified: must(unclassified).length,
-    left: left.count ?? 0,
   }
 }
 
