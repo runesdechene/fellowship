@@ -399,3 +399,14 @@ personne : `POST https://api.resend.com/emails/batch` vers `delivered@resend.dev
 la mienne, horodatée 19:00, en doublait une, et `db push` refusait (« inserted before the last
 migration »). **How to apply :** `ls supabase/migrations | tail -3`, et prendre un horodatage plus
 grand que le dernier.
+
+## La connexion `supabase login` peut rester invisible depuis le terminal de Claude
+
+**Le piège** (11/12/2026) : Uriel venait de relancer `supabase login`, mais `secrets set` et
+`functions deploy` répondaient encore « Access token not provided » depuis le terminal de Claude
+(pas de `~/.supabase/access-token` : le jeton vit dans le trousseau Windows, que ce terminal ne lit pas).
+Le jeton `SUPABASE_ACCESS_TOKEN` du `.env` (revenu depuis le 07/10) était, lui, valide.
+
+**How to apply :** avant de redemander une connexion à Uriel, essayer
+`export SUPABASE_ACCESS_TOKEN="$(grep '^SUPABASE_ACCESS_TOKEN=' .env | sed 's/^SUPABASE_ACCESS_TOKEN=//; s/\r$//')"`
+pour la commande. S'il répond « Unauthorized », c'est lui qui est périmé : Uriel le régénère.
