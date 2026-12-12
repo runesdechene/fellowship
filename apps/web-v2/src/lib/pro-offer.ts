@@ -17,6 +17,7 @@ export const PRO_ADDS = [
   'Toutes les fonctionnalités gratuites',
   'Les notes détaillées : affluence, organisation, rentabilité',
   'Les festivals de toute l’année, pour candidater à temps aux plus gros festivals',
+  'Tous les nouveaux festivals, même lointains, par notification et e-mail',
   'Un rappel avant chaque clôture de candidature',
   'Des festivals trouvés pour toi',
   'L’alerte de chaque nouvelle édition',
