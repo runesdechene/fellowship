@@ -1,7 +1,8 @@
 /**
  * QUOI     — recopie les fichiers partagés de `src/lib/` dans les fonctions serveur : les phrases de
  *            la cloche dans send-push (dates.ts, event-path.ts, notifications.ts, push-lines.ts, suggestions.ts →
- *            send-push/phrases/), le plan de suppression dans delete-account (deletion-plan.ts).
+ *            send-push/phrases/), le plan de suppression dans delete-account (deletion-plan.ts), la
+ *            catégorie et l'affiche d'un festival dans _shared (l'e-mail du mardi).
  * POURQUOI — une seule source pour le navigateur et le serveur. Une fonction ne peut pas importer
  *            hors de supabase/functions sans risque à l'empaquetage : on recopie, en ajoutant `.ts`
  *            aux imports (Deno l'exige).
@@ -19,6 +20,8 @@ const COPIES = [
   ['push-lines.ts', 'send-push/phrases'],
   ['suggestions.ts', 'send-push/phrases'],
   ['deletion-plan.ts', 'delete-account'],
+  ['category-slug.ts', '_shared'],
+  ['poster-thumb.ts', '_shared'],
 ]
 const from = (name) => fileURLToPath(new URL(`../src/lib/${name}`, import.meta.url))
 const to = (name, folder) =>

@@ -5,4 +5,6 @@ la planche Figma « 2027 — Affiches par défaut » (2704:287, validée par Uri
 tiennent dans la même boîte de 98 × 98, la zone de dessin de l'affiche.
 
 Lus par `lib/poster-category.ts` ; la palette et la police de chaque catégorie vivent dans
-`styles/2-semantic.css`. Une nouvelle catégorie demande son dessin ici, sinon elle prend « Autre ».
+`styles/2-semantic.css`. Une nouvelle catégorie demande son dessin ici, sinon elle prend « Autre »,
+puis sa ligne dans `supabase/functions/_shared/festivals-mail.ts` et son PNG pour l'e-mail du mardi
+(`node scripts/images-email.mjs`).

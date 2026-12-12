@@ -30,7 +30,7 @@ Deno.serve(async (req) => {
   const today = todayIso()
   const { data: festivals, error } = await db
     .from('events')
-    .select('name, city, start_date, end_date, slug')
+    .select('name, city, start_date, end_date, slug, tags, image_url')
     .eq('is_private', false)
     .gte('created_at', new Date(Date.now() - 7 * 86_400_000).toISOString())
     .gte('end_date', today)
@@ -51,6 +51,7 @@ Deno.serve(async (req) => {
         `${Deno.env.get('SUPABASE_URL')}/functions/v1/prospect-unsubscribe?t=${token}`
       const mail = composeFestivalsEmail({
         festivals: festivals as NewFestival[], appUrl: APP_URL, unsubscribeUrl,
+        imagesUrl: `${Deno.env.get('SUPABASE_URL')}/storage/v1/object/public/app-updates/email`,
       })
       return {
         from: FROM, to: [email], ...mail,

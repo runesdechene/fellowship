@@ -9,7 +9,8 @@
  *            texte s'efface de lui-même quand l'affiche devient trop petite (poster-cover.css).
  */
 import type { CSSProperties } from 'react'
-import { posterCategory, posterMotif } from '@/lib/poster-category'
+import { posterCategory } from '@/lib/category-slug'
+import { posterMotif } from '@/lib/poster-category'
 import { posterThumb } from '@/lib/poster-thumb'
 
 /** Ce qui s'écrit sur la fausse affiche. */

@@ -3,7 +3,8 @@
  * POURQUOI — les tags mêlent noms et slugs ; une catégorie inconnue doit tomber sur « Autre ».
  */
 import { expect, test } from 'vitest'
-import { posterCategory, posterMotif } from './poster-category'
+import { posterCategory } from './category-slug'
+import { posterMotif } from './poster-category'
 
 test('posterCategory : par nom ou par slug, sans casse', () => {
   expect(posterCategory(['Médiéval'])).toBe('fete-medievale')
