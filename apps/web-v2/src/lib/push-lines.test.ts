@@ -18,6 +18,7 @@ describe('lineOf', () => {
     ['review_reply', 'discussions'],
     ['new_follower', 'new_followers'],
     ['weekly_new_events', 'weekly'],
+    ['daily_new_events', 'weekly'],
     ['suggestion', 'suggestions'],
     ['app_update', 'updates'],
     ['app_update_reply', 'discussions'],

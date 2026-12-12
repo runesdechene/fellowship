@@ -67,8 +67,8 @@ export const PUSH_LINES: { key: PushLine; title: string; detail: string; pro: bo
   },
   {
     key: 'weekly',
-    title: 'Le récapitulatif du mardi',
-    detail: 'Les nouveaux événements de la semaine sur Fellowship',
+    title: 'Nouveaux festivals',
+    detail: 'Un message le soir, les jours où des festivals arrivent',
     pro: false,
   },
   {
@@ -90,7 +90,9 @@ const LINE_OF_TYPE: Record<string, PushLine> = {
   review_reply: 'discussions',
   new_follower: 'new_followers',
   welcome: 'new_followers',
+  // La ligne garde sa clé d'origine : users.push_muted la retient.
   weekly_new_events: 'weekly',
+  daily_new_events: 'weekly',
   suggestion: 'suggestions',
   app_update: 'updates',
   app_update_reply: 'discussions',

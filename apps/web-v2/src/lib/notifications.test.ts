@@ -182,6 +182,7 @@ describe('KNOWN_TYPES', () => {
       days_left: 3,
       city: 'Lyon',
       count: 2,
+      names: ['Foire de Brignoles', 'Play Azur Festival'],
       reason: { kind: 'near' },
       title: 'La nouvelle Fellowship est là',
       conversation_id: 'c1',
@@ -267,6 +268,30 @@ describe('les alertes planifiées', () => {
   it('le récapitulatif au singulier', () => {
     const view = notificationView(row('weekly_new_events', { count: 1 }))
     expect(said(view)).toBe('**1 nouvel événement** sur Fellowship cette semaine.')
+  })
+
+  it('un festival du jour mène à sa fiche', () => {
+    const view = notificationView(
+      row('daily_new_events', { count: 1, names: ['Foire de Brignoles'], event_id: 'e1' }),
+    )
+    expect(said(view)).toBe('**Foire de Brignoles** vient d’arriver sur Fellowship.')
+    expect(view?.href).toBe('/evenements/e1')
+  })
+
+  it.each([
+    [2, '**Foire A** et **Foire B** viennent d’arriver sur Fellowship.'],
+    [3, '**Foire A**, **Foire B** et 1 autre festival viennent d’arriver sur Fellowship.'],
+    [5, '**Foire A**, **Foire B** et 3 autres festivals viennent d’arriver sur Fellowship.'],
+  ])('%i festivals du jour mènent à Explorer', (count, phrase) => {
+    const view = notificationView(
+      row('daily_new_events', { count, names: ['Foire A', 'Foire B'], event_id: 'e1' }),
+    )
+    expect(said(view)).toBe(phrase)
+    expect(view?.href).toBe('/explorer')
+  })
+
+  it('des festivals du jour sans nom ne s’affichent pas', () => {
+    expect(notificationView(row('daily_new_events', { count: 2 }))).toBeNull()
   })
 
   it('un récapitulatif sans nombre ne s’affiche pas', () => {

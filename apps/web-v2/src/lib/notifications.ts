@@ -26,6 +26,7 @@ export const KNOWN_TYPES = [
   'deadline_reminder',
   'friend_added_event',
   'weekly_new_events',
+  'daily_new_events',
   'suggestion',
   'app_update',
   'app_update_reply',
@@ -106,7 +107,7 @@ const ABOUT_A_DATE = new Set([
   'suggestion',
 ])
 
-/** L'image d'une notification ; le récapitulatif de la semaine garde son icône. */
+/** L'image d'une notification ; les nouveaux festivals gardent leur icône. */
 export function pictureOf(type: string, data: Record<string, unknown>): NotificationPicture | null {
   const who = text(data, 'actor_id')
   const eventId = text(data, 'event_id')
@@ -275,6 +276,32 @@ export function notificationPhrase(type: string, data: Record<string, unknown>):
       return {
         icon: 'explore',
         text: [{ strong: added }, ' sur Fellowship cette semaine.'],
+        href: '/explorer',
+      }
+    }
+    case 'daily_new_events': {
+      const count = data.count
+      const [first, second] = Array.isArray(data.names) ? (data.names as unknown[]) : []
+      if (typeof count !== 'number' || typeof first !== 'string') return null
+      if (count === 1) {
+        if (!fiche) return null
+        return {
+          icon: 'explore',
+          text: [{ strong: first }, ' vient d’arriver sur Fellowship.'],
+          href: fiche,
+        }
+      }
+      if (typeof second !== 'string') return null
+      const others = count - 2
+      const rest = others === 1 ? '1 autre festival' : `${String(others)} autres festivals`
+      return {
+        icon: 'explore',
+        text: [
+          { strong: first },
+          others > 0 ? ', ' : ' et ',
+          { strong: second },
+          `${others > 0 ? ` et ${rest}` : ''} viennent d’arriver sur Fellowship.`,
+        ],
         href: '/explorer',
       }
     }

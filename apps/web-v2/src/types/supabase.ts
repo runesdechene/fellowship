@@ -4185,15 +4185,12 @@ export type Database = {
           tags: string[]
         }[]
       }
+      send_daily_new_events: { Args: Record<PropertyKey, never>; Returns: number }
       send_deadline_reminders: {
         Args: Record<PropertyKey, never>
         Returns: number
       }
       send_suggestions: { Args: Record<PropertyKey, never>; Returns: number }
-      send_weekly_new_events: {
-        Args: Record<PropertyKey, never>
-        Returns: number
-      }
       set_clear_order: {
         Args: {
           p_actor: string
@@ -4306,6 +4303,7 @@ export type Database = {
         | "new_edition"
         | "friend_added_event"
         | "weekly_new_events"
+        | "daily_new_events"
         | "suggestion"
         | "app_update"
         | "app_update_reply"
@@ -4476,6 +4474,7 @@ export const Constants = {
         "new_edition",
         "friend_added_event",
         "weekly_new_events",
+        "daily_new_events",
         "suggestion",
         "app_update",
         "app_update_reply",
