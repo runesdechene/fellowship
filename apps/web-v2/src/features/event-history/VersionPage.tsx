@@ -7,11 +7,11 @@
 import { ArrowRight, ChevronLeft } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { Avatar } from '@/components/ui/Avatar'
 import { useAuth } from '@/lib/auth'
 import { changeBlocks, versionTitle, versionWhen, type ChangeBlock } from '@/lib/event-history'
 import { useTransitionNavigate } from '@/lib/navigation'
 import { must, supabase } from '@/lib/supabase'
+import { AuthorFace, AuthorName } from './Author'
 import { useEventHistory } from './useEventHistory'
 import { eventPath } from '@/lib/event-path'
 import { useEventKey } from '@/features/event/useEventKey'
@@ -113,8 +113,8 @@ export function VersionPage() {
           <>
             <h1 className="history__title">{versionTitle(entry.createdAt)}</h1>
             <p className="version__who">
-              <Avatar src={entry.avatarUrl} name={entry.author} className="version__avatar" />
-              <b>{entry.author}</b> · {versionWhen(entry.createdAt, new Date())}
+              <AuthorFace entry={entry} className="version__avatar" />
+              <AuthorName entry={entry} /> · {versionWhen(entry.createdAt, new Date())}
             </p>
             {entry.note && <p className="version__note">« {entry.note} »</p>}
           </>

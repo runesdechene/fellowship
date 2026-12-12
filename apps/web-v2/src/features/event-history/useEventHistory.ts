@@ -18,6 +18,7 @@ interface HistoryRow {
   author_name: string | null
   author_brand: string | null
   author_avatar: string | null
+  author_slug: string | null
   note: string | null
   changed: string[]
   is_origin: boolean
@@ -31,6 +32,8 @@ export interface HistoryEntry {
   /** « Lina » — pour la ligne « modifié par Lina ». */
   firstName: string
   avatarUrl: string | null
+  /** Sa vitrine ; une personne sans enseigne n'a pas de page. */
+  slug: string | null
   note: string | null
   sentence: string
   isOrigin: boolean
@@ -43,6 +46,7 @@ export function toEntry(row: HistoryRow): HistoryEntry {
     author: authorName(row.author_name, row.author_brand),
     firstName: row.author_name ?? 'un compte supprimé',
     avatarUrl: row.author_avatar,
+    slug: row.author_slug,
     note: row.note,
     sentence: versionSentence(row.changed, row.is_origin),
     isOrigin: row.is_origin,

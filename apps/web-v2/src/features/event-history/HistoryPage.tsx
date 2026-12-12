@@ -5,9 +5,9 @@
  *            rien ne se perd.
  */
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { Avatar } from '@/components/ui/Avatar'
 import { versionWhen } from '@/lib/event-history'
 import { useTransitionNavigate } from '@/lib/navigation'
+import { AuthorFace, AuthorName } from './Author'
 import { useEventHistory } from './useEventHistory'
 import { eventPath } from '@/lib/event-path'
 import { useEventKey } from '@/features/event/useEventKey'
@@ -36,12 +36,24 @@ export function HistoryPage() {
         <>
           <ul className="history__list">
             {entries.map((entry, index) => {
-              const content = (
-                <>
-                  <Avatar src={entry.avatarUrl} name={entry.author} className="history__avatar" />
+              const versionId = entry.id
+              return (
+                <li key={versionId ?? 'origine'} className="history__row">
+                  <AuthorFace entry={entry} className="history__avatar" />
                   <span className="history__text">
                     <span className="history__sentence">
-                      <b>{entry.author}</b> {entry.sentence}
+                      <AuthorName entry={entry} />{' '}
+                      {versionId !== null ? (
+                        <button
+                          type="button"
+                          className="history__open"
+                          onClick={() => go(eventPath(slug, `historique/${String(versionId)}`))}
+                        >
+                          {entry.sentence}
+                        </button>
+                      ) : (
+                        entry.sentence
+                      )}
                     </span>
                     <span className="history__meta">
                       {versionWhen(entry.createdAt, now)}
@@ -54,22 +66,6 @@ export function HistoryPage() {
                     <span className="history__see">
                       Voir <ChevronRight size={13} strokeWidth={2} />
                     </span>
-                  )}
-                </>
-              )
-              const versionId = entry.id
-              return (
-                <li key={versionId ?? 'origine'}>
-                  {versionId !== null ? (
-                    <button
-                      type="button"
-                      className="history__row"
-                      onClick={() => go(eventPath(slug, `historique/${String(versionId)}`))}
-                    >
-                      {content}
-                    </button>
-                  ) : (
-                    <div className="history__row">{content}</div>
                   )}
                 </li>
               )
