@@ -6,6 +6,7 @@
  */
 import { Link } from 'react-router-dom'
 import { Avatar } from '@/components/ui/Avatar'
+import { OfficialBadge } from '@/components/ui/OfficialBadge'
 import type { HistoryEntry } from './useEventHistory'
 
 export function AuthorFace({ entry, className }: { entry: HistoryEntry; className: string }) {
@@ -24,6 +25,7 @@ export function AuthorName({ entry }: { entry: HistoryEntry }) {
   return (
     <Link className="history__author" to={`/${entry.slug}`}>
       <b>{entry.author}</b>
+      <OfficialBadge actorId={entry.entityId} />
     </Link>
   )
 }

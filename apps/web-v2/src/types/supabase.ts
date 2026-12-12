@@ -3856,7 +3856,9 @@ export type Database = {
         Returns: {
           author_avatar: string
           author_brand: string
+          author_id: string
           author_name: string
+          author_official: boolean
           author_slug: string
           changed: string[]
           created_at: string

@@ -8,7 +8,7 @@
  *            l'auteur, d'où `HistoryRow`.
  */
 import { useEffect, useState } from 'react'
-import { authorName, versionSentence } from '@/lib/event-history'
+import { authorName, teamName, versionSentence } from '@/lib/event-history'
 import { must, supabase } from '@/lib/supabase'
 
 /** Une ligne telle que la base la rend vraiment. */
@@ -19,6 +19,8 @@ interface HistoryRow {
   author_brand: string | null
   author_avatar: string | null
   author_slug: string | null
+  author_id: string | null
+  author_official: boolean
   note: string | null
   changed: string[]
   is_origin: boolean
@@ -34,19 +36,23 @@ export interface HistoryEntry {
   avatarUrl: string | null
   /** Sa vitrine ; une personne sans enseigne n'a pas de page. */
   slug: string | null
+  /** L'enseigne qui a écrit, pour le badge officiel. */
+  entityId: string | null
   note: string | null
   sentence: string
   isOrigin: boolean
 }
 
 export function toEntry(row: HistoryRow): HistoryEntry {
+  const team = row.author_official ? teamName(row.author_name, row.author_brand) : null
   return {
     id: row.id,
     createdAt: new Date(row.created_at),
-    author: authorName(row.author_name, row.author_brand),
-    firstName: row.author_name ?? 'un compte supprimé',
+    author: team ? `L${team.slice(1)}` : authorName(row.author_name, row.author_brand),
+    firstName: team ?? row.author_name ?? 'un compte supprimé',
     avatarUrl: row.author_avatar,
     slug: row.author_slug,
+    entityId: row.author_id,
     note: row.note,
     sentence: versionSentence(row.changed, row.is_origin),
     isOrigin: row.is_origin,

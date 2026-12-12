@@ -5,6 +5,7 @@
  *            ce qu'il lui manque.
  */
 import { History, Plus } from 'lucide-react'
+import { OfficialBadge } from '@/components/ui/OfficialBadge'
 import { useEventHistory } from '@/features/event-history/useEventHistory'
 import { versionWhen } from '@/lib/event-history'
 import { useTransitionNavigate } from '@/lib/navigation'
@@ -22,7 +23,8 @@ export function KeptUpToDate({ eventId }: { eventId: string }) {
       <History size={14} strokeWidth={1.8} />
       <span>
         Tenu à jour par les exposants · {latest.isOrigin ? 'ajouté' : 'modifié'} par{' '}
-        <b>{latest.firstName}</b>, {versionWhen(latest.createdAt, new Date())}
+        <b>{latest.firstName}</b>
+        <OfficialBadge actorId={latest.entityId} />, {versionWhen(latest.createdAt, new Date())}
       </span>
     </button>
   )

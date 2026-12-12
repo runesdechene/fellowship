@@ -41,6 +41,11 @@ export function versionSentence(changed: string[], isOrigin: boolean): string {
   return unique.length === 0 ? 'a modifié la fiche' : `a changé ${joinFrench(unique)}`
 }
 
+/** La plateforme signe en équipe, jamais d'un prénom (Uriel, 12/12/2026). Sans personne, la base met l'enseigne en nom. */
+export function teamName(name: string | null, brand: string | null): string {
+  return `l’équipe ${brand ?? name ?? ''}`.trim()
+}
+
 export function authorName(name: string | null, brand: string | null): string {
   if (!name) return 'Un compte supprimé'
   return brand ? `${name} de ${brand}` : name

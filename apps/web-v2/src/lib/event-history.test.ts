@@ -8,6 +8,7 @@ import { describe, expect, test } from 'vitest'
 import {
   authorName,
   changeBlocks,
+  teamName,
   versionSentence,
   versionTitle,
   versionWhen,
@@ -36,6 +37,11 @@ describe('authorName', () => {
     expect(authorName('Lina', null)).toBe('Lina')
     expect(authorName(null, null)).toBe('Un compte supprimé')
   })
+})
+
+test('teamName : l’enseigne officielle, avec ou sans personne derrière', () => {
+  expect(teamName('Fellowship', null)).toBe('l’équipe Fellowship')
+  expect(teamName('Lina', 'Fellowship')).toBe('l’équipe Fellowship')
 })
 
 test('versionTitle', () => {
