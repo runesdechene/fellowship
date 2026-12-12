@@ -33,6 +33,7 @@ const FREE_LIMITS = [
 
 const ECLAIREUR = [
   'L’Explorer sur toute l’année',
+  'Tous les nouveaux festivals, même lointains, par notification et e-mail',
   'Un rappel avant chaque clôture de candidature',
   'Prévenu dès qu’un festival que tu as fait annonce sa nouvelle édition',
   'Des festivals faits pour toi, trouvés par Fellowship',
