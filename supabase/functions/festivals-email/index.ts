@@ -1,12 +1,14 @@
-// festivals-email : le mardi, les festivals arrivés dans la semaine, à tous les exposants.
+// festivals-email : le mardi, à chaque exposant, où va son réseau et les festivals arrivés dans la
+// semaine. Qui n'a ni l'un ni l'autre ne reçoit rien.
 // Appelée par pg_cron (festivals_lancer_email), avec l'en-tête X-Push-Secret (le secret de
-// send-push). Avec { test: "<adresse>" }, l'e-mail ne part qu'à cette personne.
+// send-push). Avec { test: "<adresse>" }, l'e-mail ne part qu'à cette personne,
+// et son réseau est lu sur 14 jours : une semaine calme ne montrerait pas le bloc.
 // Les destinataires et la désinscription sont ceux des Nouveautés (users.updates_email_off).
 //
 // Auth : verify_jwt = false (config.toml) — le secret d'en-tête remplace le JWT.
 
 import { APP_URL } from '../_shared/app-url.ts'
-import { composeFestivalsEmail, type NewFestival } from '../_shared/festivals-mail.ts'
+import { composeFestivalsEmail, type NetworkFestival, type NewFestival } from '../_shared/festivals-mail.ts'
 import { getSupabaseAdmin } from '../_shared/supabase-admin.ts'
 import { chunks } from '../_shared/update-mail.ts'
 import { todayIso } from '../send-push/phrases/dates.ts'
@@ -16,6 +18,7 @@ const SECRET = Deno.env.get('PUSH_TRIGGER_SECRET') ?? ''
 const FROM = '"Fellowship" <nouveautes@equipe.flw.sh>'
 // La limite de l'envoi groupé de Resend.
 const LOT = 100
+const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString()
 
 Deno.serve(async (req) => {
   if (req.method !== 'POST') return new Response('Method not allowed', { status: 405 })
@@ -32,17 +35,25 @@ Deno.serve(async (req) => {
     .from('events')
     .select('name, city, start_date, end_date, slug, tags, image_url')
     .eq('is_private', false)
-    .gte('created_at', new Date(Date.now() - 7 * 86_400_000).toISOString())
+    .gte('created_at', daysAgo(7))
     .gte('end_date', today)
     .order('start_date')
     .order('id')
   if (error) return failed('lecture des festivals', error.message)
-  if (festivals.length === 0) return Response.json({ sent: 0 })
+
+  const { data: moves, error: movesError } = await db.rpc('email_reseau', {
+    p_since: daysAgo(body.test ? 14 : 7),
+  })
+  if (movesError) return failed('lecture du réseau', movesError.message)
+  const networks = new Map(
+    (moves as { token: string; festivals: NetworkFestival[] }[]).map((row) => [row.token, row.festivals]),
+  )
 
   const { data: people, error: peopleError } = await db.rpc('app_update_email_recipients')
   if (peopleError) return failed('lecture des destinataires', peopleError.message)
   const everyone = people as { email: string; token: string }[]
-  const recipients = body.test ? everyone.filter(({ email }) => email === body.test) : everyone
+  const recipients = everyone.filter(({ email, token }) =>
+    (!body.test || email === body.test) && (festivals.length > 0 || networks.has(token)))
 
   let sent = 0
   for (const [index, lot] of chunks(recipients, LOT).entries()) {
@@ -50,7 +61,7 @@ Deno.serve(async (req) => {
       const unsubscribeUrl =
         `${Deno.env.get('SUPABASE_URL')}/functions/v1/prospect-unsubscribe?t=${token}`
       const mail = composeFestivalsEmail({
-        festivals: festivals as NewFestival[], appUrl: APP_URL, unsubscribeUrl,
+        network: networks.get(token) ?? [], festivals: festivals as NewFestival[], appUrl: APP_URL, unsubscribeUrl,
         imagesUrl: `${Deno.env.get('SUPABASE_URL')}/storage/v1/object/public/app-updates/email`,
       })
       return {

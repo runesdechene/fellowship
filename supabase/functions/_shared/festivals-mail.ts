@@ -1,4 +1,5 @@
-// festivals-mail : composer l'e-mail du mardi, les festivals arrivés dans la semaine (texte et HTML).
+// festivals-mail : composer l'e-mail du mardi (texte et HTML) : où va le réseau de la personne, s'il a
+// bougé, puis les festivals arrivés dans la semaine, s'il y en a.
 // Maquette validée par Uriel le 12/12/2026 : une pile d'affiches, chacune dans la couleur, le dessin
 // et la police de sa catégorie ; la vraie affiche remplace le dessin. Gmail ignore nos polices :
 // chacune a son repli. Les dessins sont publiés par scripts/images-email.mjs.
@@ -17,6 +18,11 @@ export interface NewFestival {
   slug: string
   tags: string[] | null
   image_url: string | null
+}
+
+/** Un festival où va le réseau (email_reseau) ; les gens y sont déjà rangés : y va, a candidaté, s'intéresse. */
+export interface NetworkFestival extends Omit<NewFestival, 'image_url'> {
+  people: { name: string; avatar: string | null; kind: 'going' | 'applied' | 'interested' }[]
 }
 
 const FONTS_URL =
@@ -65,10 +71,10 @@ const NUMBERS = [
   'Treize', 'Quatorze',
 ]
 
-/** La vraie affiche, prête pour un `url('…')` ; null si l'adresse n'en est pas une. */
-function posterUrl(imageUrl: string | null): string | null {
+/** Une image déposée par un membre, prête pour un attribut ou un `url('…')` ; null si l'adresse n'en est pas une. */
+function imageAt(imageUrl: string | null, width: number): string | null {
   if (!imageUrl?.startsWith('https://') || !URL.canParse(imageUrl)) return null
-  const url = new URL(posterThumb(imageUrl, 420, 80)).href
+  const url = new URL(posterThumb(imageUrl, width, 80)).href
   return escape(url.replace(/['()]/g, (c) => `%${c.charCodeAt(0).toString(16)}`))
 }
 
@@ -80,40 +86,110 @@ function titleFont(name: string, font: keyof typeof FONTS): string {
   return css.replace('{size}', `${String(Math.round(size * scale))}px`)
 }
 
+/** « A », « A et B », « A, B et C », « A, B et 3 autres ». */
+function listed(names: string[]): string {
+  if (names.length > 3) return `${names.slice(0, 2).join(', ')} et ${String(names.length - 2)} autres`
+  return [names.slice(0, -1).join(', '), names.at(-1)].filter(Boolean).join(' et ')
+}
+
+const VERBS = [
+  ['going', 'y va', 'y vont'],
+  ['applied', 'a candidaté', 'ont candidaté'],
+  ['interested', 's’y intéresse', 's’y intéressent'],
+] as const
+
+/** « Tib va à… » en une phrase par geste ; `strong` met un nom en valeur. */
+function whoGoes(people: NetworkFestival['people'], strong: (name: string) => string): string {
+  return VERBS.flatMap(([kind, one, many]) => {
+    const names = people.filter((person) => person.kind === kind).map(({ name }) => strong(name))
+    return names.length === 0 ? [] : [`${listed(names)} ${names.length === 1 ? one : many}.`]
+  }).join(' ')
+}
+
+function face({ name, avatar }: NetworkFestival['people'][number]): string {
+  const image = imageAt(avatar, 96)
+  const round = 'display:inline-block;width:32px;height:32px;border-radius:16px;vertical-align:middle;margin:0 4px 0 0'
+  return image
+    ? `<img src="${image}" width="32" height="32" alt="" style="${round};object-fit:cover">`
+    : `<span style="${round};background:#f2f0ec;color:#6f6b66;text-align:center;font:600 13px/32px ${SANS}">` +
+        `${escape([...name][0]?.toUpperCase() ?? '')}</span>`
+}
+
+function heading(level: 1 | 2, title: string): string {
+  const [size, padding] = level === 1 ? ['46px/1.02', '0 0 28px'] : ['36px/1.05', '46px 0 24px']
+  return (
+    `<tr><td style="padding:${padding}"><h${String(level)} style="margin:0;color:#1f1d1b;` +
+    `letter-spacing:-.01em;font:400 ${size} 'Instrument Serif',Georgia,serif">${escape(title)}` +
+    `</h${String(level)}></td></tr>`
+  )
+}
+
 export function composeFestivalsEmail(o: {
+  network: NetworkFestival[]
   festivals: NewFestival[]
   appUrl: string
   imagesUrl: string
   unsubscribeUrl: string
 }) {
   const count = o.festivals.length
-  const subject =
+  const arrived =
     `${NUMBERS[count - 1] ?? String(count)} ` +
-    `${count === 1 ? 'nouveau festival' : 'nouveaux festivals'} cette semaine`
+    (count === 1 ? 'nouveau festival' : 'nouveaux festivals')
+  const moved = o.network.length > 0
+  const subject = moved ? 'Ton réseau bouge cette semaine' : `${arrived} cette semaine`
   const explore = `${o.appUrl}/explorer`
-  const lines = o.festivals.map((festival) => {
+  const community = `${o.appUrl}/communaute`
+  const line = <T extends Omit<NewFestival, 'image_url'>>(festival: T) => {
     const span = formatDateSpan(parseSqlDate(festival.start_date), parseSqlDate(festival.end_date))
+    const dates = `${span} ${festival.start_date.slice(0, 4)}`
     return {
       festival,
-      dates: `${span} ${festival.start_date.slice(0, 4)}`,
+      dates,
+      where: festival.city ? `${festival.city}, ${dates}` : dates,
       url: `${o.appUrl}/evenements/${festival.slug}`,
     }
-  })
+  }
+  const network = o.network.map(line)
+  const lines = o.festivals.map(line)
 
   const text =
-    `${subject}\n\n` +
-    lines
-      .map(({ festival, dates, url }) =>
-        [festival.name, festival.city ? `${festival.city}, ${dates}` : dates, url].join('\n'),
-      )
-      .join('\n\n') +
+    [
+      subject,
+      ...network.map(({ festival, where, url }) =>
+        [festival.name, where, whoGoes(festival.people, (name) => name), url].join('\n'),
+      ),
+      ...(moved ? [`Voir tout mon réseau : ${community}`] : []),
+      ...(moved && count > 0 ? [arrived] : []),
+      ...lines.map(({ festival, where, url }) => [festival.name, where, url].join('\n')),
+    ].join('\n\n') +
     `\n\nVoir tous les festivals : ${explore}\n\n—\n` +
     `Tu ne veux plus recevoir ces e-mails ? Se désinscrire : ${o.unsubscribeUrl}`
+
+  const networkRows = network.map(({ festival, where, url }) => {
+    const category = posterCategory(festival.tags)
+    const [background] = COVERS[category] ?? COVERS.autre!
+    const strong = (name: string) => `<b style="font-weight:600;color:#1f1d1b">${escape(name)}</b>`
+    const href = escape(url)
+    return (
+      `<tr><td style="padding:0 0 26px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">` +
+      `<tr><td width="84" valign="top" style="width:84px"><table role="presentation" cellpadding="0" ` +
+      `cellspacing="0"><tr><td width="68" height="84" align="center" valign="middle" bgcolor="${background}" ` +
+      `style="width:68px;height:84px;background:${background};border-radius:10px"><a href="${href}">` +
+      `<img src="${escape(o.imagesUrl)}/${category}.png" width="46" alt="" ` +
+      `style="display:block;margin:0 auto;border:0"></a></td></tr></table></td>` +
+      `<td valign="top"><a href="${href}" style="display:block;color:#1f1d1b;text-decoration:none;` +
+      `font:400 27px/1.05 'Instrument Serif',Georgia,serif">${escape(festival.name)}</a>` +
+      `<div style="padding:4px 0 8px;color:#6f6b66;font:400 14px/1.4 ${SANS}">${escape(where)}</div>` +
+      `<div style="padding:0 0 8px">${festival.people.slice(0, 5).map(face).join('')}</div>` +
+      `<div style="color:#6f6b66;font:400 15px/1.5 ${SANS}">${whoGoes(festival.people, strong)}</div>` +
+      `</td></tr></table></td></tr>`
+    )
+  })
 
   const bands = lines.map(({ festival, dates, url }) => {
     const category = posterCategory(festival.tags)
     const [background, ink, font] = COVERS[category] ?? COVERS.autre!
-    const poster = posterUrl(festival.image_url)
+    const poster = imageAt(festival.image_url, 420)
     const href = escape(url)
     const picture = poster
       ? `<td width="36%" background="${poster}" style="width:36%;height:210px;` +
@@ -145,14 +221,19 @@ export function composeFestivalsEmail(o: {
     `style="max-width:600px;text-align:left">` +
     `<tr><td style="padding:0 0 34px"><a href="${escape(o.appUrl)}"><img src="${escape(o.imagesUrl)}/logo.png" ` +
     `width="138" alt="Fellowship" style="display:block;border:0"></a></td></tr>` +
-    `<tr><td style="padding:0 0 28px"><h1 style="margin:0;color:#1f1d1b;letter-spacing:-.01em;` +
-    `font:400 46px/1.02 'Instrument Serif',Georgia,serif">${escape(subject)}</h1></td></tr>` +
+    heading(1, subject) +
+    networkRows.join('') +
+    (moved
+      ? `<tr><td><a href="${escape(community)}" style="color:#1f1d1b;font:600 15px/1.3 ${SANS}">` +
+        `Voir tout mon réseau</a></td></tr>`
+      : '') +
+    (moved && count > 0 ? heading(2, arrived) : '') +
     bands.join('') +
     `<tr><td style="padding:22px 0 0"><a href="${escape(explore)}" style="display:inline-block;` +
     `padding:14px 22px;border-radius:12px;background:#1f1d1b;color:#ffffff;text-decoration:none;` +
     `font:600 15px/1.3 ${SANS}">Voir tous les festivals</a></td></tr>` +
     `<tr><td style="padding:44px 0 0;color:#6f6b66;font:400 13px/1.6 ${SANS}">` +
-    `Tu reçois cet e-mail le mardi, quand de nouveaux festivals arrivent sur Fellowship.<br>` +
+    `Tu reçois cet e-mail le mardi, quand il y a du nouveau sur Fellowship.<br>` +
     `<a href="${escape(o.unsubscribeUrl)}" style="color:#6f6b66">Se désinscrire</a></td></tr>` +
     `</table></td></tr></table></body></html>`
   return { subject, text, html }

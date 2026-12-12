@@ -22,6 +22,7 @@ const festival = {
   image_url: null,
 }
 const base = {
+  network: [],
   festivals: [festival, { ...festival, name: 'Foire B', city: null }],
   appUrl: 'https://flw.sh',
   imagesUrl: 'https://x.supabase.co/email',
@@ -47,6 +48,32 @@ it('donne la ville, les dates et la fiche de chaque festival', () => {
   expect(mail.text).toContain('Foire B\ndu 3 au 5 juillet 2027')
   expect(mail.html).toContain('href="https://flw.sh/evenements/foire-a-2027"')
   expect(mail.html).toContain('Foire &lt;A&gt;')
+})
+
+it('s’ouvre sur le réseau quand il a bougé', () => {
+  const people = [
+    { name: 'Tib', avatar: 'https://exemple.fr/tib.jpg', kind: 'going' as const },
+    ...['Ana', 'Bob', 'Cléo', 'Dan'].map((name) => ({
+      name,
+      avatar: null,
+      kind: 'interested' as const,
+    })),
+  ]
+  const network = [{ ...festival, name: 'Yggdrasil', people }]
+  const mail = composeFestivalsEmail({ ...base, network })
+  expect(mail.subject).toBe('Ton réseau bouge cette semaine')
+  expect(mail.text).toContain('Tib y va. Ana, Bob et 2 autres s’y intéressent.')
+  expect(mail.html).toContain('src="https://exemple.fr/tib.jpg"')
+  expect(mail.html).toContain('Deux nouveaux festivals</h2>')
+  // Une semaine sans nouveau festival : le réseau seul.
+  expect(composeFestivalsEmail({ ...base, network, festivals: [] }).html).not.toContain('<h2')
+})
+
+it('échappe le nom d’un membre', () => {
+  const people = [{ name: '<b>X', avatar: 'javascript:alert(1)', kind: 'applied' as const }]
+  const { html } = composeFestivalsEmail({ ...base, network: [{ ...festival, people }] })
+  expect(html).toContain('&lt;b&gt;X')
+  expect(html).not.toContain('javascript:')
 })
 
 it('montre la vraie affiche, sinon le dessin de la catégorie', () => {
