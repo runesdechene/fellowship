@@ -7,7 +7,8 @@
  * ATTENTION — une édition reprend la fiche de la précédente (ville, position, catégories, liens).
  *            Aucune image (Uriel, 11/12/2026) : l'affiche de l'an passé porte de fausses dates, celle
  *            de 2027 n'existe pas encore, une photo ne vaut pas une affiche. Jamais plus de deux
- *            propositions par jour.
+ *            propositions par jour. Un festival peut déjà être dans la base sous un nom voisin et sans
+ *            lien avec l'édition d'avant (Play Azur, 12/12/2026) : voir `memeFestival`.
  *
  *   node --env-file=.env scripts/explorateur.mts a-faire
  *   node --env-file=.env scripts/explorateur.mts proposer <fichier.json>
@@ -48,6 +49,29 @@ function lire(fichier: string) {
   return { fiche, sources: lu.sources }
 }
 
+type Evenement = { slug: string | null; name: string; city: string; department: string; start_date: string; end_date: string }
+
+const nomSimple = (nom: string) => nom.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  .replace(/\b20\d\d\b/g, '').replace(/[^a-z0-9]/g, '')
+/** Le même festival, à l'année, aux accents et à la ponctuation près. */
+const memeFestival = (a: Fiche, b: Evenement) =>
+  nomSimple(a.name ?? '') === nomSimple(b.name) && a.department === b.department
+
+/** Les fiches publiques aux mêmes dates : le même festival (un doublon), ou un autre dans la même ville (à vérifier). */
+async function memesDates(f: Fiche): Promise<{ doublon?: Evenement; memeVille: Evenement[] }> {
+  const fiches = must(await db.from('events').select('slug, name, city, department, start_date, end_date')
+    .eq('is_private', false).lte('start_date', f.end_date!).gte('end_date', f.start_date!).order('start_date').order('id')) as Evenement[]
+  return {
+    doublon: fiches.find((e) => memeFestival(f, e)),
+    memeVille: fiches.filter((e) => e.department === f.department && nomSimple(e.city) === nomSimple(f.city ?? '')),
+  }
+}
+
+async function refuserDoublon(f: Fiche) {
+  const { doublon } = await memesDates(f)
+  if (doublon) throw new Error(`Ce festival est déjà dans la base à ces dates : https://flw.sh/evenements/${doublon.slug}`)
+}
+
 const minuit = new Date(new Date().toDateString()).toISOString()
 const propositions = must(await db.from('festival_propositions')
   .select('id, fiche, sources, refusee_le, created_at').order('created_at')) as Proposition[]
@@ -68,11 +92,15 @@ if (commande === 'a-faire') {
   // Les éditions 2026 publiques sans suite, ni proposée ni refusée ; les plus proches d'abord.
   const suites = must(await db.from('events').select('previous_edition_id').not('previous_edition_id', 'is', null))
   const ontSuite = new Set(suites.map((s) => s.previous_edition_id))
+  // Une suite peut exister sans être reliée à l'édition d'avant.
+  const suivantes = must(await db.from('events').select('slug, name, city, department, start_date, end_date')
+    .eq('is_private', false).gte('start_date', '2027-01-01').order('start_date').order('id')) as Evenement[]
+  const unAnApres = (avant: string, apres: string) => Math.abs((Date.parse(apres) - Date.parse(avant)) / 86_400_000 - 365) < 90
   const editions = must(await db.from('events')
-    .select('id, name, city, start_date, end_date, external_url, registration_url')
+    .select('id, name, city, department, start_date, end_date, external_url, registration_url')
     .eq('is_private', false).gte('start_date', '2026-01-01').lt('start_date', '2027-01-01')
     .order('start_date').order('id'))
-    .filter((e) => !ontSuite.has(e.id) && !dejaVus.has(e.id))
+    .filter((e) => !ontSuite.has(e.id) && !dejaVus.has(e.id) && !suivantes.some((s) => memeFestival(e, s) && unAnApres(e.start_date, s.start_date)))
   // Pour un festival absent : tout ce que la base connaît ou a déjà écarté, pour ne rien doubler.
   const connus = editions.length ? [] : [
     ...must(await db.from('events').select('name')).map((e) => e.name),
@@ -94,9 +122,7 @@ if (commande === 'a-faire') {
   for (const champ of ['name', 'city', 'department', 'start_date', 'end_date'] as const)
     if (!fiche[champ]) throw new Error(`Champ manquant : ${champ}`)
   if (fiche.end_date! < fiche.start_date!) throw new Error('La fin tombe avant le début.')
-  const doublon = must(await db.from('events').select('id').ilike('name', fiche.name!.trim())
-    .eq('start_date', fiche.start_date!).limit(1))
-  if (doublon.length) throw new Error('Ce festival est déjà dans la base à cette date.')
+  await refuserDoublon(fiche)
   if (fiche.latitude == null) {
     const lieu = await locateCity(fiche.city!, fiche.department!)
     if (lieu) fiche = { ...fiche, ...lieu, geo_precision: 'city' }
@@ -112,6 +138,7 @@ if (commande === 'a-faire') {
   console.log(`Corrigé : ${fiche.name}.`)
 } else if (commande === 'valider' && arg1) {
   const p = trouver(arg1)
+  await refuserDoublon(p.fiche) // un exposant a pu l'ajouter depuis la proposition
   const id = must(await db.rpc('valider_festival', { p_id: p.id }))
   const { data } = await db.from('events').select('slug').eq('id', id).single()
   console.log(`Publié : ${p.fiche.name} — https://flw.sh/evenements/${data?.slug ?? id}`)
@@ -123,9 +150,12 @@ if (commande === 'a-faire') {
   console.log(`${enAttente.length} festival(s) attendent ta décision, dont ${duJour.filter((p) => !p.refusee_le).length} d'aujourd'hui.`)
   for (const p of enAttente) {
     const f = p.fiche
+    const { doublon, memeVille } = await memesDates(f)
+    const proches = doublon ? [doublon] : memeVille
     console.log(`- [${p.id.slice(0, 8)}] ${f.name} (${f.city}, ${f.department}), du ${f.start_date} au ${f.end_date}` +
       `${f.previous_edition_id ? ', édition suivante' : ', nouveau'}` +
-      `${f.registration_url ? `, inscriptions : ${f.registration_url}` : ''} — sources : ${p.sources.join(' ')}`)
+      `${f.registration_url ? `, inscriptions : ${f.registration_url}` : ''} — sources : ${p.sources.join(' ')}` +
+      `${proches.length ? ` — DOUBLON POSSIBLE, déjà en ligne aux mêmes dates : ${proches.map((e) => `${e.name} https://flw.sh/evenements/${e.slug}`).join(' ; ')}` : ''}`)
   }
 } else {
   throw new Error('Commandes : a-faire | proposer <fichier> | rapport | corriger <id> <fichier> | valider <id> | refuser <id>')
