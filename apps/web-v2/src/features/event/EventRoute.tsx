@@ -31,25 +31,29 @@ async function findEvent(key: string): Promise<Lookup> {
 export function EventRoute({ children }: { children: ReactNode }) {
   const { slug = '' } = useParams()
   const { pathname, search, hash } = useLocation()
-  const [lookup, setLookup] = useState<Lookup>({ kind: 'loading' })
+  const [result, setResult] = useState<{ slug: string; lookup: Lookup } | null>(null)
 
   useEffect(() => {
     let cancelled = false
     async function run() {
-      let result: Lookup
+      let lookup: Lookup
       try {
-        result = await findEvent(slug)
+        lookup = await findEvent(slug)
       } catch {
-        result = { kind: 'failed' }
+        lookup = { kind: 'failed' }
       }
       if (cancelled) return
-      setLookup(result)
+      setResult({ slug, lookup })
     }
     void run()
     return () => {
       cancelled = true
     }
   }, [slug])
+
+  // D'une fiche à l'autre, React garde ce composant : la réponse de la fiche d'avant ne vaut pas pour
+  // celle-ci, sinon « Donner mon avis sur 2026 » ramenait à 2027 (Uriel, 12/12/2026).
+  const lookup: Lookup = result?.slug === slug ? result.lookup : { kind: 'loading' }
 
   if (lookup.kind === 'found') {
     if (lookup.slug !== slug) {
