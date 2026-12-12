@@ -290,6 +290,41 @@ describe('les alertes planifiées', () => {
     expect(view?.href).toBe('/explorer')
   })
 
+  it.each([
+    [
+      1,
+      1,
+      '**Foire A** vient d’arriver sur Fellowship. 1 autre festival t’attend après mai.',
+      '/evenements/e1',
+    ],
+    [
+      2,
+      3,
+      '**Foire A** et **Foire B** viennent d’arriver sur Fellowship. 3 autres festivals t’attendent après mai.',
+      '/explorer',
+    ],
+    [
+      0,
+      1,
+      '**1 nouveau festival** t’attend après mai. Passe en **formule Éclaireur** pour le voir.',
+      '/pro',
+    ],
+    [
+      0,
+      2,
+      '**2 nouveaux festivals** t’attendent après mai. Passe en **formule Éclaireur** pour les voir.',
+      '/pro',
+    ],
+  ])('en gratuit, %i festivals ouverts et %i au-delà des 6 mois', (count, later, phrase, href) => {
+    const names = ['Foire A', 'Foire B'].slice(0, count)
+    const event_id = count > 0 ? 'e1' : null
+    const view = notificationView(
+      row('daily_new_events', { count, names, event_id, later, after: '2027-05-01' }),
+    )
+    expect(said(view)).toBe(phrase)
+    expect(view?.href).toBe(href)
+  })
+
   it('des festivals du jour sans nom ne s’affichent pas', () => {
     expect(notificationView(row('daily_new_events', { count: 2 }))).toBeNull()
   })

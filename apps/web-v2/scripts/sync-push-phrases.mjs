@@ -1,6 +1,6 @@
 /**
  * QUOI     — recopie les fichiers partagés de `src/lib/` dans les fonctions serveur : les phrases de
- *            la cloche dans send-push (dates.ts, event-path.ts, notifications.ts, push-lines.ts, suggestions.ts →
+ *            la cloche dans send-push (dates.ts, event-path.ts, explorer.ts, notifications.ts, push-lines.ts, suggestions.ts →
  *            send-push/phrases/), le plan de suppression dans delete-account (deletion-plan.ts), la
  *            catégorie et l'affiche d'un festival dans _shared (l'e-mail du mardi).
  * POURQUOI — une seule source pour le navigateur et le serveur. Une fonction ne peut pas importer
@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url'
 const COPIES = [
   ['dates.ts', 'send-push/phrases'],
   ['event-path.ts', 'send-push/phrases'],
+  ['explorer.ts', 'send-push/phrases'],
   ['notifications.ts', 'send-push/phrases'],
   ['push-lines.ts', 'send-push/phrases'],
   ['suggestions.ts', 'send-push/phrases'],

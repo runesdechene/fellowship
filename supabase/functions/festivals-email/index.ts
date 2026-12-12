@@ -1,5 +1,5 @@
-// festivals-email : le mardi, à chaque exposant, où va son réseau et les festivals arrivés dans la
-// semaine. Qui n'a ni l'un ni l'autre ne reçoit rien.
+// festivals-email : le mardi, à chaque exposant, les arrivées et son réseau en chiffres, puis les festivals
+// ajoutés dans la semaine. Sans festival ajouté ni réseau qui bouge, rien ne part.
 // Appelée par pg_cron (festivals_lancer_email), avec l'en-tête X-Push-Secret (le secret de
 // send-push). Avec { test: "<adresse>" }, l'e-mail ne part qu'à cette personne,
 // et son réseau est lu sur 14 jours : une semaine calme ne montrerait pas le bloc.
@@ -8,7 +8,7 @@
 // Auth : verify_jwt = false (config.toml) — le secret d'en-tête remplace le JWT.
 
 import { APP_URL } from '../_shared/app-url.ts'
-import { composeFestivalsEmail, type NetworkFestival, type NewFestival } from '../_shared/festivals-mail.ts'
+import { composeFestivalsEmail, type NewFestival, type Person } from '../_shared/festivals-mail.ts'
 import { getSupabaseAdmin } from '../_shared/supabase-admin.ts'
 import { chunks } from '../_shared/update-mail.ts'
 import { todayIso } from '../send-push/phrases/dates.ts'
@@ -41,27 +41,38 @@ Deno.serve(async (req) => {
     .order('id')
   if (error) return failed('lecture des festivals', error.message)
 
-  const { data: moves, error: movesError } = await db.rpc('email_reseau', {
-    p_since: daysAgo(body.test ? 14 : 7),
-  })
+  const since = daysAgo(body.test ? 14 : 7)
+  const { data: arrivals, error: arrivalsError } = await db
+    .from('entities')
+    .select('name:brand_name, avatar:avatar_url')
+    .eq('type', 'exposant')
+    .gte('created_at', since)
+    .order('created_at', { ascending: false })
+    .order('actor_id')
+  if (arrivalsError) return failed('lecture des arrivées', arrivalsError.message)
+  const arrived = (arrivals as Person[]).filter(({ name }) => name?.trim())
+
+  const { data: moves, error: movesError } = await db.rpc('email_reseau', { p_since: since })
   if (movesError) return failed('lecture du réseau', movesError.message)
   const networks = new Map(
-    (moves as { token: string; festivals: NetworkFestival[] }[]).map((row) => [row.token, row.festivals]),
+    (moves as { token: string; pro: boolean; dates: number; people: Person[] }[]).map((row) => [row.token, row]),
   )
 
   const { data: people, error: peopleError } = await db.rpc('app_update_email_recipients')
   if (peopleError) return failed('lecture des destinataires', peopleError.message)
   const everyone = people as { email: string; token: string }[]
   const recipients = everyone.filter(({ email, token }) =>
-    (!body.test || email === body.test) && (festivals.length > 0 || networks.has(token)))
+    (!body.test || email === body.test) && (festivals.length > 0 || (networks.get(token)?.dates ?? 0) > 0))
 
   let sent = 0
   for (const [index, lot] of chunks(recipients, LOT).entries()) {
     const emails = lot.map(({ email, token }) => {
       const unsubscribeUrl =
         `${Deno.env.get('SUPABASE_URL')}/functions/v1/prospect-unsubscribe?t=${token}`
+      const { pro, dates, people } = networks.get(token) ?? { pro: false, dates: 0, people: [] }
       const mail = composeFestivalsEmail({
-        network: networks.get(token) ?? [], festivals: festivals as NewFestival[], appUrl: APP_URL, unsubscribeUrl,
+        arrived, network: { people, dates }, festivals: festivals as NewFestival[], pro, today: new Date(),
+        appUrl: APP_URL, unsubscribeUrl,
         imagesUrl: `${Deno.env.get('SUPABASE_URL')}/storage/v1/object/public/app-updates/email`,
       })
       return {

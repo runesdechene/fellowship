@@ -8,7 +8,7 @@
  *            pas affiché, comme dans la V1.
  */
 
-import { formatDateSpan, formatDayMonth, parseSqlDate } from './dates.ts'
+import { formatDateSpan, formatDayMonth, monthName, parseSqlDate } from './dates.ts'
 import { readReason, reasonInSentence } from './suggestions.ts'
 import { eventPath } from './event-path.ts'
 
@@ -283,12 +283,34 @@ export function notificationPhrase(type: string, data: Record<string, unknown>):
     case 'daily_new_events': {
       const count = data.count
       const [first, second] = Array.isArray(data.names) ? (data.names as unknown[]) : []
-      if (typeof count !== 'number' || typeof first !== 'string') return null
+      if (typeof count !== 'number') return null
+      // En gratuit : les festivals au-delà des 6 mois, comptés sans être nommés.
+      const later = typeof data.later === 'number' ? data.later : 0
+      const after = text(data, 'after')
+      const waiting = later === 1 ? 't’attend' : 't’attendent'
+      const month = after ? monthName(parseSqlDate(after)) : null
+      if (count === 0) {
+        if (later === 0 || !month) return null
+        const added = later === 1 ? '1 nouveau festival' : `${String(later)} nouveaux festivals`
+        return {
+          icon: 'explore',
+          text: [
+            { strong: added },
+            ` ${waiting} après ${month}. Passe en `,
+            { strong: 'formule Éclaireur' },
+            ` pour ${later === 1 ? 'le' : 'les'} voir.`,
+          ],
+          href: '/pro',
+        }
+      }
+      const more = later === 1 ? '1 autre festival' : `${String(later)} autres festivals`
+      const teaser = later > 0 && month ? ` ${more} ${waiting} après ${month}.` : ''
+      if (typeof first !== 'string') return null
       if (count === 1) {
         if (!fiche) return null
         return {
           icon: 'explore',
-          text: [{ strong: first }, ' vient d’arriver sur Fellowship.'],
+          text: [{ strong: first }, ` vient d’arriver sur Fellowship.${teaser}`],
           href: fiche,
         }
       }
@@ -301,7 +323,7 @@ export function notificationPhrase(type: string, data: Record<string, unknown>):
           { strong: first },
           others > 0 ? ', ' : ' et ',
           { strong: second },
-          `${others > 0 ? ` et ${rest}` : ''} viennent d’arriver sur Fellowship.`,
+          `${others > 0 ? ` et ${rest}` : ''} viennent d’arriver sur Fellowship.${teaser}`,
         ],
         href: '/explorer',
       }
