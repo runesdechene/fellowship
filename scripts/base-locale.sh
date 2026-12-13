@@ -14,14 +14,15 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-CLI="$(git rev-parse --path-format=absolute --git-common-dir)/../node_modules/supabase/bin/supabase.exe"
-ENV="$(git rev-parse --path-format=absolute --git-common-dir)/../.env"   # ceux du dossier principal
+# Le dossier principal porte le .env, la CLI et le lien vers la prod ; un dossier de branche, non.
+MAIN="$(git rev-parse --path-format=absolute --git-common-dir)/.."
+CLI="$MAIN/node_modules/supabase/bin/supabase.exe"
 WD="$HOME/.lowe/base-locale"            # dossier de travail : la config locale, sans les migrations
 PSQL=(docker exec -i supabase_db_fellowship psql -U postgres -d postgres -q -v ON_ERROR_STOP=1)
-export SUPABASE_DB_PASSWORD="$(grep '^SUPABASE_DB_PASSWORD=' "$ENV" | sed 's/^SUPABASE_DB_PASSWORD=//; s/\r$//; s/^"//; s/"$//')"
+export SUPABASE_DB_PASSWORD="$(grep '^SUPABASE_DB_PASSWORD=' "$MAIN/.env" | sed 's/^SUPABASE_DB_PASSWORD=//; s/\r$//; s/^"//; s/"$//')"
 
 # Lit la prod en lecture seule et rend le résultat de la requête en JSON.
-prod() { "$CLI" db query --linked -o json "select coalesce(json_agg(t), '[]')::text as v from ($1) t" 2>/dev/null \
+prod() { "$CLI" db query --workdir "$MAIN" --linked -o json "select coalesce(json_agg(t), '[]')::text as v from ($1) t" 2>/dev/null \
   | python -c "import json,sys; print(json.load(sys.stdin)['rows'][0]['v'])"; }
 # Une requête de la prod qui fabrique des lignes SQL (colonne s), jouées en local.
 rejouer() { prod "$1" | python -c "import json,sys; print('\n'.join(r['s'] for r in json.load(sys.stdin)))" | "${PSQL[@]}"; }
@@ -35,7 +36,7 @@ sed -e '/^\[db.seed\]/,/^enabled/ s/^enabled = true/enabled = false/' \
 "$CLI" start --workdir "$WD" >"$WD/start.log" 2>&1 || { cat "$WD/start.log"; exit 1; }
 
 echo "2. Le schéma de la prod"
-"$CLI" db dump --linked --schema public -f "$WD/schema.sql" >/dev/null 2>&1
+"$CLI" db dump --workdir "$MAIN" --linked --schema public -f "$WD/schema.sql" >"$WD/dump.log" 2>&1 || { cat "$WD/dump.log"; exit 1; }
 {
   cat <<'SQL'
 drop schema if exists public cascade;
