@@ -45,7 +45,9 @@ function must<T>({ data, error }: { data: T | null; error: unknown }): T {
 
 function lire(fichier: string) {
   const lu = JSON.parse(readFileSync(fichier, 'utf8')) as { fiche?: Fiche; sources?: string[] }
-  const { image_url: _sansImage, ...fiche } = lu.fiche ?? {} // aucune image, même glissée dans la fiche
+  // Des champs à plat seraient ignorés sans un mot : le 13/12, une correction s'est perdue ainsi.
+  if (!lu.fiche) throw new Error(`${fichier} : les champs vont sous "fiche", ex. {"fiche": {"name": "…"}}.`)
+  const { image_url: _sansImage, ...fiche } = lu.fiche // aucune image, même glissée dans la fiche
   return { fiche, sources: lu.sources }
 }
 
@@ -130,8 +132,8 @@ if (commande === 'a-faire') {
   must(await db.from('festival_propositions').insert({ fiche, sources }).select('id'))
   console.log(`Proposé : ${fiche.name}, ${fiche.city}, du ${fiche.start_date} au ${fiche.end_date}.`)
 } else if (commande === 'corriger' && arg1 && arg2) {
-  const p = trouver(arg1)
   const { fiche: champs, sources } = lire(arg2)
+  const p = trouver(arg1)
   const fiche = { ...p.fiche, ...champs }
   must(await db.from('festival_propositions')
     .update({ fiche, sources: [...p.sources, ...(sources ?? [])] }).eq('id', p.id).select('id'))
