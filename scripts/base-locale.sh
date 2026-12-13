@@ -62,9 +62,13 @@ rejouer "select format('create policy %I on storage.objects as %s for %s to %s%s
 
 echo "3. Les données publiques"
 # Copiées telles quelles, triggers coupés (aucune notification ne part). Les fiches privées restent en prod.
+# Les lignes sont écrites par des inconnus : un délimiteur tiré au sort, refusé s'il paraît dedans.
 copier() {
-  printf "set session_replication_role = replica;\ninsert into public.%s select * from json_populate_recordset(null::public.%s, \$j\$%s\$j\$);\n" \
-    "$1" "$1" "$(prod "select * from public.$1 $2")" | "${PSQL[@]}"
+  local data tag="j$(python -c 'import secrets; print(secrets.token_hex(8))')"
+  data="$(prod "select * from public.$1 $2")"
+  [[ "$data" != *"\$$tag\$"* ]] || { echo "   $1 : délimiteur trouvé dans les données, arrêt"; exit 1; }
+  printf "set session_replication_role = replica;\ninsert into public.%s select * from json_populate_recordset(null::public.%s, \$%s\$%s\$%s\$);\n" \
+    "$1" "$1" "$tag" "$data" "$tag" | "${PSQL[@]}"
   echo "   $1 : $("${PSQL[@]}" -tAc "select count(*) from public.$1")"
 }
 copier tags ""
