@@ -460,7 +460,7 @@
   margin: var(--wall-gap) var(--page-gutter) 0 0;
 }
 
-.explorer__add-button {
+.explorer__add .explorer__add-button {
   height: var(--explorer-add-height);
   padding: 0 var(--space-32);
 }
