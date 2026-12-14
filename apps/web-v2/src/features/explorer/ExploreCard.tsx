@@ -82,7 +82,7 @@ export function ExploreCard({ event, onMark, past = false }: ExploreCardProps) {
           onMark(event)
         }}
       >
-        <Star size={14} strokeWidth={2} />
+        <Star size={18} strokeWidth={2} />
       </button>
       <Link to={eventPath(event.slug)} className="explore-card__info">
         <span className="explore-card__row">

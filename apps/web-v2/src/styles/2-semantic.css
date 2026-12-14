@@ -1641,6 +1641,7 @@
   --search-around-width: 300px;
   --category-chip-height: 32px;
   --explore-card-width: 274px;
+  --explore-star-size: 36px; /* le rond « Repérer », lisible sur l'affiche (Uriel, 14/12/2026) */
   --explore-poster-height: 411px; /* une affiche droite, 2:3 */
   /* L'accueil, le mur d'affiches (maquette « Explorer — le mur d'affiches », 14/12/2026). */
   --type-explorer-title: var(--weight-semibold) var(--size-44) / 1.1 var(--family-brand);

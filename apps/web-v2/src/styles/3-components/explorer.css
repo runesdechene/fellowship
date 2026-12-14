@@ -462,8 +462,9 @@
   z-index: 1;
   display: grid;
   place-items: center;
-  width: var(--rail-arrow-size);
-  height: var(--rail-arrow-size);
+  width: var(--explore-star-size);
+  height: var(--explore-star-size);
+  box-shadow: var(--shadow-block);
   border-radius: var(--radius-round);
   background: var(--surface-card);
   color: var(--ink-title);
