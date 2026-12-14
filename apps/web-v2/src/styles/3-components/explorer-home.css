@@ -307,7 +307,7 @@
 .wall-card__info {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-6);
   padding: 0 var(--space-4);
 }
 
@@ -318,11 +318,6 @@
 .wall-card__meta {
   font: var(--type-wall-card-meta);
   color: var(--ink-soft);
-}
-
-.wall-card__goers {
-  font: var(--type-wall-card-goers);
-  color: var(--wall-goers-ink);
 }
 
 /* Les plus suivis : l'affiche seule, son rang en très grand derrière, qui déborde dessous. */

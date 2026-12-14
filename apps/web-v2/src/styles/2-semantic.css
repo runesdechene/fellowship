@@ -1670,9 +1670,6 @@
     var(--family-sans);
   --type-wall-card-meta: var(--weight-regular) var(--size-14) / var(--leading-snug)
     var(--family-sans);
-  --type-wall-card-goers: var(--weight-semibold) var(--size-13) / var(--leading-snug)
-    var(--family-sans);
-  --wall-goers-ink: var(--status-ok-ink);
   --type-rank: var(--weight-bold) var(--size-230) / 0.74 var(--family-brand);
   --rank-ink: var(--ink-title);
   --rank-opacity: 0.1;

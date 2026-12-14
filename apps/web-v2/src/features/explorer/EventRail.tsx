@@ -4,16 +4,17 @@
  *            et les amis qui y vont.
  * POURQUOI — l'accueil se parcourt par thèmes (ajoutés récemment, puis par univers), chacun sur
  *            une ligne (maquette Explorer validée le 14/12/2026). Une rangée vide se tait.
- * ATTENTION — la maquette n'a ni étoile, ni « Nouveau », ni visages, ni flèches : la carte du mur
- *            n'est pas `ExploreCard`, qui sert aux résultats. Une rangée est une zone à défilement
+ * ATTENTION — la maquette n'a ni étoile, ni « Nouveau », ni flèches : la carte du mur n'est pas
+ *            `ExploreCard`, qui sert aux résultats ; elle lui emprunte la ligne des amis, visages
+ *            compris (Uriel, 14/12/2026). Une rangée est une zone à défilement
  *            horizontal : exception assumée au « jamais de scroll interne ».
  */
 import { Link } from 'react-router-dom'
 import { Poster } from '@/components/ui/Poster'
 import { formatDateRange } from '@/lib/dates'
 import { eventPath } from '@/lib/event-path'
-import { goersLine } from '@/lib/name-line'
 import { useDragScroll } from '@/lib/useDragScroll'
+import { Goers } from './ExploreCard'
 import type { ExploreEvent } from './useExplorer'
 
 interface EventRailProps {
@@ -24,7 +25,6 @@ interface EventRailProps {
 
 function WallCard({ event }: { event: ExploreEvent }) {
   const dates = formatDateRange(event.startDate, event.endDate)
-  const goers = goersLine(event.friends, { one: 'y va', many: 'y vont' })
   return (
     <Link className="wall-card" to={eventPath(event.slug)}>
       <Poster
@@ -38,12 +38,7 @@ function WallCard({ event }: { event: ExploreEvent }) {
         <span className="wall-card__meta">
           {dates} · {event.city}
         </span>
-        {goers && (
-          <span className="wall-card__goers">
-            {goers.first}
-            {goers.rest}
-          </span>
-        )}
+        <Goers friends={event.friends} />
       </span>
     </Link>
   )
