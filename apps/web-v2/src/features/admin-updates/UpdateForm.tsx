@@ -147,7 +147,9 @@ export function UpdateForm({ editing, resumed, audience, onDone, onNotice }: Pro
           onChange={(e) => set({ body: e.target.value })}
         />
       </Field>
-      <Field label="Image (facultative)">
+      {/* Pas de <Field> : son <label> renverrait un clic sur l'image au bouton « Retirer ». */}
+      <div className="field">
+        <span className="field__label">Image (facultative)</span>
         {draft.imageUrl ? (
           <span className="admin-update-form__image">
             <img src={draft.imageUrl} alt="" />
@@ -160,11 +162,12 @@ export function UpdateForm({ editing, resumed, audience, onDone, onNotice }: Pro
             className="admin-update-form__drop"
             type="file"
             accept="image/*"
+            aria-label="Image (facultative)"
             disabled={busy}
             onChange={(e) => void addImage(e.target.files?.[0])}
           />
         )}
-      </Field>
+      </div>
       <fieldset className="admin-update-form__weights" disabled={Boolean(editing)}>
         <legend>Poids de la mise à jour</legend>
         {WEIGHTS.map((weight) => (
