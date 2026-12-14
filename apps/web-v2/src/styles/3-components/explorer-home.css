@@ -296,6 +296,27 @@
   color: var(--ink-section-pale);
 }
 
+/* « Tout voir » d'une rangée à thème : un bouton discret, plus sombre que le fond, à droite. */
+.explorer__wall .rail__more {
+  align-self: center;
+  gap: var(--space-6);
+  height: var(--rail-more-height);
+  margin-left: auto;
+  padding: 0 var(--space-14);
+  background: var(--surface-chip-neutral);
+  color: var(--ink-soft);
+  font: var(--type-rail-more);
+}
+
+.explorer__wall .rail__more:hover:not(:disabled) {
+  background: var(--icon-button-surface-hover);
+  color: var(--ink-title);
+}
+
+.rail__more-count {
+  opacity: 0.6;
+}
+
 /* La rangée garde la place de l'ombre des affiches, dessus et dessous. */
 .explorer__wall .rail__track {
   overflow-y: hidden; /* le grand numéro dépasse dessous : la rangée ne défile qu'en largeur */

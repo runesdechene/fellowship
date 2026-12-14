@@ -195,8 +195,8 @@ export function ExplorerPage() {
                 <EventRail
                   key={title}
                   title={title}
-                  subtitle={festivals(events.length)}
                   events={events}
+                  more={`/explorer?categorie=${slugs.join(',')}`}
                 />
               )
             })}

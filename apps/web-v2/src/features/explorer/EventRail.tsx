@@ -19,8 +19,11 @@ import type { ExploreEvent } from './useExplorer'
 
 interface EventRailProps {
   title: string
-  subtitle: string
   events: ExploreEvent[]
+  /** Le nombre en clair à côté du titre (« Ajoutés récemment »)… */
+  subtitle?: string
+  /** …ou, pour une rangée à thème, « Tout voir » vers sa catégorie, le nombre dans le bouton. */
+  more?: string
 }
 
 function WallCard({ event }: { event: ExploreEvent }) {
@@ -44,7 +47,7 @@ function WallCard({ event }: { event: ExploreEvent }) {
   )
 }
 
-export function EventRail({ title, subtitle, events }: EventRailProps) {
+export function EventRail({ title, events, subtitle, more }: EventRailProps) {
   const { dragging, handlers } = useDragScroll()
   if (events.length === 0) return null
 
@@ -52,7 +55,12 @@ export function EventRail({ title, subtitle, events }: EventRailProps) {
     <section className="rail">
       <header className="rail__head">
         <h2 className="rail__title">{title}</h2>
-        <p className="rail__subtitle">{subtitle}</p>
+        {subtitle && <p className="rail__subtitle">{subtitle}</p>}
+        {more && (
+          <Link className="button rail__more" to={more}>
+            Tout voir <span className="rail__more-count">{events.length}</span>
+          </Link>
+        )}
       </header>
       <div className={dragging ? 'rail__track rail__track--dragging' : 'rail__track'} {...handlers}>
         {events.map((event) => (
