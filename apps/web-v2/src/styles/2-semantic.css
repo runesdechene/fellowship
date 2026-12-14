@@ -1700,6 +1700,8 @@
   --world-min: 230px;
   --world-height: 170px;
   --world-name-size: var(--size-32);
+  --world-mobile-height: 120px; /* deux par ligne sur téléphone */
+  --world-mobile-name-size: var(--size-22);
   --type-world-count: var(--weight-medium) var(--size-15) / var(--leading-snug) var(--family-sans);
   --later-height: 340px;
   --later-ghost-blur: 6px;

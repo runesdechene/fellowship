@@ -547,6 +547,21 @@
     --wall-track-bottom: var(--space-24);
   }
 
+  /* Les univers en tuiles, deux par ligne, plus serrées (Uriel, 14/12/2026). */
+  .worlds__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-12);
+  }
+
+  .worlds__tile {
+    min-height: var(--world-mobile-height);
+    padding: var(--space-16);
+  }
+
+  .worlds__name {
+    font-size: var(--world-mobile-name-size);
+  }
+
   .explorer__wall .rail--top {
     --explore-card-width: var(--explore-mobile-top-card);
     --explore-poster-height: var(--explore-mobile-top-poster-height);
