@@ -8,6 +8,7 @@
  */
 import { Wordmark } from '@/components/ui/Wordmark'
 import { ArrowLeft, Pencil, Plus } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui/Button'
 import { ProBadge } from '@/components/ui/ProBadge'
@@ -34,7 +35,11 @@ import { TopbarSearch } from './TopbarSearch'
  * d'« avant » dans l'application. Uriel, 11/10/2026 : la fiche ramenait toujours au tableau de
  * bord.
  */
+/** Au-delà, la page a défilé : la barre prend son fond givré. */
+const SCROLLED_AFTER = 24
+
 export function Topbar() {
+  const [scrolled, setScrolled] = useState(false)
   const go = useTransitionNavigate()
   const { lead, back, edit } = usePageChrome()
   const navigate = useNavigate()
@@ -43,6 +48,18 @@ export function Topbar() {
   const transition = useViewTransition()
   // « default » : la première entrée de l'onglet — aucune page de l'application avant elle.
   const firstPage = key === 'default'
+
+  // En haut de page, la barre flotte sans fond ; son givre ne vient qu'au défilement (Uriel, 14/12).
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > SCROLLED_AFTER)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [])
 
   function leave(fallback: string) {
     if (firstPage) {
@@ -55,7 +72,7 @@ export function Topbar() {
   }
 
   return (
-    <div className="topbar">
+    <div className={scrolled ? 'topbar topbar--scrolled' : 'topbar'}>
       {/* Sur téléphone, la barre latérale disparaît : la marque monte en haut à gauche, écrite
           comme sur la landing (Uriel, 19/10/2026). */}
       {!back && <Wordmark className="topbar__brand" />}

@@ -19,10 +19,11 @@
      Du coup elle recouvre le haut du contenu — donc elle n'intercepte plus
      rien : seuls ses enfants reçoivent le clic. */
   pointer-events: none;
-  box-shadow: var(--shadow-block);
   border-radius: var(--radius-panel) 0 var(--topbar-radius) var(--topbar-radius);
-  background: var(--topbar-frost);
-  backdrop-filter: blur(var(--topbar-blur));
+  transition:
+    background-color var(--duration-medium) var(--ease-out),
+    box-shadow var(--duration-medium) var(--ease-out),
+    backdrop-filter var(--duration-medium) var(--ease-out);
   /* Au calque des menus : le panneau de la cloche, qui vit dedans, doit couvrir les étoiles
      « Repérer » des affiches (z-index 1, plus bas dans la page). */
   z-index: var(--layer-menu);
@@ -34,6 +35,13 @@
 
 .topbar > * {
   pointer-events: auto;
+}
+
+/* La page a défilé : le givre blanc et l'ombre passent sous la barre (Topbar.tsx). */
+.topbar--scrolled {
+  box-shadow: var(--shadow-block);
+  background: var(--topbar-frost);
+  backdrop-filter: blur(var(--topbar-blur));
 }
 
 /* LE COIN GAUCHE — les deux repères que la page déclare : par où l'on sort,
