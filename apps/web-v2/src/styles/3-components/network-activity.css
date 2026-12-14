@@ -5,11 +5,8 @@
  *            de l'interface.
  */
 
-/* Le seul morceau élastique du pied : sur un écran court, il cède la place à la navigation. */
 .network-activity {
-  min-height: 0;
   margin-bottom: var(--space-16);
-  overflow: hidden;
 }
 
 .network-activity__title {
@@ -39,7 +36,7 @@
 
 .network-activity__item {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto 1fr auto;
   align-items: start;
   gap: var(--space-10);
   padding: var(--space-6) var(--space-12);
@@ -66,9 +63,7 @@
   text-decoration: underline;
 }
 
-/* L'heure sous le texte : en colonne à droite, elle laissait un trou après chaque retour à la ligne. */
 .network-activity__time {
-  grid-column: 2;
   font: var(--type-activity-time);
   color: var(--ink-section-pale);
   white-space: nowrap;

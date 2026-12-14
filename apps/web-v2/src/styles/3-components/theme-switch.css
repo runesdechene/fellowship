@@ -5,13 +5,11 @@
  *            sans gêner.
  */
 
-/* Dans le flux, calé en bas : en absolu, il recouvrait la navigation des écrans courts. */
 .sidebar__foot {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  margin-top: auto;
-  padding: var(--space-16) 0 var(--space-24);
+  position: absolute;
+  right: var(--sidebar-padding-x);
+  bottom: var(--space-24);
+  left: var(--sidebar-padding-x);
 }
 
 .theme-switch {
