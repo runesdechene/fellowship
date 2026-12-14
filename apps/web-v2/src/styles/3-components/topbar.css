@@ -2,20 +2,26 @@
  * QUOI     — les styles de la barre du haut : retour et repère à gauche, cloche et « Ajouter
  *            une date » à droite (components/layout/Topbar.tsx).
  * POURQUOI — elle flotte au-dessus du contenu, comme sur la maquette : le titre de page
- *            commence plus bas, les deux ne se croisent jamais.
+ *            commence plus bas, les deux ne se croisent jamais. Elle reste en haut de l'écran
+ *            pendant le défilement, sur un fond givré (Uriel, 14/12/2026).
  */
 
 /* C'est du châssis, pas du contenu : elle reste calée au bord du panneau et
    ne suit pas la colonne centrée. */
 .topbar {
-  position: absolute;
-  top: var(--topbar-top);
-  right: var(--topbar-right);
+  /* Collée en haut de l'écran ; la marge négative lui rend sa place : le contenu passe dessous,
+     comme quand elle flottait en absolu. */
+  position: sticky;
+  top: 0;
+  margin-bottom: calc(-2 * var(--topbar-top) - var(--topbar-control-height));
+  padding: var(--topbar-top) var(--topbar-right);
   /* Elle s'étend jusqu'au bord gauche pour porter l'accroche de la page.
      Du coup elle recouvre le haut du contenu — donc elle n'intercepte plus
      rien : seuls ses enfants reçoivent le clic. */
-  left: var(--topbar-right);
   pointer-events: none;
+  border-top-left-radius: var(--radius-panel);
+  background: var(--topbar-frost);
+  backdrop-filter: blur(var(--topbar-blur));
   /* Au calque des menus : le panneau de la cloche, qui vit dedans, doit couvrir les étoiles
      « Repérer » des affiches (z-index 1, plus bas dans la page). */
   z-index: var(--layer-menu);
@@ -70,8 +76,9 @@
   .topbar {
     --topbar-gap: var(--space-6);
 
-    right: var(--mobile-gutter);
-    left: var(--mobile-gutter);
+    padding-right: var(--mobile-gutter);
+    padding-left: var(--mobile-gutter);
+    border-radius: 0;
   }
 
   /* La marque écrite, à la taille du téléphone (wordmark.css lit ces variables). */

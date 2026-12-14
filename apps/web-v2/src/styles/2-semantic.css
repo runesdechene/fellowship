@@ -449,6 +449,9 @@
   --topbar-gap: var(--space-12);
   --topbar-right: var(--space-32);
   --topbar-control-height: 42px;
+  /* Le givre de la barre collée : le fond du panneau, translucide, et le flou de ce qui passe dessous. */
+  --topbar-frost: color-mix(in srgb, var(--surface-panel) 72%, transparent);
+  --topbar-blur: 16px;
   /* La recherche partout (maquette 2584:842) : un champ à la hauteur des autres contrôles. */
   /* La recherche plein écran (maquette 2606:379). */
   --search-overlay-width: 960px;
