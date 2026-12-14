@@ -210,7 +210,7 @@ export function ExplorerPage() {
             />
             {/* Un festival qui manque s'ajoute d'ici, au bout du mur (Uriel, 14/12/2026). */}
             <p className="explorer__add">
-              <Link className="button button--action explorer__add-button" to="/evenements/nouveau">
+              <Link className="button explorer__add-button" to="/evenements/nouveau">
                 <Plus size={20} strokeWidth={2} aria-hidden />
                 Ajouter un événement
               </Link>
