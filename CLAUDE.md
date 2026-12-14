@@ -70,3 +70,7 @@ Un nom de colonne ou une signature de RPC ne se devine jamais : graph, `docs/db/
 
 `.env` racine (gitignoré, sauvegardé à part) → `pnpm install` → `pip install graphifyy` →
 `graphify update .` → `graphify hook install`.
+
+Pour que LOWE lise la prod la nuit (lecture seule technique, hors du dépôt `claude-config`) :
+`claude mcp add --scope user --transport http supabase-lecture "https://mcp.supabase.com/mcp?project_ref=trbxpsknbtisqwefqoub&read_only=true&features=database"`,
+puis dans une nouvelle session `/mcp` → `supabase-lecture` → Authorize.
