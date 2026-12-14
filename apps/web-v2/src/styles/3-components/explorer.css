@@ -411,24 +411,6 @@
   color: var(--ink-soft);
 }
 
-.rail__arrows {
-  display: flex;
-  gap: var(--space-8);
-}
-
-.rail__arrow {
-  display: grid;
-  place-items: center;
-  width: var(--rail-arrow-size);
-  height: var(--rail-arrow-size);
-  border: 1px solid var(--line-card);
-  box-shadow: var(--shadow-block);
-  border-radius: var(--radius-round);
-  background: var(--surface-card);
-  color: var(--ink-title);
-  cursor: pointer;
-}
-
 .rail__track {
   display: flex;
   gap: var(--space-20);

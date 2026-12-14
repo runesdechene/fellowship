@@ -8,6 +8,7 @@
 import { Trophy } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Avatar } from '@/components/ui/Avatar'
+import { toneOf } from '@/lib/prospection'
 import type { Scout } from '@/lib/scouts'
 
 const MEDALS = [
@@ -50,7 +51,12 @@ export function Podium({ scouts }: { scouts: Scout[] }) {
           const medal = MEDALS[index] ?? MEDALS[2]
           return (
             <li key={scout.actorId} className={`podium__step podium__step--${medal.place}`}>
-              <Avatar className="podium__avatar" src={scout.avatarUrl} name={scout.name} />
+              {/* Sans photo, l'initiale sur sa pastille teintée, la même pour le même nom. */}
+              <Avatar
+                className={`podium__avatar avatar--tone-${toneOf(scout.name)}`}
+                src={scout.avatarUrl}
+                name={scout.name}
+              />
               <span className="podium__who">
                 {scout.slug ? (
                   <Link className="podium__name" to={`/${scout.slug}`}>

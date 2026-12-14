@@ -23,7 +23,7 @@ export function MonthStrip({ mois, horizon, onChange }: MonthStripProps) {
     ...monthChips(new Date(), horizon).map((chip) => ({
       value: chip.value,
       label: chip.label,
-      ...(chip.locked ? { Icon: Lock } : {}),
+      ...(chip.locked ? { Icon: Lock, iconAfter: true } : {}),
     })),
   ]
   return (

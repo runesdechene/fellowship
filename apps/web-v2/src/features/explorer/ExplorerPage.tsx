@@ -14,7 +14,15 @@
 import { useEffect, useState } from 'react'
 import { useLocation, useSearchParams } from 'react-router-dom'
 import { useAuth } from '@/lib/auth'
-import { FREE_MONTHS, inCategory, monthChips, quandLabel, readRayon } from '@/lib/explorer'
+import {
+  FREE_MONTHS,
+  WORLD_RAILS,
+  inCategory,
+  inWorld,
+  monthChips,
+  quandLabel,
+  readRayon,
+} from '@/lib/explorer'
 import { fetchTags, type TagRow } from '@/lib/tags'
 import { usePlan } from '@/lib/usePlan'
 import { CategoryChips } from './CategoryChips'
@@ -28,8 +36,8 @@ import { TopRail } from './TopRail'
 import { useExplorer } from './useExplorer'
 import { WorldGrid } from './WorldGrid'
 
-/** Les rangées par univers sous « Ajoutés récemment » : les trois plus fournis. */
-const WORLD_RAILS = 3
+/** « 12 festivals », « 1 festival ». */
+const festivals = (count: number) => `${String(count)} ${count > 1 ? 'festivals' : 'festival'}`
 
 function readTab(value: string | null): Tab {
   return value === 'festivals' || value === 'exposants' || value === 'passes' ? value : 'tout'
@@ -175,19 +183,20 @@ export function ExplorerPage() {
             <TopRail events={data.top} />
             <EventRail
               title="Ajoutés récemment"
-              subtitle={`${String(data.recent.length)} ${data.recent.length > 1 ? 'festivals' : 'festival'}`}
+              subtitle={festivals(data.recent.length)}
               events={data.recent}
-              onMark={(event) => void data.toggleMark(event)}
             />
-            {worlds.slice(0, WORLD_RAILS).map(({ tag, events }) => (
-              <EventRail
-                key={tag.slug}
-                title={tag.name}
-                subtitle={`${String(events.length)} ${events.length > 1 ? 'festivals' : 'festival'}`}
-                events={events}
-                onMark={(event) => void data.toggleMark(event)}
-              />
-            ))}
+            {WORLD_RAILS.map(({ title, slugs }) => {
+              const events = data.wall.filter((event) => inWorld(event.tags, slugs, tags))
+              return (
+                <EventRail
+                  key={title}
+                  title={title}
+                  subtitle={festivals(events.length)}
+                  events={events}
+                />
+              )
+            })}
             <WorldGrid
               worlds={worlds.map(({ tag, events }) => ({
                 tag,

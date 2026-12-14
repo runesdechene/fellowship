@@ -1640,7 +1640,6 @@
   --radius-dialog-filters: var(--round-20);
   --search-around-width: 300px;
   --category-chip-height: 32px;
-  --rail-arrow-size: 28px;
   --explore-card-width: 196px;
   --explore-poster-height: 294px; /* une affiche droite, 2:3 */
   /* L'accueil, le mur d'affiches (maquette « Explorer — le mur d'affiches », 14/12/2026). */
@@ -1654,6 +1653,25 @@
     var(--family-brand);
   --type-wall-hand: var(--weight-regular) var(--size-16) / var(--leading-snug) var(--family-sans);
   --wall-gap: var(--space-56);
+  /* L'en-tête de l'accueil se cale sous la barre du haut, qui flotte sur le contenu : sous ses
+     boutons, l'écart de la maquette. Le podium, plus haut que le titre, y monte. */
+  --explorer-home-padding-top: calc(
+    var(--topbar-top) + var(--topbar-control-height) + var(--space-40)
+  );
+  /* L'ombre des affiches du mur (maquette validée par Uriel le 14/12/2026) : l'exception à
+     « une seule ombre ». La rangée garde de la place dessus et dessous pour ne pas la couper. */
+  --wall-poster-shadow-top: var(--ombre-affiche);
+  --wall-poster-shadow: var(--ombre-affiche);
+  --wall-track-top: var(--space-28);
+  --wall-track-bottom: var(--space-42);
+  --wall-card-gap: var(--space-28);
+  --type-wall-card-name: var(--weight-semibold) var(--size-15) / var(--leading-snug)
+    var(--family-sans);
+  --type-wall-card-meta: var(--weight-regular) var(--size-14) / var(--leading-snug)
+    var(--family-sans);
+  --type-wall-card-goers: var(--weight-semibold) var(--size-13) / var(--leading-snug)
+    var(--family-sans);
+  --wall-goers-ink: var(--status-ok-ink);
   --type-rank: var(--weight-bold) var(--size-230) / 0.74 var(--family-brand);
   --rank-ink: var(--ink-title);
   --rank-opacity: 0.1;
@@ -2260,6 +2278,8 @@
 
   --ink-title: var(--cream-50);
   --later-mark: color-mix(in srgb, var(--terre-400) 38%, transparent);
+  --wall-poster-shadow-top: var(--ombre-affiche-nuit);
+  --wall-poster-shadow: var(--ombre-affiche-nuit-douce);
   --event-title-ink: var(--cream-50);
   --event-block-title-ink: var(--cream-50);
   --event-about-ink: var(--cream-200);

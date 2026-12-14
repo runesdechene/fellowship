@@ -222,3 +222,20 @@ export function mostFollowed<T extends { id: string }>(
     .sort((a, b) => (followers.get(b.id) ?? 0) - (followers.get(a.id) ?? 0))
     .slice(0, limit)
 }
+
+/** Les rangées par univers de l'accueil : des familles de catégories (maquette du 14/12/2026). Les
+ *  slugs sont ceux de la table `tags`, vérifiés en base le 14/12/2026. */
+export const WORLD_RAILS = [
+  { title: 'Fantastique et imaginaire', slugs: ['fantastique', 'litteraire'] },
+  { title: 'Geek, manga et jeux', slugs: ['geek'] },
+  { title: 'Médiéval et foires', slugs: ['fete-medievale', 'foire', 'marche-noel'] },
+] as const
+
+/** Un festival d'une famille : une de ses catégories en fait partie. */
+export function inWorld(
+  tags: readonly string[] | null,
+  slugs: readonly string[],
+  categories: readonly { name: string; slug: string }[],
+): boolean {
+  return categories.some((category) => slugs.includes(category.slug) && inCategory(tags, category))
+}

@@ -285,9 +285,6 @@ export function useExplorer(
           list.map((item) => (item.id === event.id ? { ...item, myStatus: status } : item))
         setState((s) => ({
           ...s,
-          wall: swap(s.wall),
-          top: swap(s.top),
-          recent: swap(s.recent),
           results: swap(s.results),
           past: swap(s.past),
         }))

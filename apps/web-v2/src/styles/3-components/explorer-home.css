@@ -13,12 +13,17 @@
   margin-right: var(--page-gutter);
 }
 
+/* Aligné en bas, le podium (plus haut que le titre) monte jusqu'au haut de la page : la marge du
+   haut se compte depuis la barre flottante, pas depuis le titre seul. */
+.explorer:has(.explorer__top--home) {
+  padding-top: var(--explorer-home-padding-top);
+}
+
 .explorer__top--home {
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--podium-width);
   gap: var(--space-40);
-  /* En haut : aligné en bas, le podium plus haut que la recherche passerait sous la barre du haut. */
-  align-items: start;
+  align-items: end;
 }
 
 .explorer__top .explorer__head,
@@ -200,6 +205,11 @@
   stroke-width: 1.5;
 }
 
+/* La photo de profil, ou l'initiale sur sa pastille teintée (avatar--tone-…). */
+.podium__avatar.avatar--fallback {
+  font: var(--type-podium-title);
+}
+
 /* --- La frise des mois --------------------------------------------------------------------- */
 .explorer__months {
   margin: var(--space-32) var(--page-gutter) 0 0;
@@ -212,8 +222,13 @@
 
 .explorer__months .segmented__option {
   flex: 1 0 auto;
+  gap: var(--space-6);
   padding: 0 var(--space-14);
   white-space: nowrap;
+}
+
+.explorer__months .segmented__option svg {
+  opacity: 0.7;
 }
 
 /* --- Le mur ---------------------------------------------------------------------------------- */
@@ -225,8 +240,7 @@
   margin-top: var(--wall-gap);
 }
 
-.explorer__wall .rail__head > div,
-.rail--top .rail__head {
+.explorer__wall .rail__head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -249,8 +263,68 @@
   color: var(--ink-section-pale);
 }
 
+/* La rangée garde la place de l'ombre des affiches, dessus et dessous. */
+.explorer__wall .rail__track {
+  gap: var(--wall-card-gap);
+  margin-top: 0;
+  padding-top: var(--wall-track-top);
+  padding-bottom: var(--wall-track-bottom);
+}
+
+.explorer__wall .rail + .rail {
+  margin-top: calc(var(--wall-gap) - var(--wall-track-bottom));
+}
+
+/* Une carte du mur : l'affiche, puis le nom, la plage et la ville, les amis. */
+.wall-card {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-12);
+  width: var(--explore-card-width);
+  color: var(--ink-title);
+  scroll-snap-align: start;
+}
+
+.wall-card__poster {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: var(--explore-poster-height);
+  overflow: hidden;
+  box-shadow: var(--wall-poster-shadow);
+  border-radius: var(--radius-card);
+  object-fit: cover;
+  transition: translate var(--menu-motion);
+}
+
+.wall-card:hover .wall-card__poster {
+  translate: 0 calc(-1 * var(--space-4));
+}
+
+.wall-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 0 var(--space-4);
+}
+
+.wall-card__name {
+  font: var(--type-wall-card-name);
+}
+
+.wall-card__meta {
+  font: var(--type-wall-card-meta);
+  color: var(--ink-soft);
+}
+
+.wall-card__goers {
+  font: var(--type-wall-card-goers);
+  color: var(--wall-goers-ink);
+}
+
 /* Les plus suivis : l'affiche seule, son rang en très grand derrière, qui déborde dessous. */
-.rail--top .rail__track {
+.explorer__wall .rail--top .rail__track {
   gap: var(--space-4);
 }
 
@@ -275,6 +349,7 @@
   width: var(--explore-card-width);
   height: var(--explore-poster-height);
   overflow: hidden;
+  box-shadow: var(--wall-poster-shadow-top);
   border-radius: var(--radius-card);
   object-fit: cover;
   transition: translate var(--menu-motion);
@@ -304,6 +379,7 @@
   justify-content: space-between;
   min-height: var(--world-height);
   padding: var(--space-26);
+  box-shadow: var(--wall-poster-shadow);
   border-radius: var(--radius-card);
   background: var(--cover-bg);
   color: var(--cover-ink);
@@ -411,6 +487,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .wall-card__poster,
   .top-card__poster,
   .worlds__tile {
     transition: none;
@@ -424,6 +501,14 @@
   .worlds,
   .later {
     margin-right: var(--mobile-gutter);
+  }
+
+  .explorer:has(.explorer__top--home) {
+    padding-top: var(--mobile-padding-top);
+  }
+
+  .wall-card {
+    width: var(--explore-mobile-card);
   }
 
   .explorer__top--home {

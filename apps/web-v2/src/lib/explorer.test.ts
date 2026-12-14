@@ -27,6 +27,7 @@ import {
   laterRange,
   inCategory,
   mostFollowed,
+  inWorld,
 } from './explorer'
 
 describe('resultsTitle', () => {
@@ -299,5 +300,18 @@ describe('accueil : frise, teaser, catégories, plus suivis', () => {
     ])
     expect(mostFollowed(events, followers, 10).map((e) => e.id)).toEqual(['b', 'a', 'd'])
     expect(mostFollowed(events, followers, 1).map((e) => e.id)).toEqual(['b'])
+  })
+})
+
+describe('inWorld', () => {
+  const categories = [
+    { name: 'Médiéval', slug: 'fete-medievale' },
+    { name: 'Foire', slug: 'foire' },
+    { name: 'Geek', slug: 'geek' },
+  ]
+  it('reconnaît une famille par le nom ou le slug d’une de ses catégories', () => {
+    expect(inWorld(['Médiéval'], ['fete-medievale', 'foire'], categories)).toBe(true)
+    expect(inWorld(['foire'], ['fete-medievale', 'foire'], categories)).toBe(true)
+    expect(inWorld(['Geek'], ['fete-medievale', 'foire'], categories)).toBe(false)
   })
 })
