@@ -241,16 +241,13 @@
     width var(--duration-slow) var(--ease-out);
 }
 
-.explorer__months .segmented__option {
-  position: relative;
-}
-
 .explorer__months .segmented__option--on {
   border-color: transparent;
   background: none;
 }
 
 .explorer__months .segmented__option {
+  position: relative; /* devant la pastille */
   flex: 1 0 auto;
   gap: var(--space-6);
   padding: 0 var(--space-14);
