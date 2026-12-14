@@ -564,8 +564,15 @@
   .explorer__top,
   .explorer__months,
   .worlds,
+  .explorer__add,
   .later {
     margin-right: var(--mobile-gutter);
+  }
+
+  /* Au pouce : toute la largeur de la page (Uriel, 14/12/2026). */
+  .explorer__add .explorer__add-button {
+    justify-content: center;
+    width: 100%;
   }
 
   .explorer:has(.explorer__top--home) {
