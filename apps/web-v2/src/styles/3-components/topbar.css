@@ -19,7 +19,8 @@
      Du coup elle recouvre le haut du contenu — donc elle n'intercepte plus
      rien : seuls ses enfants reçoivent le clic. */
   pointer-events: none;
-  border-top-left-radius: var(--radius-panel);
+  box-shadow: var(--shadow-block);
+  border-radius: var(--radius-panel) 0 var(--topbar-radius) var(--topbar-radius);
   background: var(--topbar-frost);
   backdrop-filter: blur(var(--topbar-blur));
   /* Au calque des menus : le panneau de la cloche, qui vit dedans, doit couvrir les étoiles
@@ -78,7 +79,7 @@
 
     padding-right: var(--mobile-gutter);
     padding-left: var(--mobile-gutter);
-    border-radius: 0;
+    border-radius: 0 0 var(--topbar-radius) var(--topbar-radius);
   }
 
   /* La marque écrite, à la taille du téléphone (wordmark.css lit ces variables). */
