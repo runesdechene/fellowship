@@ -92,7 +92,7 @@
 /* Téléphone : la marque en haut à gauche ; Messages, la cloche et un « + » rond noir à droite
    (maquette 2779:470). */
 @media (width <= 760px) {
-  /* Trois boutons à côté de la marque : l'écart se resserre. */
+  /* Quatre boutons à côté de la marque : l'écart se resserre. */
   .topbar {
     --topbar-gap: var(--space-6);
 
@@ -129,8 +129,7 @@
   /* La double classe l'emporte sur `.button`, importé après : sans elle, « Passer Pro » restait
      affiché et poussait la marque hors de l'écran (02/11/2026). */
   /* « Modifier la fiche » descend dans la fiche, en grand (EventPage.tsx). « Passer Pro » passe dans
-     la feuille « Moi », la loupe dans la barre d'onglets : c'est l'onglet Explorer (TabBar.tsx). */
-  .topbar .topbar__search,
+     la feuille « Moi ». La loupe reste : la recherche globale, sur toutes les pages (Uriel, 14/12/2026). */
   .topbar .topbar__add-label,
   .topbar .topbar__pro,
   .topbar .topbar__edit {

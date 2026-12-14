@@ -1,7 +1,7 @@
 /**
  * QUOI     — la loupe de la barre du haut : elle ouvre la recherche plein écran
- *            (features/search/SearchOverlay), sur tous les écrans d'ordinateur, Explorer compris (Uriel,
- *            01/11/2026). Sur téléphone, la loupe est l'onglet Explorer (TabBar.tsx).
+ *            (features/search/SearchOverlay), sur tous les écrans, téléphone compris : c'est la recherche
+ *            globale, festivals et exposants (Uriel, 14/12/2026 ; l'onglet Explorer devient Festivals).
  * POURQUOI — maquette 2606:233 (Uriel, 01/11/2026) : une loupe du même dessin que la cloche, plutôt
  *            qu'un champ toujours là.
  * ATTENTION — l'ouverture est une entrée d'historique (`?recherche`, `state.search`) : le retour du
