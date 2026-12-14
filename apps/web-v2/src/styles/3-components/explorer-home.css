@@ -298,6 +298,7 @@
 
 /* La rangée garde la place de l'ombre des affiches, dessus et dessous. */
 .explorer__wall .rail__track {
+  overflow-y: hidden; /* le grand numéro dépasse dessous : la rangée ne défile qu'en largeur */
   gap: var(--wall-card-gap);
   margin-top: 0;
   padding-top: var(--wall-track-top);
