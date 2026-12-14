@@ -161,7 +161,7 @@ export function Sidebar({ collapsed, onToggle, community, explore, updatesUnread
       {/* La marque écrite, comme sur la landing ; repliée, le pictogramme seul (sidebar.css).
           Elle ramène au tableau de bord, comme le logo de tout site. */}
       <Link to="/" className="sidebar__home" aria-label="Fellowship, tableau de bord">
-        <Wordmark className="sidebar__logo" beta tagline="exposant" />
+        <Wordmark className="sidebar__logo" badge="Exposant" />
       </Link>
 
       <AccountSwitcher collapsed={collapsed} onExpand={onToggle} />
