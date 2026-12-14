@@ -6,12 +6,12 @@
  * ATTENTION — l'écran est dessiné en largeur réelle puis réduit par `--window-scale` ; la hauteur
  *            visible vient de `height`. La barre latérale est celle de l'exposant de démonstration.
  */
-import { CalendarDays, CircleGauge, Telescope, Users } from 'lucide-react'
+import { CalendarDays, CircleGauge, Tent, Users } from 'lucide-react'
 import type { CSSProperties, ReactNode } from 'react'
 import { DEMO } from '@/lib/landing-demo'
 
 const NAV = [
-  { label: 'Festivals', Icon: Telescope },
+  { label: 'Festivals', Icon: Tent },
   { label: 'Calendrier', Icon: CalendarDays },
   { label: 'Communauté', Icon: Users },
   { label: 'Tableau de bord', Icon: CircleGauge },

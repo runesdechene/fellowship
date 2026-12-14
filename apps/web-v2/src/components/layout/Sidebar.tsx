@@ -29,7 +29,7 @@ import {
   Tag,
   Sunrise,
   Target,
-  Telescope,
+  Tent,
   Users,
   ArrowLeftRight,
 } from 'lucide-react'
@@ -58,12 +58,12 @@ import { VersionLine } from './VersionLine'
 interface NavItem {
   to: string
   label: string
-  Icon: typeof Telescope
+  Icon: typeof Tent
 }
 
 const NAV_ITEMS: readonly NavItem[] = [
   { to: '/', label: 'Tableau de bord', Icon: CircleGauge },
-  { to: '/festivals', label: 'Festivals', Icon: Telescope },
+  { to: '/festivals', label: 'Festivals', Icon: Tent },
   { to: '/calendrier', label: 'Calendrier', Icon: CalendarDays },
   { to: '/communaute', label: 'Ma communauté', Icon: Users },
   { to: '/reglages', label: 'Réglages', Icon: Settings },

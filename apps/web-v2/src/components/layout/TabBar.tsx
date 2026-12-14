@@ -20,7 +20,7 @@ import {
   CircleGauge,
   LogOut,
   Plus,
-  Search,
+  Tent,
   Settings,
   Shield,
   Store,
@@ -41,10 +41,10 @@ import { InstallMenuItem } from './InstallMenuItem'
 
 // Explorer à la loupe, pile au centre, comme Instagram ; « + » reste en haut (maquette 2779:470,
 // Uriel, 05/11/2026).
-const TABS: ReadonlyArray<{ to: string; label: string; Icon: typeof Search }> = [
+const TABS: ReadonlyArray<{ to: string; label: string; Icon: typeof Tent }> = [
   { to: '/', label: 'Tableau', Icon: CircleGauge },
   { to: '/calendrier', label: 'Calendrier', Icon: CalendarDays },
-  { to: '/festivals', label: 'Festivals', Icon: Search },
+  { to: '/festivals', label: 'Festivals', Icon: Tent },
   { to: '/communaute', label: 'Communauté', Icon: Users },
 ]
 
