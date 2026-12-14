@@ -54,6 +54,7 @@
 }
 
 .admin-update-form__image img {
+  display: block;
   width: var(--admin-updates-thumb-width);
   aspect-ratio: 16 / 9;
   border-radius: var(--radius-sm);

@@ -158,7 +158,14 @@ export function UpdateForm({ editing, resumed, audience, onDone, onNotice, onSav
         <span className="field__label">Image (facultative)</span>
         {draft.imageUrl ? (
           <span className="admin-update-form__image">
-            <img src={draft.imageUrl} alt="" />
+            <a
+              href={draft.imageUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Voir l’image en grand"
+            >
+              <img src={draft.imageUrl} alt="" />
+            </a>
             <Button type="button" onClick={() => set({ imageUrl: null })}>
               Retirer l’image
             </Button>
