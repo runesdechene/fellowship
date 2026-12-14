@@ -184,7 +184,7 @@ export function ExplorerPage() {
               data.refreshing ? 'explorer__wall explorer__wall--refreshing' : 'explorer__wall'
             }
           >
-            {mois === null && <TopRail events={data.top} />}
+            <TopRail events={data.top} />
             <EventRail
               title="Ajoutés récemment"
               subtitle={festivals(data.recent.length)}

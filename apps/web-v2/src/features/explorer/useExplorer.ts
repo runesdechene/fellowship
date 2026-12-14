@@ -177,7 +177,9 @@ async function loadHome(query: ExplorerQuery, viewerId: string, today: Date, pro
     .slice(0, ROW_LIMIT)
   return {
     wall,
-    top: mostFollowed(wall, followers, TOP_LIMIT),
+    // « Les plus suivis » ne vit que sur « Tout ». Vide avec les données d'un mois, la rangée part
+    // avec le fondu du mur, pas au clic.
+    top: query.mois ? [] : mostFollowed(wall, followers, TOP_LIMIT),
     recent,
     total: total.count ?? 0,
     later: must(laterRows).map((row) => toSearchEvent(row, today)),
