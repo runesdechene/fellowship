@@ -32,3 +32,16 @@
   color: var(--ink-soft);
   font: var(--type-wordmark-beta);
 }
+
+/* Le mot sous le nom, calé sous sa fin et collé à lui. */
+.wordmark__stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.wordmark__tagline {
+  margin-top: var(--wordmark-tagline-pull);
+  color: var(--ink-soft);
+  font: var(--type-wordmark-tagline);
+}
