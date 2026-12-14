@@ -451,6 +451,9 @@
   --topbar-control-height: 42px;
   --topbar-scrolled-surface: var(--surface-card); /* la barre collée, une fois la page défilée */
   --topbar-radius: var(--radius-nav); /* ses deux coins du bas */
+  --topbar-island-pad: var(--space-8); /* l'îlot des commandes, sur ordinateur */
+  /* Exception à « une seule ombre » : l'îlot flotte au-dessus des affiches (Uriel, 14/12/2026). */
+  --topbar-island-shadow: 0 10px 30px rgb(0 0 0 / 16%), 0 2px 8px rgb(0 0 0 / 8%);
   /* La recherche partout (maquette 2584:842) : un champ à la hauteur des autres contrôles. */
   /* La recherche plein écran (maquette 2606:379). */
   --search-overlay-width: 960px;

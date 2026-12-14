@@ -35,23 +35,23 @@
   pointer-events: auto;
 }
 
-/* Les commandes de droite. Il déborde de la marge de la barre pour toucher le haut et le bord
-   droit : sur ordinateur, la page défilée, lui seul prend le fond blanc et l'ombre (Uriel,
-   14/12/2026) ; la gauche reste libre. */
+/* Les commandes de droite. Sur ordinateur, la page défilée, lui seul prend le fond blanc et
+   l'ombre, en îlot flottant décalé des bords (Uriel, 14/12/2026) ; la gauche reste libre. Sa marge
+   négative rend son rembourrage : les boutons ne bougent pas quand le fond apparaît. */
 .topbar__actions {
   display: flex;
   align-items: center;
   gap: var(--topbar-gap);
-  margin: calc(-1 * var(--topbar-top)) calc(-1 * var(--topbar-right)) calc(-1 * var(--topbar-top)) 0;
-  padding: var(--topbar-top) var(--topbar-right) var(--topbar-top) var(--space-16);
-  border-bottom-left-radius: var(--topbar-radius);
+  margin: calc(-1 * var(--topbar-island-pad));
+  padding: var(--topbar-island-pad);
+  border-radius: var(--radius-card);
   transition:
     background-color var(--duration-medium) var(--ease-out),
     box-shadow var(--duration-medium) var(--ease-out);
 }
 
 .topbar--scrolled .topbar__actions {
-  box-shadow: var(--shadow-block);
+  box-shadow: var(--topbar-island-shadow);
   background: var(--topbar-scrolled-surface);
 }
 
