@@ -23,6 +23,10 @@ import {
   searchPattern,
   searchWindow,
   windowMonths,
+  monthChips,
+  laterRange,
+  inCategory,
+  mostFollowed,
 } from './explorer'
 
 describe('resultsTitle', () => {
@@ -259,5 +263,41 @@ describe('filterSummary', () => {
   })
   it('le lieu, son rayon et le mois', () => {
     expect(filterSummary('Lyon', 50, '2026-12', null)).toBe('Lyon · 50 km · Décembre 2026')
+  })
+})
+
+describe('accueil : frise, teaser, catégories, plus suivis', () => {
+  const today = new Date(2026, 11, 14)
+
+  it('frise douze mois, cadenas au-delà de l’horizon', () => {
+    const chips = monthChips(today, FREE_MONTHS)
+    expect(chips).toHaveLength(12)
+    expect(chips[0]).toEqual({ value: '2026-12', label: 'Décembre', locked: false })
+    expect(chips[5]?.locked).toBe(false)
+    expect(chips[6]).toEqual({ value: '2027-06', label: 'Juin', locked: true })
+    expect(monthChips(today, null).some((chip) => chip.locked)).toBe(false)
+  })
+
+  it('nomme les mois cachés', () => {
+    expect(laterRange(today, FREE_MONTHS)).toBe('juin à novembre')
+  })
+
+  it('reconnaît une catégorie par son nom ou son slug', () => {
+    const geek = { name: 'Geek', slug: 'geek' }
+    expect(inCategory(['Geek'], geek)).toBe(true)
+    expect(inCategory(['fantastique', 'geek'], geek)).toBe(true)
+    expect(inCategory(null, geek)).toBe(false)
+  })
+
+  it('range les plus suivis, sans ceux que personne ne suit', () => {
+    const events = [{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'd' }]
+    const followers = new Map([
+      ['a', 2],
+      ['b', 5],
+      ['c', 0],
+      ['d', 2],
+    ])
+    expect(mostFollowed(events, followers, 10).map((e) => e.id)).toEqual(['b', 'a', 'd'])
+    expect(mostFollowed(events, followers, 1).map((e) => e.id)).toEqual(['b'])
   })
 })

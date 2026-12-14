@@ -1633,14 +1633,64 @@
   /* =========================================================================
      EXPLORER — recherche, catégories, rangées et résultats (features/explorer)
      ====================================================================== */
-  --search-bar-width: 908px;
-  --search-bar-height: 64px;
-  --search-submit-size: 44px;
+  --search-bar-width: 520px;
+  --search-bar-height: 56px;
+  --search-submit-size: 40px;
+  --filters-width: 440px;
+  --radius-dialog-filters: var(--round-20);
   --search-around-width: 300px;
   --category-chip-height: 32px;
   --rail-arrow-size: 28px;
-  --explore-card-width: 235px;
-  --explore-poster-height: 314px;
+  --explore-card-width: 196px;
+  --explore-poster-height: 294px; /* une affiche droite, 2:3 */
+  /* L'accueil, le mur d'affiches (maquette « Explorer — le mur d'affiches », 14/12/2026). */
+  --type-explorer-title: var(--weight-semibold) var(--size-44) / 1.1 var(--family-brand);
+  --type-explorer-subtitle: var(--weight-medium) var(--size-22) / 1.35 var(--family-brand);
+  --type-explorer-count: var(--weight-regular) var(--size-14) / var(--leading-snug)
+    var(--family-sans);
+  --type-wall-title: var(--weight-semibold) var(--size-32) / var(--leading-tight)
+    var(--family-brand);
+  --type-wall-title-top: var(--weight-semibold) var(--size-40) / var(--leading-tight)
+    var(--family-brand);
+  --type-wall-hand: var(--weight-regular) var(--size-16) / var(--leading-snug) var(--family-sans);
+  --wall-gap: var(--space-56);
+  --type-rank: var(--weight-bold) var(--size-230) / 0.74 var(--family-brand);
+  --rank-ink: var(--ink-title);
+  --rank-opacity: 0.1;
+  --rank-overlap: calc(-1 * var(--space-28));
+  --podium-width: 380px;
+  --podium-surface: var(--surface-app);
+  --podium-step-surface: var(--surface-nav-active);
+  --podium-cup-ink: var(--ink-soft);
+  --podium-avatar: 44px;
+  --podium-avatar-first: 52px;
+  --podium-step-first: 92px;
+  --podium-step-second: 64px;
+  --podium-step-third: 44px;
+  --podium-medal-width: 30px;
+  --podium-medal-height: 36px;
+  --medal-gold: var(--medaille-or);
+  --medal-silver: var(--medaille-argent);
+  --medal-bronze: var(--medaille-bronze);
+  --medal-ribbon: var(--medaille-ruban);
+  --medal-ring: color-mix(in srgb, var(--sand-0) 55%, transparent);
+  --type-podium-title: var(--weight-semibold) var(--size-18) / var(--leading-snug)
+    var(--family-brand);
+  --type-podium-subtitle: var(--weight-regular) var(--size-13) / var(--leading-snug)
+    var(--family-sans);
+  --type-podium-name: var(--weight-semibold) var(--size-13) / var(--leading-snug) var(--family-sans);
+  --type-podium-count: var(--weight-regular) var(--size-12) / var(--leading-snug) var(--family-sans);
+  --world-min: 230px;
+  --world-height: 170px;
+  --world-name-size: var(--size-32);
+  --type-world-count: var(--weight-medium) var(--size-15) / var(--leading-snug) var(--family-sans);
+  --later-height: 340px;
+  --later-ghost-blur: 6px;
+  --later-text-width: 440px;
+  --later-mark: var(--paper-400);
+  --type-later-range: var(--weight-regular) var(--size-15) / var(--leading-snug) var(--family-sans);
+  --type-later-title: var(--weight-semibold) var(--size-48) / 1.08 var(--family-brand);
+  --type-later-note: var(--weight-regular) var(--size-17) / 1.55 var(--family-sans);
   --exhibitor-card-min: 240px;
   --exhibitor-logo-size: 66px;
   --type-search-label: var(--weight-semibold) var(--size-12) / var(--leading-snug)
@@ -2209,6 +2259,7 @@
   --skeleton-poster-mark: color-mix(in srgb, var(--cream-50) 22%, transparent);
 
   --ink-title: var(--cream-50);
+  --later-mark: color-mix(in srgb, var(--terre-400) 38%, transparent);
   --event-title-ink: var(--cream-50);
   --event-block-title-ink: var(--cream-50);
   --event-about-ink: var(--cream-200);
