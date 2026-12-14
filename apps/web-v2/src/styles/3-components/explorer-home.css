@@ -453,6 +453,18 @@
   opacity: 0.85;
 }
 
+/* --- « Ajouter un événement », au bout du mur -------------------------------------------- */
+.explorer__add {
+  display: flex;
+  justify-content: center;
+  margin: var(--wall-gap) var(--page-gutter) 0 0;
+}
+
+.explorer__add-button {
+  height: var(--explorer-add-height);
+  padding: 0 var(--space-32);
+}
+
 /* --- L'encart Éclaireur : ce que l'horizon gratuit cache --------------------------------------- */
 .later {
   display: grid;

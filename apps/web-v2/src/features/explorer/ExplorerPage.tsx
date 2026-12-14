@@ -12,7 +12,8 @@
  *            « Rechercher » prend le clavier.
  */
 import { useEffect, useState } from 'react'
-import { useLocation, useSearchParams } from 'react-router-dom'
+import { Plus } from 'lucide-react'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { useAuth } from '@/lib/auth'
 import {
   FREE_MONTHS,
@@ -207,6 +208,13 @@ export function ExplorerPage() {
                 to: `/explorer?categorie=${tag.slug}`,
               }))}
             />
+            {/* Un festival qui manque s'ajoute d'ici, au bout du mur (Uriel, 14/12/2026). */}
+            <p className="explorer__add">
+              <Link className="button button--action explorer__add-button" to="/evenements/nouveau">
+                <Plus size={20} strokeWidth={2} aria-hidden />
+                Ajouter un événement
+              </Link>
+            </p>
             {locked && <LaterTeaser count={data.hiddenCount} events={data.later} />}
           </div>
         ))}
