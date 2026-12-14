@@ -91,6 +91,11 @@ export function UpdatesAdminPage() {
           resumed={resumed}
           audience={audience}
           onNotice={setNotice}
+          onSaved={(saved) => {
+            setNotice({ ok: true, text: 'Brouillon enregistré. Rien n’est publié.' })
+            setResumed(saved)
+            reload()
+          }}
           onDone={(next) => {
             setNotice(next ?? null)
             startNew()

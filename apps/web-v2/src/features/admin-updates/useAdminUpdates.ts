@@ -83,7 +83,8 @@ export async function sendTestEmail(id: string): Promise<MailNotice> {
 }
 
 /** Enregistre un brouillon, nouveau ou repris. Ne publie rien, n'envoie rien. */
-export async function saveDraft(draft: UpdateDraft, id: string | null): Promise<void> {
+/** Rend le brouillon enregistré, pour que le formulaire reste dessus. */
+export async function saveDraft(draft: UpdateDraft, id: string | null): Promise<SavedDraft> {
   const row = {
     version: draft.version.trim(),
     title: draft.title.trim(),
@@ -93,8 +94,11 @@ export async function saveDraft(draft: UpdateDraft, id: string | null): Promise<
     updated_at: new Date().toISOString(),
   }
   const table = supabase.from('app_update_drafts')
-  const { error } = await (id ? table.update(row).eq('id', id) : table.insert(row))
-  if (error) throw new Error(error.message)
+  const response = await (id ? table.update(row).eq('id', id) : table.insert(row))
+    .select('id')
+    .single()
+  const saved = must(response)
+  return { ...draft, id: saved.id }
 }
 
 export async function deleteDraft(id: string): Promise<void> {

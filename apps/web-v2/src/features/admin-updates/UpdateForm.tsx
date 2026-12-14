@@ -53,9 +53,11 @@ interface Props {
   onDone: (notice?: MailNotice) => void
   /** Ce que dit un e-mail de test : le formulaire reste ouvert. */
   onNotice: (notice: MailNotice) => void
+  /** Le brouillon vient d'être enregistré : le formulaire reste dessus. */
+  onSaved: (draft: SavedDraft) => void
 }
 
-export function UpdateForm({ editing, resumed, audience, onDone, onNotice }: Props) {
+export function UpdateForm({ editing, resumed, audience, onDone, onNotice, onSaved }: Props) {
   const [draft, setDraft] = useState<UpdateDraft>(editing ?? resumed ?? EMPTY)
   const [preview, setPreview] = useState(false)
   const [confirming, setConfirming] = useState(false)
@@ -69,11 +71,15 @@ export function UpdateForm({ editing, resumed, audience, onDone, onNotice }: Pro
 
   const publish = () => run(() => publishUpdate(draft, resumed?.id ?? null))
 
-  function keepDraft() {
-    void run(async () => {
-      await saveDraft(draft, resumed?.id ?? null)
-      return { ok: true, text: 'Brouillon enregistré. Rien n’est publié.' }
-    })
+  async function keepDraft() {
+    setBusy(true)
+    setProblem(null)
+    try {
+      onSaved(await saveDraft(draft, resumed?.id ?? null))
+    } catch (failure) {
+      setProblem(failure instanceof Error ? failure.message : 'L’enregistrement n’a pas abouti.')
+    }
+    setBusy(false)
   }
 
   /** Le test part de la note enregistrée, à l'admin seul. */
@@ -210,9 +216,7 @@ export function UpdateForm({ editing, resumed, audience, onDone, onNotice }: Pro
           <Button
             type="button"
             disabled={busy || !draft.title.trim()}
-            onClick={() => {
-              keepDraft()
-            }}
+            onClick={() => void keepDraft()}
           >
             Enregistrer le brouillon
           </Button>
