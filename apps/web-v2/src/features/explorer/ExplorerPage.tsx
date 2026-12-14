@@ -107,7 +107,7 @@ export function ExplorerPage() {
         <div className="explorer__intro">
           {!data.searching && (
             <header className="explorer__head">
-              <h1 className="explorer__title">Explorer</h1>
+              <h1 className="explorer__title">Festivals</h1>
               <p className="explorer__subtitle">Tous les festivals, d’un seul regard.</p>
             </header>
           )}

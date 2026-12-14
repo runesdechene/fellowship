@@ -1,6 +1,6 @@
 # features/explorer
 
-L'écran Explorer (`/explorer`) : l'accueil suit la maquette « Explorer — le mur d'affiches » validée
+L'écran Festivals (`/festivals`, Explorer jusqu'au 14/12/2026) : l'accueil suit la maquette « Explorer — le mur d'affiches » validée
 le 14/12/2026 (Claude Design) ; les résultats, la maquette `2027 — Explorer · résultats`.
 
 - `ExplorerPage.tsx` — l'écran : titre, recherche, compteur, podium, puis le mur d'affiches ou les

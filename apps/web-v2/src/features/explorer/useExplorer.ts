@@ -280,7 +280,7 @@ export function useExplorer(
         ])
         next = { ...EMPTY, ...found, hiddenCount, loading: false }
       } catch {
-        next = { ...EMPTY, loading: false, error: 'L’Explorer n’a pas pu être chargé.' }
+        next = { ...EMPTY, loading: false, error: 'Les festivals n’ont pas pu être chargés.' }
       }
       await fadedOut
       if (cancelled) return
