@@ -1,15 +1,20 @@
 /**
- * QUOI     — charge l'Explorer : à l'accueil, trois rangées (où vont tes amis, ajoutés récemment,
- *            près de chez toi) ; avec une recherche, les festivals, les exposants et les festivals
+ * QUOI     — charge l'Explorer : à l'accueil, le mur (tous les festivals de la fenêtre, les plus
+ *            suivis, les ajoutés récemment), le compteur, le podium et, en gratuit, ce que
+ *            l'horizon cache ; avec une recherche, les festivals, les exposants et les festivals
  *            passés trouvés (« Quand » → Passés : les passés seuls).
- * POURQUOI — un seul chargement par état de l'adresse (?q, ?ou, ?quand, ?categorie), selon le
- *            patron des hooks de données : la fonction rend l'état, l'effet l'applique une fois.
- * ATTENTION — « Près de chez toi » compare le DÉPARTEMENT de l'enseigne : la V2 n'a pas encore de
- *            coordonnées pour l'acteur. Repérer une date, c'est la poser en « Intéressé ».
+ * POURQUOI — un seul chargement par état de l'adresse (?q, ?ou, ?quand, ?mois, ?libre,
+ *            ?categorie), selon le patron des hooks de données : la fonction rend l'état, l'effet
+ *            l'applique une fois.
+ * ATTENTION — « Les plus suivis » compte les participations PUBLIQUES (`event_public_stats`) : une
+ *            date posée pour soi ou ses amis ne se compte pas. « Pas encore dans mon calendrier »
+ *            (?libre) filtre après la limite de la requête. Repérer une date, c'est la poser en
+ *            « Intéressé ».
  */
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { todayIso } from '@/lib/dates'
 import {
+  EVENT_COLUMNS,
   countBeyond,
   eventsInWindow,
   searchEvents,
@@ -21,8 +26,16 @@ import {
 } from '@/lib/event-search'
 import { exhibitorsQuery } from '@/lib/exhibitor-search'
 import { locatePlace } from '@/lib/geocode'
-import { FREE_MONTHS, PAST, searchPattern, searchWindow, type Horizon } from '@/lib/explorer'
-import { fetchCompanions, fetchFriendsByEvent, type GoingFriend } from '@/lib/friends'
+import {
+  FREE_MONTHS,
+  PAST,
+  beyondWindow,
+  mostFollowed,
+  searchPattern,
+  type Horizon,
+} from '@/lib/explorer'
+import { fetchFriendsByEvent, type GoingFriend } from '@/lib/friends'
+import { fetchScouts, type Scout } from '@/lib/scouts'
 import { must, supabase } from '@/lib/supabase'
 import type { ParticipationStatus } from '@/types/database'
 
@@ -30,6 +43,10 @@ import type { ParticipationStatus } from '@/types/database'
 const horizonOf = (pro: boolean): Horizon => (pro ? null : FREE_MONTHS)
 
 const ROW_LIMIT = 12
+const TOP_LIMIT = 10
+/** Le mur entier tient en une requête : une trentaine de dates à venir en décembre 2026. */
+const WALL_LIMIT = 300
+const LATER_LIMIT = 6
 const SEARCH_LIMIT = 60
 export interface ExploreEvent extends SearchEvent {
   friends: GoingFriend[]
@@ -49,14 +66,22 @@ export interface Exhibitor {
 export interface ExplorerQuery extends SearchQuery {
   /** Les km autour du lieu (?rayon), `null` : le lieu sur le texte seul. */
   rayon: number | null
+  /** Le mois de la frise de l'accueil (?mois=2027-03), `null` : tout l'horizon. */
+  mois: string | null
+  /** « Pas encore dans mon calendrier » (?libre) : seulement les dates où je n'ai rien posé. */
+  libre: boolean
 }
 
 export interface ExplorerData {
-  friends: ExploreEvent[]
-  friendNames: string[]
+  /** L'accueil : tous les festivals de la fenêtre, par date ; les rangées par univers s'y taillent. */
+  wall: ExploreEvent[]
+  top: ExploreEvent[]
   recent: ExploreEvent[]
-  near: ExploreEvent[]
-  nearLabel: string | null
+  /** Tous les festivals publics à venir, sans horizon : le compteur sous la recherche. */
+  total: number
+  /** En gratuit : quelques affiches de ce que l'horizon cache, floutées sous l'encart. */
+  later: SearchEvent[]
+  scouts: Scout[]
   results: ExploreEvent[]
   /** Les festivals passés de la recherche, du plus récent au plus ancien. */
   past: ExploreEvent[]
@@ -64,25 +89,37 @@ export interface ExplorerData {
   hiddenCount: number
   exhibitors: Exhibitor[]
   loading: boolean
+  /** Un autre mois se charge par-dessus le mur affiché. */
+  refreshing: boolean
   error: string | null
 }
 
+/** La durée du fondu du mur : --duration-slow, dans explorer-home.css. */
+const WALL_FADE_MS = 480
+
 const EMPTY: ExplorerData = {
-  friends: [],
-  friendNames: [],
+  wall: [],
+  top: [],
   recent: [],
-  near: [],
-  nearLabel: null,
+  total: 0,
+  later: [],
+  scouts: [],
   results: [],
   past: [],
   hiddenCount: 0,
   exhibitors: [],
   loading: true,
+  refreshing: false,
   error: null,
 }
 
 /** Les amis présents et ma propre position sur chaque date, en deux requêtes pour toutes. */
-async function enrich(rows: EventRow[], viewerId: string, today: Date): Promise<ExploreEvent[]> {
+async function enrich(
+  rows: EventRow[],
+  viewerId: string,
+  today: Date,
+  libre: boolean,
+): Promise<ExploreEvent[]> {
   if (rows.length === 0) return []
   const ids = rows.map((row) => row.id)
   const [friendsByEvent, mine] = await Promise.all([
@@ -94,51 +131,60 @@ async function enrich(rows: EventRow[], viewerId: string, today: Date): Promise<
       .in('event_id', ids),
   ])
   const statusByEvent = new Map(must(mine).map((row) => [row.event_id, row.status]))
-  return rows.map((row) => ({
+  const events = rows.map((row) => ({
     ...toSearchEvent(row, today),
     friends: friendsByEvent.get(row.id) ?? [],
     myStatus: statusByEvent.get(row.id) ?? null,
   }))
+  return libre ? events.filter((event) => event.myStatus === null) : events
 }
 
 async function loadHome(query: ExplorerQuery, viewerId: string, today: Date, pro: boolean) {
-  const { from, to } = searchWindow(query.quand, horizonOf(pro), today)
-  const [companions, entity, recentRows] = await Promise.all([
-    fetchCompanions(viewerId, todayIso(from), todayIso(to), new Set()),
-    supabase.from('entities').select('department').eq('actor_id', viewerId).maybeSingle(),
-    eventsInWindow(query, today, horizonOf(pro))
-      .order('created_at', { ascending: false })
-      .limit(ROW_LIMIT),
-  ])
-  const department = must(entity)?.department ?? null
-
-  const [friendRows, nearRows] = await Promise.all([
-    companions.length === 0
-      ? Promise.resolve({ data: [], error: null })
-      : eventsInWindow(query, today, horizonOf(pro))
-          .in(
-            'id',
-            companions.map((companion) => companion.eventId),
-          )
+  const beyond = pro ? null : beyondWindow(null, today, FREE_MONTHS)
+  const [wallRows, stats, total, laterRows, scouts] = await Promise.all([
+    eventsInWindow({ ...query, quand: query.mois }, today, horizonOf(pro))
+      .order('start_date', { ascending: true })
+      .order('id', { ascending: true })
+      .limit(WALL_LIMIT),
+    supabase.rpc('event_public_stats'),
+    supabase
+      .from('events')
+      .select('id', { count: 'exact', head: true })
+      .eq('is_private', false)
+      .gte('end_date', todayIso(today)),
+    beyond
+      ? supabase
+          .from('events')
+          .select(EVENT_COLUMNS)
+          .eq('is_private', false)
+          .gte('start_date', todayIso(beyond.from))
+          .lt('start_date', todayIso(beyond.to))
           .order('start_date', { ascending: true })
-          .limit(ROW_LIMIT),
-    department
-      ? eventsInWindow(query, today, horizonOf(pro))
-          .eq('department', department)
-          .order('start_date', { ascending: true })
-          .limit(ROW_LIMIT)
+          .limit(LATER_LIMIT)
       : Promise.resolve({ data: [], error: null }),
+    fetchScouts(today),
   ])
-
-  const [friends, recent, near] = await Promise.all([
-    enrich(must(friendRows), viewerId, today),
-    enrich(must(recentRows), viewerId, today),
-    enrich(must(nearRows), viewerId, today),
-  ])
-  const friendNames = [
-    ...new Set(companions.flatMap((companion) => companion.friends.map((friend) => friend.name))),
-  ]
-  return { friends, friendNames, recent, near, nearLabel: department }
+  if (total.error) throw new Error(total.error.message)
+  const rows = must(wallRows)
+  const wall = await enrich(rows, viewerId, today, query.libre)
+  const byId = new Map(wall.map((event) => [event.id, event]))
+  const followers = new Map(
+    must(stats).map((row) => [row.event_id, row.interested + row.registered]),
+  )
+  const recent = [...rows]
+    .sort((a, b) => b.created_at.localeCompare(a.created_at))
+    .flatMap((row) => byId.get(row.id) ?? [])
+    .slice(0, ROW_LIMIT)
+  return {
+    wall,
+    // « Les plus suivis » ne vit que sur « Tout ». Vide avec les données d'un mois, la rangée part
+    // avec le fondu du mur, pas au clic.
+    top: query.mois ? [] : mostFollowed(wall, followers, TOP_LIMIT),
+    recent,
+    total: total.count ?? 0,
+    later: must(laterRows).map((row) => toSearchEvent(row, today)),
+    scouts,
+  }
 }
 
 async function loadSearch(query: ExplorerQuery, viewerId: string, today: Date, pro: boolean) {
@@ -182,8 +228,8 @@ async function loadSearch(query: ExplorerQuery, viewerId: string, today: Date, p
       : [],
   )
   const [results, past] = await Promise.all([
-    enrich(must(eventRows), viewerId, today),
-    enrich(must(pastRows), viewerId, today),
+    enrich(must(eventRows), viewerId, today, query.libre),
+    enrich(must(pastRows), viewerId, today, query.libre),
   ])
   return { results, past, exhibitors }
 }
@@ -197,34 +243,46 @@ export function useExplorer(
   // « Quand » seul ouvre aussi la liste, par date (retour bêta, Uriel, 05/11/2026) ; sans choix,
   // l'adresse n'a pas de `quand` et l'accueil garde ses rangées.
   const searching = query.q.trim() !== '' || query.ou.trim() !== '' || query.quand !== null
-  const { q, ou, quand, rayon } = query
+  const { q, ou, quand, rayon, mois, libre } = query
   // Une valeur simple en dépendance : la liste `tags` est recréée à chaque rendu de la page.
   const tagKey = query.tags.join('|')
+  const shownMode = useRef<boolean | null>(null)
 
   useEffect(() => {
     if (!viewerId) return
     let cancelled = false
     const tags = tagKey ? tagKey.split('|') : []
     async function run(viewer: string) {
-      setState((s) => ({ ...s, loading: true, error: null }))
+      // Dans le même mode (un autre mois), l'écran reste en place jusqu'aux nouvelles affiches :
+      // sans « Chargement… », la page ne se vide pas et le défilement ne saute pas.
+      const sameMode = shownMode.current === searching
+      setState((s) => ({ ...s, loading: !sameMode, refreshing: sameMode, error: null }))
+      // Le mur s'efface en entier avant que les nouvelles affiches arrivent, sinon il clignote.
+      const fadedOut =
+        sameMode && !searching ? new Promise((done) => setTimeout(done, WALL_FADE_MS)) : null
       let next: ExplorerData
       try {
         const today = new Date()
         // Un lieu que la BAN ne trouve pas garde la recherche sur le texte : jamais un écran vide.
         const center = rayon && ou.trim() ? await locatePlace(ou) : null
         const zone = center && rayon ? { ...center, km: rayon } : null
-        const current: ExplorerQuery = { q, ou, quand, tags, rayon, zone }
+        const current: ExplorerQuery = { q, ou, quand, tags, rayon, zone, mois, libre }
         const [found, hiddenCount] = await Promise.all([
           searching
             ? loadSearch(current, viewer, today, pro)
             : loadHome(current, viewer, today, pro),
-          pro ? Promise.resolve(0) : countBeyond(current, today, FREE_MONTHS),
+          // À l'accueil, l'encart parle de tout ce que l'horizon cache, quel que soit le mois choisi.
+          pro
+            ? Promise.resolve(0)
+            : countBeyond(searching ? current : { ...current, quand: null }, today, FREE_MONTHS),
         ])
         next = { ...EMPTY, ...found, hiddenCount, loading: false }
       } catch {
         next = { ...EMPTY, loading: false, error: 'L’Explorer n’a pas pu être chargé.' }
       }
+      await fadedOut
       if (cancelled) return
+      shownMode.current = searching
       setState(next)
     }
 
@@ -232,7 +290,7 @@ export function useExplorer(
     return () => {
       cancelled = true
     }
-  }, [viewerId, pro, searching, q, ou, quand, rayon, tagKey])
+  }, [viewerId, pro, searching, q, ou, quand, rayon, mois, libre, tagKey])
 
   /** Repérer une date (« Intéressé ») ou la retirer. Une date déjà engagée ne se touche pas ici. */
   const toggleMark = useCallback(
@@ -244,9 +302,6 @@ export function useExplorer(
           list.map((item) => (item.id === event.id ? { ...item, myStatus: status } : item))
         setState((s) => ({
           ...s,
-          friends: swap(s.friends),
-          recent: swap(s.recent),
-          near: swap(s.near),
           results: swap(s.results),
           past: swap(s.past),
         }))

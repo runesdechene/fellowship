@@ -1,17 +1,16 @@
 /**
  * QUOI     — la barre de recherche de l'Explorer : Rechercher (un festival, une ville, un
- *            exposant) · Où, avec son rayon en menu dessous · Quand, et le bouton rond.
- * POURQUOI — la recherche vit dans l'adresse (?q, ?ou, ?rayon, ?quand) : le retour du navigateur ramène
- *            la recherche d'avant, un lien se partage.
- * ATTENTION — un formulaire natif : Entrée lance la recherche, sans code maison. Le panneau du
- *            rayon s'ouvre au focus de « Où » : une frise native (`input type=range`) de 0 à
- *            500 km. Il se referme sur un clic dehors, Échap, ou quand le focus quitte le champ.
- *            Sur téléphone, Où et Quand vivent dans une feuille qui monte du bas, ouverte par
- *            « Filtres » (maquette 2786:233) : les MÊMES champs, dans un <dialog> que l'ordinateur
- *            aplatit dans la barre (`display: contents`, explorer.css).
+ *            exposant), le bouton Filtres et la loupe ronde. Les filtres (Où et son rayon, Quand,
+ *            « Pas encore dans mon calendrier ») s'ouvrent dans une modale.
+ * POURQUOI — la recherche vit dans l'adresse (?q, ?ou, ?rayon, ?quand, ?libre) : le retour du
+ *            navigateur ramène la recherche d'avant, un lien se partage. Maquette Explorer validée
+ *            le 14/12/2026 : une recherche simple, les filtres à part.
+ * ATTENTION — un formulaire natif : Entrée lance la recherche, sans code maison. Les filtres sont
+ *            un <dialog> : modale centrée sur ordinateur, feuille qui monte du bas sur téléphone
+ *            (maquette 2786:233), mêmes champs. Le rayon est une frise native de 0 à 500 km.
  */
 import { ChevronDown, Search, SlidersHorizontal, X } from 'lucide-react'
-import { useEffect, useRef, useState, type FocusEvent, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import {
   PAST_CHOICE,
   RAYON_MAX,
@@ -27,43 +26,33 @@ interface SearchBarProps {
   /** En km ; 0 : le lieu seul. */
   rayon: number
   quand: string | null
-  onSearch: (next: { q: string; ou: string; rayon: number; quand: string }) => void
+  /** « Pas encore dans mon calendrier ». */
+  libre: boolean
+  onSearch: (next: { q: string; ou: string; rayon: number; quand: string; libre: boolean }) => void
   /** Le choix le plus large suit l'horizon : 3 mois sans compte, 6 en gratuit (lib/explorer.ts). */
   horizon: Horizon
   /** Arrivé par la loupe de la barre du haut : « Rechercher » prend le clavier. */
   focus?: boolean
 }
 
-export function SearchBar({ q, ou, rayon, quand, onSearch, horizon, focus }: SearchBarProps) {
+export function SearchBar({
+  q,
+  ou,
+  rayon,
+  quand,
+  libre,
+  onSearch,
+  horizon,
+  focus,
+}: SearchBarProps) {
   // « Passés » au bout : le passé n'a pas d'horizon, même en gratuit.
   const choices = [...quandChoices(horizon, quand, new Date()), PAST_CHOICE]
   const [words, setWords] = useState(q)
   const [place, setPlace] = useState(ou)
   const [around, setAround] = useState(rayon)
-  const [aroundOpen, setAroundOpen] = useState(false)
-  const where = useRef<HTMLDivElement>(null)
+  const [free, setFree] = useState(libre)
   const filters = useRef<HTMLDialogElement>(null)
-  // La feuille du téléphone ouverte : le rayon s'y montre d'office, sans attendre le focus de « Où ».
-  const [sheet, setSheet] = useState(false)
-  const activeFilters = (ou ? 1 : 0) + (quand ? 1 : 0)
-
-  // Un clic hors du champ referme le panneau ; `mousedown`, comme le Select maison.
-  useEffect(() => {
-    if (!aroundOpen) return
-    function outside(event: MouseEvent) {
-      if (!where.current?.contains(event.target as Node)) setAroundOpen(false)
-    }
-    document.addEventListener('mousedown', outside)
-    return () => {
-      document.removeEventListener('mousedown', outside)
-    }
-  }, [aroundOpen])
-
-  /** Au clavier, Tab hors du champ referme ; un clic dans le panneau ne déplace pas le focus. */
-  function leaveWhere(event: FocusEvent) {
-    const next = event.relatedTarget
-    if (next instanceof Node && !where.current?.contains(next)) setAroundOpen(false)
-  }
+  const activeFilters = (ou ? 1 : 0) + (quand ? 1 : 0) + (libre ? 1 : 0)
 
   const [when, setWhen] = useState(
     choices.some((option) => option.value === quand) ? (quand ?? '') : (choices[0]?.value ?? ''),
@@ -72,7 +61,7 @@ export function SearchBar({ q, ou, rayon, quand, onSearch, horizon, focus }: Sea
   function submit(event: FormEvent) {
     event.preventDefault()
     filters.current?.close()
-    onSearch({ q: words.trim(), ou: place.trim(), rayon: around, quand: when })
+    onSearch({ q: words.trim(), ou: place.trim(), rayon: around, quand: when, libre: free })
   }
 
   return (
@@ -102,7 +91,7 @@ export function SearchBar({ q, ou, rayon, quand, onSearch, horizon, focus }: Sea
             aria-label="Effacer la recherche"
             onClick={() => {
               setWords('')
-              onSearch({ q: '', ou: place.trim(), rayon: around, quand: when })
+              onSearch({ q: '', ou: place.trim(), rayon: around, quand: when, libre: free })
             }}
           >
             <X size={12} strokeWidth={2.2} />
@@ -113,9 +102,6 @@ export function SearchBar({ q, ou, rayon, quand, onSearch, horizon, focus }: Sea
         ref={filters}
         className="search-bar__filters"
         aria-label="Filtres"
-        onClose={() => {
-          setSheet(false)
-        }}
         onClick={(event) => {
           if (event.target === event.currentTarget) filters.current?.close()
         }}
@@ -132,19 +118,13 @@ export function SearchBar({ q, ou, rayon, quand, onSearch, horizon, focus }: Sea
                 setPlace('')
                 setAround(0)
                 setWhen(choices[0]?.value ?? '')
+                setFree(false)
               }}
             >
               Effacer
             </button>
           </div>
-          <div
-            ref={where}
-            className="search-bar__field search-bar__field--where"
-            onBlur={leaveWhere}
-            onKeyDown={(event) => {
-              if (event.key === 'Escape') setAroundOpen(false)
-            }}
-          >
+          <div className="search-bar__field search-bar__field--where">
             <label className="search-bar__body">
               <span className="search-bar__label">
                 Où{around > 0 && <span className="search-bar__around"> · {around} km</span>}
@@ -153,10 +133,6 @@ export function SearchBar({ q, ou, rayon, quand, onSearch, horizon, focus }: Sea
                 className="search-bar__input"
                 value={place}
                 placeholder="Toute la France"
-                aria-expanded={aroundOpen}
-                onFocus={() => {
-                  setAroundOpen(true)
-                }}
                 onChange={(change) => {
                   setPlace(change.target.value)
                 }}
@@ -170,37 +146,34 @@ export function SearchBar({ q, ou, rayon, quand, onSearch, horizon, focus }: Sea
                 onClick={() => {
                   setPlace('')
                   setAround(0)
-                  setAroundOpen(false)
-                  onSearch({ q: words.trim(), ou: '', rayon: 0, quand: when })
+                  onSearch({ q: words.trim(), ou: '', rayon: 0, quand: when, libre: free })
                 }}
               >
                 <X size={12} strokeWidth={2.2} />
               </button>
             )}
-            {(aroundOpen || sheet) && (
-              <div className="search-bar__around-panel">
-                <div className="search-bar__around-head">
-                  <span>Rayon autour du lieu</span>
-                  <strong>{around > 0 ? `${around} km` : 'Le lieu seul'}</strong>
-                </div>
-                <input
-                  type="range"
-                  className="search-bar__range"
-                  aria-label="Rayon autour du lieu, en km"
-                  min={0}
-                  max={RAYON_MAX}
-                  step={RAYON_STEP}
-                  value={around}
-                  onChange={(change) => {
-                    setAround(Number(change.target.value))
-                  }}
-                />
-                <span className="search-bar__range-ends" aria-hidden>
-                  <span>0</span>
-                  <span>{RAYON_MAX} km</span>
-                </span>
+            <div className="search-bar__around-panel">
+              <div className="search-bar__around-head">
+                <span>Rayon autour du lieu</span>
+                <strong>{around > 0 ? `${around} km` : 'Le lieu seul'}</strong>
               </div>
-            )}
+              <input
+                type="range"
+                className="search-bar__range"
+                aria-label="Rayon autour du lieu, en km"
+                min={0}
+                max={RAYON_MAX}
+                step={RAYON_STEP}
+                value={around}
+                onChange={(change) => {
+                  setAround(Number(change.target.value))
+                }}
+              />
+              <span className="search-bar__range-ends" aria-hidden>
+                <span>0</span>
+                <span>{RAYON_MAX} km</span>
+              </span>
+            </div>
           </div>
           <label className="search-bar__field search-bar__field--when">
             <span className="search-bar__body">
@@ -221,6 +194,16 @@ export function SearchBar({ q, ou, rayon, quand, onSearch, horizon, focus }: Sea
               <ChevronDown className="search-bar__chevron" size={14} strokeWidth={2} aria-hidden />
             </span>
           </label>
+          <label className="search-bar__libre">
+            <input
+              type="checkbox"
+              checked={free}
+              onChange={(change) => {
+                setFree(change.target.checked)
+              }}
+            />
+            Pas encore dans mon calendrier
+          </label>
           <button type="submit" className="search-bar__see">
             Voir les festivals
           </button>
@@ -231,7 +214,6 @@ export function SearchBar({ q, ou, rayon, quand, onSearch, horizon, focus }: Sea
         className="search-bar__filters-button"
         aria-label={activeFilters ? `Filtres, ${String(activeFilters)} actifs` : 'Filtres'}
         onClick={() => {
-          setSheet(true)
           filters.current?.showModal()
         }}
       >

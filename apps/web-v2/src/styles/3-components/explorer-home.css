@@ -1,0 +1,560 @@
+/**
+ * QUOI     — l'accueil de l'Explorer, le mur d'affiches (features/explorer) : l'en-tête et son
+ *            podium, la frise des mois, « Les plus suivis », les rangées par univers, les tuiles
+ *            d'univers et l'encart Éclaireur.
+ * POURQUOI — maquette « Explorer — le mur d'affiches » validée par Uriel le 14/12/2026, jour et
+ *            nuit : la nuit ne change que les jetons (2-semantic.css).
+ * ATTENTION — les rangées glissent à l'horizontale (exception assumée, explorer.css) ; le flou de
+ *            l'encart se paie sur la taille affichée, d'où de petites affiches.
+ */
+
+/* --- L'en-tête : le titre et la recherche à gauche, le podium à droite ------------------- */
+.explorer__top {
+  margin-right: var(--page-gutter);
+}
+
+/* Aligné en bas, le podium (plus haut que le titre) monte jusqu'au haut de la page : la marge du
+   haut se compte depuis la barre flottante, pas depuis le titre seul. */
+.explorer:has(.explorer__top--home) {
+  --page-gutter: var(--explorer-home-gutter);
+
+  padding-top: var(--explorer-home-padding-top);
+}
+
+.explorer__top--home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--podium-width);
+  gap: var(--space-40);
+  align-items: end;
+}
+
+.explorer__top .explorer__head,
+.explorer__top .search-bar {
+  margin-right: 0;
+}
+
+.explorer__top--home .explorer__title {
+  font: var(--type-explorer-title);
+}
+
+.explorer__top--home .explorer__subtitle {
+  margin-top: var(--space-10);
+  font: var(--type-explorer-subtitle);
+}
+
+.explorer__top--home .search-bar {
+  margin-top: var(--space-28);
+}
+
+.explorer__count {
+  margin-top: var(--space-14);
+  padding-left: var(--space-20);
+  font: var(--type-explorer-count);
+  color: var(--ink-section-pale);
+}
+
+/* La recherche de l'accueil n'a pas d'étiquette visible : la loupe et l'indication suffisent. */
+.search-bar__field--words .search-bar__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --- Le podium, dans le style de la barre latérale ----------------------------------------- */
+.podium {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-18);
+  padding: var(--space-20) var(--space-22) 0;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--podium-surface);
+}
+
+.podium__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+}
+
+.podium__cup {
+  flex: none;
+  margin: 0 var(--space-8);
+  color: var(--podium-cup-ink);
+}
+
+.podium__titles {
+  display: flex;
+  flex-direction: column;
+}
+
+.podium__title {
+  font: var(--type-podium-title);
+  color: var(--ink-page-title);
+}
+
+.podium__subtitle {
+  font: var(--type-podium-subtitle);
+  color: var(--ink-soft);
+}
+
+.podium__steps {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-8);
+}
+
+.podium__step {
+  --avatar-size: var(--podium-avatar);
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+/* L'or au centre, l'argent à gauche, le bronze à droite ; l'ordre du DOM reste celui du rang. */
+.podium__step--or {
+  --avatar-size: var(--podium-avatar-first);
+
+  order: 2;
+}
+
+.podium__step--argent {
+  order: 1;
+}
+
+.podium__step--bronze {
+  order: 3;
+}
+
+.podium__who {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  text-align: center;
+}
+
+.podium__name {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font: var(--type-podium-name);
+  color: var(--ink-title);
+}
+
+.podium__count {
+  font: var(--type-podium-count);
+  color: var(--ink-soft);
+}
+
+.podium__block {
+  display: grid;
+  place-items: start center;
+  width: 100%;
+  padding-top: var(--space-8);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background: var(--podium-step-surface);
+}
+
+.podium__step--or .podium__block {
+  height: var(--podium-step-first);
+}
+
+.podium__step--argent .podium__block {
+  height: var(--podium-step-second);
+}
+
+.podium__step--bronze .podium__block {
+  height: var(--podium-step-third);
+}
+
+.podium__medal {
+  display: block;
+  width: var(--podium-medal-width);
+  height: var(--podium-medal-height);
+}
+
+.podium__medal--or {
+  color: var(--medal-gold);
+}
+
+.podium__medal--argent {
+  color: var(--medal-silver);
+}
+
+.podium__medal--bronze {
+  color: var(--medal-bronze);
+}
+
+.podium__ribbon {
+  fill: var(--medal-ribbon);
+}
+
+.podium__disc {
+  fill: currentcolor;
+}
+
+.podium__ring {
+  fill: none;
+  stroke: var(--medal-ring);
+  stroke-width: 1.5;
+}
+
+/* La photo de profil, ou l'initiale sur sa pastille teintée (avatar--tone-…). */
+.podium__avatar.avatar--fallback {
+  font: var(--type-podium-title);
+}
+
+/* --- La frise des mois --------------------------------------------------------------------- */
+.explorer__months {
+  margin: var(--space-32) var(--page-gutter) 0 0;
+}
+
+.explorer__months .segmented {
+  position: relative;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+/* La pastille du mois choisi, posée sous les boutons : elle glisse d'un mois à l'autre
+   (--pill-x et --pill-w viennent de MonthStrip). */
+.explorer__months .segmented::before {
+  position: absolute;
+  top: var(--segmented-padding);
+  bottom: var(--segmented-padding);
+  left: 0;
+  width: var(--pill-w, 0);
+  border: 1px solid var(--line-card);
+  border-radius: var(--segmented-option-radius);
+  background: var(--surface-card);
+  content: '';
+  translate: var(--pill-x, 0) 0;
+  transition:
+    translate var(--duration-slow) var(--ease-out),
+    width var(--duration-slow) var(--ease-out);
+}
+
+.explorer__months .segmented__option {
+  position: relative;
+}
+
+.explorer__months .segmented__option--on {
+  border-color: transparent;
+  background: none;
+}
+
+.explorer__months .segmented__option {
+  flex: 1 0 auto;
+  gap: var(--space-6);
+  padding: 0 var(--space-14);
+  white-space: nowrap;
+}
+
+.explorer__months .segmented__option svg {
+  opacity: 0.7;
+}
+
+/* --- Le mur ---------------------------------------------------------------------------------- */
+.explorer__wall {
+  margin-top: var(--space-8);
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+
+/* Un autre mois se charge : le mur s'efface, puis les nouvelles affiches reviennent en fondu. */
+.explorer__wall--refreshing {
+  opacity: 0;
+}
+
+.explorer__wall .rail {
+  margin-top: var(--wall-gap);
+}
+
+.explorer__wall .rail__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: var(--space-16);
+}
+
+.explorer__wall .rail__title {
+  font: var(--type-wall-title);
+  color: var(--ink-page-title);
+}
+
+.explorer__wall .rail__title--top {
+  font: var(--type-wall-title-top);
+}
+
+.explorer__wall .rail__subtitle {
+  margin-top: 0;
+  font: var(--type-wall-hand);
+  color: var(--ink-section-pale);
+}
+
+/* La rangée garde la place de l'ombre des affiches, dessus et dessous. */
+.explorer__wall .rail__track {
+  gap: var(--wall-card-gap);
+  margin-top: 0;
+  padding-top: var(--wall-track-top);
+  padding-bottom: var(--wall-track-bottom);
+}
+
+.explorer__wall .rail + .rail {
+  margin-top: calc(var(--wall-gap) - var(--wall-track-bottom));
+}
+
+/* Une carte du mur : l'affiche, puis le nom, la plage et la ville, les amis. */
+.wall-card {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-12);
+  width: var(--explore-card-width);
+  color: var(--ink-title);
+  scroll-snap-align: start;
+}
+
+.wall-card__poster {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: var(--explore-poster-height);
+  overflow: hidden;
+  box-shadow: var(--wall-poster-shadow);
+  border-radius: var(--radius-card);
+  object-fit: cover;
+  transition: translate var(--menu-motion);
+}
+
+.wall-card:hover .wall-card__poster {
+  translate: 0 calc(-1 * var(--space-4));
+}
+
+.wall-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: 0 var(--space-4);
+}
+
+.wall-card__name {
+  font: var(--type-wall-card-name);
+}
+
+.wall-card__meta {
+  font: var(--type-wall-card-meta);
+  color: var(--ink-soft);
+}
+
+/* Les plus suivis : l'affiche seule, son rang en très grand derrière, qui déborde dessous. */
+.explorer__wall .rail--top .rail__track {
+  gap: var(--space-4);
+}
+
+.top-card {
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  scroll-snap-align: start;
+}
+
+.top-card__rank {
+  margin-left: var(--rank-overlap);
+  font: var(--type-rank);
+  color: var(--rank-ink);
+  opacity: var(--rank-opacity);
+  user-select: none;
+}
+
+.top-card__poster {
+  position: relative;
+  z-index: 1; /* devant son numéro, qui dépasse à droite */
+  display: block;
+  width: var(--explore-card-width);
+  height: var(--explore-poster-height);
+  overflow: hidden;
+  box-shadow: var(--wall-poster-shadow-top);
+  border-radius: var(--radius-card);
+  object-fit: cover;
+  transition: translate var(--menu-motion);
+}
+
+.top-card:hover .top-card__poster {
+  translate: 0 calc(-1 * var(--space-4));
+}
+
+/* --- Parcourir par univers : une tuile aux couleurs de la fausse affiche ------------------- */
+.worlds {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-28);
+  margin: var(--wall-gap) var(--page-gutter) 0 0;
+}
+
+.worlds__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--world-min), 1fr));
+  gap: var(--space-28);
+}
+
+.worlds__tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: var(--world-height);
+  padding: var(--space-26);
+  box-shadow: var(--wall-poster-shadow);
+  border-radius: var(--radius-card);
+  background: var(--cover-bg);
+  color: var(--cover-ink);
+  transition: translate var(--menu-motion);
+}
+
+.worlds__tile:hover {
+  translate: 0 calc(-1 * var(--space-4));
+}
+
+.worlds__name {
+  font: var(--cover-type);
+  font-size: var(--world-name-size);
+  line-height: 1;
+  overflow-wrap: break-word;
+}
+
+.worlds__count {
+  font: var(--type-world-count);
+  opacity: 0.85;
+}
+
+/* --- L'encart Éclaireur : ce que l'horizon gratuit cache --------------------------------------- */
+.later {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--search-bar-width), 1fr));
+  gap: var(--space-40);
+  align-items: center;
+  margin: var(--space-96) var(--page-gutter) 0 0;
+}
+
+.later__ghosts {
+  position: relative;
+  height: var(--later-height);
+}
+
+.later__ghost {
+  position: absolute;
+  top: 0;
+  width: var(--explore-card-width);
+  height: var(--explore-poster-height);
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  object-fit: cover;
+  filter: blur(var(--later-ghost-blur)) saturate(0.7);
+  opacity: 0.8;
+}
+
+/* Les affiches se chevauchent en quinconce, comme sur la maquette. */
+.later__ghost:nth-child(2) {
+  top: var(--space-40);
+  left: 13%;
+}
+
+.later__ghost:nth-child(3) {
+  left: 26%;
+}
+
+.later__ghost:nth-child(4) {
+  top: var(--space-40);
+  left: 39%;
+}
+
+.later__ghost:nth-child(5) {
+  left: 52%;
+}
+
+.later__ghost:nth-child(6) {
+  top: var(--space-40);
+  left: 65%;
+}
+
+.later__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-18);
+}
+
+.later__range {
+  font: var(--type-later-range);
+  color: var(--ink-section-pale);
+}
+
+.later__title {
+  font: var(--type-later-title);
+  color: var(--ink-page-title);
+}
+
+/* Le surligneur de la maquette : un trait sous le bas des lettres, pas un fond plein. */
+.later__mark {
+  background: linear-gradient(
+    transparent 62%,
+    var(--later-mark) 62%,
+    var(--later-mark) 92%,
+    transparent 92%
+  );
+  color: inherit;
+}
+
+.later__note {
+  max-width: var(--later-text-width);
+  font: var(--type-later-note);
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wall-card__poster,
+  .top-card__poster,
+  .worlds__tile,
+  .explorer__wall,
+  .explorer__months .segmented::before {
+    transition: none;
+  }
+}
+
+/* --- Téléphone : le podium passe sous la recherche ----------------------------------------- */
+@media (width <= 760px) {
+  .explorer__top,
+  .explorer__months,
+  .worlds,
+  .later {
+    margin-right: var(--mobile-gutter);
+  }
+
+  .explorer:has(.explorer__top--home) {
+    padding-top: var(--mobile-padding-top);
+  }
+
+  .wall-card {
+    width: var(--explore-mobile-card);
+  }
+
+  .explorer__top--home {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .later {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .explorer__wall .rail__title,
+  .explorer__wall .rail__title--top {
+    font: var(--type-section-title);
+  }
+}

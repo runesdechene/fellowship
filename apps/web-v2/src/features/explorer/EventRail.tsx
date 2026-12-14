@@ -1,121 +1,63 @@
 /**
- * QUOI     — une rangée de l'Explorer : un titre, une phrase, les flèches, et les cartes qui
- *            glissent de gauche à droite, au doigt comme à la souris.
- * POURQUOI — l'accueil se parcourt par thèmes (où vont tes amis, ajoutés récemment, près de chez
- *            toi), chacun sur une ligne (maquette 2027).
- *            Une rangée vide qui a un `ghost` garde sa place : trois cartes devinées, puis la carte
- *            qui dit comment la remplir (même langage que le tableau de bord vide).
- * ATTENTION — comme la frise du calendrier, une rangée est une zone à défilement horizontal :
- *            exception assumée au « jamais de scroll interne », et seulement à l'horizontale.
+ * QUOI     — une rangée du mur d'affiches : un titre, son nombre, et les affiches qui glissent de
+ *            gauche à droite, au doigt comme à la souris ; sous chacune, le nom, la plage, la ville
+ *            et les amis qui y vont.
+ * POURQUOI — l'accueil se parcourt par thèmes (ajoutés récemment, puis par univers), chacun sur
+ *            une ligne (maquette Explorer validée le 14/12/2026). Une rangée vide se tait.
+ * ATTENTION — la maquette n'a ni étoile, ni « Nouveau », ni flèches : la carte du mur n'est pas
+ *            `ExploreCard`, qui sert aux résultats ; elle lui emprunte la ligne des amis, visages
+ *            compris (Uriel, 14/12/2026). Une rangée est une zone à défilement
+ *            horizontal : exception assumée au « jamais de scroll interne ».
  */
-import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { useRef, type ReactNode } from 'react'
-import { SkeletonDot, SkeletonLine, SkeletonPoster } from '@/components/ui/Skeleton'
+import { Link } from 'react-router-dom'
+import { Poster } from '@/components/ui/Poster'
+import { formatDateRange } from '@/lib/dates'
+import { eventPath } from '@/lib/event-path'
 import { useDragScroll } from '@/lib/useDragScroll'
-import { ExploreCard } from './ExploreCard'
-import { ProEndCard } from './ProEndCard'
+import { Goers } from './ExploreCard'
 import type { ExploreEvent } from './useExplorer'
 
 interface EventRailProps {
   title: string
-  subtitle: string | null
+  subtitle: string
   events: ExploreEvent[]
-  onMark: (event: ExploreEvent) => void
-  /** En gratuit : les festivals au-delà des 6 mois, annoncés au bout de la rangée. */
-  hiddenCount: number
-  /** Vide : la phrase qui dit ce qui viendra, et la carte qui invite à la remplir. Sans lui, la rangée se tait. */
-  ghost?: { note: string; card: ReactNode }
 }
 
-const GHOSTS = ['a', 'b', 'c']
-
-/** Une carte devinée : affiche, nom, dates, visages. */
-function GhostCard() {
+function WallCard({ event }: { event: ExploreEvent }) {
+  const dates = formatDateRange(event.startDate, event.endDate)
   return (
-    <span className="explore-card explore-card--ghost" aria-hidden="true">
-      <SkeletonPoster className="explore-card__ghost-poster" />
-      <span className="explore-card__ghost-lines">
-        <SkeletonLine width="70%" tone="strong" />
-        <SkeletonLine width="50%" />
-        <span className="explore-card__ghost-faces">
-          <SkeletonDot />
-          <SkeletonDot />
-          <SkeletonDot />
+    <Link className="wall-card" to={eventPath(event.slug)}>
+      <Poster
+        className="wall-card__poster"
+        imageUrl={event.imageUrl}
+        tags={event.tags}
+        cover={{ name: event.name, city: event.city, dates }}
+      />
+      <span className="wall-card__info">
+        <span className="wall-card__name">{event.name}</span>
+        <span className="wall-card__meta">
+          {dates} · {event.city}
         </span>
+        <Goers friends={event.friends} />
       </span>
-    </span>
+    </Link>
   )
 }
 
-export function EventRail({ title, subtitle, events, onMark, hiddenCount, ghost }: EventRailProps) {
-  const track = useRef<HTMLDivElement>(null)
+export function EventRail({ title, subtitle, events }: EventRailProps) {
   const { dragging, handlers } = useDragScroll()
-
-  function slide(direction: 1 | -1) {
-    const el = track.current
-    if (!el) return
-    el.scrollBy({ left: direction * el.clientWidth * 0.8, behavior: 'smooth' })
-  }
-
-  if (events.length === 0) {
-    if (!ghost) return null
-    return (
-      <section className="rail">
-        <header className="rail__head">
-          <div>
-            <h2 className="rail__title">{title}</h2>
-            <p className="rail__subtitle">{ghost.note}</p>
-          </div>
-        </header>
-        <div className="rail__track rail__track--ghost">
-          {GHOSTS.map((key) => (
-            <GhostCard key={key} />
-          ))}
-          {ghost.card}
-        </div>
-      </section>
-    )
-  }
+  if (events.length === 0) return null
 
   return (
     <section className="rail">
       <header className="rail__head">
-        <div>
-          <h2 className="rail__title">{title}</h2>
-          {subtitle && <p className="rail__subtitle">{subtitle}</p>}
-        </div>
-        <div className="rail__arrows">
-          <button
-            type="button"
-            className="rail__arrow"
-            aria-label="Cartes précédentes"
-            onClick={() => {
-              slide(-1)
-            }}
-          >
-            <ChevronLeft size={14} strokeWidth={2} />
-          </button>
-          <button
-            type="button"
-            className="rail__arrow"
-            aria-label="Cartes suivantes"
-            onClick={() => {
-              slide(1)
-            }}
-          >
-            <ChevronRight size={14} strokeWidth={2} />
-          </button>
-        </div>
+        <h2 className="rail__title">{title}</h2>
+        <p className="rail__subtitle">{subtitle}</p>
       </header>
-      <div
-        className={dragging ? 'rail__track rail__track--dragging' : 'rail__track'}
-        ref={track}
-        {...handlers}
-      >
+      <div className={dragging ? 'rail__track rail__track--dragging' : 'rail__track'} {...handlers}>
         {events.map((event) => (
-          <ExploreCard key={event.id} event={event} onMark={onMark} />
+          <WallCard key={event.id} event={event} />
         ))}
-        <ProEndCard count={hiddenCount} />
       </div>
     </section>
   )

@@ -26,11 +26,34 @@ interface ExploreCardProps {
   past?: boolean
 }
 
+/** Les amis qui y vont : leurs visages, puis leurs noms. Aussi sous les affiches du mur. */
+export function Goers({ friends }: { friends: ExploreEvent['friends'] }) {
+  const goers = goersLine(friends, { one: 'y va', many: 'y vont' })
+  if (!goers) return null
+  return (
+    <span className="explore-card__goers">
+      <AvatarStack>
+        {friends.slice(0, MAX_FACES).map((friend) => (
+          <Avatar
+            key={friend.id}
+            className="explore-card__face"
+            src={friend.avatarUrl}
+            name={friend.name}
+          />
+        ))}
+      </AvatarStack>
+      <span>
+        <b>{goers.first}</b>
+        {goers.rest}
+      </span>
+    </span>
+  )
+}
+
 export function ExploreCard({ event, onMark, past = false }: ExploreCardProps) {
   const engaged = event.myStatus !== null && event.myStatus !== 'interesse'
   const marked = event.myStatus !== null
   const registered = event.myStatus === 'inscrit' || event.myStatus === 'confirme'
-  const goers = goersLine(event.friends, { one: 'y va', many: 'y vont' })
 
   return (
     <article className="explore-card">
@@ -76,24 +99,7 @@ export function ExploreCard({ event, onMark, past = false }: ExploreCardProps) {
             ? formatPastRange(event.startDate, event.endDate)
             : `${formatDateRange(event.startDate, event.endDate)} · ${event.city} (${event.department})`}
         </span>
-        {goers && !past && (
-          <span className="explore-card__goers">
-            <AvatarStack>
-              {event.friends.slice(0, MAX_FACES).map((friend) => (
-                <Avatar
-                  key={friend.id}
-                  className="explore-card__face"
-                  src={friend.avatarUrl}
-                  name={friend.name}
-                />
-              ))}
-            </AvatarStack>
-            <span>
-              <b>{goers.first}</b>
-              {goers.rest}
-            </span>
-          </span>
-        )}
+        {!past && <Goers friends={event.friends} />}
       </Link>
     </article>
   )

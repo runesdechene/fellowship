@@ -176,3 +176,66 @@ export function filterSummary(
   const around = ou.trim() && rayon > 0 ? ` · ${String(rayon)} km` : ''
   return `${place}${around} · ${quandLabel(quand ?? String(horizon ?? 12))}`
 }
+
+/** Une case de la frise des mois : « 2027-03 », « Mars » ; `locked` au-delà de l'horizon. */
+export interface MonthChip {
+  value: string
+  label: string
+  locked: boolean
+}
+
+/** La frise de l'accueil : douze mois à partir de celui-ci, cadenassés au-delà de l'horizon. */
+export function monthChips(today: Date, horizon: Horizon): MonthChip[] {
+  return Array.from({ length: 12 }, (_, index) => {
+    const month = monthsAhead(today, index)
+    return {
+      value: monthChoice(month).value,
+      label: formatMonthLabel(month),
+      locked: horizon !== null && index >= horizon,
+    }
+  })
+}
+
+/** « juin à novembre » : les mois que l'horizon cache, jusqu'au bout de l'année qui vient. */
+export function laterRange(today: Date, horizon: number): string {
+  return `${monthName(monthsAhead(today, horizon))} à ${monthName(monthsAhead(today, 11))}`
+}
+
+/** Les festivals d'une catégorie : ses `tags` mêlent noms et slugs (lib/tags.ts). */
+export function inCategory(
+  tags: readonly string[] | null,
+  category: { name: string; slug: string },
+) {
+  const keys = [category.name.toLowerCase(), category.slug]
+  return (tags ?? []).some((tag) => keys.includes(tag.trim().toLowerCase()))
+}
+
+/** Les plus suivis : rangés par nombre d'exposants, sans ceux que personne ne suit ; à égalité,
+ *  le plus proche d'abord (la liste arrive triée par date). */
+export function mostFollowed<T extends { id: string }>(
+  events: T[],
+  followers: Map<string, number>,
+  limit: number,
+): T[] {
+  return events
+    .filter((event) => (followers.get(event.id) ?? 0) > 0)
+    .sort((a, b) => (followers.get(b.id) ?? 0) - (followers.get(a.id) ?? 0))
+    .slice(0, limit)
+}
+
+/** Les rangées par univers de l'accueil : des familles de catégories (maquette du 14/12/2026). Les
+ *  slugs sont ceux de la table `tags`, vérifiés en base le 14/12/2026. */
+export const WORLD_RAILS = [
+  { title: 'Fantastique et imaginaire', slugs: ['fantastique', 'litteraire'] },
+  { title: 'Geek, manga et jeux', slugs: ['geek'] },
+  { title: 'Médiéval et foires', slugs: ['fete-medievale', 'foire', 'marche-noel'] },
+] as const
+
+/** Un festival d'une famille : une de ses catégories en fait partie. */
+export function inWorld(
+  tags: readonly string[] | null,
+  slugs: readonly string[],
+  categories: readonly { name: string; slug: string }[],
+): boolean {
+  return categories.some((category) => slugs.includes(category.slug) && inCategory(tags, category))
+}
