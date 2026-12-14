@@ -179,7 +179,11 @@ export function ExplorerPage() {
             onFollow={(exhibitor) => void data.toggleFollow(exhibitor)}
           />
         ) : (
-          <div className="explorer__wall">
+          <div
+            className={
+              data.refreshing ? 'explorer__wall explorer__wall--refreshing' : 'explorer__wall'
+            }
+          >
             {mois === null && <TopRail events={data.top} />}
             <EventRail
               title="Ajoutés récemment"

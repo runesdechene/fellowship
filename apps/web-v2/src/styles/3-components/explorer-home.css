@@ -237,8 +237,8 @@
   content: '';
   translate: var(--pill-x, 0) 0;
   transition:
-    translate var(--duration-medium) var(--ease-out),
-    width var(--duration-medium) var(--ease-out);
+    translate var(--duration-slow) var(--ease-out),
+    width var(--duration-slow) var(--ease-out);
 }
 
 .explorer__months .segmented__option {
@@ -264,6 +264,12 @@
 /* --- Le mur ---------------------------------------------------------------------------------- */
 .explorer__wall {
   margin-top: var(--space-8);
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+
+/* Un autre mois se charge : le mur s'efface, puis les nouvelles affiches reviennent en fondu. */
+.explorer__wall--refreshing {
+  opacity: 0;
 }
 
 .explorer__wall .rail {
@@ -361,7 +367,7 @@
 }
 
 .top-card__rank {
-  margin-right: var(--rank-overlap);
+  margin-left: var(--rank-overlap);
   font: var(--type-rank);
   color: var(--rank-ink);
   opacity: var(--rank-opacity);
@@ -370,6 +376,7 @@
 
 .top-card__poster {
   position: relative;
+  z-index: 1; /* devant son numéro, qui dépasse à droite */
   display: block;
   width: var(--explore-card-width);
   height: var(--explore-poster-height);
@@ -515,6 +522,7 @@
   .wall-card__poster,
   .top-card__poster,
   .worlds__tile,
+  .explorer__wall,
   .explorer__months .segmented::before {
     transition: none;
   }

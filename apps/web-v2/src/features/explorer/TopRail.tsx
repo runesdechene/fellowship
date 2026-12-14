@@ -1,6 +1,6 @@
 /**
  * QUOI     — « Les plus suivis » : les dix festivals que le plus d'exposants ont posés dans leur
- *            calendrier, affiche seule, un grand numéro derrière chacune.
+ *            calendrier, affiche seule, un grand numéro qui dépasse à sa droite (Uriel, 14/12).
  * POURQUOI — maquette Explorer validée le 14/12/2026 : « ceux où il y aura du monde ».
  * ATTENTION — glisse à l'horizontale comme les autres rangées (exception assumée au scroll
  *            unique). Le numéro est décoratif ; le lien dit le rang au lecteur d'écran.
@@ -29,9 +29,6 @@ export function TopRail({ events }: { events: ExploreEvent[] }) {
             to={eventPath(event.slug)}
             aria-label={`${String(index + 1)}. ${event.name}`}
           >
-            <span className="top-card__rank" aria-hidden>
-              {index + 1}
-            </span>
             <Poster
               className="top-card__poster"
               imageUrl={event.imageUrl}
@@ -42,6 +39,9 @@ export function TopRail({ events }: { events: ExploreEvent[] }) {
                 dates: formatDateRange(event.startDate, event.endDate),
               }}
             />
+            <span className="top-card__rank" aria-hidden>
+              {index + 1}
+            </span>
           </Link>
         ))}
       </div>

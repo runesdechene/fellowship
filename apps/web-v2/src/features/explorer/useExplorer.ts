@@ -89,6 +89,8 @@ export interface ExplorerData {
   hiddenCount: number
   exhibitors: Exhibitor[]
   loading: boolean
+  /** Un autre mois se charge par-dessus le mur affiché. */
+  refreshing: boolean
   error: string | null
 }
 
@@ -104,6 +106,7 @@ const EMPTY: ExplorerData = {
   hiddenCount: 0,
   exhibitors: [],
   loading: true,
+  refreshing: false,
   error: null,
 }
 
@@ -248,7 +251,7 @@ export function useExplorer(
       // Dans le même mode (un autre mois), l'écran reste en place jusqu'aux nouvelles affiches :
       // sans « Chargement… », la page ne se vide pas et le défilement ne saute pas.
       const sameMode = shownMode.current === searching
-      setState((s) => ({ ...s, loading: !sameMode, error: null }))
+      setState((s) => ({ ...s, loading: !sameMode, refreshing: sameMode, error: null }))
       let next: ExplorerData
       try {
         const today = new Date()
