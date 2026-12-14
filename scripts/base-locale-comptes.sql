@@ -65,7 +65,7 @@ on conflict (actor_id) do nothing;
 
 update entities e set brand_name = v.brand, public_slug = v.slug, craft_type = v.craft, bio = v.bio,
   city = v.city, location = v.city,
-  avatar_url = null -- l'initiale sur sa pastille, le repli de l'app
+  avatar_url = 'https://api.dicebear.com/9.x/glass/svg?seed=' || v.slug
 from (values
   ('00000000-0000-4000-8000-00000000000a'::uuid, 'Atelier des Brumes', 'atelier-des-brumes', 'Maroquinerie', 'Sacs et bourses en cuir tanné végétal, cousus main.', 'Rennes'),
   ('00000000-0000-4000-8000-00000000000b'::uuid, 'La Forge de Lune', 'la-forge-de-lune', 'Forge', 'Couteaux, cornes à boire et ferronnerie d''inspiration nordique.', 'Lyon'),
