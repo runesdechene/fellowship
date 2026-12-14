@@ -3,7 +3,7 @@
  *            une date » à droite (components/layout/Topbar.tsx).
  * POURQUOI — elle flotte au-dessus du contenu, comme sur la maquette : le titre de page
  *            commence plus bas, les deux ne se croisent jamais. Elle reste en haut de l'écran
- *            pendant le défilement, sur un fond givré (Uriel, 14/12/2026).
+ *            pendant le défilement, sur un fond blanc dès que la page a défilé (Uriel, 14/12/2026).
  */
 
 /* C'est du châssis, pas du contenu : elle reste calée au bord du panneau et
@@ -22,8 +22,7 @@
   border-radius: var(--radius-panel) 0 var(--topbar-radius) var(--topbar-radius);
   transition:
     background-color var(--duration-medium) var(--ease-out),
-    box-shadow var(--duration-medium) var(--ease-out),
-    backdrop-filter var(--duration-medium) var(--ease-out);
+    box-shadow var(--duration-medium) var(--ease-out);
   /* Au calque des menus : le panneau de la cloche, qui vit dedans, doit couvrir les étoiles
      « Repérer » des affiches (z-index 1, plus bas dans la page). */
   z-index: var(--layer-menu);
@@ -37,11 +36,10 @@
   pointer-events: auto;
 }
 
-/* La page a défilé : le givre blanc et l'ombre passent sous la barre (Topbar.tsx). */
+/* La page a défilé : un fond blanc plein et l'ombre passent sous la barre (Topbar.tsx). */
 .topbar--scrolled {
   box-shadow: var(--shadow-block);
-  background: var(--topbar-frost);
-  backdrop-filter: blur(var(--topbar-blur));
+  background: var(--topbar-scrolled-surface);
 }
 
 /* LE COIN GAUCHE — les deux repères que la page déclare : par où l'on sort,
