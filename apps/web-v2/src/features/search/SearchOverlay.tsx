@@ -88,7 +88,9 @@ export function SearchOverlay() {
           role="search"
           onSubmit={(event) => {
             event.preventDefault()
-            leave(words ? `/festivals?${new URLSearchParams({ q: words }).toString()}` : '/festivals')
+            leave(
+              words ? `/festivals?${new URLSearchParams({ q: words }).toString()}` : '/festivals',
+            )
           }}
         >
           <Search className="search-overlay__icon" size={28} strokeWidth={1.75} aria-hidden />
