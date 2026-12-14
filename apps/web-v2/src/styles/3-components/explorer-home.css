@@ -538,8 +538,13 @@
     padding-top: var(--mobile-padding-top);
   }
 
-  .wall-card {
-    width: var(--explore-mobile-card);
+  /* Des affiches à la taille d'un téléphone, et des rangées plus serrées (Uriel, 14/12/2026). */
+  .explorer {
+    --explore-card-width: var(--explore-mobile-card);
+    --explore-poster-height: var(--explore-mobile-poster-height);
+    --wall-gap: var(--space-32);
+    --wall-track-top: var(--space-16);
+    --wall-track-bottom: var(--space-24);
   }
 
   .explorer__top--home {
