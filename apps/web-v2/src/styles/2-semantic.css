@@ -1735,6 +1735,8 @@
   --calendar-mobile-poster-height: 280px;
   --explore-mobile-card: 180px;
   --explore-mobile-poster-height: 270px; /* 2:3, comme sur ordinateur */
+  --explore-mobile-top-card: 220px; /* « Les plus suivis » restent plus grands */
+  --explore-mobile-top-poster-height: 330px;
   --first-date-mobile-poster: 96px;
   --mobile-poster-height: 420px;
   --vitrine-mobile-banner: 160px;

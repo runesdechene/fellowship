@@ -278,7 +278,7 @@
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: flex-start;
-  gap: var(--space-16);
+  gap: var(--space-4) var(--space-16); /* passé à la ligne, le sous-titre reste collé au titre */
 }
 
 .explorer__wall .rail__title {
@@ -545,6 +545,11 @@
     --wall-gap: var(--space-32);
     --wall-track-top: var(--space-16);
     --wall-track-bottom: var(--space-24);
+  }
+
+  .explorer__wall .rail--top {
+    --explore-card-width: var(--explore-mobile-top-card);
+    --explore-poster-height: var(--explore-mobile-top-poster-height);
   }
 
   .explorer__top--home {
