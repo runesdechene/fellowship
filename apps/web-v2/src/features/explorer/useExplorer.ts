@@ -94,6 +94,9 @@ export interface ExplorerData {
   error: string | null
 }
 
+/** La durée du fondu du mur : --duration-slow, dans explorer-home.css. */
+const WALL_FADE_MS = 480
+
 const EMPTY: ExplorerData = {
   wall: [],
   top: [],
@@ -252,6 +255,9 @@ export function useExplorer(
       // sans « Chargement… », la page ne se vide pas et le défilement ne saute pas.
       const sameMode = shownMode.current === searching
       setState((s) => ({ ...s, loading: !sameMode, refreshing: sameMode, error: null }))
+      // Le mur s'efface en entier avant que les nouvelles affiches arrivent, sinon il clignote.
+      const fadedOut =
+        sameMode && !searching ? new Promise((done) => setTimeout(done, WALL_FADE_MS)) : null
       let next: ExplorerData
       try {
         const today = new Date()
@@ -272,6 +278,7 @@ export function useExplorer(
       } catch {
         next = { ...EMPTY, loading: false, error: 'L’Explorer n’a pas pu être chargé.' }
       }
+      await fadedOut
       if (cancelled) return
       shownMode.current = searching
       setState(next)
