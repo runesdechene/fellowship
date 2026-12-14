@@ -13,8 +13,8 @@ export interface SegmentedOption<T extends string> {
   label: string
   /** Absente pour un choix qui se lit seul (une année). */
   Icon?: LucideIcon
-  /** L'icône après le libellé : le cadenas d'un mois fermé (frise de l'Explorer). */
-  iconAfter?: boolean
+  /** Une icône après le libellé : le cadenas d'un mois fermé (frise de l'Explorer). */
+  IconAfter?: LucideIcon
   /** Cette option, une fois choisie, porte le dégradé du logo. */
   validated?: boolean
   /** Choisie, l'option prend le bleu d'un dossier envoyé. */
@@ -41,7 +41,7 @@ export function Segmented<T extends string>({
 }: SegmentedProps<T>) {
   return (
     <div className="segmented" role="group" aria-label={label}>
-      {options.map(({ value: option, label: text, Icon, iconAfter, validated, sent }) => {
+      {options.map(({ value: option, label: text, Icon, IconAfter, validated, sent }) => {
         const selected = option === value
         const classes = ['segmented__option']
         if (selected) {
@@ -60,9 +60,9 @@ export function Segmented<T extends string>({
               else onChange(option)
             }}
           >
-            {Icon && !iconAfter && <Icon size={14} strokeWidth={2} />}
+            {Icon && <Icon size={14} strokeWidth={2} />}
             {text}
-            {Icon && iconAfter && <Icon size={12} strokeWidth={2.2} />}
+            {IconAfter && <IconAfter size={12} strokeWidth={2.2} />}
           </button>
         )
       })}

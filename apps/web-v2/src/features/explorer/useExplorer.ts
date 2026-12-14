@@ -11,7 +11,7 @@
  *            (?libre) filtre après la limite de la requête. Repérer une date, c'est la poser en
  *            « Intéressé ».
  */
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { todayIso } from '@/lib/dates'
 import {
   EVENT_COLUMNS,
@@ -238,13 +238,17 @@ export function useExplorer(
   const { q, ou, quand, rayon, mois, libre } = query
   // Une valeur simple en dépendance : la liste `tags` est recréée à chaque rendu de la page.
   const tagKey = query.tags.join('|')
+  const shownMode = useRef<boolean | null>(null)
 
   useEffect(() => {
     if (!viewerId) return
     let cancelled = false
     const tags = tagKey ? tagKey.split('|') : []
     async function run(viewer: string) {
-      setState((s) => ({ ...s, loading: true, error: null }))
+      // Dans le même mode (un autre mois), l'écran reste en place jusqu'aux nouvelles affiches :
+      // sans « Chargement… », la page ne se vide pas et le défilement ne saute pas.
+      const sameMode = shownMode.current === searching
+      setState((s) => ({ ...s, loading: !sameMode, error: null }))
       let next: ExplorerData
       try {
         const today = new Date()
@@ -266,6 +270,7 @@ export function useExplorer(
         next = { ...EMPTY, loading: false, error: 'L’Explorer n’a pas pu être chargé.' }
       }
       if (cancelled) return
+      shownMode.current = searching
       setState(next)
     }
 

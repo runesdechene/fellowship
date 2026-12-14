@@ -218,8 +218,36 @@
 }
 
 .explorer__months .segmented {
+  position: relative;
   overflow-x: auto;
   scrollbar-width: none;
+}
+
+/* La pastille du mois choisi, posée sous les boutons : elle glisse d'un mois à l'autre
+   (--pill-x et --pill-w viennent de MonthStrip). */
+.explorer__months .segmented::before {
+  position: absolute;
+  top: var(--segmented-padding);
+  bottom: var(--segmented-padding);
+  left: 0;
+  width: var(--pill-w, 0);
+  border: 1px solid var(--line-card);
+  border-radius: var(--segmented-option-radius);
+  background: var(--surface-card);
+  content: '';
+  translate: var(--pill-x, 0) 0;
+  transition:
+    translate var(--duration-medium) var(--ease-out),
+    width var(--duration-medium) var(--ease-out);
+}
+
+.explorer__months .segmented__option {
+  position: relative;
+}
+
+.explorer__months .segmented__option--on {
+  border-color: transparent;
+  background: none;
 }
 
 .explorer__months .segmented__option {
@@ -486,7 +514,8 @@
 @media (prefers-reduced-motion: reduce) {
   .wall-card__poster,
   .top-card__poster,
-  .worlds__tile {
+  .worlds__tile,
+  .explorer__months .segmented::before {
     transition: none;
   }
 }

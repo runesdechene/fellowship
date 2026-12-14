@@ -180,7 +180,7 @@ export function ExplorerPage() {
           />
         ) : (
           <div className="explorer__wall">
-            <TopRail events={data.top} />
+            {mois === null && <TopRail events={data.top} />}
             <EventRail
               title="Ajoutés récemment"
               subtitle={festivals(data.recent.length)}
