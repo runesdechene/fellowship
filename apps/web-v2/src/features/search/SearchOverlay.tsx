@@ -1,6 +1,6 @@
 /**
  * QUOI     — la recherche plein écran : un grand champ, « Récemment » et « Par catégorie » avant de
- *            taper, les résultats en direct ensuite ; Entrée mène à tout voir dans Explorer.
+ *            taper, les résultats en direct ensuite ; Entrée mène à tout voir dans Festivals.
  * POURQUOI — maquette 2606:379 (Uriel, 01/11/2026) : une loupe dans la barre du haut plutôt qu'un
  *            champ toujours là, et une recherche qui prend toute la page.
  * ATTENTION — l'ouverture vit dans l'adresse (`?recherche`) : le retour du navigateur la referme.
@@ -88,7 +88,7 @@ export function SearchOverlay() {
           role="search"
           onSubmit={(event) => {
             event.preventDefault()
-            leave(words ? `/explorer?${new URLSearchParams({ q: words }).toString()}` : '/explorer')
+            leave(words ? `/festivals?${new URLSearchParams({ q: words }).toString()}` : '/festivals')
           }}
         >
           <Search className="search-overlay__icon" size={28} strokeWidth={1.75} aria-hidden />
@@ -125,7 +125,7 @@ export function SearchOverlay() {
 
         {words.length >= MIN_LETTERS && (
           <p className="search-overlay__hint">
-            <kbd className="search-overlay__key">Entrée</kbd> tout voir dans Explorer
+            <kbd className="search-overlay__key">Entrée</kbd> tout voir dans Festivals
           </p>
         )}
       </div>

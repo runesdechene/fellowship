@@ -62,7 +62,7 @@ export function SearchStart({
                 // La puce d'Explorer (explorer.css), dans les couleurs de la catégorie (Tag.tsx).
                 style={{ '--tag-bg': tag.bgColor, '--tag-ink': tag.textColor } as CSSProperties}
                 onClick={() => {
-                  onLeave(`/explorer?${new URLSearchParams({ categorie: tag.slug }).toString()}`)
+                  onLeave(`/festivals?${new URLSearchParams({ categorie: tag.slug }).toString()}`)
                 }}
               >
                 {tag.name}

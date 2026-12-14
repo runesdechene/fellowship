@@ -41,7 +41,7 @@ export const CARDS: Card[] = [
   },
   {
     size: 'wide',
-    title: 'Explorer',
+    title: 'Festivals',
     text: 'Les festivals et les marchés où exposer, à filtrer par lieu, catégorie et période.',
     crop: { image: 'explorer', x: 412, y: 478, width: 1500, height: 750 },
   },

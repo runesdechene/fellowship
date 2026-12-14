@@ -17,7 +17,7 @@ import { openPortal, startCheckout } from '@/lib/stripe'
 import { BillingDialog } from '../settings/BillingDialog'
 
 const FREE = [
-  'L’Explorer sur tes 6 prochains mois',
+  'Festivals sur tes 6 prochains mois',
   'Ton calendrier, aussi loin que tu veux',
   'Tes amis, l’activité du réseau et la communauté',
   'La note globale, les avis et les questions sur chaque festival',
@@ -25,14 +25,14 @@ const FREE = [
 ]
 
 const FREE_LIMITS = [
-  'Rien au-delà de 6 mois dans l’Explorer',
+  'Rien au-delà de 6 mois dans Festivals',
   'Aucun rappel avant une clôture de candidature',
   'Aucune alerte quand un festival annonce sa nouvelle édition',
   'Notes détaillées et bilans masqués',
 ]
 
 const ECLAIREUR = [
-  'L’Explorer sur toute l’année',
+  'Festivals sur toute l’année',
   'Tous les nouveaux festivals, même lointains, par notification et e-mail',
   'Un rappel avant chaque clôture de candidature',
   'Prévenu dès qu’un festival que tu as fait annonce sa nouvelle édition',

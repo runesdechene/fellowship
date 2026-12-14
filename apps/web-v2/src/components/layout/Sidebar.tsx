@@ -63,7 +63,7 @@ interface NavItem {
 
 const NAV_ITEMS: readonly NavItem[] = [
   { to: '/', label: 'Tableau de bord', Icon: CircleGauge },
-  { to: '/explorer', label: 'Explorer', Icon: Telescope },
+  { to: '/festivals', label: 'Festivals', Icon: Telescope },
   { to: '/calendrier', label: 'Calendrier', Icon: CalendarDays },
   { to: '/communaute', label: 'Ma communauté', Icon: Users },
   { to: '/reglages', label: 'Réglages', Icon: Settings },
@@ -205,7 +205,7 @@ export function Sidebar({ collapsed, onToggle, community, explore, updatesUnread
       ) : (
         <nav className="sidebar__nav">
           {items.map(({ to, label, Icon }) => {
-            const badge = to === '/communaute' ? community : to === '/explorer' ? explore : null
+            const badge = to === '/communaute' ? community : to === '/festivals' ? explore : null
             const content = (
               <>
                 <Icon className="sidebar__item-icon" size={24} strokeWidth={1.75} />

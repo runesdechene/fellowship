@@ -26,7 +26,7 @@ const TEXT_FIELDS: ReadonlyArray<{ field: ProfileField; title: string; note?: st
   {
     field: 'postal_code',
     title: 'Code postal',
-    note: 'Sert à « Près de chez toi » dans l’Explorer',
+    note: 'Sert à « Près de chez toi » dans Festivals',
   },
 ]
 

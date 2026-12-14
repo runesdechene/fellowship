@@ -11,7 +11,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { DEMO } from '@/lib/landing-demo'
 
 const NAV = [
-  { label: 'Explorer', Icon: Telescope },
+  { label: 'Festivals', Icon: Telescope },
   { label: 'Calendrier', Icon: CalendarDays },
   { label: 'Communauté', Icon: Users },
   { label: 'Tableau de bord', Icon: CircleGauge },

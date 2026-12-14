@@ -59,8 +59,8 @@ describe('pushMessage', () => {
     expect(pushMessage('weekly_new_events', { count: 3 }, 'a1')).toEqual({
       title: 'Fellowship',
       body: '3 nouveaux événements sur Fellowship cette semaine.',
-      url: '/explorer?compte=a1',
-      tag: 'weekly_new_events:/explorer',
+      url: '/festivals?compte=a1',
+      tag: 'weekly_new_events:/festivals',
     })
   })
 

@@ -25,9 +25,9 @@ export function FirstDateCard() {
           <Button
             variant="action"
             icon={<Telescope size={18} strokeWidth={1.75} />}
-            onClick={() => go('/explorer')}
+            onClick={() => go('/festivals')}
           >
-            Explorer
+            Festivals
           </Button>
         </div>
       </div>

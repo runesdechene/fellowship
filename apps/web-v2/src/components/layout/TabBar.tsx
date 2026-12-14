@@ -44,7 +44,7 @@ import { InstallMenuItem } from './InstallMenuItem'
 const TABS: ReadonlyArray<{ to: string; label: string; Icon: typeof Search }> = [
   { to: '/', label: 'Tableau', Icon: CircleGauge },
   { to: '/calendrier', label: 'Calendrier', Icon: CalendarDays },
-  { to: '/explorer', label: 'Explorer', Icon: Search },
+  { to: '/festivals', label: 'Festivals', Icon: Search },
   { to: '/communaute', label: 'Communauté', Icon: Users },
 ]
 
@@ -210,7 +210,7 @@ export function TabBar({
         inert={chatting}
       >
         {TABS.map(({ to, label, Icon }) => {
-          const badge = to === '/communaute' ? community : to === '/explorer' ? explore : null
+          const badge = to === '/communaute' ? community : to === '/festivals' ? explore : null
           const content = (
             <>
               <Icon size={22} strokeWidth={1.75} />

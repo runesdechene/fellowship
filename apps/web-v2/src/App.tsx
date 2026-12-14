@@ -137,14 +137,10 @@ function LoginRoute() {
   return <Login />
 }
 
-/** `/festivals` : la recherche publique pour un visiteur ; un compte connecté retrouve sa
- *  recherche dans l'Explorer (6 mois en gratuit, toute l'année en Pro). */
-function PublicSearchRoute() {
-  const { user, loading } = useAuth()
+/** L'ancienne adresse de Festivals (Explorer jusqu'au 14/12/2026) : les liens déjà envoyés. */
+function ExplorerRedirect() {
   const location = useLocation()
-  if (loading) return null
-  if (user) return <Navigate to={`/explorer${location.search}`} replace />
-  return <PublicSearchPage />
+  return <Navigate to={`/festivals${location.search}`} replace />
 }
 
 export function App() {
@@ -161,7 +157,7 @@ export function App() {
       <Routes>
         {/* La landing pour tout le monde, connecté ou non : pour la relire sans se déconnecter. */}
         <Route path="/decouvrir" element={<DiscoverPage />} />
-        <Route path="/festivals" element={<PublicSearchRoute />} />
+        <Route path="/explorer" element={<ExplorerRedirect />} />
         <Route path="/desinscription" element={<Unsubscribe />} />
         <Route path="/connexion" element={<LoginRoute />} />
         <Route path="/legal/:doc" element={<LegalRoute />} />
@@ -256,9 +252,9 @@ export function App() {
           }
         />
         <Route
-          path="/explorer"
+          path="/festivals"
           element={
-            <AppPage>
+            <AppPage guest={<PublicSearchPage />}>
               <ExplorerPage />
             </AppPage>
           }

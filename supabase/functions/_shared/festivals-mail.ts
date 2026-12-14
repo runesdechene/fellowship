@@ -154,7 +154,7 @@ export function composeFestivalsEmail(o: {
     (count === 1 ? 'nouveau festival' : 'nouveaux festivals')
   const moved = o.network.dates > 0
   const subject = moved ? 'Ton réseau bouge cette semaine' : `${fresh} cette semaine`
-  const explore = `${o.appUrl}/explorer`
+  const explore = `${o.appUrl}/festivals`
   const community = `${o.appUrl}/communaute`
   const limit = monthsAhead(o.today, FREE_MONTHS)
   const isOpen = (festival: NewFestival) => o.pro || parseSqlDate(festival.start_date) < limit

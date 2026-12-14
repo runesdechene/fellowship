@@ -18,7 +18,7 @@ const ENDINGS = [
 
 const SCREENS = [
   { label: 'Calendrier', url: 'flw.sh/calendrier', image: 'calendrier' },
-  { label: 'Explorer', url: 'flw.sh/explorer', image: 'explorer' },
+  { label: 'Festivals', url: 'flw.sh/festivals', image: 'explorer' },
   { label: 'Tableau de bord', url: 'flw.sh', image: 'accueil' },
   { label: 'Communauté', url: 'flw.sh/communaute', image: 'communaute' },
 ] as const

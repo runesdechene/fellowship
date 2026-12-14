@@ -15,7 +15,7 @@ export function useExploreNews(
   myActorIds: string[],
 ): number {
   const [count, setCount] = useState(0)
-  const onPage = pathname === '/explorer'
+  const onPage = pathname === '/festivals'
   const mine = myActorIds.join(',')
 
   useEffect(() => {

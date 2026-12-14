@@ -277,7 +277,7 @@ export function notificationPhrase(type: string, data: Record<string, unknown>):
       return {
         icon: 'explore',
         text: [{ strong: added }, ' sur Fellowship cette semaine.'],
-        href: '/explorer',
+        href: '/festivals',
       }
     }
     case 'daily_new_events': {
@@ -325,7 +325,7 @@ export function notificationPhrase(type: string, data: Record<string, unknown>):
           { strong: second },
           `${others > 0 ? ` et ${rest}` : ''} viennent d’arriver sur Fellowship.${teaser}`,
         ],
-        href: '/explorer',
+        href: '/festivals',
       }
     }
     case 'app_update': {

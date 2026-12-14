@@ -261,7 +261,7 @@ describe('les alertes planifiées', () => {
   it('le récapitulatif de la semaine', () => {
     const view = notificationView(row('weekly_new_events', { count: 38 }))
     expect(said(view)).toBe('**38 nouveaux événements** sur Fellowship cette semaine.')
-    expect(view?.href).toBe('/explorer')
+    expect(view?.href).toBe('/festivals')
     expect(view?.icon).toBe('explore')
   })
 
@@ -287,7 +287,7 @@ describe('les alertes planifiées', () => {
       row('daily_new_events', { count, names: ['Foire A', 'Foire B'], event_id: 'e1' }),
     )
     expect(said(view)).toBe(phrase)
-    expect(view?.href).toBe('/explorer')
+    expect(view?.href).toBe('/festivals')
   })
 
   it.each([
@@ -301,7 +301,7 @@ describe('les alertes planifiées', () => {
       2,
       3,
       '**Foire A** et **Foire B** viennent d’arriver sur Fellowship. 3 autres festivals t’attendent après mai.',
-      '/explorer',
+      '/festivals',
     ],
     [
       0,
@@ -398,7 +398,7 @@ describe('withAccount', () => {
     expect(withAccount('/evenements/e1#discussions', 'a1')).toBe(
       '/evenements/e1?compte=a1#discussions',
     )
-    expect(withAccount('/explorer?vue=grille', 'a1')).toBe('/explorer?vue=grille&compte=a1')
+    expect(withAccount('/festivals?vue=grille', 'a1')).toBe('/festivals?vue=grille&compte=a1')
   })
 })
 

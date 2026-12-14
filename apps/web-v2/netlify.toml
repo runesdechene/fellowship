@@ -59,7 +59,7 @@
 
 [[redirects]]
   from = "/carte"
-  to = "/explorer"
+  to = "/festivals"
   status = 301
   force = true
 
