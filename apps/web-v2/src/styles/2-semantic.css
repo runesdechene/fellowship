@@ -1640,8 +1640,8 @@
   --radius-dialog-filters: var(--round-20);
   --search-around-width: 300px;
   --category-chip-height: 32px;
-  --explore-card-width: 196px;
-  --explore-poster-height: 294px; /* une affiche droite, 2:3 */
+  --explore-card-width: 228px;
+  --explore-poster-height: 342px; /* une affiche droite, 2:3 */
   /* L'accueil, le mur d'affiches (maquette « Explorer — le mur d'affiches », 14/12/2026). */
   --type-explorer-title: var(--weight-semibold) var(--size-44) / 1.1 var(--family-brand);
   --type-explorer-subtitle: var(--weight-medium) var(--size-22) / 1.35 var(--family-brand);
@@ -1658,6 +1658,7 @@
   --explorer-home-padding-top: calc(
     var(--topbar-top) + var(--topbar-control-height) + var(--space-40)
   );
+  --explorer-home-gutter: var(--space-64); /* plus large que --page-gutter : le mur respire */
   /* L'ombre des affiches du mur (maquette validée par Uriel le 14/12/2026) : l'exception à
      « une seule ombre ». La rangée garde de la place dessus et dessous pour ne pas la couper. */
   --wall-poster-shadow-top: var(--ombre-affiche);

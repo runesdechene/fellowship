@@ -16,6 +16,8 @@
 /* Aligné en bas, le podium (plus haut que le titre) monte jusqu'au haut de la page : la marge du
    haut se compte depuis la barre flottante, pas depuis le titre seul. */
 .explorer:has(.explorer__top--home) {
+  --page-gutter: var(--explorer-home-gutter);
+
   padding-top: var(--explorer-home-padding-top);
 }
 

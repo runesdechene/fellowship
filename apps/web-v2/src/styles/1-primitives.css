@@ -80,9 +80,9 @@
   --medaille-bronze: #b87a4b;
   --medaille-ruban: #c9524a;
   /* L'ombre des affiches du mur de l'Explorer, le jour et la nuit (même maquette). */
-  --ombre-affiche: 0 12px 28px rgb(60 45 35 / 18%), 0 2px 6px rgb(60 45 35 / 8%);
-  --ombre-affiche-nuit: 0 12px 28px rgb(0 0 0 / 50%), 0 2px 6px rgb(0 0 0 / 30%);
-  --ombre-affiche-nuit-douce: 0 8px 18px rgb(0 0 0 / 28%);
+  --ombre-affiche: 0 12px 28px rgb(60 45 35 / 12.6%), 0 2px 6px rgb(60 45 35 / 5.6%);
+  --ombre-affiche-nuit: 0 12px 28px rgb(0 0 0 / 35%), 0 2px 6px rgb(0 0 0 / 21%);
+  --ombre-affiche-nuit-douce: 0 8px 18px rgb(0 0 0 / 19.6%);
   --paper-500: #e6d5c0; /* les filets */
   --paper-600: #d9c2a5;
   --paper-note: #fbe9c4; /* un post-it */
