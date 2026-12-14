@@ -242,7 +242,9 @@ export function useExplorer(
   const [state, setState] = useState<ExplorerData>(EMPTY)
   // « Quand » seul ouvre aussi la liste, par date (retour bêta, Uriel, 05/11/2026) ; sans choix,
   // l'adresse n'a pas de `quand` et l'accueil garde ses rangées.
-  const searching = query.q.trim() !== '' || query.ou.trim() !== '' || query.quand !== null
+  // Une catégorie aussi : la tuile d'un univers ouvre sa liste, et retirer le tag ramène à l'accueil.
+  const searching =
+    query.q.trim() !== '' || query.ou.trim() !== '' || query.quand !== null || query.tags.length > 0
   const { q, ou, quand, rayon, mois, libre } = query
   // Une valeur simple en dépendance : la liste `tags` est recréée à chaque rendu de la page.
   const tagKey = query.tags.join('|')

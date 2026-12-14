@@ -95,7 +95,6 @@ export function ExplorerPage() {
     .map((tag) => ({ tag, events: data.wall.filter((event) => inCategory(event.tags, tag)) }))
     .filter((world) => world.events.length > 0)
     .sort((a, b) => b.events.length - a.events.length)
-  const widest = String(horizon ?? 12)
   // L'encart Éclaireur : en gratuit, sur « Tout » ou sur un mois cadenassé (maquette).
   const locked =
     horizon !== null &&
@@ -205,7 +204,7 @@ export function ExplorerPage() {
               worlds={worlds.map(({ tag, events }) => ({
                 tag,
                 count: events.length,
-                to: `/explorer?categorie=${tag.slug}&quand=${widest}`,
+                to: `/explorer?categorie=${tag.slug}`,
               }))}
             />
             {locked && <LaterTeaser count={data.hiddenCount} events={data.later} />}

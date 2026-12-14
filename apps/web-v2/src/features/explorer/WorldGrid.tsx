@@ -3,7 +3,7 @@
  *            fenêtre, aux couleurs et à la police de sa fausse affiche, avec son nombre.
  * POURQUOI — maquette Explorer validée le 14/12/2026 : on entre dans le catalogue par son univers.
  * ATTENTION — la palette vient de `[data-category]` (2-semantic.css), la même que les affiches
- *            absentes. Une tuile ouvre la liste de sa catégorie (?categorie, ?quand).
+ *            absentes. Une tuile ouvre la liste de sa catégorie (?categorie).
  */
 import { Link } from 'react-router-dom'
 import { posterCategory } from '@/lib/category-slug'
