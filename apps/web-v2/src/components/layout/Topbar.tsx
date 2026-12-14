@@ -92,34 +92,37 @@ export function Topbar() {
           {lead && <p className="topbar__lead">{lead}</p>}
         </div>
       )}
-      {edit && (
+      {/* Les commandes, en un bloc : sur ordinateur, c'est lui seul qui prend le fond au défilement. */}
+      <div className="topbar__actions">
+        {edit && (
+          <Button
+            className="topbar__edit"
+            icon={<Pencil size={18} strokeWidth={1.75} />}
+            onClick={() => go(edit)}
+            aria-label="Modifier la fiche"
+          >
+            <span className="topbar__add-label">Modifier la fiche</span>
+          </Button>
+        )}
+        <TopbarSearch />
+        <MessagesButton />
+        <NotificationBell />
+        {!pro && pathname !== '/pro' && (
+          <Button variant="pro" className="topbar__pro" onClick={() => go('/pro')}>
+            Passer
+            <ProBadge />
+          </Button>
+        )}
         <Button
-          className="topbar__edit"
-          icon={<Pencil size={18} strokeWidth={1.75} />}
-          onClick={() => go(edit)}
-          aria-label="Modifier la fiche"
+          variant="action"
+          className="topbar__add"
+          icon={<Plus size={20} strokeWidth={2} />}
+          onClick={() => go('/evenements/nouveau')}
+          aria-label="Ajouter une date"
         >
-          <span className="topbar__add-label">Modifier la fiche</span>
+          <span className="topbar__add-label">Ajouter une date</span>
         </Button>
-      )}
-      <TopbarSearch />
-      <MessagesButton />
-      <NotificationBell />
-      {!pro && pathname !== '/pro' && (
-        <Button variant="pro" className="topbar__pro" onClick={() => go('/pro')}>
-          Passer
-          <ProBadge />
-        </Button>
-      )}
-      <Button
-        variant="action"
-        className="topbar__add"
-        icon={<Plus size={20} strokeWidth={2} />}
-        onClick={() => go('/evenements/nouveau')}
-        aria-label="Ajouter une date"
-      >
-        <span className="topbar__add-label">Ajouter une date</span>
-      </Button>
+      </div>
     </div>
   )
 }

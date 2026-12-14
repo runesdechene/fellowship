@@ -19,7 +19,6 @@
      Du coup elle recouvre le haut du contenu — donc elle n'intercepte plus
      rien : seuls ses enfants reçoivent le clic. */
   pointer-events: none;
-  border-radius: var(--radius-panel) 0 var(--topbar-radius) var(--topbar-radius);
   transition:
     background-color var(--duration-medium) var(--ease-out),
     box-shadow var(--duration-medium) var(--ease-out);
@@ -36,8 +35,22 @@
   pointer-events: auto;
 }
 
-/* La page a défilé : un fond blanc plein et l'ombre passent sous la barre (Topbar.tsx). */
-.topbar--scrolled {
+/* Les commandes de droite. Il déborde de la marge de la barre pour toucher le haut et le bord
+   droit : sur ordinateur, la page défilée, lui seul prend le fond blanc et l'ombre (Uriel,
+   14/12/2026) ; la gauche reste libre. */
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--topbar-gap);
+  margin: calc(-1 * var(--topbar-top)) calc(-1 * var(--topbar-right)) calc(-1 * var(--topbar-top)) 0;
+  padding: var(--topbar-top) var(--topbar-right) var(--topbar-top) var(--space-16);
+  border-bottom-left-radius: var(--topbar-radius);
+  transition:
+    background-color var(--duration-medium) var(--ease-out),
+    box-shadow var(--duration-medium) var(--ease-out);
+}
+
+.topbar--scrolled .topbar__actions {
   box-shadow: var(--shadow-block);
   background: var(--topbar-scrolled-surface);
 }
@@ -86,6 +99,20 @@
     padding-right: var(--mobile-gutter);
     padding-left: var(--mobile-gutter);
     border-radius: 0 0 var(--topbar-radius) var(--topbar-radius);
+  }
+
+  /* Sur téléphone, toute la barre prend le fond, d'un bord à l'autre. */
+  .topbar--scrolled {
+    box-shadow: var(--shadow-block);
+    background: var(--topbar-scrolled-surface);
+  }
+
+  .topbar .topbar__actions,
+  .topbar--scrolled .topbar__actions {
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    background: none;
   }
 
   /* La marque écrite, à la taille du téléphone (wordmark.css lit ces variables). */
