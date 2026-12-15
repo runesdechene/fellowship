@@ -54,6 +54,7 @@ rebâtit pas : il publie exactement ce qui a été vérifié).
 ```bash
 pnpm deploy:v2        # build + brouillon sur fellowship-app : vérifier l'URL unique
 pnpm deploy:v2:prod   # publie le même dist/ sur flw.sh
+# Enchaîner lint et déploiement par &&, jamais par ; : la 3.52.4 est partie avec un lint rouge (15/12/2026).
 # deploy:v2:prod refuse un dist/ plus vieux que le dernier commit (scripts/check-dist-fresh.mjs) :
 # il a remis trois fois un ancien build en ligne le 22/10/2026.
 ```
