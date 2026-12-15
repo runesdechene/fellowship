@@ -123,6 +123,23 @@ export function CreateEvent() {
     setSaving(true)
     setError(null)
 
+    // Le formulaire ne demande pas le pays : sans lui, la base pose la France. Une édition suivante
+    // reprend donc celui de la précédente (Arbor Pagan Fest 2027, suisse, était partie en France).
+    let country: string | undefined
+    if (draft.previousEditionId) {
+      const previous = await supabase
+        .from('events')
+        .select('country')
+        .eq('id', draft.previousEditionId)
+        .maybeSingle()
+      if (previous.error) {
+        setSaving(false)
+        setError("L'événement n'a pas pu être créé. " + previous.error.message)
+        return
+      }
+      country = previous.data?.country
+    }
+
     let imageUrl: string | null = null
     if (poster) {
       try {
@@ -148,6 +165,7 @@ export function CreateEvent() {
         name: draft.name.trim(),
         city: draft.city.trim(),
         department: draft.department.trim(),
+        country,
         start_date: draft.startDate,
         // La base exige une date de fin : un événement d'un jour finit le jour même.
         end_date: draft.endDate || draft.startDate,
