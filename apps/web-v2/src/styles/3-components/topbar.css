@@ -79,6 +79,11 @@
 
 /* Sur ordinateur, la marque est dans la barre latérale (Uriel, 19/10/2026). La double classe
    l'emporte sur `.wordmark`, importé après. */
+/* Le lien de la marque s'efface de la mise en page : la marque y garde sa place. */
+.topbar__home {
+  display: contents;
+}
+
 .topbar .topbar__brand {
   display: none;
 }
