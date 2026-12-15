@@ -13,6 +13,7 @@ const CATEGORIES: [string, string][] = [
   ['fete-medievale', 'Médiéval'],
   ['fantastique', 'Fantastique'],
   ['geek', 'Geek'],
+  ['convention-jeu', 'Convention de jeu'],
   ['festival-musique', 'Musique'],
   ['festival-metal', 'Metal'],
   ['foire', 'Foire'],

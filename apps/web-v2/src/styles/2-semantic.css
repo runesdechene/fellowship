@@ -2499,6 +2499,13 @@
   --cover-chars: var(--poster-chars-unbounded);
 }
 
+[data-category='convention-jeu'] {
+  --cover-bg: var(--affiche-canard);
+  --cover-ink: var(--affiche-lune);
+  --cover-type: var(--poster-type-bagel);
+  --cover-chars: var(--poster-chars-bagel);
+}
+
 [data-category='festival-musique'] {
   --cover-bg: var(--affiche-sarcelle);
   --cover-ink: var(--affiche-ivoire);

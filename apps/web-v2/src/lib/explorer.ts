@@ -227,7 +227,7 @@ export function mostFollowed<T extends { id: string }>(
  *  slugs sont ceux de la table `tags`, vérifiés en base le 14/12/2026. */
 export const WORLD_RAILS = [
   { title: 'Fantastique et imaginaire', slugs: ['fantastique', 'litteraire'] },
-  { title: 'Geek, manga et jeux', slugs: ['geek'] },
+  { title: 'Geek, manga et jeux', slugs: ['geek', 'convention-jeu'] },
   { title: 'Médiéval et foires', slugs: ['fete-medievale', 'foire', 'marche-noel'] },
 ] as const
 

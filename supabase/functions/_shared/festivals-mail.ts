@@ -49,6 +49,7 @@ export const COVERS: Record<string, [string, string, keyof typeof FONTS]> = {
   'fete-medievale': ['#6e2417', '#f6e7cf', 'cormorant'],
   fantastique: ['#241c3d', '#e9d39a', 'cormorant-light'],
   geek: ['#1f3b6b', '#fff', 'unbounded'],
+  'convention-jeu': ['#1e4d52', '#e9d39a', 'bagel'],
   'festival-musique': ['#2f6f63', '#fff4dc', 'bagel'],
   'festival-metal': ['#1a1918', '#e9e4da', 'gothic'],
   foire: ['#b8322a', '#f6e7cf', 'caprasimo'],

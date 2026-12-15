@@ -50,6 +50,7 @@ const MIN_EVENTS = 3
 const TYPE_TITLES: Record<string, string> = {
   biker: 'rassemblements bikers',
   brocante: 'brocantes',
+  'convention-jeu': 'conventions de jeu',
   culturel: 'festivals culturels',
   exposition: 'expositions',
   fantastique: 'festivals fantastiques',
