@@ -31,8 +31,8 @@ export interface HistoryEntry {
   createdAt: Date
   /** « Lina de L'Atelier Sauvage » */
   author: string
-  /** « Lina » — pour la ligne « modifié par Lina ». */
-  firstName: string
+  /** « L'Atelier Sauvage » (« Lina » sans enseigne) — pour la ligne « modifié par … » de la fiche. */
+  shortName: string
   avatarUrl: string | null
   /** Sa vitrine ; une personne sans enseigne n'a pas de page. */
   slug: string | null
@@ -49,7 +49,7 @@ export function toEntry(row: HistoryRow): HistoryEntry {
     id: row.id,
     createdAt: new Date(row.created_at),
     author: team ? `L${team.slice(1)}` : authorName(row.author_name, row.author_brand),
-    firstName: team ?? row.author_name ?? 'un compte supprimé',
+    shortName: team ?? row.author_brand ?? row.author_name ?? 'un compte supprimé',
     avatarUrl: row.author_avatar,
     slug: row.author_slug,
     entityId: row.author_id,

@@ -1,5 +1,5 @@
 /**
- * QUOI     — la ligne « Tenu à jour par les exposants · modifié par Lina, il y a 3 jours », qui
+ * QUOI     — la ligne « Tenu à jour par les exposants · modifié par L'Atelier Sauvage, il y a 3 jours », qui
  *            ouvre l'histoire de la fiche ; et la pastille « + Ajouter » d'une info manquante.
  * POURQUOI — maquette 2256:2 (lot 10c) : la fiche est partagée ; on voit qu'elle vit, par qui, et
  *            ce qu'il lui manque.
@@ -23,7 +23,7 @@ export function KeptUpToDate({ eventId }: { eventId: string }) {
       <History size={14} strokeWidth={1.8} />
       <span>
         Tenu à jour par les exposants · {latest.isOrigin ? 'ajouté' : 'modifié'} par{' '}
-        <b>{latest.firstName}</b>
+        <b>{latest.shortName}</b>
         <OfficialBadge actorId={latest.entityId} />, {versionWhen(latest.createdAt, new Date())}
       </span>
     </button>
