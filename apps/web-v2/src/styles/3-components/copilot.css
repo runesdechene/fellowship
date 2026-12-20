@@ -3,8 +3,7 @@
  *            (features/copilot).
  * POURQUOI — maquette du 20/12/2026 : des notes blanches comme les cartes de l'app, sans couleur ; la
  *            seule couleur vient des affiches, des visages et du bronze du robot.
- * ATTENTION — le robot est DERRIÈRE la note du dessus et ses mains DEVANT : tout se joue sur les
- *            `z-index` dans la pile, isolée du reste de la page.
+ * ATTENTION — les notes s'empilent par `z-index`, dans une pile isolée du reste de la page.
  */
 .copilot {
   display: flex;
@@ -112,8 +111,8 @@
   isolation: isolate;
   display: grid;
   width: min(var(--copilot-note-width), 100%);
-  /* La tête du robot dépasse au-dessus, les bords des notes suivantes au-dessous. */
-  margin-block: var(--space-70) var(--space-40);
+  /* Les bords des notes suivantes dépassent au-dessous. */
+  margin-block: var(--space-24) var(--space-40);
 }
 
 .copilot-note,
