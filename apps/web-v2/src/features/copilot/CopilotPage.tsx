@@ -1,14 +1,17 @@
 /**
  * QUOI     — l'accueil (`/`) : « Bonjour », le mot qui suit une réponse avec « Annuler », le paiement
- *            échoué et l'invitation au téléphone repris du tableau de bord, puis la pile de notes.
- * POURQUOI — Uriel, 20/12/2026 : le copilote remplace le tableau de bord ; dedans, juste le
- *            copilote. Ni le décor animé de la maquette, ni les sujets.
+ *            échoué et l'invitation au téléphone repris du tableau de bord, la pile de notes,
+ *            « Ça bouge », et en bas le décor avec la frise des mois.
+ * POURQUOI — Uriel, 20/12/2026 : le copilote remplace le tableau de bord ; on y garde « Ça bouge »
+ *            (« elle est super ») et le décor de la maquette.
  * ATTENTION — une autre casquette repart de zéro (`key`) : ni ses réponses ni son « Annuler » ne
  *            passent d'un compte à l'autre.
  */
 import { useEffect, useState } from 'react'
+import { MomentsSection } from '@/features/moments/MomentsSection'
 import { useAuth } from '@/lib/auth'
 import { CopilotDeck, type Leaving } from './CopilotDeck'
+import { CopilotScene } from './CopilotScene'
 import { PaymentBanner } from './PaymentBanner'
 import { PhoneInvite } from './PhoneInvite'
 import { useCopilot } from './useCopilot'
@@ -32,7 +35,7 @@ export function CopilotPage() {
 }
 
 function Copilot({ name, unpaidId }: { name: string; unpaidId: string | null }) {
-  const { notes, ready, failed, said, hush, settled, accept, refuse } = useCopilot()
+  const { notes, months, ready, failed, said, hush, settled, accept, refuse } = useCopilot()
   const [leaving, setLeaving] = useState<Leaving[]>([])
 
   useEffect(() => {
@@ -48,48 +51,52 @@ function Copilot({ name, unpaidId }: { name: string; unpaidId: string | null }) 
   }, [leaving])
 
   return (
-    <div className="copilot">
-      <header className="copilot__head">
-        <h1 className={said ? 'copilot__greeting copilot__greeting--away' : 'copilot__greeting'}>
-          Bonjour, <b>{name}</b>
-        </h1>
-        <div role="status" className="copilot__status">
-          {said && (
-            <p className="copilot__said">
-              <span>{said.text}</span>
-              {said.undo && (
-                <button type="button" onClick={said.undo}>
-                  Annuler
-                </button>
-              )}
-            </p>
-          )}
+    <>
+      <div className="copilot">
+        <header className="copilot__head">
+          <h1 className={said ? 'copilot__greeting copilot__greeting--away' : 'copilot__greeting'}>
+            Bonjour, <b>{name}</b>
+          </h1>
+          <div role="status" className="copilot__status">
+            {said && (
+              <p className="copilot__said">
+                <span>{said.text}</span>
+                {said.undo && (
+                  <button type="button" onClick={said.undo}>
+                    Annuler
+                  </button>
+                )}
+              </p>
+            )}
+          </div>
+        </header>
+        <div className="copilot__notices">
+          {unpaidId && <PaymentBanner entityId={unpaidId} />}
+          <PhoneInvite />
         </div>
-      </header>
-      <div className="copilot__notices">
-        {unpaidId && <PaymentBanner entityId={unpaidId} />}
-        <PhoneInvite />
+        {failed ? (
+          <p className="copilot__failed" role="alert">
+            Tes dates n’ont pas pu être chargées. Recharge la page.
+          </p>
+        ) : (
+          ready && (
+            <CopilotDeck
+              notes={notes}
+              leaving={leaving}
+              cheers={settled}
+              onAccept={(note) => {
+                if (accept(note)) setLeaving((cards) => [...cards, { note, later: false }])
+              }}
+              onRefuse={(note) => {
+                refuse(note)
+                setLeaving((cards) => [...cards, { note, later: true }])
+              }}
+            />
+          )
+        )}
+        <MomentsSection />
       </div>
-      {failed ? (
-        <p className="copilot__failed" role="alert">
-          Tes dates n’ont pas pu être chargées. Recharge la page.
-        </p>
-      ) : (
-        ready && (
-          <CopilotDeck
-            notes={notes}
-            leaving={leaving}
-            cheers={settled}
-            onAccept={(note) => {
-              if (accept(note)) setLeaving((cards) => [...cards, { note, later: false }])
-            }}
-            onRefuse={(note) => {
-              refuse(note)
-              setLeaving((cards) => [...cards, { note, later: true }])
-            }}
-          />
-        )
-      )}
-    </div>
+      {ready && !failed && <CopilotScene months={months} load={notes.length} settled={settled} />}
+    </>
   )
 }

@@ -243,5 +243,5 @@ export function useCopilot() {
     else putOff(note, LATER_DAYS, 'À dans 3 jours.')
   }
 
-  return { notes, ready, failed, said, hush, settled, accept, refuse }
+  return { notes, months: dashboard.months, ready, failed, said, hush, settled, accept, refuse }
 }

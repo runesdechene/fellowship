@@ -1,0 +1,144 @@
+/**
+ * QUOI     — le décor du bas de l'accueil : le paysage dessiné et la frise des douze mois posée
+ *            sur la route (features/copilot/CopilotScene.tsx).
+ * POURQUOI — maquette du copilote (20/12/2026) : la frise du tableau de bord, en blanc translucide
+ *            sur le vert de la route.
+ */
+.copilot-scene {
+  position: relative;
+  flex: none;
+  height: var(--copilot-scene-height);
+  margin-top: var(--copilot-scene-pull);
+  border-bottom-left-radius: var(--radius-panel);
+  overflow: hidden;
+}
+
+.copilot-scene__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.copilot-scene__route {
+  position: absolute;
+  inset: auto 0 var(--copilot-route-bottom);
+  width: var(--copilot-route-width);
+  margin-inline: auto;
+}
+
+/* --- La frise ------------------------------------------------------------- */
+.season-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--chart-column-gap);
+}
+
+.season-chart__column {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  min-height: var(--copilot-route-column-height);
+  border-radius: var(--radius-nav);
+  text-align: center;
+}
+
+.season-chart__bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  height: calc(
+    var(--copilot-route-bar-min) + (var(--copilot-route-bar-max) - var(--copilot-route-bar-min)) *
+      var(--bar-ratio, 0)
+  );
+  padding-top: var(--space-10);
+  border-radius: var(--radius-bar);
+  background: var(--copilot-route-bar);
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+.season-chart__column:hover .season-chart__bar {
+  background: var(--copilot-route-bar-hover);
+}
+
+.season-chart__value {
+  font: var(--type-chart-value);
+  color: var(--copilot-route-ink);
+}
+
+.season-chart__column--current .season-chart__bar {
+  background: var(--copilot-route-current);
+}
+
+.season-chart__column--current .season-chart__value {
+  color: var(--copilot-route-current-ink);
+}
+
+.season-chart__column--empty .season-chart__bar,
+.season-chart__column--empty:hover .season-chart__bar {
+  height: var(--chart-bar-empty);
+  padding: 0;
+  background: var(--copilot-route-bar-empty);
+}
+
+.season-chart__month {
+  margin-top: var(--copilot-route-label-gap);
+  font: var(--type-chart-month);
+  color: var(--copilot-route-ink);
+}
+
+.season-chart__column--empty .season-chart__month {
+  color: var(--copilot-route-ink-pale);
+}
+
+.season-chart__column--current .season-chart__month {
+  font-weight: var(--weight-bold);
+  color: var(--copilot-route-ink);
+}
+
+.season-chart__column:focus-visible {
+  outline: 2px solid var(--copilot-route-focus);
+  outline-offset: 2px;
+}
+
+@media (width <= 760px) {
+  .copilot-scene {
+    height: var(--copilot-scene-height-phone);
+    border-radius: 0;
+  }
+
+  .copilot-scene__route {
+    bottom: var(--copilot-route-bottom-phone);
+  }
+
+  .season-chart {
+    gap: var(--space-4);
+  }
+
+  .season-chart__bar {
+    height: calc(
+      var(--copilot-route-bar-min-phone) +
+        (var(--copilot-route-bar-max-phone) - var(--copilot-route-bar-min-phone)) *
+        var(--bar-ratio, 0)
+    );
+    padding-top: var(--space-6);
+  }
+
+  .season-chart__value {
+    font: var(--type-list-name);
+  }
+
+  .season-chart__month {
+    font: var(--type-tab-bar);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .season-chart__bar {
+    transition: none;
+  }
+}

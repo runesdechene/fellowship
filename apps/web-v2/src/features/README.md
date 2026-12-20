@@ -1,6 +1,7 @@
 # features — un dossier par écran
 
 - `copilot/` — le copilote, l'accueil (`/`) : une tâche à la fois.
+- `moments/` — « Ça bouge » : les moments du réseau, sous le copilote.
 - `landing/` — la landing publique (`/`, sans compte).
 - `event/` — la fiche d’un événement (`/evenement/:id`).
 - `event-create/` — la création d’un événement (`/evenement/nouveau`).

@@ -276,6 +276,27 @@
   --type-copilot-text-phone: var(--weight-regular) var(--size-15) / 1.55 var(--family-sans);
   --type-copilot-said: var(--weight-regular) var(--size-14) / var(--leading-snug) var(--family-sans);
   --type-copilot-snore: var(--weight-semibold) var(--size-20) / 1 var(--family-brand);
+  /* Le décor du bas : le paysage est dessiné, la frise posée sur la route, en blanc translucide. */
+  --copilot-scene-height: clamp(300px, 37svh, 400px);
+  --copilot-scene-height-phone: 262px;
+  --copilot-scene-pull: -40px; /* le ciel passe sous le bas de la pile */
+  --copilot-route-width: min(var(--width-content), 100% - var(--space-40));
+  --copilot-route-bottom: var(--space-16);
+  --copilot-route-bottom-phone: var(--space-24);
+  --copilot-route-bar-min: 44px;
+  --copilot-route-bar-max: 74px;
+  --copilot-route-bar-min-phone: 40px;
+  --copilot-route-bar-max-phone: 62px;
+  --copilot-route-column-height: 84px;
+  --copilot-route-label-gap: var(--space-8);
+  --copilot-route-bar: rgb(255 255 255 / 15%);
+  --copilot-route-bar-hover: rgb(255 255 255 / 27%);
+  --copilot-route-bar-empty: rgb(255 255 255 / 25%);
+  --copilot-route-ink: var(--sand-0);
+  --copilot-route-ink-pale: var(--fete-sage);
+  --copilot-route-current: var(--fete-cream);
+  --copilot-route-current-ink: var(--ink-950);
+  --copilot-route-focus: var(--terre-200);
   --robot-light: var(--sand-0);
   --robot-soft: var(--robot-50);
   --robot-shade: var(--robot-100);
@@ -326,9 +347,51 @@
     var(--family-sans);
   --type-account-role: var(--weight-regular) var(--size-10) / var(--leading-snug) var(--family-sans);
 
+  /* --- Les moments de « Ça bouge » (maquette « ça bouge », planche D) --- */
+  --moment-width-phone: 85%;
+  --moment-height: 420px;
+  --moment-radius: var(--round-28);
+  --moment-gap: var(--space-14);
+  --moment-padding: var(--space-22);
+  --moment-lift: -6px;
+  --moment-arrive-shift: 40px;
+  --moment-face: var(--size-28);
+  --moment-face-ring: 0 0 0 2px var(--sand-400); /* un gris clair détache les visages */
+  --moment-portrait: 132px;
+  --moment-ink: var(--sand-0); /* le texte posé sur une affiche ou sur la terre */
+  /* « New » : le dégradé du logo, pris dans ses teintes vives pour ressortir sur une affiche. */
+  --moment-new-surface: linear-gradient(90deg, var(--terre-600), var(--terre-400));
+  /* Un dégradé gris à peine chaud sur toute l'affiche : léger en haut (20 %), presque plein en
+     bas, là où se lit le texte. */
+  --moment-scrim: linear-gradient(
+    180deg,
+    rgb(45 41 38 / 20%) 0%,
+    rgb(43 39 36 / 54%) 45%,
+    rgb(40 37 34 / 86%) 72%,
+    rgb(34 31 29 / 97%) 100%
+  );
+  --moment-meta-ink: rgb(255 255 255 / 82%);
+  --moment-time-surface: rgb(34 31 29 / 72%);
+  --moment-arrival-surface: var(--ink-850); /* au repos : ni bannière, ni couleur d’avatar */
+  --moment-arrival-halo: rgb(255 255 255 / 12%);
+  --moment-more-surface: var(--ink-950);
+  --type-moment-sentence: var(--weight-semibold) var(--size-22) / var(--leading-snug)
+    var(--family-sans);
+  --tracking-moment-sentence: -0.02em;
+  --type-moment-gesture: var(--weight-regular) var(--size-13) / var(--leading-normal)
+    var(--family-sans);
+  --type-moment-new: var(--weight-bold) var(--size-10) / var(--leading-relaxed) var(--family-sans);
+  --type-moment-score: var(--weight-regular) 132px / 0.9 var(--family-display);
+  --type-moment-score-total: var(--weight-regular) var(--size-44) / 1 var(--family-display);
+  --type-moment-quote: var(--weight-regular) var(--size-28) / var(--leading-tight)
+    var(--family-display);
+  --type-moment-portrait: var(--weight-regular) 68px / 1 var(--family-display);
+
   --type-list-name: var(--weight-semibold) var(--size-14) / var(--leading-snug) var(--family-sans);
   --type-list-meta: var(--weight-regular) var(--size-12) / var(--leading-snug) var(--family-sans);
 
+  --type-chart-value: var(--weight-semibold) var(--size-22) / var(--leading-tight)
+    var(--family-sans);
   --type-chart-month: var(--weight-medium) var(--size-12) / var(--leading-snug) var(--family-sans);
 
   --type-report-name: var(--weight-semibold) var(--size-13) / var(--leading-snug) var(--family-sans);
@@ -445,6 +508,7 @@
   /* Pas de largeur de colonne : la frise remplit toute la largeur du contenu
      et les douze mois se la partagent également. Seul l'écart se règle. */
   --chart-column-gap: var(--space-14);
+  --chart-bar-empty: 3px; /* le trait d'un mois vide */
   --chart-label-gap: var(--space-12); /* barre ↔ nom du mois */
 
   /* =========================================================================
@@ -2192,14 +2256,6 @@
   --poster-badge-ink: var(--ink-title);
   --surface-bar: var(--night-200);
   --surface-bar-empty: var(--night-300);
-  --skeleton-surface: var(--night-100);
-  --skeleton-shadow: var(--shadow-block);
-  --skeleton-strong: var(--night-400);
-  --skeleton-mid: var(--night-350);
-  --skeleton-soft: var(--night-300);
-  --skeleton-line-ink: var(--night-400);
-  --skeleton-poster: linear-gradient(145deg, var(--night-400), var(--night-200));
-  --skeleton-poster-mark: color-mix(in srgb, var(--cream-50) 22%, transparent);
 
   --ink-title: var(--cream-50);
   --later-mark: color-mix(in srgb, var(--terre-400) 38%, transparent);

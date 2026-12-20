@@ -1,5 +1,6 @@
 /**
- * QUOI     — charge les dates de l'acteur actif : à venir, leurs dossiers, et le dernier bilan vide.
+ * QUOI     — charge les dates de l'acteur actif : à venir (et par mois), leurs dossiers, le dernier
+ *            bilan vide.
  * POURQUOI — le copilote en tire ses notes : participations, amis présents, registre des bilans
  *            (event_ledger_entries). Hérité du tableau de bord, que le copilote remplace (20/12/2026).
  * ATTENTION — les montants viennent de event_ledger_entries (et, déchiffrés avec la clé de
@@ -8,7 +9,14 @@
  */
 import { useEffect, useRef, useState } from 'react'
 import { must, supabase } from '@/lib/supabase'
-import { daysUntil, parseSqlDate, todayIso } from '@/lib/dates'
+import {
+  daysUntil,
+  monthKey,
+  monthsWindow,
+  parseSqlDate,
+  todayIso,
+  type MonthSlot,
+} from '@/lib/dates'
 import {
   CONFIRMED_STATUSES,
   PROGRAMMED_STATUSES,
@@ -52,6 +60,11 @@ export interface Dossier {
   view: DossierView
 }
 
+/** Un mois de la frise de saison, et ses dates prévues. */
+export interface MonthBucket extends MonthSlot {
+  count: number
+}
+
 /** Une date passée, avec son bilan s'il a été rempli. */
 export interface DashboardReport {
   eventId: string
@@ -68,6 +81,8 @@ export interface DashboardReport {
 }
 
 interface DashboardData {
+  /** Les douze mois à venir, mois en cours compris. */
+  months: MonthBucket[]
   next: DashboardDate | null
   /** Les dates suivantes, après la prochaine. */
   upcoming: DashboardDate[]
@@ -83,6 +98,7 @@ interface DashboardData {
 }
 
 const EMPTY: DashboardData = {
+  months: [],
   next: null,
   upcoming: [],
   dossiers: [],
@@ -275,7 +291,14 @@ async function loadDashboard(
     fetchDossiers(actorId, dates, privateByEvent),
   ])
 
+  const counts = new Map<string, number>()
+  for (const date of dates) {
+    const key = monthKey(date.startDate)
+    counts.set(key, (counts.get(key) ?? 0) + 1)
+  }
+
   return {
+    months: monthsWindow(12, today).map((slot) => ({ ...slot, count: counts.get(slot.key) ?? 0 })),
     next: dates[0] ?? null,
     upcoming: dates.slice(1, 4),
     dossiers,
