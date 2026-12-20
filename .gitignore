@@ -50,3 +50,6 @@ graphify-out/cache/
 Stripe.txt
 *.secrets.txt
 .mcp.json
+
+# Les dossiers du matin de Lowe (scripts/lowe-profils.mts) : des données de comptes, jamais committées
+.lowe/
