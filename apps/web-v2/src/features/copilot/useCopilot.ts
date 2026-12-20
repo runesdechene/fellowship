@@ -162,42 +162,52 @@ export function useCopilot() {
   const notes = useMemo(() => {
     if (!actor || !current || !ready || failed) return []
     const snoozed = readSnoozed(actor.id)
+    const metSomeone = [...answered].some((id) => id.startsWith('meet:'))
     const report = conquerant ? pendingReport : null
-    return buildNotes(
-      {
-        dossiers: dossiers.map(({ eventId, name, imageUrl, tags, input }) => ({
-          id: eventId,
-          name,
-          imageUrl,
-          tags,
-          input,
-        })),
-        marked: current.marked,
-        requests: network?.requests ?? [],
-        pendingReport: report && {
-          id: report.eventId,
-          name: report.name,
-          imageUrl: report.imageUrl,
-          tags: report.tags,
-        },
-        dates: (next ? [next, ...upcoming] : []).map((date) => ({
-          event: {
-            id: date.event.id,
-            name: date.event.name,
-            imageUrl: date.event.image_url,
-            tags: date.event.tags,
+    return (
+      buildNotes(
+        {
+          dossiers: dossiers.map(({ eventId, name, imageUrl, tags, input }) => ({
+            id: eventId,
+            name,
+            imageUrl,
+            tags,
+            input,
+          })),
+          marked: current.marked,
+          requests: network?.requests ?? [],
+          pendingReport: report && {
+            id: report.eventId,
+            name: report.name,
+            imageUrl: report.imageUrl,
+            tags: report.tags,
           },
-          confirmed: date.confirmed,
-          daysAway: date.daysAway,
-          friends: date.friends,
-        })),
-        suggestions: current.suggestions,
-        fresh: current.fresh,
-        toFollow: current.toFollow,
-      },
-      { id: actor.id, name: actor.label, avatarUrl: actor.avatarUrl },
-      new Date(),
-    ).filter((note) => !answered.has(note.id) && !(note.id in snoozed))
+          dates: (next ? [next, ...upcoming] : []).map((date) => ({
+            event: {
+              id: date.event.id,
+              name: date.event.name,
+              imageUrl: date.event.image_url,
+              tags: date.event.tags,
+            },
+            confirmed: date.confirmed,
+            daysAway: date.daysAway,
+            friends: date.friends,
+          })),
+          suggestions: current.suggestions,
+          fresh: current.fresh,
+          toFollow: current.toFollow,
+        },
+        { id: actor.id, name: actor.label, avatarUrl: actor.avatarUrl },
+        new Date(),
+      )
+        .filter((note) => !answered.has(note.id) && !(note.id in snoozed))
+        // Un seul compte à connaître par visite, même après une réponse : pas de défilé de profils.
+        .filter(
+          (note, index, all) =>
+            note.kind !== 'meet' ||
+            (!metSomeone && all.findIndex((other) => other.kind === 'meet') === index),
+        )
+    )
   }, [
     actor,
     answered,

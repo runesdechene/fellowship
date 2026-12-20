@@ -236,6 +236,12 @@
   margin-top: var(--space-16);
 }
 
+/* Avec leur icône, les deux réponses tiennent encore sur une ligne. */
+.copilot-note__actions .button {
+  gap: var(--space-8);
+  padding-inline: var(--space-16);
+}
+
 .copilot-rest {
   align-self: center;
   text-align: center;
