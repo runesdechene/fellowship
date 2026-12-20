@@ -18,6 +18,8 @@ const EMPTY: CopilotSources = {
   pendingReport: null,
   dates: [],
   suggestions: [],
+  fresh: [],
+  toFollow: [],
 }
 const build = (sources: Partial<CopilotSources>) => buildNotes({ ...EMPTY, ...sources }, me, TODAY)
 const pay = (id: string, input: Partial<DossierInput>) => ({
@@ -112,6 +114,37 @@ describe('buildNotes', () => {
       'report',
       'suggestion',
     ])
+  })
+})
+
+describe('les nouvelles du réseau', () => {
+  const dates = { startDate: '2027-05-01', endDate: '2027-05-02' }
+  const suggestion = {
+    eventId: 'proposé',
+    name: 'proposé',
+    city: null,
+    ...dates,
+    imageUrl: null,
+    tags: [],
+    reason: { kind: 'near' as const },
+    friends: [],
+  }
+
+  it('passe après les idées, sans proposer deux fois le même festival', () => {
+    const notes = build({
+      suggestions: [suggestion],
+      fresh: [
+        { ...event('proposé'), ...dates },
+        { ...event('neuf'), ...dates },
+      ],
+      toFollow: [{ ...lina, reason: { kind: 'nearby' } }],
+    })
+    expect(notes.map((note) => note.id)).toEqual([
+      'suggestion:proposé',
+      'suggestion:neuf',
+      'meet:lina',
+    ])
+    expect(notes[2]?.text).toBe('Lina, nouveau sur Fellowship')
   })
 })
 

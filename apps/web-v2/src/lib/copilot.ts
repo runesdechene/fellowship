@@ -1,10 +1,12 @@
 /**
  * QUOI     — les notes du copilote : ce que les dates, les dossiers et les amis demandent
- *            aujourd'hui, une tâche par note, la plus pressée d'abord.
+ *            aujourd'hui, une tâche par note, la plus pressée d'abord ; puis les nouvelles du
+ *            réseau qui te concernent (un festival ajouté qui te ressemble, un compte à connaître).
  * POURQUOI — Uriel, 20/12/2026 : une chose à la fois. Tout se déduit des données de l'exposant :
  *            aucune conversation, rien d'inventé. Sans React, pour être testé seul.
  * ATTENTION — une place sans montant saisi ne fait pas de note : on ne sait pas s'il reste à payer.
  */
+import { followReason, type FollowReason } from './community'
 import { daysUntil, formatDateRange, formatDayMonth, parseSqlDate } from './dates'
 import { balanceOf, type DossierInput } from './dossiers'
 import type { Friend, GoingFriend } from './friends'
@@ -20,7 +22,7 @@ export interface NoteEvent {
 }
 
 /** Ce que fait le bouton principal. */
-export type NoteKind = 'payment' | 'apply' | 'friend' | 'report' | 'road' | 'suggestion'
+export type NoteKind = 'payment' | 'apply' | 'friend' | 'report' | 'road' | 'suggestion' | 'meet'
 
 export interface Note {
   /** Stable d'une visite à l'autre : c'est lui qu'on retient après « Plus tard ». */
@@ -43,6 +45,10 @@ export interface CopilotSources {
   /** Mes prochaines dates, de la plus proche à la plus lointaine. */
   dates: { event: NoteEvent; confirmed: boolean; daysAway: number; friends: GoingFriend[] }[]
   suggestions: (Suggestion & { friends: Friend[] })[]
+  /** Les festivals ajoutés depuis peu, dans les catégories de mes dates. */
+  fresh: (NoteEvent & { startDate: string; endDate: string })[]
+  /** Les comptes que je connais peut-être (accounts_to_follow). */
+  toFollow: (Friend & { reason: FollowReason })[]
 }
 
 /** La route se prépare dans les trois mois, pas avant. */
@@ -156,6 +162,32 @@ export function buildNotes(sources: CopilotSources, me: Friend, today: Date): No
     no: 'Pas pour moi',
   }))
 
+  // Un festival déjà proposé pour une autre raison ne revient pas comme nouveau.
+  const proposed = new Set(suggestions.map((note) => note.event?.id))
+  const fresh = sources.fresh
+    .filter((item) => !proposed.has(item.id))
+    .map<Note>(({ startDate, endDate, ...item }) => ({
+      id: `suggestion:${item.id}`,
+      kind: 'suggestion',
+      event: item,
+      faces: [],
+      title: 'Nouveau sur Fellowship',
+      text: `${item.name}, ${formatDateRange(parseSqlDate(startDate), parseSqlDate(endDate), 'long')}. Il ressemble à tes festivals.`,
+      yes: 'Ça m’intéresse',
+      no: 'Pas pour moi',
+    }))
+
+  const meet = sources.toFollow.map<Note>(({ reason, ...account }) => ({
+    id: `meet:${account.id}`,
+    kind: 'meet',
+    event: null,
+    faces: [account],
+    title: 'Tu connais peut-être ?',
+    text: `${account.name}, ${followReason(reason)}`,
+    yes: 'Suivre',
+    no: 'Pas pour moi',
+  }))
+
   return [
     ...payments,
     ...applications,
@@ -163,5 +195,7 @@ export function buildNotes(sources: CopilotSources, me: Friend, today: Date): No
     ...reports,
     ...road.slice(0, 1),
     ...suggestions,
+    ...fresh,
+    ...meet,
   ]
 }

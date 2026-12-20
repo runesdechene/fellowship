@@ -2,7 +2,9 @@
  * QUOI     — la pile de notes de l'acteur actif, et ce qui se passe quand il répond : agir, mener à
  *            l'écran, remettre à plus tard, annuler.
  * POURQUOI — le tableau de bord et le réseau sont déjà chargés par leurs hooks ; seuls s'ajoutent
- *            ici les festivals repérés dont la candidature est ouverte, et les suggestions.
+ *            ici les festivals repérés dont la candidature est ouverte, les suggestions, et les
+ *            nouvelles du réseau : les festivals ajoutés depuis peu dans mes catégories, et les
+ *            comptes que je connais peut-être (Uriel, 21/12/2026 : Lowe remplace « Ça bouge »).
  * ATTENTION — une réponse retire la note tout de suite ; si l'écriture échoue, elle revient. La
  *            pile n'est « vide » que lorsque tout est lu : jamais « Tout est en ordre » trop tôt.
  */
@@ -11,6 +13,7 @@ import { useNetwork } from '@/features/community/useNetwork'
 import { useWrite } from '@/features/discussions/useWrite'
 import { useAuth } from '@/lib/auth'
 import { buildNotes, type CopilotSources, type Note } from '@/lib/copilot'
+import { readFollowReason } from '@/lib/community'
 import { readSnoozed, snooze } from '@/lib/copilot-memory'
 import { addDays, todayIso } from '@/lib/dates'
 import { eventPath } from '@/lib/event-path'
@@ -28,6 +31,11 @@ import { useDashboard } from './useDashboard'
 import { loadSuggestions, type ShownSuggestion } from './useSuggestions'
 
 const LATER_DAYS = 3
+/** « Pas pour moi » sur un compte : il ne revient pas avant deux mois. */
+const MEET_DAYS = 60
+/** Un festival reste « nouveau » un mois. */
+const FRESH_DAYS = 30
+const FRESH_SHOWN = 2
 /** « Je pars seul » vaut pour cette date : la note ne revient pas avant qu'elle soit passée. */
 const ROAD_DAYS = 120
 
@@ -35,11 +43,52 @@ interface Extra {
   actorId: string
   marked: CopilotSources['marked']
   suggestions: ShownSuggestion[]
+  fresh: CopilotSources['fresh']
+  toFollow: CopilotSources['toFollow']
   failed: boolean
 }
 
+/** Les festivals publics ajoutés depuis peu, dans les catégories de mes dates, que je n'ai ni posés ni écartés. */
+async function loadFresh(actorId: string): Promise<CopilotSources['fresh']> {
+  const [mine, dismissed] = await Promise.all([
+    supabase.from('participations').select('event_id, events!inner(tags)').eq('actor_id', actorId),
+    supabase.from('suggestion_dismissals').select('event_id').eq('actor_id', actorId),
+  ])
+  const known = new Set([...must(mine), ...must(dismissed)].map((row) => row.event_id))
+  const tags = [...new Set(must(mine).flatMap((row) => row.events.tags ?? []))]
+  if (tags.length === 0) return []
+  const response = await supabase
+    .from('events')
+    .select('id, name, image_url, tags, start_date, end_date')
+    .eq('is_private', false)
+    .gte('created_at', addDays(new Date(), -FRESH_DAYS).toISOString())
+    .gte('start_date', todayIso())
+    .overlaps('tags', tags)
+    .order('created_at', { ascending: false })
+    .limit(FRESH_SHOWN + known.size)
+  return must(response)
+    .filter((event) => !known.has(event.id))
+    .slice(0, FRESH_SHOWN)
+    .map((event) => ({
+      id: event.id,
+      name: event.name,
+      imageUrl: event.image_url,
+      tags: event.tags,
+      startDate: event.start_date,
+      endDate: event.end_date,
+    }))
+}
+
+async function loadToFollow(actorId: string): Promise<CopilotSources['toFollow']> {
+  const rows = must(await supabase.rpc('accounts_to_follow', { p_actor: actorId }))
+  return rows.flatMap((row) => {
+    const reason = readFollowReason(row.reason)
+    return reason ? [{ id: row.id, name: row.name, avatarUrl: row.avatar, reason }] : []
+  })
+}
+
 async function loadExtra(actorId: string): Promise<Extra> {
-  const [response, found] = await Promise.all([
+  const [response, found, fresh, toFollow] = await Promise.all([
     supabase
       .from('participations')
       .select('events!inner(id, name, image_url, tags, registration_deadline)')
@@ -47,6 +96,8 @@ async function loadExtra(actorId: string): Promise<Extra> {
       .eq('status', 'interesse')
       .gte('events.registration_deadline', todayIso()),
     loadSuggestions(actorId),
+    loadFresh(actorId),
+    loadToFollow(actorId),
   ])
   const marked = must(response).flatMap(({ events: event }) =>
     event.registration_deadline
@@ -61,7 +112,7 @@ async function loadExtra(actorId: string): Promise<Extra> {
         ]
       : [],
   )
-  return { actorId, marked, suggestions: found?.items ?? [], failed: false }
+  return { actorId, marked, suggestions: found?.items ?? [], fresh, toFollow, failed: false }
 }
 
 /** Le mot qui suit une réponse ; sans `undo`, il ne s'annule pas (une écriture ratée). */
@@ -92,7 +143,7 @@ export function useCopilot() {
       try {
         next = await loadExtra(id)
       } catch {
-        next = { actorId: id, marked: [], suggestions: [], failed: true }
+        next = { actorId: id, marked: [], suggestions: [], fresh: [], toFollow: [], failed: true }
       }
       if (cancelled) return
       setExtra(next)
@@ -141,6 +192,8 @@ export function useCopilot() {
           friends: date.friends,
         })),
         suggestions: current.suggestions,
+        fresh: current.fresh,
+        toFollow: current.toFollow,
       },
       { id: actor.id, name: actor.label, avatarUrl: actor.avatarUrl },
       new Date(),
@@ -215,6 +268,10 @@ export function useCopilot() {
         if (!face) return false
         settle(note, 'Vous êtes amis.', () => followFriend(actorId, face.id))
         break
+      case 'meet':
+        if (!face) return false
+        settle(note, `Tu suis ${face.name}.`, () => followFriend(actorId, face.id))
+        break
       case 'suggestion':
         settle(note, 'Ajouté à tes festivals repérés.', () =>
           markInterested(actorId, eventId, personId),
@@ -240,6 +297,7 @@ export function useCopilot() {
     if (note.kind === 'suggestion')
       settle(note, 'C’est noté.', () => dismissSuggestion(actorId, eventId))
     else if (note.kind === 'road') putOff(note, ROAD_DAYS, 'C’est noté.')
+    else if (note.kind === 'meet') putOff(note, MEET_DAYS, 'C’est noté.')
     else putOff(note, LATER_DAYS, 'À dans 3 jours.')
   }
 
