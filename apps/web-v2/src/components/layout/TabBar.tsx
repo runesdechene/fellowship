@@ -1,5 +1,5 @@
 /**
- * QUOI     — la barre d'onglets du téléphone : Tableau, Calendrier, Explorer (la loupe, au centre),
+ * QUOI     — la barre d'onglets du téléphone : Copilote, Calendrier, Explorer (la loupe, au centre),
  *            Communauté, et
  *            « Moi » à droite, qui ouvre le menu du compte en feuille : elle monte du bas, sur un
  *            voile, et se ferme d'un geste vers le bas (comme la V1, Uriel, 19/10/2026). Son contenu
@@ -42,7 +42,7 @@ import { InstallMenuItem } from './InstallMenuItem'
 // Explorer à la loupe, pile au centre, comme Instagram ; « + » reste en haut (maquette 2779:470,
 // Uriel, 05/11/2026).
 const TABS: ReadonlyArray<{ to: string; label: string; Icon: typeof Tent }> = [
-  { to: '/', label: 'Tableau', Icon: CircleGauge },
+  { to: '/', label: 'Copilote', Icon: CircleGauge },
   { to: '/calendrier', label: 'Calendrier', Icon: CalendarDays },
   { to: '/festivals', label: 'Festivals', Icon: Tent },
   { to: '/communaute', label: 'Communauté', Icon: Users },

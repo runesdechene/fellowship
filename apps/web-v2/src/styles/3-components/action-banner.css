@@ -1,8 +1,8 @@
 /**
- * QUOI     — les styles de la bande « Comment s'est passé … ? »
- *            (features/dashboard/ActionBanner.tsx).
- * POURQUOI — la seule bande qui réclame quelque chose à l'exposant ; elle n'existe que s'il
- *            reste un bilan à remplir.
+ * QUOI     — les styles de la bande « Ton dernier paiement a échoué »
+ *            (features/copilot/PaymentBanner.tsx).
+ * POURQUOI — née pour la bande du bilan à remplir, retirée avec le tableau de bord (20/12/2026) ;
+ *            elle réclame quelque chose à l'exposant.
  */
 
 /* Sur-titre en capitales, posé au-dessus de la bande */

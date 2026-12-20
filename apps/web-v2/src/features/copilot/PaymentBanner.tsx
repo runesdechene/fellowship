@@ -1,5 +1,5 @@
 /**
- * QUOI     — la bande « Ton dernier paiement a échoué » en tête du tableau de bord, et le bouton qui
+ * QUOI     — la bande « Ton dernier paiement a échoué » en tête du copilote, et le bouton qui
  *            ouvre l'espace Stripe pour changer de carte.
  * POURQUOI — chantier 3 (19/10/2026) : Stripe retente le prélèvement, puis coupe le Pro ; l'exposant
  *            doit le voir là où il arrive. Même bande que celle du bilan (ActionBanner), sans maquette.

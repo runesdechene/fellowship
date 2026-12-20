@@ -8,8 +8,6 @@
  */
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNetwork } from '@/features/community/useNetwork'
-import { useDashboard } from '@/features/dashboard/useDashboard'
-import { loadSuggestions, type ShownSuggestion } from '@/features/dashboard/useSuggestions'
 import { useWrite } from '@/features/discussions/useWrite'
 import { useAuth } from '@/lib/auth'
 import { buildNotes, type CopilotSources, type Note } from '@/lib/copilot'
@@ -26,6 +24,8 @@ import {
   markPaid,
   type Undo,
 } from './copilotAnswers'
+import { useDashboard } from './useDashboard'
+import { loadSuggestions, type ShownSuggestion } from './useSuggestions'
 
 const LATER_DAYS = 3
 /** « Je pars seul » vaut pour cette date : la note ne revient pas avant qu'elle soit passée. */

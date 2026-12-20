@@ -1,12 +1,16 @@
 # features/copilot — le copilote
 
-Une seule chose à faire à la fois (`/copilote`), appelée à remplacer le tableau de bord. Maquette du
-20/12/2026 : la pile de notes blanches et le robot, rien d'autre.
+L'accueil de l'app (`/`) : une seule chose à faire à la fois. Il a remplacé le tableau de bord le
+20/12/2026. Maquette du même jour : la pile de notes blanches et le robot, rien d'autre.
 
 - `CopilotPage.tsx` — l'écran : le bonjour, le mot qui suit une réponse et « Annuler », la pile.
 - `CopilotDeck.tsx` — la pile : la note du dessus se lit, les suivantes dépassent, la réglée part.
 - `CopilotRobot.tsx` — le robot, réveillé derrière la note ou endormi quand tout est en ordre.
 - `useCopilot.ts` — les données, et ce que fait chaque réponse.
 - `copilotAnswers.ts` — les écritures en base, chacune avec de quoi l'annuler.
+- `useDashboard.ts` — les dates à venir, leurs dossiers et le dernier bilan vide (hérité du tableau de bord).
+- `useSuggestions.ts` — les festivals suggérés, et « Pas pour moi ».
+- `PaymentBanner.tsx` — la bande du paiement échoué, vers l'espace Stripe.
+- `PhoneInvite.tsx` — l'invitation à recevoir les alertes sur cet appareil.
 
 Quelles notes et dans quel ordre : `lib/copilot.ts`. Les « Plus tard » : `lib/copilot-memory.ts`.

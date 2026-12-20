@@ -21,7 +21,6 @@ import { CommunityPage } from '@/features/community/CommunityPage'
 import { MessagesPage } from '@/features/discussions/MessagesPage'
 import { NetworkPage } from '@/features/community/NetworkPage'
 import { CopilotPage } from '@/features/copilot/CopilotPage'
-import { Dashboard } from '@/features/dashboard/Dashboard'
 import { CreateEvent } from '@/features/event-create/CreateEvent'
 import { EditEvent } from '@/features/event-edit/EditEvent'
 import { HistoryPage } from '@/features/event-history/HistoryPage'
@@ -180,15 +179,6 @@ export function App() {
           path="/"
           element={
             <AppPage guest={<DiscoverPage />}>
-              <Dashboard />
-            </AppPage>
-          }
-        />
-        {/* À part tant qu'Uriel ne l'a pas validé : il remplacera le tableau de bord (20/12/2026). */}
-        <Route
-          path="/copilote"
-          element={
-            <AppPage>
               <CopilotPage />
             </AppPage>
           }

@@ -34,9 +34,7 @@
 @import './3-components/topbar.css';
 @import './3-components/search-overlay.css';
 @import './3-components/notifications.css';
-@import './3-components/dashboard.css';
 @import './3-components/copilot.css';
-@import './3-components/moments.css';
 @import './3-components/calendar.css';
 @import './3-components/explorer.css';
 @import './3-components/explorer-home.css';
@@ -44,15 +42,8 @@
 @import './3-components/vitrine.css';
 @import './3-components/vitrine-edit.css';
 @import './3-components/action-banner.css';
-@import './3-components/season-chart.css';
 @import './3-components/trend-line.css';
-@import './3-components/next-date-card.css';
-@import './3-components/upcoming-card.css';
-@import './3-components/dossiers.css';
 @import './3-components/reports.css';
-@import './3-components/suggestions.css';
-@import './3-components/empty-invite.css';
-@import './3-components/skeleton.css';
 @import './3-components/poster-cover.css';
 @import './3-components/who-goes.css';
 @import './3-components/apply-dialog.css';
@@ -62,7 +53,6 @@
 @import './3-components/version-line.css';
 @import './3-components/admin-updates.css';
 @import './3-components/admin-board.css';
-@import './3-components/community-summary.css';
 @import './3-components/reports-page.css';
 @import './3-components/report-page.css';
 @import './3-components/report-secret.css';

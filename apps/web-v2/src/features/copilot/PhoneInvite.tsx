@@ -1,5 +1,5 @@
 /**
- * QUOI     — l'invitation du tableau de bord : « Ne rate plus une clôture. » · Plus tard · Activer.
+ * QUOI     — l'invitation du copilote, sous « Bonjour » : « Ne rate plus une clôture. » · Plus tard · Activer.
  * POURQUOI — maquette `2027 — Tableau de bord · invitation au téléphone` (lot 8e) : une carte, pas
  *            une fenêtre. Elle ne s'affiche que si cet appareil peut recevoir et n'est pas activé.
  *            Elle dit « appareil », avec l'icône d'un ordinateur hors écran tactile (Uriel, 22/10/2026).
@@ -36,7 +36,7 @@ export function PhoneInvite() {
   if (phone.state !== 'possible' || inviteHidden(later, new Date())) return null
 
   return (
-    <section className="dashboard__section phone-invite">
+    <section className="phone-invite">
       <DeviceIcon size={20} strokeWidth={1.8} className="phone-invite__icon" />
       <span className="phone-invite__text">
         <span className="phone-invite__title">Ne rate plus une clôture.</span>

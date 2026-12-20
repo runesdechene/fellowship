@@ -26,15 +26,6 @@
   --sand-350: #e3dfd6; /* l'entrée active de la barre latérale */
   --sand-400: #dedad4; /* pointillés, « à remplir » */
   --sand-500: #d3cec8; /* valeurs éteintes */
-  /* Le gris-beige des blocs vides, en squelettes (maquette 2402:233, 22/10/2026), éclairci de 20 %
-     le même jour. */
-  --greige-100: #f0ece5; /* le cadre */
-  --greige-200: #e1dcd3; /* une ligne discrète */
-  --greige-250: #dcd5ca; /* l'affiche, en haut */
-  --greige-300: #d6d0c6; /* une ligne moyenne */
-  --greige-400: #c7bfb5; /* une ligne de titre */
-  --greige-450: #c3bbb1; /* l'affiche, en bas */
-  --greige-600: #b1a9a0; /* la courbe des statistiques */
 
   /* ---------------------------------------------------------------------
      PALETTE — FÊTE : la landing publique seule (maquette 2290:2, 14/10/2026).
@@ -410,9 +401,6 @@
      d'entrée de 17, une icône de 24 tombe exactement au centre. */
   --width-sidebar-collapsed: 104px;
   --width-content: 918px; /* 452 + 14 + 452 : la colonne de contenu */
-  --width-card: 452px;
-  --height-card: 196px;
-  --width-poster: 131px;
   --width-avatar-account: 35px; /* l'avatar de la carte de compte */
   --width-avatar-list: 21px; /* les avatars d'amis, en pile */
   --width-banner-icon: 44px; /* la tuile d'icône de la bande d'action */

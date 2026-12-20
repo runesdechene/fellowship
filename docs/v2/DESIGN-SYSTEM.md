@@ -36,10 +36,7 @@ apps/web-v2/src/styles/
     ├── app-shell.css
     ├── sidebar.css
     ├── topbar.css
-    ├── dashboard.css
-    ├── season-chart.css
-    ├── next-date-card.css
-    ├── upcoming-card.css
+    ├── copilot.css
     ├── avatar.css
     ├── chip.css
     ├── button.css

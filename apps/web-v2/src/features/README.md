@@ -1,7 +1,6 @@
 # features — un dossier par écran
 
-- `dashboard/` — le tableau de bord (`/`).
-- `copilot/` — le copilote : une tâche à la fois (`/copilote`), appelé à remplacer le tableau de bord.
+- `copilot/` — le copilote, l'accueil (`/`) : une tâche à la fois.
 - `landing/` — la landing publique (`/`, sans compte).
 - `event/` — la fiche d’un événement (`/evenement/:id`).
 - `event-create/` — la création d’un événement (`/evenement/nouveau`).

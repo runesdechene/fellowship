@@ -1,21 +1,14 @@
 /**
- * QUOI     — charge et prépare toutes les données du tableau de bord pour l'acteur actif.
- * POURQUOI — un seul hook pour l'écran : participations, amis présents, registre des bilans
- *            (event_ledger_entries), découpés en blocs prêts à afficher (DashboardData).
+ * QUOI     — charge les dates de l'acteur actif : à venir, leurs dossiers, et le dernier bilan vide.
+ * POURQUOI — le copilote en tire ses notes : participations, amis présents, registre des bilans
+ *            (event_ledger_entries). Hérité du tableau de bord, que le copilote remplace (20/12/2026).
  * ATTENTION — les montants viennent de event_ledger_entries (et, déchiffrés avec la clé de
  *            lib/revenue-key.tsx, de report_secrets), jamais des colonnes mortes de
  *            event_reports ; une date aux recettes verrouillées est `masked` (montants incomplets) ; les dates passent par lib/dates.ts, les sommes par lib/money.ts.
  */
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { must, supabase } from '@/lib/supabase'
-import {
-  daysUntil,
-  monthKey,
-  monthsWindow,
-  parseSqlDate,
-  todayIso,
-  type MonthSlot,
-} from '@/lib/dates'
+import { daysUntil, parseSqlDate, todayIso } from '@/lib/dates'
 import {
   CONFIRMED_STATUSES,
   PROGRAMMED_STATUSES,
@@ -59,10 +52,6 @@ export interface Dossier {
   view: DossierView
 }
 
-export interface MonthBucket extends MonthSlot {
-  count: number
-}
-
 /** Une date passée, avec son bilan s'il a été rempli. */
 export interface DashboardReport {
   eventId: string
@@ -79,20 +68,11 @@ export interface DashboardReport {
 }
 
 interface DashboardData {
-  /** Nombre total de dates programmées à venir. */
-  programmedCount: number
-  months: MonthBucket[]
   next: DashboardDate | null
   /** Les dates suivantes, après la prochaine. */
   upcoming: DashboardDate[]
   /** Toutes les dates à venir, avec leur dossier et leur paiement. */
   dossiers: Dossier[]
-  /** Les dernières dates passées, remplies ou non. */
-  reports: DashboardReport[]
-  /** Net cumulé de toutes les dates passées. null si aucun bilan rempli. */
-  seasonNet: number | null
-  /** Recette cumulée des mêmes dates — le CA, pour situer le bénéfice. */
-  seasonRevenue: number | null
   /**
    * La date passée la plus récente dont le bilan n'a pas été rempli — celle
    * que la bande d'action met en avant. null s'il n'y en a aucune.
@@ -103,14 +83,9 @@ interface DashboardData {
 }
 
 const EMPTY: DashboardData = {
-  programmedCount: 0,
-  months: [],
   next: null,
   upcoming: [],
   dossiers: [],
-  reports: [],
-  seasonNet: null,
-  seasonRevenue: null,
   pendingReport: null,
   loading: true,
   error: null,
@@ -181,12 +156,7 @@ async function fetchReports(
   actorId: string,
   todaySql: string,
   key: CryptoKey | null,
-): Promise<{
-  reports: DashboardReport[]
-  seasonNet: number | null
-  seasonRevenue: number | null
-  pendingReport: DashboardReport | null
-}> {
+): Promise<DashboardReport | null> {
   const yearStart = `${todaySql.slice(0, 4)}-01-01`
 
   const pastRows = must(
@@ -203,8 +173,7 @@ async function fetchReports(
     .map((row) => row.events)
     .sort((a, b) => b.end_date.localeCompare(a.end_date))
 
-  if (past.length === 0)
-    return { reports: [], seasonNet: null, seasonRevenue: null, pendingReport: null }
+  if (past.length === 0) return null
 
   const secrets = await loadSecrets(
     actorId,
@@ -247,17 +216,9 @@ async function fetchReports(
     masked: secret === 'masked',
   }))
 
-  // La saison ne compte que les bilans remplis : la place d'une date pas encore faite n'est pas
-  // une perte de l'année.
-  const filledLines = merged.flatMap(({ lines, filled }) => (filled ? lines : []))
-  const seasonNet = filledLines.length > 0 ? ledgerProfit(filledLines) : null
-  const seasonRevenue = filledLines.length > 0 ? ledgerRevenue(filledLines) : null
-
   // `past` est trié du plus récent au plus ancien : le premier bilan vide
   // trouvé est donc bien le plus récent.
-  const pendingReport = reports.find((report) => report.net === null) ?? null
-
-  return { reports, seasonNet, seasonRevenue, pendingReport }
+  return reports.find((report) => report.net === null) ?? null
 }
 
 /**
@@ -269,7 +230,7 @@ async function loadDashboard(
   actorId: string,
   today: Date,
   key: CryptoKey | null,
-): Promise<{ dates: DashboardDate[]; state: Omit<DashboardData, 'months'> }> {
+): Promise<DashboardData> {
   const todaySql = todayIso(today)
   const rows = must(
     await supabase
@@ -309,33 +270,25 @@ async function loadDashboard(
     })
     .sort((a, b) => a.startDate.getTime() - b.startDate.getTime())
 
-  const [{ reports, seasonNet, seasonRevenue, pendingReport }, dossiers] = await Promise.all([
+  const [pendingReport, dossiers] = await Promise.all([
     fetchReports(actorId, todaySql, key),
     fetchDossiers(actorId, dates, privateByEvent),
   ])
 
   return {
-    dates,
-    state: {
-      programmedCount: dates.length,
-      next: dates[0] ?? null,
-      upcoming: dates.slice(1, 4),
-      dossiers,
-      reports,
-      seasonNet,
-      seasonRevenue,
-      pendingReport,
-      loading: false,
-      error: null,
-    },
+    next: dates[0] ?? null,
+    upcoming: dates.slice(1, 4),
+    dossiers,
+    pendingReport,
+    loading: false,
+    error: null,
   }
 }
 
-/** Toutes les données du tableau de bord, pour l'acteur actif. */
+/** Les dates de l'acteur actif, pour le copilote. */
 export function useDashboard(actorId: string | null | undefined): DashboardData {
   const { key, status } = useRevenueKey()
-  const [state, setState] = useState<Omit<DashboardData, 'months'>>(EMPTY)
-  const [dates, setDates] = useState<DashboardDate[]>([])
+  const [state, setState] = useState<DashboardData>(EMPTY)
   const loadedFor = useRef<string | null>(null)
 
   useEffect(() => {
@@ -357,11 +310,9 @@ export function useDashboard(actorId: string | null | undefined): DashboardData 
       try {
         const result = await loadDashboard(currentActorId, new Date(), key)
         if (cancelled) return
-        setDates(result.dates)
-        setState(result.state)
+        setState(result)
       } catch (reason) {
         if (cancelled) return
-        setDates([])
         setState({
           ...EMPTY,
           loading: false,
@@ -376,33 +327,5 @@ export function useDashboard(actorId: string | null | undefined): DashboardData 
     }
   }, [actorId, key, status])
 
-  const months = useMemo<MonthBucket[]>(() => {
-    const counts = actorId
-      ? dates.reduce((map, date) => {
-          const key = monthKey(date.startDate)
-          map.set(key, (map.get(key) ?? 0) + 1)
-          return map
-        }, new Map<string, number>())
-      : new Map<string, number>()
-
-    return monthsWindow(12).map((slot) => ({ ...slot, count: counts.get(slot.key) ?? 0 }))
-  }, [dates, actorId])
-
-  if (!actorId) {
-    return {
-      programmedCount: 0,
-      months,
-      next: null,
-      upcoming: [],
-      dossiers: [],
-      reports: [],
-      seasonNet: null,
-      seasonRevenue: null,
-      pendingReport: null,
-      loading: false,
-      error: null,
-    }
-  }
-
-  return { ...state, months }
+  return actorId ? state : { ...EMPTY, loading: false }
 }

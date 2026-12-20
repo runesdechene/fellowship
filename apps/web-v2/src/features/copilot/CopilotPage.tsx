@@ -1,14 +1,16 @@
 /**
- * QUOI     — la page Copilote : « Bonjour », le mot qui suit une réponse avec « Annuler », et la pile
- *            de notes.
- * POURQUOI — Uriel, 20/12/2026 : elle remplacera le tableau de bord ; dedans, juste le copilote. Ni
- *            le décor animé de la maquette, ni les sujets.
+ * QUOI     — l'accueil (`/`) : « Bonjour », le mot qui suit une réponse avec « Annuler », le paiement
+ *            échoué et l'invitation au téléphone repris du tableau de bord, puis la pile de notes.
+ * POURQUOI — Uriel, 20/12/2026 : le copilote remplace le tableau de bord ; dedans, juste le
+ *            copilote. Ni le décor animé de la maquette, ni les sujets.
  * ATTENTION — une autre casquette repart de zéro (`key`) : ni ses réponses ni son « Annuler » ne
  *            passent d'un compte à l'autre.
  */
 import { useEffect, useState } from 'react'
 import { useAuth } from '@/lib/auth'
 import { CopilotDeck, type Leaving } from './CopilotDeck'
+import { PaymentBanner } from './PaymentBanner'
+import { PhoneInvite } from './PhoneInvite'
 import { useCopilot } from './useCopilot'
 
 const SAID_MS = 8000
@@ -16,11 +18,20 @@ const SAID_MS = 8000
 const LEAVE_MS = 800
 
 export function CopilotPage() {
-  const { actor } = useAuth()
-  return <Copilot key={actor?.id} name={actor?.label ?? ''} />
+  const { actor, entities } = useAuth()
+  const unpaid = entities.some(
+    (entity) => entity.actor_id === actor?.id && entity.subscription_status === 'past_due',
+  )
+  return (
+    <Copilot
+      key={actor?.id}
+      name={actor?.label ?? ''}
+      unpaidId={unpaid && actor ? actor.id : null}
+    />
+  )
 }
 
-function Copilot({ name }: { name: string }) {
+function Copilot({ name, unpaidId }: { name: string; unpaidId: string | null }) {
   const { notes, ready, failed, said, hush, settled, accept, refuse } = useCopilot()
   const [leaving, setLeaving] = useState<Leaving[]>([])
 
@@ -55,6 +66,10 @@ function Copilot({ name }: { name: string }) {
           )}
         </div>
       </header>
+      <div className="copilot__notices">
+        {unpaidId && <PaymentBanner entityId={unpaidId} />}
+        <PhoneInvite />
+      </div>
       {failed ? (
         <p className="copilot__failed" role="alert">
           Tes dates n’ont pas pu être chargées. Recharge la page.

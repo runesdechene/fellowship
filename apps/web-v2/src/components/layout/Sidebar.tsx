@@ -53,7 +53,8 @@ import { AccountSwitcher } from './AccountSwitcher'
 import { VersionLine } from './VersionLine'
 
 /**
- * Les entrées de la maquette, Tableau de bord en tête, puis Réglages (Uriel, 10/10/2026).
+ * Les entrées de la maquette, Copilote en tête (à la place du tableau de bord, 20/12/2026), puis
+ * Réglages (Uriel, 10/10/2026).
  */
 interface NavItem {
   to: string
@@ -62,7 +63,7 @@ interface NavItem {
 }
 
 const NAV_ITEMS: readonly NavItem[] = [
-  { to: '/', label: 'Tableau de bord', Icon: CircleGauge },
+  { to: '/', label: 'Copilote', Icon: CircleGauge },
   { to: '/festivals', label: 'Festivals', Icon: Tent },
   { to: '/calendrier', label: 'Calendrier', Icon: CalendarDays },
   { to: '/communaute', label: 'Ma communauté', Icon: Users },
@@ -159,8 +160,8 @@ export function Sidebar({ collapsed, onToggle, community, explore, updatesUnread
       </button>
 
       {/* La marque écrite, comme sur la landing ; repliée, le pictogramme seul (sidebar.css).
-          Elle ramène au tableau de bord, comme le logo de tout site. */}
-      <Link to="/" className="sidebar__home" aria-label="Fellowship, tableau de bord">
+          Elle ramène au copilote, comme le logo de tout site. */}
+      <Link to="/" className="sidebar__home" aria-label="Fellowship, copilote">
         <Wordmark className="sidebar__logo" badge="Exposant" />
       </Link>
 
