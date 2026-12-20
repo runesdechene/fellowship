@@ -42,12 +42,13 @@ const ROW = {
 }
 
 /** Un faux réseau : la coque, la fiche et ses totaux, selon l'adresse demandée. */
-function network(rows: unknown[], options: { failBase?: boolean; failShell?: boolean } = {}) {
+function network(rows: unknown[], options: { failBase?: boolean; shellFailures?: number } = {}) {
   const seen: string[] = []
+  let shellFailures = options.shellFailures ?? 0
   const fetcher = (input: RequestInfo | URL): Promise<Response> => {
     const url = String(input instanceof Request ? input.url : input)
     seen.push(url)
-    if (url === 'https://flw.sh/index.html' && options.failShell)
+    if (url === 'https://flw.sh/index.html' && shellFailures-- > 0)
       return Promise.resolve(new Response('erreur', { status: 503 }))
     if (url === 'https://flw.sh/index.html')
       return Promise.resolve(new Response(INDEX, { headers: SHELL_HEADERS }))
@@ -140,10 +141,23 @@ describe('serveEventPage', () => {
   })
 
   it('répond 502 sans cache quand la coque ne vient pas', async () => {
-    const { fetcher } = network([ROW], { failShell: true })
+    const { fetcher, seen } = network([ROW], { shellFailures: 2 })
+    const error = vi.spyOn(console, 'error').mockImplementation(() => undefined)
     const response = await serveEventPage(REQUEST, 'fete-2027', ENV, fetcher)
     expect(response.status).toBe(502)
     expect(response.headers.get('Cache-Control')).toBe('no-store')
+    expect(seen).toHaveLength(2)
+    error.mockRestore()
+  })
+
+  it('relit la coque une fois quand Netlify la refuse, et le note', async () => {
+    const { fetcher } = network([ROW], { shellFailures: 1 })
+    const error = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+    const response = await serveEventPage(REQUEST, 'fete-2027', ENV, fetcher)
+    expect(response.status).toBe(200)
+    expect(await response.text()).toContain('<h1>Fête des lutins 2027</h1>')
+    expect(error).toHaveBeenCalledTimes(1)
+    error.mockRestore()
   })
 
   it('rend la coque intacte quand la base ne répond pas', async () => {

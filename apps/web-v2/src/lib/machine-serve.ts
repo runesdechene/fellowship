@@ -83,14 +83,24 @@ async function readRows<T>(fetcher: Fetcher, env: BaseEnv, path: string): Promis
   return (await response.json()) as T[]
 }
 
+/** La coque publiée du site, pas la fonction elle-même : `/index.html` est un fichier statique. */
+async function readShell(fetcher: Fetcher, request: Request): Promise<Response> {
+  const shell = await fetcher(new URL('/index.html', request.url))
+  if (!shell.ok)
+    // eslint-disable-next-line no-console -- l'identifiant que le support de Netlify demande
+    console.error('[event-page] coque', shell.status, shell.headers.get('X-Nf-Request-Id'))
+  return shell
+}
+
 export async function serveEventPage(
   request: Request,
   slug: string,
   env: BaseEnv,
   fetcher: Fetcher = fetch,
 ): Promise<Response> {
-  // La coque publiée du site, pas la fonction elle-même : `/index.html` est un fichier statique.
-  const shell = await fetcher(new URL('/index.html', request.url))
+  let shell = await readShell(fetcher, request)
+  // Netlify rend parfois une 500 passagère sur un fichier statique (19/12/2026) : on relit une fois.
+  if (!shell.ok) shell = await readShell(fetcher, request)
   // Sans coque, rien à servir : une 502 qui ne se garde pas, plutôt qu'une page d'erreur en cache.
   if (!shell.ok)
     return new Response('Fellowship est indisponible', {
