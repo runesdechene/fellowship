@@ -54,7 +54,12 @@ function Copilot({ name, unpaidId }: { name: string; unpaidId: string | null }) 
     <>
       <div className="copilot">
         <header className="copilot__head">
-          {ready && notes.length > 0 && <RobotAwake cheers={settled} />}
+          {ready && notes.length > 0 && (
+            <>
+              <RobotAwake cheers={settled} />
+              <p className="copilot__signature">Lowe, ton copilote</p>
+            </>
+          )}
           <h1 className={said ? 'copilot__greeting copilot__greeting--away' : 'copilot__greeting'}>
             Bonjour, <b>{name}</b>
           </h1>

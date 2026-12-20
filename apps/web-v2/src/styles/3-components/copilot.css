@@ -27,13 +27,21 @@
   min-height: var(--topbar-control-height);
 }
 
+.copilot__signature {
+  grid-area: 2 / 1;
+  margin-top: var(--space-6);
+  font: var(--type-copilot-signature);
+  color: var(--ink-soft);
+}
+
 .copilot__greeting,
 .copilot__status {
-  grid-area: 2 / 1;
+  grid-area: 3 / 1;
+  margin-top: var(--space-20);
 }
 
 .copilot__count {
-  grid-area: 3 / 1;
+  grid-area: 4 / 1;
   margin-top: var(--space-6);
   font: var(--type-copilot-text);
   color: var(--ink-soft);
@@ -245,7 +253,6 @@
 .copilot-robot {
   grid-area: 1 / 1;
   width: var(--space-112);
-  margin-bottom: var(--space-6);
   pointer-events: none;
 }
 
