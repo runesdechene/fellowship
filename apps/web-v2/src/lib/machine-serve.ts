@@ -7,6 +7,7 @@
  *            une fiche privée ne sort jamais. Quoi qu'il arrive en base, on rend l'application
  *            (sa coque `index.html`) : les humains passent par la même adresse.
  */
+import { parseSqlDate } from './dates'
 import { eventPage, injectPage, type MachineEvent } from './machine-page'
 import type { SelectionEvent } from './selection'
 
@@ -24,6 +25,7 @@ const EVENT_COLUMNS = [
   'start_date',
   'end_date',
   'registration_deadline',
+  'registration_note',
   'registration_url',
   'stand_price',
   'stand_size',
@@ -47,6 +49,14 @@ const SHELL_HEADERS = [
   'Referrer-Policy',
   'X-Content-Type-Options',
 ]
+
+// Le format suédois est « AAAA-MM-JJ », celui de la base.
+const PARIS_DAY_FORMATTER = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Paris' })
+
+/** Le jour en cours à Paris : la fonction Netlify, elle, tourne en UTC. */
+function todayInParis(): Date {
+  return parseSqlDate(PARIS_DAY_FORMATTER.format(new Date()))
+}
 
 /** `rendered` : la fiche est dans la page. Sinon (fiche absente, base en panne) rien ne se garde. */
 function html(body: string, shell: Headers, rendered: boolean): Response {
@@ -102,7 +112,7 @@ export async function serveEventPage(
       `rpc/event_public_stats?event_id=eq.${row.id}&select=interested,registered,rating,rating_count`,
     )
     return html(
-      injectPage(index, eventPage({ ...row, ...(stats ?? NO_STATS) })),
+      injectPage(index, eventPage({ ...row, ...(stats ?? NO_STATS) }, todayInParis())),
       shell.headers,
       true,
     )

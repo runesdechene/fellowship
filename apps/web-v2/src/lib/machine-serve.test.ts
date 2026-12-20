@@ -65,6 +65,11 @@ function network(rows: unknown[], options: { failBase?: boolean; failShell?: boo
 }
 
 describe('serveEventPage', () => {
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.unstubAllEnvs()
+  })
+
   it('sert la fiche lisible, avec son JSON-LD et ses totaux', async () => {
     const { fetcher } = network([ROW])
     const response = await serveEventPage(REQUEST, 'fete-2027', ENV, fetcher)
@@ -79,6 +84,24 @@ describe('serveEventPage', () => {
     expect(html).toContain('<h1>Fête des lutins 2027</h1>')
     expect(html).toContain('application/ld+json')
     expect(html).toContain('5 exposants intéressés')
+  })
+
+  it('lit la note et clôt les candidatures au jour de Paris', async () => {
+    // 22 janvier à 0 h 30 à Paris, encore le 21 en UTC, le fuseau de Netlify.
+    vi.stubEnv('TZ', 'UTC')
+    vi.useFakeTimers({ now: new Date('2027-01-21T23:30:00Z'), toFake: ['Date'] })
+    const row = {
+      ...ROW,
+      registration_deadline: '2027-01-21',
+      registration_url: 'https://exemple.fr/stand',
+      registration_note: 'Réponse le 10 février',
+    }
+    const { fetcher, seen } = network([row])
+    const html = await (await serveEventPage(REQUEST, 'fete-2027', ENV, fetcher)).text()
+    expect(seen.some((url) => url.includes('registration_note'))).toBe(true)
+    expect(html).toContain('andidatures closes (date limite : 21 janvier 2027)')
+    expect(html).toContain('Réponse le 10 février')
+    expect(html).not.toContain('https://exemple.fr/stand')
   })
 
   it('garde les en-têtes de sécurité de la coque, que Netlify ne pose pas sur une fonction', async () => {

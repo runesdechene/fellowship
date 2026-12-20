@@ -10,7 +10,7 @@
  */
 import { formatDateRange, formatLongRange, parseSqlDate } from './dates'
 import { zoneOf } from './regions'
-import { reasonOf, type Selection, type SelectionEvent } from './selection'
+import { isClosed, reasonOf, type Selection, type SelectionEvent } from './selection'
 
 const SITE = 'https://flw.sh'
 // Le titre de la coque, gardé pour le lui rendre quand l'application change de page.
@@ -18,6 +18,7 @@ const SHELL_TITLE = 'fellowship:shell-title'
 
 export type MachineEvent = SelectionEvent & {
   description: string | null
+  registration_note: string | null
   address: string | null
   latitude: number | null
   longitude: number | null
@@ -77,10 +78,11 @@ function httpUrl(url: string | null): string | null {
   }
 }
 
-function withSafeLinks<T extends SelectionEvent>(event: T): T {
+/** Les liens qu'on peut donner : sûrs, et pour candidater seulement tant que c'est ouvert. */
+function withUsableLinks<T extends SelectionEvent>(event: T, today: Date): T {
   return {
     ...event,
-    registration_url: httpUrl(event.registration_url),
+    registration_url: isClosed(event, today) ? null : httpUrl(event.registration_url),
     image_url: httpUrl(event.image_url),
   }
 }
@@ -100,9 +102,9 @@ function placeOf(event: SelectionEvent): string {
 }
 
 /** La phrase de faits d'une fiche : dates, lieu, stand, date limite, intérêt. */
-function factsOf(event: SelectionEvent): string {
+function factsOf(event: SelectionEvent, today: Date): string {
   const when = formatLongRange(parseSqlDate(event.start_date), parseSqlDate(event.end_date))
-  const reason = reasonOf(event)
+  const reason = reasonOf(event, today)
   return `${when} ${placeOf(event)}.${reason ? ` ${capitalize(reason)}.` : ''}`
 }
 
@@ -140,10 +142,10 @@ function eventLd(event: MachineEvent | SelectionEvent): Record<string, unknown> 
   }
 }
 
-export function eventPage(input: MachineEvent): MachinePage {
-  const event = withSafeLinks(input)
+export function eventPage(input: MachineEvent, today: Date): MachinePage {
+  const event = withUsableLinks(input, today)
   const heading = `${event.name} ${String(yearOf(event))}`
-  const facts = factsOf(event)
+  const facts = factsOf(event, today)
   const text = plainText(event.description)
   const rating =
     event.rating !== null && event.rating_count > 0
@@ -154,6 +156,8 @@ export function eventPage(input: MachineEvent): MachinePage {
     `<p>${escapeHtml(facts)}</p>`,
     event.registration_url &&
       `<p><a href="${escapeHtml(event.registration_url)}">Candidater comme exposant</a></p>`,
+    event.registration_note &&
+      `<p>${escapeHtml(`Candidatures exposants : ${event.registration_note}`)}</p>`,
     rating && `<p>${escapeHtml(rating)}</p>`,
     text && `<p>${escapeHtml(text)}</p>`,
     '</main>',
@@ -174,9 +178,9 @@ export function eventPage(input: MachineEvent): MachinePage {
   }
 }
 
-function lineOf(event: SelectionEvent): string {
+function lineOf(event: SelectionEvent, today: Date): string {
   const when = formatDateRange(parseSqlDate(event.start_date), parseSqlDate(event.end_date), 'long')
-  const reason = reasonOf(event)
+  const reason = reasonOf(event, today)
   return (
     `<li><a href="/evenements/${encodeURIComponent(event.slug)}">${escapeHtml(event.name)}</a>` +
     ` — ${escapeHtml(`${when} ${String(yearOf(event))}, ${event.city}`)}` +
@@ -184,15 +188,15 @@ function lineOf(event: SelectionEvent): string {
   )
 }
 
-export function selectionPage(selection: Selection, path: string): MachinePage {
-  const all = [...selection.top, ...selection.others].map(withSafeLinks)
+export function selectionPage(selection: Selection, path: string, today: Date): MachinePage {
+  const all = [...selection.top, ...selection.others].map((event) => withUsableLinks(event, today))
   const description = `Les ${String(selection.top.length)} dates à ne pas rater, puis toutes les autres : prix du stand, date limite et lien de candidature, choisis par Fellowship.`
   const body = [
     `<main><h1>${escapeHtml(selection.title)}</h1>`,
     `<p>${escapeHtml(description)}</p>`,
-    `<ol>${selection.top.map(lineOf).join('')}</ol>`,
+    `<ol>${selection.top.map((event) => lineOf(event, today)).join('')}</ol>`,
     selection.others.length > 0 &&
-      `<h2>Les autres dates</h2><ul>${selection.others.map(lineOf).join('')}</ul>`,
+      `<h2>Les autres dates</h2><ul>${selection.others.map((event) => lineOf(event, today)).join('')}</ul>`,
     '</main>',
   ]
     .filter(Boolean)

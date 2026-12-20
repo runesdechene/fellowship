@@ -7,7 +7,7 @@
  * ATTENTION — la sélection est la nôtre : jamais « selon les exposants » (trop peu d'avis). Le
  *            même calcul sert la page servie aux machines et la page de l'application.
  */
-import { addDays, formatDayMonth, parseSqlDate, todayIso } from './dates'
+import { addDays, daysUntil, formatFullDateOrdinal, parseSqlDate, todayIso } from './dates'
 import { zoneOf } from './regions'
 
 export type SelectionEvent = {
@@ -101,8 +101,23 @@ export function score(event: SelectionEvent): number {
   )
 }
 
-/** La raison d'une ligne, en faits : « Stand 3×3 à 100 € · candidatures jusqu’au 15 mars ». */
-export function reasonOf(event: SelectionEvent): string {
+/** La date limite est passée ; le jour même, on peut encore candidater. */
+export function isClosed(event: SelectionEvent, today: Date): boolean {
+  const deadline = event.registration_deadline
+  return deadline !== null && daysUntil(parseSqlDate(deadline), today) < 0
+}
+
+/** « candidatures jusqu’au 15 mars 2027 », « candidatures closes (date limite : 15 mars 2027) » */
+function deadlineLabel(event: SelectionEvent, today: Date): string | null {
+  if (!event.registration_deadline) return null
+  const deadline = formatFullDateOrdinal(parseSqlDate(event.registration_deadline))
+  return isClosed(event, today)
+    ? `candidatures closes (date limite : ${deadline})`
+    : `candidatures jusqu’au ${deadline}`
+}
+
+/** La raison d'une ligne, en faits : « Stand 3×3 à 100 € · candidatures jusqu’au 15 mars 2027 ». */
+export function reasonOf(event: SelectionEvent, today: Date): string {
   const stand = event.stand_size || event.stand_price
   const exhibitors = event.interested + event.registered
   return [
@@ -110,8 +125,7 @@ export function reasonOf(event: SelectionEvent): string {
       ['Stand', event.stand_size, event.stand_price && `à ${event.stand_price}`]
         .filter(Boolean)
         .join(' '),
-    event.registration_deadline &&
-      `candidatures jusqu’au ${formatDayMonth(parseSqlDate(event.registration_deadline))}`,
+    deadlineLabel(event, today),
     exhibitors > 0 &&
       (exhibitors === 1 ? '1 exposant intéressé' : `${exhibitors} exposants intéressés`),
   ]

@@ -3,7 +3,7 @@
  * POURQUOI — la sélection est lue par les IA telle quelle : une page vide, une fête passée ou une
  *            raison qui dit « undefined » seraient citées comme des faits.
  */
-import { buildSelection, reasonOf, score, type SelectionEvent } from './selection'
+import { buildSelection, isClosed, reasonOf, score, type SelectionEvent } from './selection'
 
 const TODAY = new Date(2026, 10, 4) // 4 novembre 2026
 
@@ -160,14 +160,32 @@ describe('reasonOf', () => {
       interested: 9,
       registered: 3,
     })
-    expect(reasonOf(event)).toBe(
-      'Stand 3×3 à 100 € · candidatures jusqu’au 15 mars · 12 exposants intéressés',
+    expect(reasonOf(event, TODAY)).toBe(
+      'Stand 3×3 à 100 € · candidatures jusqu’au 15 mars 2027 · 12 exposants intéressés',
     )
   })
 
   it('omet ce qui manque, sans trou', () => {
-    expect(reasonOf(fete({ stand_price: '80 €' }))).toBe('Stand à 80 €')
-    expect(reasonOf(fete({ interested: 1 }))).toBe('1 exposant intéressé')
-    expect(reasonOf(fete())).toBe('')
+    expect(reasonOf(fete({ stand_price: '80 €' }), TODAY)).toBe('Stand à 80 €')
+    expect(reasonOf(fete({ interested: 1 }), TODAY)).toBe('1 exposant intéressé')
+    expect(reasonOf(fete(), TODAY)).toBe('')
+  })
+
+  it('dit closes les candidatures dont la date limite est passée, avec l’année', () => {
+    expect(reasonOf(fete({ registration_deadline: '2026-11-01' }), TODAY)).toBe(
+      'candidatures closes (date limite : 1er novembre 2026)',
+    )
+  })
+})
+
+describe('isClosed', () => {
+  it('reste ouvert le jour même de la date limite, clos le lendemain', () => {
+    const event = fete({ registration_deadline: '2026-11-04' })
+    expect(isClosed(event, new Date(2026, 10, 4, 23, 59))).toBe(false)
+    expect(isClosed(event, new Date(2026, 10, 5))).toBe(true)
+  })
+
+  it('ne dit pas close une fiche sans date limite', () => {
+    expect(isClosed(fete(), TODAY)).toBe(false)
   })
 })
