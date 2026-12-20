@@ -20,6 +20,11 @@
   margin-bottom: var(--space-32);
 }
 
+/* « Ça bouge » se glisse entre le titre et le choix du fil : il lui faut de l'air. */
+.community__header > .moments {
+  margin-block: var(--space-24);
+}
+
 .community__title {
   font: var(--type-page-title);
   letter-spacing: var(--tracking-tight);

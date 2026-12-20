@@ -1,5 +1,5 @@
 /**
- * QUOI     — l'écran Ma communauté : titre, le fil choisi (« Mes abonnements » ou « Toute la
+ * QUOI     — l'écran Ma communauté : titre, « Ça bouge dans ton réseau », le fil choisi (« Mes abonnements » ou « Toute la
  *            plateforme ») puis ses filtres, dans l'adresse, « Ça se rassemble », le fil
  *            groupé par jour, et à droite « Ta communauté », « Où vous vous croiserez » et
  *            « Tu connais peut-être ».
@@ -13,6 +13,7 @@
 import { useEffect, useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Segmented } from '@/components/ui/Segmented'
+import { MomentsSection } from '@/features/moments/MomentsSection'
 import { useAuth } from '@/lib/auth'
 import { useOfficials } from '@/lib/useOfficials'
 import {
@@ -134,6 +135,7 @@ function CommunityScreen() {
       <header className="community__header">
         <h1 className="community__title">Ma communauté</h1>
         <p className="community__lead">Ce que vit ta tribu, et ce qui bouge sur Fellowship.</p>
+        <MomentsSection />
         <div className="community__scope">
           <Segmented
             label="Fil"

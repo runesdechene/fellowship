@@ -1,5 +1,5 @@
 /**
- * QUOI     — « Ça bouge » : sous la pile du copilote, la rangée défilante des moments du réseau,
+ * QUOI     — « Ça bouge » : en tête de Ma communauté, la rangée défilante des moments du réseau,
  *            qui se tire à la souris comme au doigt, ses flèches et la carte « Voir les autres ».
  * POURQUOI — les exposants trouvaient le tableau de bord immobile : l'activité de leur réseau le
  *            change d'un jour à l'autre (Uriel, 01/12/2026).

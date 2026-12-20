@@ -1,14 +1,13 @@
 /**
  * QUOI     — l'accueil (`/`) : Lowe qui dit « Bonjour » et combien de notes l'attendent, le mot qui suit une réponse avec « Annuler », le paiement
  *            échoué et l'invitation au téléphone repris du tableau de bord, la pile de notes,
- *            « Ça bouge », et en bas le décor avec la frise des mois.
- * POURQUOI — Uriel, 20/12/2026 : le copilote remplace le tableau de bord ; on y garde « Ça bouge »
- *            (« elle est super ») et le décor de la maquette.
+ *            et en bas le décor avec la frise des mois.
+ * POURQUOI — Uriel, 20/12/2026 : le copilote remplace le tableau de bord, avec le décor de la
+ *            maquette. « Ça bouge » est parti sur Ma communauté (21/12/2026).
  * ATTENTION — une autre casquette repart de zéro (`key`) : ni ses réponses ni son « Annuler » ne
  *            passent d'un compte à l'autre.
  */
 import { useEffect, useState } from 'react'
-import { MomentsSection } from '@/features/moments/MomentsSection'
 import { useAuth } from '@/lib/auth'
 import { CopilotDeck, type Leaving } from './CopilotDeck'
 import { RobotAwake } from './CopilotRobot'
@@ -101,7 +100,6 @@ function Copilot({ name, unpaidId }: { name: string; unpaidId: string | null }) 
             />
           )
         )}
-        <MomentsSection />
       </div>
       {ready && !failed && <CopilotScene months={months} load={notes.length} settled={settled} />}
     </>
