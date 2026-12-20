@@ -1,0 +1,125 @@
+/**
+ * QUOI     — les tests du copilote : quelles notes, dans quel ordre, et ce que retient « Plus tard ».
+ * POURQUOI — une note de trop réclame un argent déjà versé ; une note oubliée fait rater une date.
+ */
+import { describe, expect, it } from 'vitest'
+import { buildNotes, type CopilotSources } from './copilot'
+import { stillSnoozed } from './copilot-memory'
+import type { DossierInput } from './dossiers'
+
+const TODAY = new Date(2026, 11, 20)
+const me = { id: 'moi', name: 'Moi', avatarUrl: null }
+const lina = { id: 'lina', name: 'Lina', avatarUrl: null }
+const event = (id: string) => ({ id, name: id, imageUrl: null, tags: null })
+const EMPTY: CopilotSources = {
+  dossiers: [],
+  marked: [],
+  requests: [],
+  pendingReport: null,
+  dates: [],
+  suggestions: [],
+}
+const build = (sources: Partial<CopilotSources>) => buildNotes({ ...EMPTY, ...sources }, me, TODAY)
+const pay = (id: string, input: Partial<DossierInput>) => ({
+  ...event(id),
+  input: {
+    status: 'inscrit',
+    paymentStatus: 'a_payer',
+    orientation: 'payeur',
+    amount: 180,
+    ...input,
+  },
+})
+
+describe('buildNotes', () => {
+  it('ne dit rien quand il n’y a rien à faire', () => {
+    expect(build({})).toEqual([])
+  })
+
+  it('réclame ce qui reste, et seulement ce qui est dû', () => {
+    const notes = build({
+      dossiers: [
+        pay('place', {}),
+        pay('solde', {
+          paymentStatus: 'acompte_verse',
+          depositAmount: 60,
+          balanceDueOn: '2027-01-10',
+        }),
+        pay('inconnu', { paymentStatus: 'acompte_verse' }),
+        pay('payé', { paymentStatus: 'paye' }),
+        pay('cachet', { orientation: 'paye' }),
+        pay('en attente', { status: 'en_cours' }),
+        pay('sans montant', { amount: null }),
+      ],
+    })
+    expect(notes.map((note) => note.id)).toEqual([
+      'payment:solde',
+      'payment:place',
+      'payment:inconnu',
+    ])
+    expect(notes[0]?.title).toMatch(/120.€ qui restent/)
+    expect(notes[0]?.text).toBe('solde, avant le 10 janvier')
+    expect(notes[2]?.title).toBe('Régler le solde')
+  })
+
+  it('garde les candidatures ouvertes, la plus pressée d’abord', () => {
+    const notes = build({
+      marked: [
+        { ...event('tard'), deadline: '2027-04-01' },
+        { ...event('close'), deadline: '2026-12-19' },
+        { ...event('ce soir'), deadline: '2026-12-20' },
+      ],
+    })
+    expect(notes.map((note) => note.id)).toEqual(['apply:ce soir', 'apply:tard'])
+    expect(notes[1]?.text).toBe('tard, avant le 1er avril')
+  })
+
+  it('propose une seule route, avec un ami inscrit, dans les trois mois', () => {
+    const date = (id: string, daysAway: number, applied = false) => ({
+      event: event(id),
+      confirmed: true,
+      daysAway,
+      friends: [{ ...lina, applied }],
+    })
+    const dates = [date('incertain', 10, true), date('a', 40), date('b', 50), date('loin', 120)]
+    expect(build({ dates }).map((note) => note.id)).toEqual(['road:a'])
+  })
+
+  it('fait passer l’argent et les dates limites avant les idées', () => {
+    const notes = build({
+      suggestions: [
+        {
+          eventId: 'idée',
+          name: 'Idée',
+          city: null,
+          startDate: '2027-07-24',
+          endDate: '2027-07-25',
+          imageUrl: null,
+          tags: [],
+          reason: { kind: 'friends', friendName: 'Lina', others: 0 },
+          friends: [lina],
+        },
+      ],
+      requests: [lina],
+      pendingReport: event('passé'),
+      marked: [{ ...event('repéré'), deadline: '2027-01-05' }],
+      dossiers: [pay('place', {})],
+    })
+    expect(notes.map((note) => note.kind)).toEqual([
+      'payment',
+      'apply',
+      'friend',
+      'report',
+      'suggestion',
+    ])
+  })
+})
+
+describe('stillSnoozed', () => {
+  it('oublie ce qui est échu ou illisible', () => {
+    expect(stillSnoozed('{"a":50,"b":150,"c":"x"}', 100)).toEqual({ b: 150 })
+    expect(stillSnoozed('pas du json', 100)).toEqual({})
+    expect(stillSnoozed('null', 100)).toEqual({})
+    expect(stillSnoozed(null, 100)).toEqual({})
+  })
+})

@@ -193,6 +193,16 @@
   --ocre-50: #f6f0dc;
   --brique-50: #f8e6e1; /* fond de ce qui détruit ou alerte */
 
+  /* Le robot du copilote (maquette validée le 20/12/2026) : un gris clair, les yeux en bronze. */
+  --robot-50: #f1f2f2;
+  --robot-100: #dfe1e2;
+  --robot-200: #cfd2d4;
+  --robot-300: #c3c7c9;
+  --robot-400: #a3a9ac;
+  --robot-600: #737a7e;
+  --robot-bronze-700: #7d3f1a;
+  --robot-bronze-400: #d98f45;
+
   /* ---------------------------------------------------------------------
      AFFICHES PAR DÉFAUT — la palette des fausses affiches, une teinte par
      fond ou par encre (planche Figma 2704:287, Uriel, 02/11/2026).
@@ -261,6 +271,7 @@
   --size-19: 19px;
   --size-20: 20px;
   --size-22: 22px;
+  --size-23: 23px;
   --size-24: 24px;
   --size-26: 26px;
   --size-28: 28px;

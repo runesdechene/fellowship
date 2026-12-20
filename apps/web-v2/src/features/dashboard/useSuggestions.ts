@@ -20,7 +20,7 @@ interface ShownSuggestions {
   items: ShownSuggestion[]
 }
 
-async function loadSuggestions(actorId: string): Promise<ShownSuggestions | null> {
+export async function loadSuggestions(actorId: string): Promise<ShownSuggestions | null> {
   try {
     const found = readSuggestions(must(await supabase.rpc('suggestions_for', { p_actor: actorId })))
     const ids = found.items.map((item) => item.eventId)

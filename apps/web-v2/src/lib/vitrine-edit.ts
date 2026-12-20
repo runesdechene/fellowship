@@ -38,6 +38,7 @@ export const BIO_COUNTER_FROM = 200
 
 const RESERVED = new Set([
   'communaute',
+  'copilote',
   'explorer',
   'calendrier',
   'bilans',

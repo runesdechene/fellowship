@@ -1,0 +1,521 @@
+/**
+ * QUOI     — les styles de la page Copilote : la pile de notes, le robot réveillé et endormi
+ *            (features/copilot).
+ * POURQUOI — maquette du 20/12/2026 : des notes blanches comme les cartes de l'app, sans couleur ; la
+ *            seule couleur vient des affiches, des visages et du bronze du robot.
+ * ATTENTION — le robot est DERRIÈRE la note du dessus et ses mains DEVANT : tout se joue sur les
+ *            `z-index` dans la pile, isolée du reste de la page.
+ */
+.copilot {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin-inline: auto;
+  padding: var(--page-padding-top) var(--page-gutter) var(--space-40);
+  /* Une note part plus loin que la colonne : elle ne doit pas élargir la page. */
+  overflow-x: clip;
+}
+
+.copilot__head {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: var(--topbar-control-height);
+}
+
+.copilot__greeting,
+.copilot__status {
+  grid-area: 1 / 1;
+}
+
+.copilot__greeting {
+  font: var(--type-copilot-greeting);
+  color: var(--ink-page-title);
+  transition: opacity var(--duration-medium) var(--ease-out);
+}
+
+.copilot__greeting b {
+  font: var(--type-copilot-greeting-accent);
+}
+
+.copilot__greeting--away {
+  opacity: 0;
+}
+
+.copilot__status {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.copilot__said {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  padding: 0 var(--space-18);
+  border: 1px solid var(--line-card);
+  border-radius: var(--round-full);
+  background: var(--surface-card);
+  box-shadow: var(--copilot-said-shadow);
+  font: var(--type-copilot-said);
+  color: var(--ink-soft);
+  transition: opacity var(--duration-medium) var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+.copilot__said span {
+  min-width: 0;
+  padding-block: var(--space-12);
+}
+
+.copilot__said button {
+  min-height: var(--size-44);
+  font-weight: var(--weight-semibold);
+  color: var(--ink-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.copilot__failed {
+  margin-top: var(--space-40);
+  font: var(--type-copilot-text);
+  color: var(--ink-soft);
+}
+
+/* --- La pile -------------------------------------------------------------- */
+.copilot-deck {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  width: min(var(--copilot-note-width), 100%);
+  /* La tête du robot dépasse au-dessus, les bords des notes suivantes au-dessous. */
+  margin-block: var(--space-70) var(--space-40);
+}
+
+.copilot-note,
+.copilot-rest {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.copilot-note {
+  --depth: 0;
+
+  z-index: calc(10 - var(--depth));
+  display: grid;
+  grid-template: 1fr auto / auto 1fr;
+  column-gap: var(--space-26);
+  padding: var(--space-22);
+  border: 1px solid var(--copilot-note-line);
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+  box-shadow: var(--copilot-note-shadow);
+  color: var(--ink-title);
+  transform-origin: 50% 100%;
+  transform: translateY(calc(var(--depth) * 10px)) scale(calc(1 - var(--depth) * 0.045));
+  transition:
+    transform var(--copilot-motion),
+    opacity var(--duration-slow) var(--ease-out);
+
+  /* Une note qui rejoint le fond de la pile se lève à sa place. */
+  @starting-style {
+    opacity: 0;
+    transform: translateY(var(--space-80)) scale(0.94);
+  }
+}
+
+/* Celle du dessus arrive par le côté, à l'ouverture comme après « Annuler ». */
+.copilot-note[data-current] {
+  @starting-style {
+    opacity: 0;
+    transform: translateX(80vw) rotate(6deg);
+  }
+}
+
+.copilot-note--right,
+.copilot-note--left {
+  z-index: 12;
+  opacity: 0;
+  transform: translate(80vw, calc(-1 * var(--space-28))) rotate(6deg);
+}
+
+.copilot-note--left {
+  transform: translate(-80vw, calc(-1 * var(--space-28))) rotate(-6deg);
+}
+
+.copilot-note__poster,
+.copilot-note__portrait {
+  grid-row: 1 / 3;
+  align-self: center;
+}
+
+.copilot-note__poster {
+  width: calc(var(--copilot-poster-height) * 0.76);
+  height: var(--copilot-poster-height);
+  border-radius: var(--round-10);
+  object-fit: cover;
+}
+
+.copilot-note__portrait {
+  --avatar-size: calc(var(--copilot-poster-height) * 0.76);
+}
+
+.copilot-note__words {
+  align-self: center;
+  min-width: 0;
+}
+
+.copilot-note__faces {
+  --avatar-size: var(--copilot-face);
+
+  display: flex;
+  margin-bottom: var(--space-12);
+}
+
+.copilot-note__faces .avatar {
+  box-sizing: content-box;
+  margin: -3px;
+  border: 3px solid var(--surface-card);
+}
+
+.copilot-note__faces .avatar + .avatar {
+  margin-left: calc(-1 * var(--space-15));
+}
+
+.copilot-note__title {
+  font: var(--type-copilot-title);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+  outline: 0;
+}
+
+.copilot-note__text {
+  margin-top: var(--space-6);
+  font: var(--type-copilot-text);
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.copilot-note__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-top: var(--space-16);
+}
+
+.copilot-rest {
+  align-self: center;
+  text-align: center;
+  transition:
+    transform var(--copilot-motion),
+    opacity var(--duration-slow) var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+/* --- Le robot réveillé ---------------------------------------------------- */
+.copilot-robot {
+  position: absolute;
+  top: 0;
+  right: var(--space-6);
+  width: var(--space-112);
+  pointer-events: none;
+  transition: opacity var(--duration-medium) var(--ease-out);
+}
+
+.copilot-robot__head {
+  position: absolute;
+  top: -75px;
+  left: 0;
+  width: 100%;
+  transition: transform var(--copilot-motion);
+}
+
+.copilot-robot--hidden {
+  opacity: 0;
+}
+
+.copilot-robot--hidden .copilot-robot__head {
+  transform: translateY(var(--space-70));
+}
+
+.copilot-robot__head svg {
+  display: block;
+  width: 100%;
+}
+
+.copilot-robot__face--glad {
+  animation: robot-glad var(--duration-entrance) var(--ease-out);
+}
+
+.copilot-robot__hand {
+  position: absolute;
+  z-index: 11;
+  top: -9px;
+  left: 2px;
+  width: 25px;
+  height: 19px;
+  border: 1px solid var(--robot-line);
+  border-radius: var(--round-10);
+  background: linear-gradient(var(--robot-light), var(--robot-shade));
+}
+
+.copilot-robot__hand--right {
+  left: 85px;
+}
+
+.robot-stop--light {
+  stop-color: var(--robot-light);
+}
+
+.robot-stop--soft {
+  stop-color: var(--robot-soft);
+}
+
+.robot-stop--shade {
+  stop-color: var(--robot-shade);
+}
+
+.robot-stop--line {
+  stop-color: var(--robot-line);
+}
+
+.robot-stop--eye-top {
+  stop-color: var(--robot-eye-top);
+}
+
+.robot-stop--eye-bottom {
+  stop-color: var(--robot-eye-bottom);
+}
+
+.robot-stop--shadow {
+  stop-color: var(--ink-950);
+  stop-opacity: 0.14;
+}
+
+.robot-stop--clear {
+  stop-color: var(--ink-950);
+  stop-opacity: 0;
+}
+
+.robot-antenna,
+.robot-mouth,
+.sleeper__eyes,
+.sleeper__seam {
+  fill: none;
+  stroke: var(--robot-metal);
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
+.robot-mouth {
+  stroke: var(--robot-mute);
+  stroke-width: 3.5;
+}
+
+.robot-lamp {
+  fill: var(--robot-lamp);
+}
+
+.robot-ear {
+  fill: var(--robot-line);
+}
+
+.robot-shell {
+  stroke: var(--robot-line);
+}
+
+/* Les pattes du dormeur, sans dégradé propre. */
+.robot-shell:not([fill]) {
+  fill: var(--robot-soft);
+}
+
+.robot-glint {
+  fill: var(--robot-light);
+}
+
+.robot-eyes {
+  transform-origin: 94px 88px;
+  animation: robot-blink 5s infinite;
+}
+
+/* --- Le robot endormi ----------------------------------------------------- */
+.copilot-sleeper {
+  display: block;
+  width: min(270px, 72vw);
+  margin: 0 auto var(--space-10);
+  overflow: visible;
+}
+
+.sleeper__seam {
+  stroke-width: 1.5;
+}
+
+.sleeper__eyes {
+  stroke: var(--robot-asleep);
+  stroke-width: 4.5;
+}
+
+.sleeper__logo {
+  filter: grayscale(1) brightness(1.35);
+}
+
+.sleeper__body {
+  transform-origin: 175px 144px;
+  animation: sleeper-breathe 2.6s ease-in-out infinite alternate;
+}
+
+.sleeper__head {
+  transform: rotate(-3deg);
+  transform-origin: 96px 134px;
+  animation: sleeper-nod 2.6s ease-in-out infinite alternate;
+}
+
+.sleeper__lamp {
+  animation: sleeper-lamp 2.6s ease-in-out infinite alternate;
+}
+
+.sleeper__snore {
+  font: var(--type-copilot-snore);
+  fill: var(--robot-mute);
+  opacity: 0;
+  animation: sleeper-snore 4s ease-in infinite;
+}
+
+.sleeper__snore--second {
+  animation-delay: 2s;
+}
+
+@keyframes robot-blink {
+  0%,
+  95%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  97.5% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes robot-glad {
+  35% {
+    transform: translateY(-9px) rotate(-5deg);
+  }
+
+  70% {
+    transform: translateY(1px) rotate(2deg);
+  }
+}
+
+@keyframes sleeper-breathe {
+  to {
+    transform: scale(1.015, 1.05);
+  }
+}
+
+@keyframes sleeper-nod {
+  to {
+    transform: translateY(-2px) rotate(-2deg);
+  }
+}
+
+@keyframes sleeper-lamp {
+  from {
+    opacity: 0.15;
+  }
+
+  to {
+    opacity: 0.9;
+  }
+}
+
+@keyframes sleeper-snore {
+  0% {
+    opacity: 0;
+    transform: translate(0, 6px);
+  }
+
+  35% {
+    opacity: 0.8;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(10px, -16px);
+  }
+}
+
+@media (width <= 760px) {
+  .copilot {
+    padding: var(--mobile-padding-top) var(--mobile-gutter) var(--space-40);
+  }
+
+  .copilot-deck {
+    --copilot-poster-height: var(--copilot-poster-height-phone);
+    --copilot-face: var(--copilot-face-phone);
+  }
+
+  .copilot-note {
+    column-gap: var(--space-16);
+    padding: var(--space-16);
+  }
+
+  .copilot-note__poster,
+  .copilot-note__portrait {
+    grid-row: 1;
+  }
+
+  .copilot-note__title {
+    font: var(--type-copilot-title-phone);
+  }
+
+  .copilot-note__text {
+    font: var(--type-copilot-text-phone);
+  }
+
+  /* Les deux réponses se partagent la largeur, sous le pouce. */
+  .copilot-note__actions {
+    grid-column: 1 / -1;
+  }
+
+  .copilot-note__actions .button {
+    flex: 1;
+    justify-content: center;
+    padding-inline: var(--space-12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copilot-note,
+  .copilot-rest,
+  .copilot-robot,
+  .copilot-robot__head,
+  .copilot__greeting,
+  .copilot__said {
+    transition: none;
+  }
+
+  .copilot-robot__face--glad,
+  .robot-eyes,
+  .sleeper__body,
+  .sleeper__head,
+  .sleeper__lamp,
+  .sleeper__snore {
+    animation: none;
+  }
+
+  .sleeper__snore {
+    opacity: 0.7;
+  }
+}

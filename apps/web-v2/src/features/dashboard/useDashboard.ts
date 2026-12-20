@@ -21,8 +21,9 @@ import {
   PROGRAMMED_STATUSES,
   fetchFriendsByEvent,
   type Friend,
+  type GoingFriend,
 } from '@/lib/friends'
-import { dossierView, type DossierView } from '@/lib/dossiers'
+import { dossierView, type DossierInput, type DossierView } from '@/lib/dossiers'
 import { ledgerProfit, ledgerRevenue } from '@/lib/money'
 import { useRevenueKey } from '@/lib/revenue-key'
 import { isFilled, type ReportLine } from '@/lib/reports'
@@ -40,7 +41,7 @@ export interface DashboardDate {
   event: EventRow
   startDate: Date
   daysAway: number
-  friends: Friend[]
+  friends: GoingFriend[]
 }
 
 /** Une ligne de « Mes dossiers » : une date à venir, son dossier et son paiement. */
@@ -53,6 +54,8 @@ export interface Dossier {
   tags: string[] | null
   startDate: Date
   endDate: Date
+  /** Ce que la base en dit, pour qui a besoin des montants (le copilote). */
+  input: DossierInput
   view: DossierView
 }
 
@@ -146,6 +149,14 @@ async function fetchDossiers(
 
   return dates.map((date) => {
     const amount = amountByEvent.get(date.event.id)
+    const input: DossierInput = {
+      status: date.status,
+      paymentStatus: date.paymentStatus,
+      orientation: date.paymentOrientation,
+      amount: typeof amount === 'number' && amount > 0 ? amount : null,
+      depositAmount: privateByEvent.get(date.event.id)?.deposit_amount ?? null,
+      balanceDueOn: privateByEvent.get(date.event.id)?.balance_due_on ?? null,
+    }
     return {
       participationId: date.participationId,
       eventId: date.event.id,
@@ -154,14 +165,8 @@ async function fetchDossiers(
       tags: date.event.tags,
       startDate: date.startDate,
       endDate: parseSqlDate(date.event.end_date),
-      view: dossierView({
-        status: date.status,
-        paymentStatus: date.paymentStatus,
-        orientation: date.paymentOrientation,
-        amount: typeof amount === 'number' && amount > 0 ? amount : null,
-        depositAmount: privateByEvent.get(date.event.id)?.deposit_amount ?? null,
-        balanceDueOn: privateByEvent.get(date.event.id)?.balance_due_on ?? null,
-      }),
+      input,
+      view: dossierView(input),
     }
   })
 }

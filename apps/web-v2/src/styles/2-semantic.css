@@ -268,6 +268,39 @@
   --type-install-line: var(--weight-regular) var(--size-13) / 1.4 var(--family-sans);
 
   /* =========================================================================
+     LE COPILOTE (maquette du 20/12/2026) : une pile de notes et son robot. Il garde son gris la nuit.
+     ====================================================================== */
+  --copilot-note-width: 580px;
+  --copilot-note-line: var(--line-card);
+  --copilot-note-shadow: 0 12px 28px -18px rgb(0 0 0 / 18%);
+  --copilot-poster-height: clamp(170px, 40svh - 130px, 250px);
+  --copilot-poster-height-phone: clamp(124px, 17svh, 150px);
+  --copilot-face: var(--size-56);
+  --copilot-face-phone: var(--size-46);
+  --copilot-motion: 700ms cubic-bezier(0.3, 0.9, 0.25, 1);
+  --copilot-said-shadow: 0 8px 24px rgb(60 45 35 / 9%);
+  --type-copilot-greeting: var(--weight-regular) var(--size-20) / var(--leading-tight)
+    var(--family-sans);
+  --type-copilot-greeting-accent: var(--weight-semibold) var(--size-20) / var(--leading-tight)
+    var(--family-sans);
+  --type-copilot-title: var(--weight-medium) var(--size-30) / 1.12 var(--family-brand);
+  --type-copilot-title-phone: var(--weight-medium) var(--size-23) / 1.12 var(--family-brand);
+  --type-copilot-text: var(--weight-regular) var(--size-16) / 1.55 var(--family-sans);
+  --type-copilot-text-phone: var(--weight-regular) var(--size-15) / 1.55 var(--family-sans);
+  --type-copilot-said: var(--weight-regular) var(--size-14) / var(--leading-snug) var(--family-sans);
+  --type-copilot-snore: var(--weight-semibold) var(--size-20) / 1 var(--family-brand);
+  --robot-light: var(--sand-0);
+  --robot-soft: var(--robot-50);
+  --robot-shade: var(--robot-100);
+  --robot-line: var(--robot-200);
+  --robot-metal: var(--robot-300);
+  --robot-mute: var(--robot-400);
+  --robot-asleep: var(--robot-600);
+  --robot-lamp: var(--wordmark-dot);
+  --robot-eye-top: var(--robot-bronze-700);
+  --robot-eye-bottom: var(--robot-bronze-400);
+
+  /* =========================================================================
      TYPOGRAPHIE — rôles complets (raccourci CSS `font`)
      Format : graisse taille/interligne famille
      ====================================================================== */

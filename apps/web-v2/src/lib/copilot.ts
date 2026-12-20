@@ -1,0 +1,167 @@
+/**
+ * QUOI     — les notes du copilote : ce que les dates, les dossiers et les amis demandent
+ *            aujourd'hui, une tâche par note, la plus pressée d'abord.
+ * POURQUOI — Uriel, 20/12/2026 : une chose à la fois. Tout se déduit des données de l'exposant :
+ *            aucune conversation, rien d'inventé. Sans React, pour être testé seul.
+ * ATTENTION — une place sans montant saisi ne fait pas de note : on ne sait pas s'il reste à payer.
+ */
+import { daysUntil, formatDateRange, formatDayMonth, parseSqlDate } from './dates'
+import { balanceOf, type DossierInput } from './dossiers'
+import type { Friend, GoingFriend } from './friends'
+import { formatEuros } from './money'
+import { reasonText, type Suggestion } from './suggestions'
+
+/** Ce qu'une note montre d'un festival : son affiche, et sa fiche au besoin. */
+export interface NoteEvent {
+  id: string
+  name: string
+  imageUrl: string | null
+  tags: string[] | null
+}
+
+/** Ce que fait le bouton principal. */
+export type NoteKind = 'payment' | 'apply' | 'friend' | 'report' | 'road' | 'suggestion'
+
+export interface Note {
+  /** Stable d'une visite à l'autre : c'est lui qu'on retient après « Plus tard ». */
+  id: string
+  kind: NoteKind
+  event: NoteEvent | null
+  faces: Friend[]
+  title: string
+  text: string
+  yes: string
+  no: string
+}
+
+export interface CopilotSources {
+  dossiers: (NoteEvent & { input: DossierInput })[]
+  /** Les festivals repérés, candidatures encore ouvertes. */
+  marked: (NoteEvent & { deadline: string })[]
+  requests: Friend[]
+  pendingReport: NoteEvent | null
+  /** Mes prochaines dates, de la plus proche à la plus lointaine. */
+  dates: { event: NoteEvent; confirmed: boolean; daysAway: number; friends: GoingFriend[] }[]
+  suggestions: (Suggestion & { friends: Friend[] })[]
+}
+
+/** La route se prépare dans les trois mois, pas avant. */
+const ROAD_DAYS = 90
+
+/** « avant le 10 janvier », « avant le 1er avril ». */
+function before(sqlDate: string): string {
+  return `avant le ${formatDayMonth(parseSqlDate(sqlDate)).replace(/^1 /, '1er ')}`
+}
+
+function paymentNote({ input, ...event }: CopilotSources['dossiers'][number]): Note[] {
+  const acquired = input.status === 'inscrit' || input.status === 'confirme'
+  if (!acquired || input.orientation === 'paye' || input.amount === null) return []
+  const balance = balanceOf(input.amount, input.depositAmount ?? null, input.paymentStatus)
+  if (!balance || balance.rest <= 0) return []
+  // Un acompte versé sans son montant : on sait qu'il reste un solde, pas combien.
+  const unknownRest = input.paymentStatus === 'acompte_verse' && !input.depositAmount
+  // Insécable : le montant ne se coupe pas de son « € » dans un grand titre.
+  const rest = formatEuros(balance.rest).replaceAll(' ', '\u00a0')
+  return [
+    {
+      id: `payment:${event.id}`,
+      kind: 'payment',
+      event,
+      faces: [],
+      title: unknownRest
+        ? 'Régler le solde'
+        : balance.paid > 0
+          ? `Régler les ${rest} qui restent`
+          : `Régler ta place, ${rest}`,
+      text: input.balanceDueOn ? `${event.name}, ${before(input.balanceDueOn)}` : event.name,
+      yes: 'C’est réglé',
+      no: 'Plus tard',
+    },
+  ]
+}
+
+export function buildNotes(sources: CopilotSources, me: Friend, today: Date): Note[] {
+  const byDue = [...sources.dossiers].sort((a, b) =>
+    (a.input.balanceDueOn ?? '9999').localeCompare(b.input.balanceDueOn ?? '9999'),
+  )
+  const payments = byDue.flatMap(paymentNote)
+
+  const applications = sources.marked
+    .filter(({ deadline }) => daysUntil(parseSqlDate(deadline), today) >= 0)
+    .sort((a, b) => a.deadline.localeCompare(b.deadline))
+    .map<Note>(({ deadline, ...event }) => ({
+      id: `apply:${event.id}`,
+      kind: 'apply',
+      event,
+      faces: [],
+      title: 'Envoyer ton dossier',
+      text: `${event.name}, ${before(deadline)}`,
+      yes: 'Candidater',
+      no: 'Plus tard',
+    }))
+
+  const requests = sources.requests.map<Note>((friend) => ({
+    id: `friend:${friend.id}`,
+    kind: 'friend',
+    event: null,
+    faces: [friend],
+    title: 'Devenir amis ?',
+    text: `${friend.name} te suit déjà`,
+    yes: 'Suivre en retour',
+    no: 'Plus tard',
+  }))
+
+  const report = sources.pendingReport
+  const reports: Note[] = report
+    ? [
+        {
+          id: `report:${report.id}`,
+          kind: 'report',
+          event: report,
+          faces: [],
+          title: 'Comment ça s’est passé ?',
+          text: `${report.name} attend son bilan`,
+          yes: 'Remplir mon bilan',
+          no: 'Plus tard',
+        },
+      ]
+    : []
+
+  // Une seule route à la fois : celle de la date la plus proche.
+  const road = sources.dates.flatMap<Note>(({ event, confirmed, daysAway, friends }) => {
+    const friend = friends.find((going) => !going.applied)
+    if (!confirmed || !friend || daysAway < 0 || daysAway > ROAD_DAYS) return []
+    return [
+      {
+        id: `road:${event.id}`,
+        kind: 'road',
+        event,
+        faces: [me, friend],
+        title: 'Faire la route ensemble ?',
+        text: `${friend.name} va aussi à ${event.name}`,
+        yes: 'Lui écrire',
+        no: 'Je pars seul',
+      },
+    ]
+  })
+
+  const suggestions = sources.suggestions.map<Note>((item) => ({
+    id: `suggestion:${item.eventId}`,
+    kind: 'suggestion',
+    event: { id: item.eventId, name: item.name, imageUrl: item.imageUrl, tags: item.tags },
+    faces: item.friends.slice(0, 3),
+    title: item.reason.kind === 'friends' ? 'Y aller ensemble ?' : 'Et celui-là ?',
+    text: `${item.name}, ${formatDateRange(parseSqlDate(item.startDate), parseSqlDate(item.endDate), 'long')}. ${reasonText(item.reason)}`,
+    yes: 'Ça m’intéresse',
+    no: 'Pas pour moi',
+  }))
+
+  return [
+    ...payments,
+    ...applications,
+    ...requests,
+    ...reports,
+    ...road.slice(0, 1),
+    ...suggestions,
+  ]
+}
