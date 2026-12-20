@@ -58,17 +58,22 @@ function plusRecent(a: string | undefined, b: string): string {
 }
 
 async function dossiers() {
-  const [participations, reponses, suivis, profils, evenements, comptes] = await Promise.all([
+  const [participations, reponses, suivis, profils, evenements, comptes, categories] = await Promise.all([
     tout((a, b) => db.from('participations').select('actor_id, event_id, status, created_at').order('id').range(a, b)),
     tout((a, b) => db.from('copilot_answers').select('actor_id, note_id, kind, answer, answered_at').order('actor_id').order('note_id').range(a, b)),
     tout((a, b) => db.from('follows').select('follower_actor, created_at').order('id').range(a, b)),
     tout((a, b) => db.from('copilot_profiles').select('actor_id, profile, updated_at').order('actor_id').range(a, b)),
     tout((a, b) => db.from('events').select('id, name, tags, city, start_date').order('id').range(a, b)),
     tout((a, b) => db.from('actor_public').select('actor_id, kind, label, entity_type').order('actor_id').range(a, b)),
+    tout((a, b) => db.from('tags').select('slug, name').order('id').range(a, b)),
   ])
   const festival = new Map(evenements.map((e) => [e.id, e]))
   const compte = new Map(comptes.map((c) => [c.actor_id, c]))
-  const vocabulaire = [...new Set(evenements.flatMap((e) => e.tags ?? []))].sort()
+  // Le vocabulaire vient de la table des catégories (tenue par l'administration), jamais des fiches :
+  // une catégorie libre saisie sur une fiche ne parvient pas à Claude.
+  const admises = new Set(categories.flatMap((t) => [t.slug, t.name]))
+  const vocabulaire = [...new Set(evenements.flatMap((e) => e.tags ?? []))].filter((t) => admises.has(t)).sort()
+  const connues = (tags: string[] | null) => (tags ?? []).filter((t) => admises.has(t))
 
   // La dernière activité de chaque compte : une date posée, une réponse à Lowe, un abonnement.
   const activite = new Map<string, string>()
@@ -87,7 +92,7 @@ async function dossiers() {
 
   const fiche = (id: string) => {
     const e = festival.get(id)
-    return e ? { festival: court(e.name), categories: e.tags ?? [], ville: court(e.city), debut: e.start_date } : null
+    return e ? { festival: court(e.name), categories: connues(e.tags), ville: court(e.city), debut: e.start_date } : null
   }
   const dossiers = aFaire.map(([id]) => {
     const c = compte.get(id)
