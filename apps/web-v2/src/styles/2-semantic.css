@@ -2043,6 +2043,7 @@
   --chat-motif-size: var(--size-64);
   --story-ring-size: var(--size-64);
   --story-face-size: var(--size-52);
+  --story-face-size-bar: var(--size-34); /* dans la barre du haut */
   --story-ring-unread: var(--terre-450);
   --story-ring-seen: var(--sand-500);
   /* Un compte officiel : anneau plus épais au dégradé de la marque, et un halo (maquette 2835:893). */

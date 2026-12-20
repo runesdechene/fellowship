@@ -13,6 +13,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui/Button'
 import { ProBadge } from '@/components/ui/ProBadge'
 import { MessagesButton } from '@/features/discussions/MessagesButton'
+import { StoryBar } from '@/features/discussions/StoryBar'
 import { NotificationBell } from '@/features/notifications/NotificationBell'
 import { useTransitionNavigate, useViewTransition } from '@/lib/navigation'
 import { usePageChrome } from '@/lib/page-chrome'
@@ -73,14 +74,17 @@ export function Topbar() {
 
   return (
     <div className={scrolled ? 'topbar topbar--scrolled' : 'topbar'}>
-      {/* Sur téléphone, la barre latérale disparaît : la marque monte en haut à gauche, écrite
-          comme sur la landing (Uriel, 19/10/2026). Elle ramène au tableau de bord, comme celle de la
-          barre latérale. */}
-      {!back && (
-        <Link to="/" className="topbar__home" aria-label="Fellowship, tableau de bord">
-          <Wordmark className="topbar__brand" />
-        </Link>
-      )}
+      {/* Sur l'accueil, les sujets tiennent le coin gauche (Uriel, 20/12/2026). Ailleurs, sur
+          téléphone, la barre latérale disparaît : la marque monte en haut à gauche, écrite comme
+          sur la landing (Uriel, 19/10/2026), et ramène à l'accueil. */}
+      {!back &&
+        (pathname === '/' ? (
+          <StoryBar />
+        ) : (
+          <Link to="/" className="topbar__home" aria-label="Fellowship, copilote">
+            <Wordmark className="topbar__brand" />
+          </Link>
+        ))}
       {(back || lead) && (
         <div className="topbar__coin">
           {/* La MEME variante que la cloche, pas une imitation à côté. Le

@@ -28,7 +28,6 @@ import { TabBar } from './TabBar'
 import { Topbar } from './Topbar'
 import { SearchOverlay } from '@/features/search/SearchOverlay'
 import { DiscussionDrawer } from '@/features/discussions/DiscussionDrawer'
-import { StoryBar } from '@/features/discussions/StoryBar'
 import { SujetComposer } from '@/features/discussions/SujetComposer'
 
 const COLLAPSED_KEY = 'flwsh-sidebar-collapsed'
@@ -108,7 +107,6 @@ export function AppShell({ children, bare = false }: { children: ReactNode; bare
         />
         <main className="app-shell__main">
           {!bare && <Topbar />}
-          {!bare && <StoryBar />}
           {children}
         </main>
         <PosterWall />

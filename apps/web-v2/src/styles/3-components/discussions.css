@@ -8,24 +8,28 @@
  */
 
 /* ── LA BARRE DES SUJETS ── */
-/* Sous la ligne des boutons du haut, dans la colonne de la page : juste au-dessus du « Bonjour »,
-   comme le fil sous les stories d'Instagram (Uriel, 18/11/2026). La page dessous rend l'air
-   qu'elle gardait pour la barre du haut : les stories y suffisent. */
+/* Dans la barre du haut, à gauche, sur l'accueil (Uriel, 20/12/2026) : des anneaux à la hauteur
+   des boutons, le nom dit par le libellé. La marge intérieure laisse la place au halo officiel et
+   au compteur, que la marge négative rend à la barre. */
 .story-bar {
-  width: 100%;
-  max-width: var(--page-max-width);
-  margin-inline: auto;
-  padding: calc(var(--topbar-top) + var(--topbar-control-height) + var(--space-12))
-    var(--page-gutter) 0;
-  margin-bottom: calc(var(--space-16) - var(--page-padding-top));
+  --story-ring-size: var(--topbar-control-height);
+  --story-face-size: var(--story-face-size-bar);
+  --story-width: var(--topbar-control-height);
+
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: calc(-1 * var(--space-10)) auto calc(-1 * var(--space-14)) calc(-1 * var(--space-10));
+  padding: var(--space-10) var(--space-10) var(--space-14);
   overflow-x: auto;
   scrollbar-width: none;
+  pointer-events: auto;
+}
+
+.story-bar .story__name {
+  display: none;
 }
 
 .story-bar__list {
-  /* L'anneau est centré dans une story plus large que lui (pour le nom) : on recule la rangée
-     de cette demi-différence, et le premier anneau tombe sur la marge, sous le logo. */
-  margin-inline-start: calc((var(--story-ring-size) - var(--story-width)) / 2);
   display: flex;
   gap: var(--space-8);
   list-style: none;
@@ -1097,11 +1101,6 @@
 
 /* ── TÉLÉPHONE ── */
 @media (width <= 760px) {
-  .story-bar {
-    padding-inline: var(--mobile-gutter);
-    margin-bottom: calc(var(--space-16) - var(--mobile-padding-top));
-  }
-
   /* Le tiroir et la page Messages couvrent l'écran : une conversation de téléphone. */
   .discussion-drawer__panel {
     inset: 0;
