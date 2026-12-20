@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest'
 import { buildNotes, type CopilotSources } from './copilot'
-import { stillSnoozed } from './copilot-memory'
+import { silenced } from './copilot-memory'
 import type { DossierInput } from './dossiers'
 
 const TODAY = new Date(2026, 11, 20)
@@ -148,11 +148,15 @@ describe('les nouvelles du réseau', () => {
   })
 })
 
-describe('stillSnoozed', () => {
-  it('oublie ce qui est échu ou illisible', () => {
-    expect(stillSnoozed('{"a":50,"b":150,"c":"x"}', 100)).toEqual({ b: 150 })
-    expect(stillSnoozed('pas du json', 100)).toEqual({})
-    expect(stillSnoozed('null', 100)).toEqual({})
-    expect(stillSnoozed(null, 100)).toEqual({})
+describe('silenced', () => {
+  it('tait un « non » pour toujours, un « plus tard » jusqu’à son jour, jamais un « oui »', () => {
+    const answers = [
+      { noteId: 'non', answer: 'no', until: null },
+      { noteId: 'non-échu', answer: 'no', until: '2026-12-01T00:00:00Z' },
+      { noteId: 'plus-tard', answer: 'later', until: '2026-12-23T00:00:00Z' },
+      { noteId: 'échu', answer: 'later', until: '2026-12-19T00:00:00Z' },
+      { noteId: 'oui', answer: 'yes', until: null },
+    ]
+    expect([...silenced(answers, TODAY)]).toEqual(['non', 'plus-tard'])
   })
 })

@@ -1,45 +1,27 @@
 /**
- * QUOI     — ce que le copilote retient d'un « Plus tard » : la note, et le jour où elle revient.
- * POURQUOI — une note écartée ne doit pas revenir à chaque visite, ni disparaître pour de bon.
- * ATTENTION — shortcut: retenu sur l'appareil, par compte ; passer à une table quand le copilote
- *            remplacera le tableau de bord, pour suivre l'exposant du téléphone à l'ordinateur.
+ * QUOI     — ce que Lowe retient des réponses (table copilot_answers) : quelles notes se taisent
+ *            encore aujourd'hui.
+ * POURQUOI — un « Plus tard » ou un « Pas pour moi » vaut sur tous les appareils, et la routine du
+ *            matin lit ces mêmes réponses pour écrire le profil (Uriel, 21/12/2026).
+ * ATTENTION — un « oui » ne tait rien : c'est la donnée qui change (payé, suivi, repéré). Une note
+ *            menant à un autre écran (« Candidater ») revient tant que la tâche n'est pas faite.
  */
-export type Snoozed = Record<string, number>
+export type AnswerKind = 'yes' | 'no' | 'later'
 
-export function stillSnoozed(raw: string | null, now: number): Snoozed {
-  let saved: unknown
-  try {
-    saved = JSON.parse(raw ?? '{}')
-  } catch {
-    return {}
-  }
-  if (typeof saved !== 'object' || saved === null) return {}
-  return Object.fromEntries(
-    Object.entries(saved).filter(
-      (entry): entry is [string, number] => typeof entry[1] === 'number' && entry[1] > now,
-    ),
+export interface Answer {
+  noteId: string
+  answer: string
+  /** Jusqu'à quand la note se tait ; null : pour toujours (un « non »). */
+  until: string | null
+}
+
+export function silenced(answers: Answer[], now: Date): Set<string> {
+  return new Set(
+    answers
+      .filter(
+        ({ answer, until }) =>
+          (answer === 'no' || answer === 'later') && (until === null || new Date(until) > now),
+      )
+      .map(({ noteId }) => noteId),
   )
-}
-
-const keyOf = (actorId: string) => `flwsh-copilote-${actorId}`
-
-export function readSnoozed(actorId: string): Snoozed {
-  try {
-    return stillSnoozed(localStorage.getItem(keyOf(actorId)), Date.now())
-  } catch {
-    return {}
-  }
-}
-
-/** `until` null : la note revient tout de suite (« Annuler »). */
-export function snooze(actorId: string, noteId: string, until: number | null): void {
-  const { [noteId]: _, ...others } = readSnoozed(actorId)
-  try {
-    localStorage.setItem(
-      keyOf(actorId),
-      JSON.stringify(until === null ? others : { ...others, [noteId]: until }),
-    )
-  } catch {
-    /* stockage indisponible : la réponse vaut pour cette visite seulement */
-  }
 }

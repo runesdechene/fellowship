@@ -534,6 +534,69 @@ export type Database = {
           },
         ]
       }
+      copilot_answers: {
+        Row: {
+          actor_id: string
+          answer: string
+          answered_at: string
+          kind: string
+          note_id: string
+          until: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id: string
+          answer: string
+          answered_at?: string
+          kind: string
+          note_id: string
+          until?: string | null
+        }
+        Update: {
+          actor_id?: string
+          answer?: string
+          answered_at?: string
+          kind?: string
+          note_id?: string
+          until?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "copilot_answers_actor_id_fkey"
+            columns: ["actor_id"]
+            isOneToOne: false
+            referencedRelation: "actors"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      copilot_profiles: {
+        Row: {
+          actor_id: string
+          profile: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id: string
+          profile: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          actor_id?: string
+          profile?: NonNullable<Json>
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "copilot_profiles_actor_id_fkey"
+            columns: ["actor_id"]
+            isOneToOne: true
+            referencedRelation: "actors"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       declined_follows: {
         Row: {
           declined_at: string

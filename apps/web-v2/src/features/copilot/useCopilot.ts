@@ -14,17 +14,20 @@ import { useWrite } from '@/features/discussions/useWrite'
 import { useAuth } from '@/lib/auth'
 import { buildNotes, type CopilotSources, type Note } from '@/lib/copilot'
 import { readFollowReason } from '@/lib/community'
-import { readSnoozed, snooze } from '@/lib/copilot-memory'
+import { silenced, type Answer, type AnswerKind } from '@/lib/copilot-memory'
+import { readProfile, withProfile, type CopilotProfile } from '@/lib/copilot-profile'
 import { addDays, todayIso } from '@/lib/dates'
 import { eventPath } from '@/lib/event-path'
 import { useTransitionNavigate } from '@/lib/navigation'
 import { must, supabase } from '@/lib/supabase'
 import { usePlan } from '@/lib/usePlan'
 import {
+  andRemember,
   dismissSuggestion,
   followFriend,
   markInterested,
   markPaid,
+  remember,
   type Undo,
 } from './copilotAnswers'
 import { useDashboard } from './useDashboard'
@@ -45,6 +48,8 @@ interface Extra {
   suggestions: ShownSuggestion[]
   fresh: CopilotSources['fresh']
   toFollow: CopilotSources['toFollow']
+  answers: Answer[]
+  profile: CopilotProfile | null
   failed: boolean
 }
 
@@ -88,7 +93,7 @@ async function loadToFollow(actorId: string): Promise<CopilotSources['toFollow']
 }
 
 async function loadExtra(actorId: string): Promise<Extra> {
-  const [response, found, fresh, toFollow] = await Promise.all([
+  const [response, found, fresh, toFollow, answers, profile] = await Promise.all([
     supabase
       .from('participations')
       .select('events!inner(id, name, image_url, tags, registration_deadline)')
@@ -98,7 +103,14 @@ async function loadExtra(actorId: string): Promise<Extra> {
     loadSuggestions(actorId),
     loadFresh(actorId),
     loadToFollow(actorId),
+    supabase.from('copilot_answers').select('note_id, answer, until').eq('actor_id', actorId),
+    supabase
+      .from('copilot_profiles')
+      .select('profile, updated_at')
+      .eq('actor_id', actorId)
+      .maybeSingle(),
   ])
+  const written = must(profile)
   const marked = must(response).flatMap(({ events: event }) =>
     event.registration_deadline
       ? [
@@ -112,7 +124,20 @@ async function loadExtra(actorId: string): Promise<Extra> {
         ]
       : [],
   )
-  return { actorId, marked, suggestions: found?.items ?? [], fresh, toFollow, failed: false }
+  return {
+    actorId,
+    marked,
+    suggestions: found?.items ?? [],
+    fresh,
+    toFollow,
+    answers: must(answers).map((row) => ({
+      noteId: row.note_id,
+      answer: row.answer,
+      until: row.until,
+    })),
+    profile: written && readProfile(written.profile, written.updated_at, new Date()),
+    failed: false,
+  }
 }
 
 /** Le mot qui suit une réponse ; sans `undo`, il ne s'annule pas (une écriture ratée). */
@@ -143,7 +168,16 @@ export function useCopilot() {
       try {
         next = await loadExtra(id)
       } catch {
-        next = { actorId: id, marked: [], suggestions: [], fresh: [], toFollow: [], failed: true }
+        next = {
+          actorId: id,
+          marked: [],
+          suggestions: [],
+          fresh: [],
+          toFollow: [],
+          answers: [],
+          profile: null,
+          failed: true,
+        }
       }
       if (cancelled) return
       setExtra(next)
@@ -161,10 +195,10 @@ export function useCopilot() {
   const { dossiers, pendingReport, next, upcoming } = dashboard
   const notes = useMemo(() => {
     if (!actor || !current || !ready || failed) return []
-    const snoozed = readSnoozed(actor.id)
+    const quiet = silenced(current.answers, new Date())
     const metSomeone = [...answered].some((id) => id.startsWith('meet:'))
     const report = conquerant ? pendingReport : null
-    return (
+    const built = withProfile(
       buildNotes(
         {
           dossiers: dossiers.map(({ eventId, name, imageUrl, tags, input }) => ({
@@ -199,8 +233,12 @@ export function useCopilot() {
         },
         { id: actor.id, name: actor.label, avatarUrl: actor.avatarUrl },
         new Date(),
-      )
-        .filter((note) => !answered.has(note.id) && !(note.id in snoozed))
+      ),
+      current.profile,
+    )
+    return (
+      built
+        .filter((note) => !answered.has(note.id) && !quiet.has(note.id))
         // Un seul compte à connaître par visite, même après une réponse : pas de défilé de profils.
         .filter(
           (note, index, all) =>
@@ -249,15 +287,10 @@ export function useCopilot() {
     })
   }
 
-  function putOff(note: Note, days: number, text: string) {
+  /** La note se tait jusqu'au jour dit ; Lowe s'en souvient sur tous les appareils. */
+  function putOff(note: Note, answer: AnswerKind, days: number, text: string) {
     if (!actorId) return
-    snooze(actorId, note.id, addDays(new Date(), days).getTime())
-    settle(note, text, () =>
-      Promise.resolve(() => {
-        snooze(actorId, note.id, null)
-        return Promise.resolve()
-      }),
-    )
+    settle(note, text, () => remember(actorId, note, answer, addDays(new Date(), days)))
   }
 
   /** Vrai si la tâche est réglée ici ; faux si la réponse mène à un autre écran. */
@@ -266,34 +299,54 @@ export function useCopilot() {
     const personId = person?.actor_id ?? null
     const eventId = note.event?.id ?? ''
     const face = note.faces.at(-1)
+    /** L'action, puis le « oui » retenu pour le profil : « Annuler » défait les deux. */
+    const yes = (act: () => Promise<Undo>) => () =>
+      andRemember(act(), () => remember(actorId, note, 'yes', null))
+    // Mener à un autre écran ne tait pas la note ; le « oui » ne sert qu'au profil, sans bloquer.
+    const noted = () => void remember(actorId, note, 'yes', null).catch(() => undefined)
     switch (note.kind) {
       case 'payment': {
         const before = dossiers.find((dossier) => dossier.eventId === eventId)?.input.paymentStatus
-        settle(note, 'C’est noté, payé.', () =>
-          markPaid(actorId, eventId, personId, before ?? null),
+        settle(
+          note,
+          'C’est noté, payé.',
+          yes(() => markPaid(actorId, eventId, personId, before ?? null)),
         )
         break
       }
       case 'friend':
         if (!face) return false
-        settle(note, 'Vous êtes amis.', () => followFriend(actorId, face.id))
+        settle(
+          note,
+          'Vous êtes amis.',
+          yes(() => followFriend(actorId, face.id)),
+        )
         break
       case 'meet':
         if (!face) return false
-        settle(note, `Tu suis ${face.name}.`, () => followFriend(actorId, face.id))
+        settle(
+          note,
+          `Tu suis ${face.name}.`,
+          yes(() => followFriend(actorId, face.id)),
+        )
         break
       case 'suggestion':
-        settle(note, 'Ajouté à tes festivals repérés.', () =>
-          markInterested(actorId, eventId, personId),
+        settle(
+          note,
+          'Ajouté à tes festivals repérés.',
+          yes(() => markInterested(actorId, eventId, personId)),
         )
         break
       case 'apply':
+        noted()
         go(`${eventPath(eventId)}?candidater`)
         return false
       case 'report':
+        noted()
         go(`/bilans/${eventId}`)
         return false
       case 'road':
+        noted()
         if (face) void write(face.id, eventId)
         return false
     }
@@ -305,10 +358,12 @@ export function useCopilot() {
     if (!actorId) return
     const eventId = note.event?.id ?? ''
     if (note.kind === 'suggestion')
-      settle(note, 'C’est noté.', () => dismissSuggestion(actorId, eventId))
-    else if (note.kind === 'road') putOff(note, ROAD_DAYS, 'C’est noté.')
-    else if (note.kind === 'meet') putOff(note, MEET_DAYS, 'C’est noté.')
-    else putOff(note, LATER_DAYS, 'À dans 3 jours.')
+      settle(note, 'C’est noté.', () =>
+        andRemember(dismissSuggestion(actorId, eventId), () => remember(actorId, note, 'no', null)),
+      )
+    else if (note.kind === 'road') putOff(note, 'no', ROAD_DAYS, 'C’est noté.')
+    else if (note.kind === 'meet') putOff(note, 'no', MEET_DAYS, 'C’est noté.')
+    else putOff(note, 'later', LATER_DAYS, 'À dans 3 jours.')
   }
 
   return { notes, months: dashboard.months, ready, failed, said, hush, settled, accept, refuse }

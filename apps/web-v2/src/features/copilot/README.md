@@ -13,4 +13,6 @@ L'accueil de l'app (`/`) : une seule chose à faire à la fois. Il a remplacé l
 - `PaymentBanner.tsx` — la bande du paiement échoué, vers l'espace Stripe.
 - `PhoneInvite.tsx` — l'invitation à recevoir les alertes sur cet appareil.
 
-Quelles notes et dans quel ordre : `lib/copilot.ts`. Les « Plus tard » : `lib/copilot-memory.ts`.
+Quelles notes et dans quel ordre : `lib/copilot.ts`. Ce que Lowe retient des réponses (table
+`copilot_answers`, sur tous les appareils) : `lib/copilot-memory.ts`. Le profil écrit chaque matin par la
+routine IA (table `copilot_profiles`), qui trie les idées : `lib/copilot-profile.ts`.

@@ -5,10 +5,53 @@
  *            notification.
  */
 import { NETWORK_CHANGED } from '@/features/community/useNetwork'
+import type { Note } from '@/lib/copilot'
+import type { AnswerKind } from '@/lib/copilot-memory'
 import { followBack } from '@/lib/network'
 import { must, supabase } from '@/lib/supabase'
 
 export type Undo = () => Promise<void>
+
+/** Lowe retient la réponse (la dernière fait foi) ; l'annulation l'oublie. */
+export async function remember(
+  actorId: string,
+  note: Note,
+  answer: AnswerKind,
+  until: Date | null,
+): Promise<Undo> {
+  must(
+    await supabase.from('copilot_answers').upsert({
+      actor_id: actorId,
+      note_id: note.id,
+      kind: note.kind,
+      answer,
+      until: until?.toISOString() ?? null,
+      answered_at: new Date().toISOString(),
+    }),
+  )
+  return async () => {
+    must(
+      await supabase
+        .from('copilot_answers')
+        .delete()
+        .eq('actor_id', actorId)
+        .eq('note_id', note.id),
+    )
+  }
+}
+
+/** Une écriture, puis la mémoire : « Annuler » défait les deux. */
+export async function andRemember(
+  write: Promise<Undo>,
+  memory: () => Promise<Undo>,
+): Promise<Undo> {
+  const undoWrite = await write
+  const forget = await memory()
+  return async () => {
+    await forget()
+    await undoWrite()
+  }
+}
 
 export async function markPaid(
   actorId: string,
