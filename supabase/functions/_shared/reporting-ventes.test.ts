@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { paysDeStand } from './reporting-stands.ts'
-import { alerteARedire, cleVente, perdraitUneSource, premierJourARelire, dateDePaiement, echeanceDe, horsCartesCadeaux, journee, messageAlerte, messageVersements, horsTvaParPays, recapAEnvoyer, statutDeclaration, paysEffectif, statutApresEnvoi, ventesDuDetail, verifierCommande, type Commande } from './reporting-ventes.ts'
+import { cleVente, perdraitUneSource, premierJourARelire, dateDePaiement, horsCartesCadeaux, journee, messageAlerte, messageVersements, horsTvaParPays, recapAEnvoyer, statutDeclaration, paysEffectif, statutApresEnvoi, ventesDuDetail, verifierCommande, type Commande } from './reporting-ventes.ts'
 
 const commande = (c: Partial<Commande>): Commande => ({
   nom: '#1', lien: 'l', pays: 'FR', ttc: 3000, tva: 500, articles: 1, payee: true, ...c,
@@ -11,15 +11,6 @@ const commande = (c: Partial<Commande>): Commande => ({
 test('une carte cadeau vendue sort du montant, le reste de la commande reste', () => {
   assert.equal(horsCartesCadeaux(8000, [{ carteCadeau: true, ttc: 5000 }, { carteCadeau: false, ttc: 3000 }]), 3000)
   assert.equal(horsCartesCadeaux(5000, [{ carteCadeau: true, ttc: 5000 }]), 0)
-})
-
-test('l’e-mail du matin ne se répète pas, sauf à l’approche de l’échéance', () => {
-  const jours = [{ jour: '2026-11-04' }] // échéance le 20/11
-  assert.equal(alerteARedire('A', null, jours, '2026-11-10'), true) // premier envoi
-  assert.equal(alerteARedire('B', 'A', jours, '2026-11-10'), true) // quelque chose a changé
-  assert.equal(alerteARedire('A', 'A', jours, '2026-11-10'), false) // rien de neuf, échéance loin
-  assert.equal(alerteARedire('A', 'A', jours, '2026-11-18'), true) // deux jours avant
-  assert.equal(alerteARedire('A', 'A', jours, '2026-11-25'), true) // échéance passée
 })
 
 test('une commande française juste ne lève rien', () => {
@@ -143,22 +134,16 @@ test('un stand à l’étranger part en TNT1, sur son HT, et se confirme', () =>
   assert.equal(j.lignes[1]?.tax_exclusive_amount, '108.10') // Suisse : le montant encaissé
 })
 
-test('l’échéance d’une décade (tableau 13 de la DGFiP)', () => {
-  assert.equal(echeanceDe('2026-11-04'), '2026-11-20')
-  assert.equal(echeanceDe('2026-02-15'), '2026-02-28')
-  assert.equal(echeanceDe('2026-12-25'), '2027-01-10')
-})
-
 test('le dernier événement d’une déclaration fait foi', () => {
   const d = statutDeclaration({ start_period: '2026-11-01', end_period: '2026-11-10', events: [{ status_code: 'ppf:ereporting' }, { status_code: 'ppf:ereporting-rejected' }] })
   assert.deepEqual(d, { debut: '20261101', fin: '20261110', statut: 'ppf:ereporting-rejected' })
 })
 
 test('l’e-mail : rien à dire, rien d’envoyé', () => {
-  assert.equal(messageAlerte([], [], [], true), null)
-  const m = messageAlerte([{ jour: '2026-11-04', statut: 'a_verifier' }], ['SumUp'], [], true)
+  assert.equal(messageAlerte([], []), null)
+  const m = messageAlerte(['SumUp'], ['Shopify, #2 : écart'])
   assert.equal(m?.sujet, 'Fellowship E-Reporting : 2 choses à regarder')
-  assert.match(m?.texte ?? '', /04\/11\/2026 : à vérifier \(à déposer avant le 20\/11\/2026\)/)
+  assert.match(m?.texte ?? '', /- SumUp n'a pas répondu ce matin\.\n- Shopify, #2 : écart\./)
 })
 
 test('une journée restée ouverte est relue, même après un jour plus récent déjà parti', () => {

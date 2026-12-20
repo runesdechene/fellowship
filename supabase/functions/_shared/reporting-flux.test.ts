@@ -61,8 +61,18 @@ test('la page rassemble les ponts, les jours et ce que le récap compte', () => 
   assert.equal(f.sources[0]?.source, 'Shopify')
 })
 
-test('un encaissement d’un jour pas encore lu n’alerte pas, et l’alerte du matin dit les écarts', () => {
+test('un encaissement d’un jour pas encore lu n’alerte pas', () => {
   const f = fluxDuMois('2026-11', [], { shopify: [m({ verseLe: null })] }, null, '2026-11-05')
   assert.deepEqual(f.sources[0]?.ecarts, [])
-  assert.match(messageAlerte([], [], [], true, ['Shopify, #2 : écart'])?.texte ?? '', /- Shopify, #2 : écart/)
+})
+
+test('une journée à déposer n’envoie plus rien, mais son écart de versement alerte toujours', () => {
+  const jours = [{ jour: '2026-12-03', statut: 'a_verifier', lignes: [], detail: { shopify: { liste: [{ nom: '#2', ttc: 1200 }] } } }]
+  const alerte = (montant: number) => {
+    const f = fluxDuMois('2026-12', jours, { shopify: [m({ reference: '#2', jour: '2026-12-03', montant })] }, null, '2026-12-20')
+    assert.equal(f.bloquees, 1)
+    return messageAlerte([], f.sources.flatMap((s) => s.ecarts).filter((x) => x.alerte).map((x) => x.message))
+  }
+  assert.equal(alerte(1200), null)
+  assert.match(alerte(1000)?.texte ?? '', /- Shopify, #2 : 12,00 € vendus, 10,00 € encaissés\./)
 })

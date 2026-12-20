@@ -1,32 +1,17 @@
-// alerte : l'unique e-mail du matin, s'il y a quelque chose de neuf à voir (ou une échéance proche).
+// alerte : l'unique e-mail du matin, si une source est muette ou si un versement ne tombe pas juste.
 // Le texte parti est gardé (derniere_alerte) pour ne pas le redire. Une panne d'e-mail n'arrête rien.
 import { preparerFlux } from '../_shared/reporting-flux-serveur.ts'
 import { adresseAlerte } from '../_shared/reporting-recap.ts'
 import { jourDe } from '../_shared/reporting-shopify.ts'
-import { lireDeclarations, obtenirJeton } from '../_shared/reporting-superpdp.ts'
-import { alerteARedire, type Declaration, messageAlerte } from '../_shared/reporting-ventes.ts'
+import { messageAlerte } from '../_shared/reporting-ventes.ts'
 import { getSupabaseAdmin } from '../_shared/supabase-admin.ts'
 import type { Entreprise } from './envoi.ts'
-
-const REJETS = ['ppf:ereporting-rejected', 'ppf:ereporting-ack-error']
 
 export async function alerter(e: Entreprise, muettes: string[]) {
   try {
     const destinataire = await adresseAlerte(e)
     if (!destinataire) return false
-    const { data: jours, error } = await getSupabaseAdmin().from('reporting_journees').select('jour, statut')
-      .eq('entity_actor_id', e.entity_actor_id).eq('environnement', e.environnement)
-      .in('statut', ['a_verifier', 'refusee', 'inconnue', 'en_attente']).order('jour')
-    if (error) throw error
-    // La panne du suivi se dit dans l'e-mail ; elle ne doit pas taire les journées bloquées.
-    let declarations: Declaration[] = []
     const silences = [...muettes]
-    try {
-      declarations = await lireDeclarations(await obtenirJeton(e.entity_actor_id, e.environnement))
-    } catch (err) {
-      console.error('[reporting-quotidien] suivi', e.entity_actor_id, err)
-      silences.push('Le suivi SuperPDP')
-    }
     let ecarts: string[] = []
     try {
       ecarts = await ecartsRecents(e)
@@ -34,13 +19,13 @@ export async function alerter(e: Entreprise, muettes: string[]) {
       console.error('[reporting-quotidien] flux', e.entity_actor_id, err)
       silences.push('Le rapprochement des versements')
     }
-    const message = messageAlerte(jours, silences, declarations.filter((d) => REJETS.includes(d.statut ?? '')), e.rappel_echeance, ecarts)
+    const message = messageAlerte(silences, ecarts)
     // Plus rien à dire : on oublie le dernier e-mail, pour qu'un nouveau souci reparte aussitôt.
     if (!message) {
       await retenir(e, null)
       return false
     }
-    if (!alerteARedire(message.texte, e.derniere_alerte, jours, jourDe(new Date().toISOString()))) return false
+    if (message.texte === e.derniere_alerte) return false
 
     const reponse = await fetch('https://api.resend.com/emails', {
       method: 'POST',

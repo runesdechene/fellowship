@@ -1,6 +1,6 @@
 // reporting-quotidien : chaque matin, lire les ventes de chaque enseigne activée (Shopify, SumUp),
 // écrire ses journées vérifiées, envoyer à SuperPDP celles qui sont prêtes (envoi.ts), puis prévenir
-// par un e-mail s'il y a quelque chose à voir (alerte.ts).
+// par un e-mail si une source est muette ou si un versement ne tombe pas juste (alerte.ts).
 // Auth : verify_jwt = false (config.toml) ; l'en-tête X-Reporting-Secret remplace le JWT, il est
 // envoyé par le cron. Corps facultatif { du, au } (AAAA-MM-JJ) : relit la période, sans rien envoyer.
 // { aujourdhui } (AAAA-MM-JJ) fait comme si l'on était ce jour-là pour le récap du mois (recap.ts) : pour l'essayer.
@@ -41,7 +41,7 @@ Deno.serve(async (req) => {
 
   const admin = getSupabaseAdmin()
   const { data: entreprises, error } = await admin.from('reporting_entreprises')
-    .select('entity_actor_id, environnement, date_de_vente, regime_tva, envoi_a_partir_du, alerte_email, rappel_echeance, recap_comptable, recap_comptable_email, derniere_alerte')
+    .select('entity_actor_id, environnement, date_de_vente, regime_tva, envoi_a_partir_du, alerte_email, recap_comptable, recap_comptable_email, derniere_alerte')
     .eq('actif', true)
   if (error) return json({ error: 'failed' }, 500)
 

@@ -13,7 +13,6 @@ export interface Entreprise {
   date_de_vente: 'commande' | 'expedition'
   regime_tva: string
   alerte_email: string | null
-  rappel_echeance: boolean
   envoi_a_partir_du: string | null
   recap_comptable: boolean
   recap_comptable_email: string | null

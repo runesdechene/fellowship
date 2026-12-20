@@ -91,47 +91,14 @@ export function statutDeclaration(d: { start_period: string; end_period: string;
   return { debut: chiffres(d.start_period), fin: chiffres(d.end_period), statut: d.events?.at(-1)?.status_code ?? null }
 }
 
-/** Le dernier jour pour déposer la décade d'un jour, en réel normal mensuel (DGFiP, tableau 13). */
-export function echeanceDe(jour: string): string {
-  const [annee, mois, quantieme] = jour.split('-').map(Number)
-  const date = quantieme <= 10
-    ? new Date(Date.UTC(annee, mois - 1, 20))
-    : quantieme <= 20 ? new Date(Date.UTC(annee, mois, 0)) : new Date(Date.UTC(annee, mois, 10))
-  return date.toISOString().slice(0, 10)
-}
-
-/** L'e-mail du matin repart-il ? S'il a changé depuis le dernier envoi ; inchangé, seulement quand une
- *  échéance tombe dans deux jours au plus, ou est passée (Uriel, 10/11/2026 : plus de répétition). */
-export function alerteARedire(texte: string, precedent: string | null, jours: { jour: string }[], aujourdhui: string): boolean {
-  if (texte !== precedent) return true
-  const limite = new Date(`${aujourdhui}T12:00:00Z`)
-  limite.setUTCDate(limite.getUTCDate() + 2)
-  return jours.some((j) => echeanceDe(j.jour) <= limite.toISOString().slice(0, 10))
-}
-
-const A_TRAITER: Record<string, string> = {
-  a_verifier: 'à vérifier',
-  refusee: 'refusée par SuperPDP',
-  inconnue: 'réponse de SuperPDP perdue',
-  en_attente: 'une source n’a pas répondu',
-}
-
-/** L'e-mail du matin, ou null s'il n'y a rien à voir. */
-export function messageAlerte(
-  jours: { jour: string; statut: string }[],
-  muettes: string[],
-  rejetees: Declaration[],
-  rappelEcheance: boolean,
-  ecarts: string[] = [], // le rapprochement entre ventes et versements (reporting-flux)
-) {
-  if (jours.length === 0 && muettes.length === 0 && rejetees.length === 0 && ecarts.length === 0) return null
+/** L'e-mail du matin, ou null s'il n'y a rien à voir : seulement ce dont dépend le récap du comptable. Les
+ *  journées à déposer, les rejets et les échéances n'y sont plus (e-reporting abandonné, Uriel, 17/12/2026). */
+export function messageAlerte(muettes: string[], ecarts: string[]) { // ecarts : le rapprochement (reporting-flux)
   const lignes = [
-    ...rejetees.map((d) => `- Déclaration du ${dateFr(d.debut)} au ${dateFr(d.fin)} : rejetée par l'administration.`),
     ...muettes.map((source) => `- ${source} n'a pas répondu ce matin.`),
-    ...jours.map(({ jour, statut }) =>
-      `- ${dateFr(jour)} : ${A_TRAITER[statut] ?? statut}${rappelEcheance ? ` (à déposer avant le ${dateFr(echeanceDe(jour))})` : ''}.`),
     ...ecarts.map((ecart) => `- ${ecart}.`),
   ]
+  if (lignes.length === 0) return null
   const sujet = lignes.length === 1 ? 'Une chose à regarder' : `${lignes.length} choses à regarder`
   return { sujet: `Fellowship E-Reporting : ${sujet}`, texte: `${lignes.join('\n')}\n\nhttps://flw.sh/reporting` }
 }
@@ -240,11 +207,6 @@ export function recapAEnvoyer(mois: string, aujourdhui: string, dernierEnvoye: s
   const [annee, m] = mois.split('-').map(Number)
   const depuis = new Date(Date.UTC(annee, m, 11)).toISOString().slice(0, 10)
   return aujourdhui >= depuis && (dernierEnvoye ?? '') < `${mois}-01`
-}
-
-function dateFr(date: string): string {
-  const c = date.replace(/\D/g, '')
-  return `${c.slice(6, 8)}/${c.slice(4, 6)}/${c.slice(0, 4)}`
 }
 
 /** Identifie une vente facturée à un pro : commande Shopify ou paiement SumUp. */
