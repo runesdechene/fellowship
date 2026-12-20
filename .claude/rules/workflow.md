@@ -131,3 +131,14 @@ When dispatching an implementer subagent for tasks that touch test infra, build 
    07/10/2026, le fast-forward de `main` a échoué sur ce fichier, et le `git push` enchaîné par `;`
    est parti quand même, avec l'ancien `main` local. Avant un merge : `git checkout -- graphify-out`.
    Et toujours enchaîner un push par `&&`, jamais par `;`.
+
+## Une tâche planifiée sans mode « auto » attend un accord que personne ne donne
+
+**Le piège** (20/12/2026) : `prospectage` s'est arrêtée cinq matins de suite après 49 minutes, sans
+erreur visible. Créée sans mode d'autorisation, elle tournait en « default » et sa commande `node`
+attendait un accord ; l'app a noté `unanswered_ask` dans l'état de la session. Le script allait bien.
+
+**How to apply :** une tâche « stopped » sans résultat → regarder d'abord son mode et cette erreur.
+La réparation est une règle exacte dans `.claude/settings.local.json` (propre au poste, à refaire sur
+une autre machine), une par outil : l'agent prend tantôt Bash, tantôt PowerShell. C'est Uriel qui la
+pose. Changer la commande du script oblige à changer la règle.
