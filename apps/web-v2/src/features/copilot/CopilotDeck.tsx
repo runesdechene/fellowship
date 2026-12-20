@@ -6,7 +6,7 @@
  * ATTENTION — les notes cachées sont `inert` : ni clavier ni lecteur d'écran avant leur tour. Elles
  *            partagent toutes la même case de grille, donc la même hauteur, sans rien mesurer.
  */
-import { Ban, Check } from 'lucide-react'
+import { Ban, Check, Clock } from 'lucide-react'
 import { useEffect, useRef, type CSSProperties } from 'react'
 import { Avatar } from '@/components/ui/Avatar'
 import { Button } from '@/components/ui/Button'
@@ -15,7 +15,7 @@ import type { Note, NoteKind } from '@/lib/copilot'
 import { RobotAsleep } from './CopilotRobot'
 
 /** Les notes dont le « non » écarte pour de bon. */
-const REFUSALS: ReadonlySet<NoteKind> = new Set(['suggestion', 'meet'])
+const REFUSALS: ReadonlySet<NoteKind> = new Set(['suggestion', 'meet', 'road'])
 
 /** Celle qu'on lit, et deux bords dessous. */
 const SHOWN = 3
@@ -105,8 +105,12 @@ export function CopilotDeck({ notes, leaving, onAccept, onRefuse }: CopilotDeckP
                 {note.yes}
               </Button>
               <Button onClick={() => onRefuse(note)}>
-                {/* « Plus tard » n'écarte rien : l'interdit est pour un vrai refus. */}
-                {REFUSALS.has(note.kind) && <Ban size={16} strokeWidth={2} aria-hidden="true" />}
+                {/* « Plus tard » n'écarte rien : l'interdit est pour un vrai refus, l'horloge pour remettre. */}
+                {REFUSALS.has(note.kind) ? (
+                  <Ban size={16} strokeWidth={2} aria-hidden="true" />
+                ) : (
+                  <Clock size={16} strokeWidth={2} aria-hidden="true" />
+                )}
                 {note.no}
               </Button>
             </div>
