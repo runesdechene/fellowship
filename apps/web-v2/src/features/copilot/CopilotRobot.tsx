@@ -1,57 +1,54 @@
 /**
- * QUOI     — le robot du copilote : sa tête et ses mains quand il tient une note, et le robot
+ * QUOI     — Lowe, le robot du copilote : sa tête au-dessus du « Bonjour » qu'il dit, et Lowe
  *            couché, endormi et tout gris, quand il n'y a plus rien à faire.
- * POURQUOI — maquette du 20/12/2026 (Uriel : « Nickel, ça me plaît ») : le copilote a un visage.
+ * POURQUOI — maquette du 20/12/2026 (Uriel : « Nickel, ça me plaît ») : le copilote a un visage ;
+ *            le 21/12/2026, Uriel le fait parler (option B) : il quitte la note pour l'accueil.
  * ATTENTION — décoratif : les mots disent la même chose. Ses teintes et ses mouvements sont dans
  *            copilot.css.
  */
 const LOGO = `${import.meta.env.BASE_URL}icon.png`
 
-/** `cheers` change à chaque tâche réglée : la tête se remonte, et sa joie se rejoue. */
-export function RobotAwake({ hidden, cheers }: { hidden: boolean; cheers: number }) {
+/** `cheers` change à chaque tâche réglée : sa joie se rejoue. */
+export function RobotAwake({ cheers }: { cheers: number }) {
   return (
-    <div className={hidden ? 'copilot-robot copilot-robot--hidden' : 'copilot-robot'} aria-hidden>
-      <div className="copilot-robot__head">
-        <svg
-          key={cheers}
-          className={cheers > 0 ? 'copilot-robot__face--glad' : undefined}
-          viewBox="16 6 160 130"
-        >
-          <defs>
-            <linearGradient id="robot-head" x1="0" y1="0" x2="0" y2="1">
-              <stop className="robot-stop--light" />
-              <stop offset="1" className="robot-stop--shade" />
-            </linearGradient>
-            <linearGradient id="robot-eye" x1="0" y1="0" x2="0" y2="1">
-              <stop className="robot-stop--eye-top" />
-              <stop offset="1" className="robot-stop--eye-bottom" />
-            </linearGradient>
-          </defs>
-          <path className="robot-antenna" d="M96 34V20" />
-          <circle className="robot-lamp" cx="96" cy="15" r="6" />
-          <rect className="robot-ear" x="20" y="62" width="18" height="32" rx="9" />
-          <rect className="robot-ear" x="154" y="62" width="18" height="32" rx="9" />
-          <rect
-            className="robot-shell"
-            x="30"
-            y="32"
-            width="132"
-            height="102"
-            rx="44"
-            fill="url(#robot-head)"
-          />
-          <image href={LOGO} x="79" y="41" width="34" height="30" />
-          <g className="robot-eyes">
-            <ellipse cx="66" cy="87" rx="7.5" ry="9.5" fill="url(#robot-eye)" />
-            <ellipse cx="122" cy="87" rx="7.5" ry="9.5" fill="url(#robot-eye)" />
-            <circle className="robot-glint" cx="64" cy="90" r="2.5" />
-            <circle className="robot-glint" cx="120" cy="90" r="2.5" />
-          </g>
-          <path className="robot-mouth" d="M88 97q6 5 12 0" />
-        </svg>
-      </div>
-      <span className="copilot-robot__hand" />
-      <span className="copilot-robot__hand copilot-robot__hand--right" />
+    <div className="copilot-robot" aria-hidden>
+      <svg
+        key={cheers}
+        className={cheers > 0 ? 'copilot-robot__face--glad' : undefined}
+        viewBox="16 6 160 130"
+      >
+        <defs>
+          <linearGradient id="robot-head" x1="0" y1="0" x2="0" y2="1">
+            <stop className="robot-stop--light" />
+            <stop offset="1" className="robot-stop--shade" />
+          </linearGradient>
+          <linearGradient id="robot-eye" x1="0" y1="0" x2="0" y2="1">
+            <stop className="robot-stop--eye-top" />
+            <stop offset="1" className="robot-stop--eye-bottom" />
+          </linearGradient>
+        </defs>
+        <path className="robot-antenna" d="M96 34V20" />
+        <circle className="robot-lamp" cx="96" cy="15" r="6" />
+        <rect className="robot-ear" x="20" y="62" width="18" height="32" rx="9" />
+        <rect className="robot-ear" x="154" y="62" width="18" height="32" rx="9" />
+        <rect
+          className="robot-shell"
+          x="30"
+          y="32"
+          width="132"
+          height="102"
+          rx="44"
+          fill="url(#robot-head)"
+        />
+        <image href={LOGO} x="79" y="41" width="34" height="30" />
+        <g className="robot-eyes">
+          <ellipse cx="66" cy="87" rx="7.5" ry="9.5" fill="url(#robot-eye)" />
+          <ellipse cx="122" cy="87" rx="7.5" ry="9.5" fill="url(#robot-eye)" />
+          <circle className="robot-glint" cx="64" cy="90" r="2.5" />
+          <circle className="robot-glint" cx="120" cy="90" r="2.5" />
+        </g>
+        <path className="robot-mouth" d="M88 97q6 5 12 0" />
+      </svg>
     </div>
   )
 }

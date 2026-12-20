@@ -29,7 +29,14 @@
 
 .copilot__greeting,
 .copilot__status {
-  grid-area: 1 / 1;
+  grid-area: 2 / 1;
+}
+
+.copilot__count {
+  grid-area: 3 / 1;
+  margin-top: var(--space-6);
+  font: var(--type-copilot-text);
+  color: var(--ink-soft);
 }
 
 .copilot__greeting {
@@ -236,53 +243,19 @@
 
 /* --- Le robot réveillé ---------------------------------------------------- */
 .copilot-robot {
-  position: absolute;
-  top: 0;
-  right: var(--space-6);
+  grid-area: 1 / 1;
   width: var(--space-112);
+  margin-bottom: var(--space-6);
   pointer-events: none;
-  transition: opacity var(--duration-medium) var(--ease-out);
 }
 
-.copilot-robot__head {
-  position: absolute;
-  top: -75px;
-  left: 0;
-  width: 100%;
-  transition: transform var(--copilot-motion);
-}
-
-.copilot-robot--hidden {
-  opacity: 0;
-}
-
-.copilot-robot--hidden .copilot-robot__head {
-  transform: translateY(var(--space-70));
-}
-
-.copilot-robot__head svg {
+.copilot-robot svg {
   display: block;
   width: 100%;
 }
 
 .copilot-robot__face--glad {
   animation: robot-glad var(--duration-entrance) var(--ease-out);
-}
-
-.copilot-robot__hand {
-  position: absolute;
-  z-index: 11;
-  top: -9px;
-  left: 2px;
-  width: 25px;
-  height: 19px;
-  border: 1px solid var(--robot-line);
-  border-radius: var(--round-10);
-  background: linear-gradient(var(--robot-light), var(--robot-shade));
-}
-
-.copilot-robot__hand--right {
-  left: 85px;
 }
 
 .robot-stop--light {
@@ -510,8 +483,6 @@
 @media (prefers-reduced-motion: reduce) {
   .copilot-note,
   .copilot-rest,
-  .copilot-robot,
-  .copilot-robot__head,
   .copilot__greeting,
   .copilot__said {
     transition: none;

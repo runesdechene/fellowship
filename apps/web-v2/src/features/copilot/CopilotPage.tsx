@@ -1,5 +1,5 @@
 /**
- * QUOI     — l'accueil (`/`) : « Bonjour », le mot qui suit une réponse avec « Annuler », le paiement
+ * QUOI     — l'accueil (`/`) : Lowe qui dit « Bonjour » et combien de notes l'attendent, le mot qui suit une réponse avec « Annuler », le paiement
  *            échoué et l'invitation au téléphone repris du tableau de bord, la pile de notes,
  *            « Ça bouge », et en bas le décor avec la frise des mois.
  * POURQUOI — Uriel, 20/12/2026 : le copilote remplace le tableau de bord ; on y garde « Ça bouge »
@@ -11,6 +11,7 @@ import { useEffect, useState } from 'react'
 import { MomentsSection } from '@/features/moments/MomentsSection'
 import { useAuth } from '@/lib/auth'
 import { CopilotDeck, type Leaving } from './CopilotDeck'
+import { RobotAwake } from './CopilotRobot'
 import { CopilotScene } from './CopilotScene'
 import { PaymentBanner } from './PaymentBanner'
 import { PhoneInvite } from './PhoneInvite'
@@ -54,6 +55,7 @@ function Copilot({ name, unpaidId }: { name: string; unpaidId: string | null }) 
     <>
       <div className="copilot">
         <header className="copilot__head">
+          {ready && notes.length > 0 && <RobotAwake cheers={settled} />}
           <h1 className={said ? 'copilot__greeting copilot__greeting--away' : 'copilot__greeting'}>
             Bonjour, <b>{name}</b>
           </h1>
@@ -69,6 +71,12 @@ function Copilot({ name, unpaidId }: { name: string; unpaidId: string | null }) 
               </p>
             )}
           </div>
+          {ready && notes.length > 0 && (
+            <p className="copilot__count">
+              J’ai {notes.length === 1 ? 'une chose' : `${notes.length} choses`} pour toi
+              aujourd’hui.
+            </p>
+          )}
         </header>
         <div className="copilot__notices">
           {unpaidId && <PaymentBanner entityId={unpaidId} />}
@@ -83,7 +91,6 @@ function Copilot({ name, unpaidId }: { name: string; unpaidId: string | null }) 
             <CopilotDeck
               notes={notes}
               leaving={leaving}
-              cheers={settled}
               onAccept={(note) => {
                 if (accept(note)) setLeaving((cards) => [...cards, { note, later: false }])
               }}

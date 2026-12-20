@@ -11,7 +11,7 @@ import { Avatar } from '@/components/ui/Avatar'
 import { Button } from '@/components/ui/Button'
 import { Poster } from '@/components/ui/Poster'
 import type { Note } from '@/lib/copilot'
-import { RobotAsleep, RobotAwake } from './CopilotRobot'
+import { RobotAsleep } from './CopilotRobot'
 
 /** Celle qu'on lit, et deux bords dessous. */
 const SHOWN = 3
@@ -24,13 +24,11 @@ export interface Leaving {
 interface CopilotDeckProps {
   notes: Note[]
   leaving: Leaving[]
-  /** Le nombre de tâches réglées pendant la visite : la joie du robot. */
-  cheers: number
   onAccept: (note: Note) => void
   onRefuse: (note: Note) => void
 }
 
-export function CopilotDeck({ notes, leaving, cheers, onAccept, onRefuse }: CopilotDeckProps) {
+export function CopilotDeck({ notes, leaving, onAccept, onRefuse }: CopilotDeckProps) {
   const deck = useRef<HTMLDivElement>(null)
   const top = notes[0]?.id ?? 'fin'
   const previous = useRef(top)
@@ -106,7 +104,6 @@ export function CopilotDeck({ notes, leaving, cheers, onAccept, onRefuse }: Copi
           </article>
         )
       })}
-      <RobotAwake hidden={notes.length === 0} cheers={cheers} />
     </div>
   )
 }
