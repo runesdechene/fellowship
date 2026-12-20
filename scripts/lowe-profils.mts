@@ -3,7 +3,8 @@
  *            puis enregistre dans copilot_profiles les profils que Claude a écrits.
  * POURQUOI — Lowe sera une IA ; en attendant, une tâche planifiée sur le PC d'Uriel lit ces dossiers
  *            et écrit les profils (Uriel, 21/12/2026). L'app s'en sert pour trier les idées du copilote.
- * ATTENTION — seul ce script touche la base, avec la clé de service, et il n'écrit que
+ * ATTENTION — les noms des dossiers sont saisis par les comptes : coupés à 60 caractères, et la
+ *            consigne dit à Claude de n'y voir que des données. Seul ce script touche la base, avec la clé de service, et il n'écrit que
  *            copilot_profiles. Rien d'autre ne part vers Claude que des festivals, des catégories, des
  *            villes et des réponses : ni e-mail, ni téléphone. Un profil de plus de 7 jours est ignoré
  *            par l'app : on refait donc tout profil de plus de 5 jours, même sans nouveauté.
@@ -22,6 +23,9 @@ const DOSSIERS = join(DOSSIER, 'dossiers.json')
 const PROFILS = join(DOSSIER, 'profils.json')
 const REFAIRE_APRES_JOURS = 5
 const PORTRAIT_MAX = 300
+/** Les noms sont saisis par les comptes : coupés court, ils ne portent pas de consigne. */
+const NOM_MAX = 60
+const court = (texte: string | null | undefined) => (texte ?? '').trim().slice(0, NOM_MAX)
 
 const url = process.env.VITE_SUPABASE_URL
 const key = process.env.SUPABASE_SERVICE_ROLE_KEY
@@ -83,13 +87,13 @@ async function dossiers() {
 
   const fiche = (id: string) => {
     const e = festival.get(id)
-    return e ? { festival: e.name.trim(), categories: e.tags ?? [], ville: e.city, debut: e.start_date } : null
+    return e ? { festival: court(e.name), categories: e.tags ?? [], ville: court(e.city), debut: e.start_date } : null
   }
   const dossiers = aFaire.map(([id]) => {
     const c = compte.get(id)
     return {
       actor_id: id,
-      nom: c?.label ?? '',
+      nom: court(c?.label),
       type: c?.entity_type ?? c?.kind ?? null,
       dates: participations
         .filter((p) => p.actor_id === id)
@@ -102,7 +106,7 @@ async function dossiers() {
         .map((r) => {
           const [, sujet = ''] = r.note_id.split(':')
           const cible = r.kind === 'meet' || r.kind === 'friend'
-            ? { compte: compte.get(sujet)?.label ?? null }
+            ? { compte: court(compte.get(sujet)?.label) }
             : fiche(sujet)
           return { note: r.kind, reponse: r.answer, quand: r.answered_at.slice(0, 10), ...cible }
         }),
@@ -145,6 +149,8 @@ async function enregistre(essai: boolean) {
     if (!attendus.has(id)) erreurs.push(`${id || '(sans id)'} : compte absent des dossiers du jour`)
     else if (!likes || !avoids) erreurs.push(`${id} : likes et avoids doivent être des listes`)
     else if (!portrait || portrait.length > PORTRAIT_MAX) erreurs.push(`${id} : portrait vide ou de plus de ${PORTRAIT_MAX} caractères`)
+    // Un portrait ne cite jamais d'adresse : ce serait du texte d'un dossier recopié tel quel.
+    else if (/https?:|www\.|@/i.test(portrait)) erreurs.push(`${id} : portrait avec une adresse ou un @`)
     else {
       const inconnues = [...likes, ...avoids].filter((t) => !connus.has(t))
       const lesDeux = likes.filter((t) => avoids.includes(t))
