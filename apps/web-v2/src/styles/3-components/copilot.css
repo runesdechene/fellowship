@@ -458,6 +458,34 @@
     padding: var(--mobile-padding-top) var(--mobile-gutter) var(--space-40);
   }
 
+  /* Le robot en haut à droite, posé sur les notes, la phrase à gauche : on gagne la hauteur
+     du robot et de sa signature (Uriel, 21/12/2026). */
+  .copilot__head {
+    grid-template-columns: 1fr auto;
+    place-items: end start;
+    column-gap: var(--space-12);
+  }
+
+  .copilot-robot {
+    grid-area: 1 / 2 / 3 / 3;
+    width: var(--space-80);
+    margin-bottom: calc(-1 * var(--space-24));
+  }
+
+  .copilot__signature {
+    display: none;
+  }
+
+  .copilot__greeting,
+  .copilot__status {
+    grid-area: 1 / 1;
+    margin-top: 0;
+  }
+
+  .copilot__count {
+    grid-area: 2 / 1;
+  }
+
   .copilot-deck {
     --copilot-poster-height: var(--copilot-poster-height-phone);
     --copilot-face: var(--copilot-face-phone);
