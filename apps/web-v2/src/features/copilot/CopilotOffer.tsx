@@ -13,7 +13,7 @@ const REASONS: { Icon: LucideIcon; tone: string; title: string; text: string }[]
     Icon: Sunrise,
     tone: 'ocre',
     title: 'Une seule chose à faire, chaque matin',
-    text: 'Lowe trie ta journée et te tend la plus urgente.',
+    text: 'Lowe trie tes opportunités et te tend la plus urgente.',
   },
   {
     Icon: AlarmClock,
@@ -37,7 +37,7 @@ const REASONS: { Icon: LucideIcon; tone: string; title: string; text: string }[]
     Icon: Users,
     tone: 'bleu',
     title: 'Tes amis sur la route',
-    text: 'Il te dit qui va au même festival que toi.',
+    text: 'Il te dit qui va au même festival et te propose des connexions.',
   },
 ]
 
