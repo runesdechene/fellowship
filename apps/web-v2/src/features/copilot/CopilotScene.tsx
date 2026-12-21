@@ -5,7 +5,8 @@
  *            plus il reste de notes, plus les collines sont raides ; une réponse donne un coup
  *            d'accélérateur ; quand tout est en ordre, le camion s'arrête.
  * ATTENTION — le dessin (canvas) est décoratif ; la frise porte seule le sens. Les teintes sont
- *            celles de la maquette, en dur : le paysage ne change pas avec le thème.
+ *            celles de la maquette, en dur ; le thème sombre a sa nuit (lune, fenêtres et phares
+ *            allumés, Uriel 21/12/2026), relue à chaque image : l'interrupteur la change aussitôt.
  */
 import { useEffect, useRef, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
@@ -78,6 +79,57 @@ interface Motor {
   boost: number
 }
 
+/** Le jour de la maquette, et sa nuit pour le thème sombre. */
+const DAY = {
+  sky: '#e3a85f',
+  far: '#c9d3b8',
+  mid: '#93aa7c',
+  verge: '#d9cdb9',
+  field: '#2f4a3a',
+  line: '#fff7ee',
+  wall: '#f4e8d8',
+  roof: '#b4622f',
+  door: '#6b5244',
+  bush: '#6f8a5c',
+  trunk: '#4a3a2c',
+  poplar: '#486a4c',
+  body: '#fff7ee',
+  lamp: '#ffd391',
+  night: false,
+}
+type Palette = typeof DAY
+const NIGHT: Palette = {
+  sky: '#ebe3cf',
+  far: '#2e3b33',
+  mid: '#25332b',
+  verge: '#3b372f',
+  field: '#18251e',
+  line: '#8d877b',
+  wall: '#5c5349',
+  roof: '#6e3a20',
+  door: '#e3a85f',
+  bush: '#34472f',
+  trunk: '#2a221a',
+  poplar: '#2b3e2d',
+  body: '#d6cdbf',
+  lamp: '#ffd391',
+  night: true,
+}
+/** Quelques étoiles, aux mêmes places à chaque image : (x en part de largeur, y au-dessus de l'horizon). */
+const STARS = [
+  [0.06, 150],
+  [0.15, 110],
+  [0.24, 168],
+  [0.33, 128],
+  [0.45, 176],
+  [0.52, 104],
+  [0.61, 150],
+  [0.69, 120],
+  [0.83, 160],
+  [0.9, 112],
+  [0.96, 140],
+] as const
+
 const CAB = new Path2D('M-60-11V-58Q-60-65-53-65H20Q29-65 34-57L45-39L57-35Q62-33 62-26V-11Z')
 const GLASS = new Path2D('M21-58H26Q29-58 31-55L40-39H21Z')
 
@@ -91,6 +143,7 @@ function drive(element: HTMLCanvasElement, g: CanvasRenderingContext2D, motor: M
   let speed = 1
   let last = 0
   let frame = 0
+  let c: Palette = DAY
 
   const hill = (x: number, k: number) => {
     const amplitude = [3 + load * 4.5, 7 + load * 4, 10 + load * 3][k] ?? 0
@@ -109,7 +162,7 @@ function drive(element: HTMLCanvasElement, g: CanvasRenderingContext2D, motor: M
     g.arc(x, y, r, 0, 7)
     g.fill()
   }
-  const triangle = (color: string, points: number[]) => {
+  const triangle = (color: string | CanvasGradient, points: number[]) => {
     g.fillStyle = color
     g.beginPath()
     for (let i = 0; i < points.length; i += 2) g.lineTo(points[i] ?? 0, points[i + 1] ?? 0)
@@ -134,29 +187,29 @@ function drive(element: HTMLCanvasElement, g: CanvasRenderingContext2D, motor: M
     }
   }
   const house = () => {
-    box('#f4e8d8', -11, -13, 22, 18)
-    triangle('#b4622f', [-14, -13, 0, -22, 14, -13])
-    box('#6b5244', -3, -7, 5, 7)
+    box(c.wall, -11, -13, 22, 18)
+    triangle(c.roof, [-14, -13, 0, -22, 14, -13])
+    box(c.door, -3, -7, 5, 7)
   }
   const village = (n: number) => {
     if (n === 3) {
-      box('#f4e8d8', -5, -30, 11, 36)
-      triangle('#6b5244', [-7, -30, 0.5, -48, 8, -30])
+      box(c.wall, -5, -30, 11, 36)
+      triangle(c.roof, [-7, -30, 0.5, -48, 8, -30])
       g.translate(19, 2)
       house()
       g.translate(-42, 3)
       house()
     } else if (n === 5) house()
     else {
-      ball('#6f8a5c', 0, -7, 9)
-      ball('#6f8a5c', 11, -4, 7)
+      ball(c.bush, 0, -7, 9)
+      ball(c.bush, 11, -4, 7)
     }
   }
   const poplar = (n: number) => {
     if (n % 2) return
     for (const x of n === 4 ? [0, 22, 44] : [0]) {
-      box('#4a3a2c', x - 1, -14, 2, 18)
-      g.fillStyle = '#486a4c'
+      box(c.trunk, x - 1, -14, 2, 18)
+      g.fillStyle = c.poplar
       g.beginPath()
       g.ellipse(x, -34, 7, 25, 0, 0, 7)
       g.fill()
@@ -166,7 +219,7 @@ function drive(element: HTMLCanvasElement, g: CanvasRenderingContext2D, motor: M
     box('#8a5a38', -44, -76, 20, 10)
     box('#d79a55', -22, -73, 16, 7)
     box('#5c5650', -50, -67, 56, 2.5)
-    g.fillStyle = '#fff7ee'
+    g.fillStyle = c.body
     g.fill(CAB)
     g.save()
     g.clip(CAB)
@@ -181,7 +234,14 @@ function drive(element: HTMLCanvasElement, g: CanvasRenderingContext2D, motor: M
     g.lineWidth = 1.2
     g.strokeRect(-8, -57, 24, 44)
     box('#2b1a12', 10, -35, 4, 2)
-    ball('#ffd391', 58, -26, 3)
+    if (c.night) {
+      // Les phares éclairent la route devant le camion.
+      const beam = g.createLinearGradient(60, 0, 190, 0)
+      beam.addColorStop(0, 'rgb(255 211 145 / 45%)')
+      beam.addColorStop(1, 'rgb(255 211 145 / 0%)')
+      triangle(beam, [58, -28, 190, -46, 190, 6])
+    }
+    ball(c.lamp, 58, -26, 3)
     box('#4a453f', -63, -14, 128, 4)
     for (const x of [-36, 37]) {
       ball('#26211d', x, -9, 11)
@@ -203,18 +263,21 @@ function drive(element: HTMLCanvasElement, g: CanvasRenderingContext2D, motor: M
     distance += dt * (1 + motor.boost * 3.2) * speed
     load = calm ? motor.target : load + (motor.target - load) * 0.018
     if (!width) return
+    c = document.documentElement.dataset.theme === 'dark' ? NIGHT : DAY
     g.clearRect(0, 0, width, height)
     const y = height - (height < 270 ? 206 : 232)
     const offset = distance * 38
-    ball('#e3a85f', width * 0.74, y - 18, Math.min(44, width * 0.1))
-    ground(y - 4, distance * 4 + 300, 2, '#c9d3b8')
+    if (c.night)
+      for (const [sx, sy] of STARS) ball('rgb(235 227 207 / 70%)', width * sx, y - sy, 1.2)
+    ball(c.sky, width * 0.74, y - 18, Math.min(c.night ? 30 : 44, width * (c.night ? 0.07 : 0.1)))
+    ground(y - 4, distance * 4 + 300, 2, c.far)
     along(y + 22, distance * 13, 1, 96, village)
-    ground(y + 22, distance * 13, 1, '#93aa7c')
+    ground(y + 22, distance * 13, 1, c.mid)
     along(y + 46, offset, 0, 210, poplar)
     const road = (q: number) => y + 46 + hill(q + offset, 0)
-    ground(y + 44, offset, 0, '#d9cdb9')
-    ground(y + 44, offset, 0, '#2f4a3a', 13)
-    g.strokeStyle = '#fff7ee'
+    ground(y + 44, offset, 0, c.verge)
+    ground(y + 44, offset, 0, c.field, 13)
+    g.strokeStyle = c.line
     g.lineWidth = 1.6
     g.setLineDash([14, 14])
     g.lineDashOffset = offset % 28
