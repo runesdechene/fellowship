@@ -99,20 +99,21 @@ interface Motor {
 
 /** Le jour, en parchemin, et sa nuit pour le thème sombre. */
 const DAY = {
-  // Un parchemin (Uriel, 21/12/2026) : sable, ocre pâle et sépia, plus de vert franc.
-  sky: '#e8c48e',
-  far: '#ebe2cf',
-  mid: '#ddd0b4',
-  verge: '#f3ecdd',
-  field: '#d3c3a1',
-  line: '#fbf7ef',
-  wall: '#f7f0e3',
-  roof: '#c4916a',
-  door: '#8a6f5a',
-  spire: '#8a6f5a',
-  bush: '#bfb08d',
-  trunk: '#7d6852',
-  poplar: '#a99b77',
+  // Un parchemin (Uriel, 21/12/2026), pâli le même jour : le paysage se rapproche des gris chauds
+  // de l'interface, seuls le camion et la frise gardent leur couleur.
+  sky: '#f0e2c8',
+  far: '#f3efe8',
+  mid: '#ebe5da',
+  verge: '#f7f4ee',
+  field: '#e4ddd0',
+  line: '#fcfbf8',
+  wall: '#f8f5f0',
+  roof: '#dcc6b3',
+  door: '#b3a596',
+  spire: '#b3a596',
+  bush: '#d8d0c2',
+  trunk: '#ab9f92',
+  poplar: '#cdc4b4',
   body: '#fff7ee',
   lamp: '#ffd391',
   night: false,
