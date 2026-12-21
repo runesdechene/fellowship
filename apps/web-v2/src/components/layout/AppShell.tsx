@@ -19,6 +19,7 @@ import { useNetwork } from '@/features/community/useNetwork'
 import { useExploreNews } from '@/features/explorer/useExploreNews'
 import { useUpdatesUnread } from '@/features/updates/useUpdatesUnread'
 import { useAuth } from '@/lib/auth'
+import { useHome } from '@/lib/useHome'
 import { communityBadge, exploreBadge } from '@/lib/network'
 import { ACCOUNT_PARAM } from '@/lib/notifications'
 import { PageChromeProvider } from '@/lib/page-chrome'
@@ -70,7 +71,13 @@ export function AppShell({ children, bare = false }: { children: ReactNode; bare
     ),
   )
   const updatesUnread = useUpdatesUnread(pathname, person?.actor_id)
-  const copilot = useCopilot(pathname)
+  // Le copilote ne se relit qu'en arrivant sur sa page : relu à chaque navigation, il ajoutait une
+  // vingtaine de requêtes à chaque changement d'écran et faisait ramer l'appli (21/12/2026).
+  const onCopilot = pathname === useHome().copilot
+  const [arrivals, setArrivals] = useState({ on: onCopilot, count: 0 })
+  if (arrivals.on !== onCopilot)
+    setArrivals({ on: onCopilot, count: arrivals.count + (onCopilot ? 1 : 0) })
+  const copilot = useCopilot(String(arrivals.count))
 
   // Une visite pour l'administration : à l'ouverture et à chaque retour sur l'onglet. La base ne
   // compte une nouvelle visite qu'après 30 minutes d'absence (noter_visite).
