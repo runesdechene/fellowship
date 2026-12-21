@@ -151,7 +151,7 @@ export function buildNotes(sources: CopilotSources, me: Friend, today: Date): No
         title: 'Faire la route ensemble ?',
         text: `${friend.name} va aussi à ${event.name}`,
         yes: 'Lui écrire',
-        no: 'Quelqu’un d’autre',
+        no: 'Pas intéressé',
       }))
   })
 
