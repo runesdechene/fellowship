@@ -251,6 +251,14 @@
   min-width: 0;
   font: var(--type-copilot-said);
   color: var(--ink-soft);
+  /* Éthérées : les notes de côté s'effacent, et reprennent corps sous la main (Uriel, 21/12/2026). */
+  opacity: 0.6;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.copilot-aside__note:hover,
+.copilot-aside__note:focus-within {
+  opacity: 0.8;
 }
 
 .copilot-aside__title {
