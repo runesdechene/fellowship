@@ -309,7 +309,8 @@ async function loadDashboard(
 }
 
 /** Les dates de l'acteur actif, pour le copilote. */
-export function useDashboard(actorId: string | null | undefined): DashboardData {
+/** Relu quand `when` change (l'adresse, pour la navigation), sans effacer l'écran affiché. */
+export function useDashboard(actorId: string | null | undefined, when = ''): DashboardData {
   const { key, status } = useRevenueKey()
   const [state, setState] = useState<DashboardData>(EMPTY)
   const loadedFor = useRef<string | null>(null)
@@ -348,7 +349,7 @@ export function useDashboard(actorId: string | null | undefined): DashboardData 
     return () => {
       cancelled = true
     }
-  }, [actorId, key, status])
+  }, [actorId, key, status, when])
 
   return actorId ? state : { ...EMPTY, loading: false }
 }

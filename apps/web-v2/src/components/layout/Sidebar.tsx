@@ -137,10 +137,19 @@ interface SidebarProps {
   onToggle: () => void
   community: NavBadge | null
   explore: NavBadge | null
+  /** Les notes du copilote : un chiffre discret, sans couleur (Uriel, 21/12/2026). */
+  notes: number
   updatesUnread: boolean
 }
 
-export function Sidebar({ collapsed, onToggle, community, explore, updatesUnread }: SidebarProps) {
+export function Sidebar({
+  collapsed,
+  onToggle,
+  community,
+  explore,
+  updatesUnread,
+  notes,
+}: SidebarProps) {
   const ToggleIcon = collapsed ? PanelRightClose : PanelRightOpen
   const { actor, entities } = useAuth()
   const { pathname, search } = useLocation()
@@ -223,6 +232,9 @@ export function Sidebar({ collapsed, onToggle, community, explore, updatesUnread
                     strokeWidth={2}
                     aria-label="Conquérant"
                   />
+                )}
+                {to === '/' && !locked && notes > 0 && (
+                  <span className="sidebar__count">{notes}</span>
                 )}
                 {badge && (
                   <span className="sidebar__count sidebar__count--alert" aria-label={badge.label}>

@@ -16,7 +16,7 @@ import { RobotAwake } from './CopilotRobot'
 import { CopilotScene } from './CopilotScene'
 import { PaymentBanner } from './PaymentBanner'
 import { PhoneInvite } from './PhoneInvite'
-import { useCopilot } from './useCopilot'
+import { useShellCopilot } from './copilotContext'
 
 const SAID_MS = 8000
 /** Un peu plus que la sortie d'une note (--copilot-motion). */
@@ -51,7 +51,7 @@ function Copilot({
   /** Sans Conquérant : Lowe se montre, ce qu'il offre remplace la pile (Uriel, 21/12/2026). */
   locked: boolean
 }) {
-  const { notes, months, ready, failed, said, hush, settled, accept, refuse } = useCopilot()
+  const { notes, months, ready, failed, said, hush, settled, accept, refuse } = useShellCopilot()
   const [leaving, setLeaving] = useState<Leaving[]>([])
 
   useEffect(() => {

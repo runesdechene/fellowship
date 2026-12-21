@@ -150,12 +150,13 @@ interface Said {
   undo: (() => void) | null
 }
 
-export function useCopilot() {
+/** `when` : relu à chaque changement d'adresse, comme les autres pastilles de la coquille. */
+export function useCopilot(when = '') {
   const { actor, person } = useAuth()
   const actorId = actor?.id
   const { conquerant } = usePlan()
-  const dashboard = useDashboard(actorId)
-  const { network, failed: networkFailed } = useNetwork()
+  const dashboard = useDashboard(actorId, when)
+  const { network, failed: networkFailed } = useNetwork(when)
   const go = useTransitionNavigate()
   const { write } = useWrite()
   const [extra, setExtra] = useState<Extra | null>(null)
@@ -163,6 +164,13 @@ export function useCopilot() {
   const [said, setSaid] = useState<Said | null>(null)
   const [settled, setSettled] = useState(0)
   const hush = useCallback(() => setSaid(null), [])
+  // Une autre casquette repart de zéro : ni ses réponses ni son « Annuler » ne passent d'un compte à l'autre.
+  const [answeredFor, setAnsweredFor] = useState(actorId)
+  if (answeredFor !== actorId) {
+    setAnsweredFor(actorId)
+    setAnswered(new Set())
+    setSaid(null)
+  }
 
   useEffect(() => {
     if (!actorId) return
@@ -190,7 +198,7 @@ export function useCopilot() {
     return () => {
       cancelled = true
     }
-  }, [actorId])
+  }, [actorId, when])
 
   const current = extra?.actorId === actorId ? extra : null
   const ready = !dashboard.loading && current !== null && (network !== null || networkFailed)

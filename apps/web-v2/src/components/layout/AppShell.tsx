@@ -12,6 +12,8 @@
  */
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { CopilotContext } from '@/features/copilot/copilotContext'
+import { useCopilot } from '@/features/copilot/useCopilot'
 import { useCommunityNews } from '@/features/community/useCommunityNews'
 import { useNetwork } from '@/features/community/useNetwork'
 import { useExploreNews } from '@/features/explorer/useExploreNews'
@@ -68,6 +70,7 @@ export function AppShell({ children, bare = false }: { children: ReactNode; bare
     ),
   )
   const updatesUnread = useUpdatesUnread(pathname, person?.actor_id)
+  const copilot = useCopilot(pathname)
 
   // Une visite pour l'administration : à l'ouverture et à chaque retour sur l'onglet. La base ne
   // compte une nouvelle visite qu'après 30 minutes d'absence (noter_visite).
@@ -96,26 +99,29 @@ export function AppShell({ children, bare = false }: { children: ReactNode; bare
   // Le fournisseur enveloppe TOUT : la page qui déclare son décor est un
   // enfant, la barre du haut et le mur qui le rendent sont ses frères.
   return (
-    <PageChromeProvider>
-      <div className={collapsed ? 'app-shell app-shell--collapsed' : 'app-shell'}>
-        <Sidebar
-          collapsed={collapsed}
-          onToggle={toggleSidebar}
-          community={community}
-          explore={explore}
-          updatesUnread={updatesUnread}
-        />
-        <main className="app-shell__main">
-          {!bare && <Topbar />}
-          {children}
-        </main>
-        <PosterWall />
-        <TabBar community={community} explore={explore} updatesUnread={updatesUnread} />
-        <InstallInvite />
-        <SearchOverlay />
-        <SujetComposer />
-        <DiscussionDrawer />
-      </div>
-    </PageChromeProvider>
+    <CopilotContext.Provider value={copilot}>
+      <PageChromeProvider>
+        <div className={collapsed ? 'app-shell app-shell--collapsed' : 'app-shell'}>
+          <Sidebar
+            collapsed={collapsed}
+            onToggle={toggleSidebar}
+            community={community}
+            explore={explore}
+            updatesUnread={updatesUnread}
+            notes={copilot.ready ? copilot.notes.length : 0}
+          />
+          <main className="app-shell__main">
+            {!bare && <Topbar />}
+            {children}
+          </main>
+          <PosterWall />
+          <TabBar community={community} explore={explore} updatesUnread={updatesUnread} />
+          <InstallInvite />
+          <SearchOverlay />
+          <SujetComposer />
+          <DiscussionDrawer />
+        </div>
+      </PageChromeProvider>
+    </CopilotContext.Provider>
   )
 }
