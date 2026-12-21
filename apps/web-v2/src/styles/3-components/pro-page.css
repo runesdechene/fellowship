@@ -136,6 +136,31 @@
   gap: var(--space-4);
 }
 
+.plan-card__lowe {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--space-10) var(--space-12);
+  padding: var(--space-14) var(--space-16);
+  border: 1px solid var(--conquerant-rule);
+  border-radius: var(--radius-card);
+  font: var(--type-report-line);
+  color: var(--conquerant-soft);
+}
+
+.plan-card__lowe .copilot-robot {
+  grid-area: auto;
+  width: var(--plan-lowe-face);
+}
+
+.plan-card__lowe b {
+  color: var(--conquerant-ink);
+}
+
+.plan-card__lowe p {
+  grid-column: 1 / -1;
+}
+
 .plan-card__support {
   display: flex;
   gap: var(--space-10);

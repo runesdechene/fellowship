@@ -1278,6 +1278,7 @@
   --pro-check-ink: var(--status-ok-ink);
   /* Conquérant, la carte sombre (maquette « l'offre à trois formules », variante B). */
   --conquerant-surface: var(--ink-950);
+  --plan-lowe-face: 44px; /* la tête de Lowe dans la carte Conquérant */
   --conquerant-line: var(--ink-950);
   --conquerant-ink: var(--cream-50);
   --conquerant-soft: var(--cream-500);

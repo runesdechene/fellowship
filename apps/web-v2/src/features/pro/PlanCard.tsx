@@ -3,7 +3,8 @@
  *            Conquérant, leur prix, leur bouton, leurs avantages.
  * POURQUOI — maquette Claude Design « l'offre à trois formules », variante B (Uriel, 11/12/2026) :
  *            Éclaireur porte le liseré terre ; Conquérant, en carte sombre, au prix de lancement,
- *            pousse vers Éclaireur par contraste et dit ce qui vient sans promettre de date.
+ *            pousse vers Éclaireur par contraste et dit ce qui vient sans promettre de date. Lowe,
+ *            le copilote, y a son encadré (21/12/2026).
  * ATTENTION — le prix vient de lib/pricing.ts (celui que Stripe facture). Le bouton ne se reclique
  *            pas pendant l'ouverture du paiement : un seul appel part. Sans SIREN, le serveur
  *            refuse le paiement : la fenêtre de facturation s'ouvre, puis le paiement repart.
@@ -14,6 +15,7 @@ import { formatFullDate } from '@/lib/dates'
 import { priceLines, type Formule, type Tax } from '@/lib/pricing'
 import { CONQUERANT, COMING } from '@/lib/pro-offer'
 import { openPortal, startCheckout } from '@/lib/stripe'
+import { RobotAwake } from '../copilot/CopilotRobot'
 import { BillingDialog } from '../settings/BillingDialog'
 
 const FREE = [
@@ -195,6 +197,12 @@ export function PaidCard(props: PaidCardProps) {
       <hr className="plan-card__rule" />
       {conquerant ? (
         <>
+          {/* Le copilote est à Conquérant seul (Uriel, 21/12/2026) : il passe en tête. */}
+          <div className="plan-card__lowe">
+            <RobotAwake cheers={0} />
+            <b>Lowe, ton copilote</b>
+            <p>Chaque matin, il trie tes opportunités et te tend la plus urgente.</p>
+          </div>
           <span className="plan-card__group">Tout l’Éclaireur, et :</span>
           <Advantages items={CONQUERANT} />
           <span className="plan-card__group">Les grosses nouveautés, dès leur sortie :</span>
