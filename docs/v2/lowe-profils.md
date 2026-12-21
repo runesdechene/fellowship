@@ -28,17 +28,18 @@ seul compte.
 ## Le profil d'un compte
 
 ```json
-{ "actor_id": "…", "portrait": "…", "likes": ["…"], "avoids": ["…"] }
+{ "actor_id": "…", "portrait": "…", "likes": ["…"] }
 ```
 
 - **`likes`** : les catégories que le compte recherche, de la plus forte à la plus faible, cinq au
   plus. Les signaux, du plus fort au plus faible : une date `inscrit`, une réponse `yes` à Lowe sur un
   festival, une date `en_cours` (dossier envoyé), une date `interesse` (repérée).
-- **`avoids`** : seulement sur un signal net et répété — au moins deux `no` à Lowe sur des festivals de
-  cette catégorie, et aucune date `inscrit` ou `en_cours` dedans. Dans le doute, rien. Un compte
-  nouveau n'écarte rien.
+- **Tu n'écartes rien.** `ecartees` et `aDemander` sont déjà calculés dans chaque dossier, par une règle
+  fixe : trois « non » nets sur une catégorie, et Lowe demande au compte si elle l'intéresse toujours ;
+  seul un « non » à cette question l'écarte (Uriel, 21/12/2026). Le script les recopie dans le profil.
+  Ne mets jamais dans `likes` une catégorie de `ecartees`.
 - **`refuse`** veut dire que l'organisateur a refusé l'exposant : ce n'est **pas** un goût. **`annule`**
-  ne dit rien non plus. Ne t'en sers ni pour aimer ni pour écarter.
+  ne dit rien non plus. Ne t'en sers pas pour aimer.
 - **Les catégories s'écrivent exactement comme dans `vocabulaire`.** La base mélange deux écritures
   pour une même catégorie (`Médiéval` et `fete-medievale`, `Geek` et `geek`, `Marché de Noël` et
   `marche-noel`…) : mets **les deux** écritures quand elles existent, sinon la moitié des festivals

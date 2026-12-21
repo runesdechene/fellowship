@@ -20,6 +20,7 @@ const EMPTY: CopilotSources = {
   suggestions: [],
   fresh: [],
   toFollow: [],
+  tastes: [],
 }
 const build = (sources: Partial<CopilotSources>) => buildNotes({ ...EMPTY, ...sources }, me, TODAY)
 const pay = (id: string, input: Partial<DossierInput>) => ({

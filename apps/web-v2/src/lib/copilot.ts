@@ -12,6 +12,7 @@ import { balanceOf, type DossierInput } from './dossiers'
 import type { Friend, GoingFriend } from './friends'
 import { formatEuros } from './money'
 import { reasonText, type Suggestion } from './suggestions'
+import type { Category } from './copilot-tastes'
 
 /** Ce qu'une note montre d'un festival : son affiche, et sa fiche au besoin. */
 export interface NoteEvent {
@@ -22,7 +23,8 @@ export interface NoteEvent {
 }
 
 /** Ce que fait le bouton principal. */
-export type NoteKind = 'payment' | 'apply' | 'friend' | 'report' | 'road' | 'suggestion' | 'meet'
+export type NoteKind =
+  'payment' | 'apply' | 'friend' | 'report' | 'road' | 'suggestion' | 'meet' | 'taste'
 
 export interface Note {
   /** Stable d'une visite à l'autre : c'est lui qu'on retient après « Plus tard ». */
@@ -49,6 +51,8 @@ export interface CopilotSources {
   fresh: (NoteEvent & { startDate: string; endDate: string })[]
   /** Les comptes que je connais peut-être (accounts_to_follow). */
   toFollow: (Friend & { reason: FollowReason })[]
+  /** Les catégories refusées trois fois : Lowe demande avant de les écarter (le profil du matin). */
+  tastes: Category[]
 }
 
 /** La route se prépare dans les trois mois, pas avant. */
@@ -177,6 +181,23 @@ export function buildNotes(sources: CopilotSources, me: Friend, today: Date): No
       no: 'Pas pour moi',
     }))
 
+  const tastes = sources.tastes.map<Note>((category) => ({
+    id: `taste:${category.slug}`,
+    kind: 'taste',
+    // L'affiche de la catégorie, comme sur une fiche sans image.
+    event: {
+      id: `taste:${category.slug}`,
+      name: category.name,
+      imageUrl: null,
+      tags: [category.slug],
+    },
+    faces: [],
+    title: `${category.name}, ça t’intéresse toujours ?`,
+    text: 'Tu as dit non à trois festivals de ce genre. Je continue à t’en proposer ?',
+    yes: 'Oui, toujours',
+    no: 'Plus maintenant',
+  }))
+
   const meet = sources.toFollow.map<Note>(({ reason, ...account }) => ({
     id: `meet:${account.id}`,
     kind: 'meet',
@@ -194,6 +215,8 @@ export function buildNotes(sources: CopilotSources, me: Friend, today: Date): No
     ...requests,
     ...reports,
     ...road.slice(0, 1),
+    // La question passe avant les idées : sa réponse change celles qui suivent.
+    ...tastes,
     ...suggestions,
     ...fresh,
     ...meet,

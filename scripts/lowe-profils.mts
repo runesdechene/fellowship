@@ -8,14 +8,19 @@
  *            copilot_profiles. Rien d'autre ne part vers Claude que des festivals, des catégories, des
  *            villes et des réponses : ni e-mail, ni téléphone. Un profil de plus de 7 jours est ignoré
  *            par l'app : on refait donc tout profil de plus de 5 jours, même sans nouveauté.
+ *            Ce qu'un compte écarte ne se devine pas : trois « non » nets sur une catégorie, et Lowe
+ *            lui demande si elle l'intéresse encore (note « taste ») ; seul un « non » à cette
+ *            question l'écarte (Uriel, 21/12/2026). Ce calcul est fait ici, jamais par Claude.
  *
  *   node --env-file=.env scripts/lowe-profils.mts dossiers              écrit les dossiers du jour
+ *   node --env-file=.env scripts/lowe-profils.mts dossiers --tous       tous les comptes (règle changée)
  *   node --env-file=.env scripts/lowe-profils.mts enregistre --essai    vérifie profils.json sans écrire
  *   node --env-file=.env scripts/lowe-profils.mts enregistre            enregistre profils.json
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createClient } from '@supabase/supabase-js'
+import { tastes } from '../apps/web-v2/src/lib/copilot-tastes.ts'
 
 // Dans le dépôt, ignoré par Git : la tâche planifiée y lit et y écrit sans sortir du projet.
 const DOSSIER = join(process.cwd(), '.lowe')
@@ -74,6 +79,23 @@ async function dossiers() {
   const admises = new Set(categories.flatMap((t) => [t.slug, t.name]))
   const vocabulaire = [...new Set(evenements.flatMap((e) => e.tags ?? []))].filter((t) => admises.has(t)).sort()
   const connues = (tags: string[] | null) => (tags ?? []).filter((t) => admises.has(t))
+  /** Les catégories à demander et celles écartées, par la règle de l'app (lib/copilot-tastes.ts). */
+  function gouts(id: string) {
+    const siens = reponses
+      .filter((r) => r.actor_id === id)
+      .map((r) => ({
+        kind: r.kind,
+        noteId: r.note_id,
+        answer: r.answer,
+        answeredAt: r.answered_at,
+        tags: festival.get(r.note_id.split(':')[1] ?? '')?.tags ?? [],
+      }))
+    const tenues = participations
+      .filter((p) => p.actor_id === id && (p.status === 'inscrit' || p.status === 'en_cours'))
+      .flatMap((p) => festival.get(p.event_id)?.tags ?? [])
+    const { avoids, ask } = tastes(categories, siens, tenues)
+    return { ecartees: avoids, aDemander: ask }
+  }
 
   // La dernière activité de chaque compte : une date posée, une réponse à Lowe, un abonnement.
   const activite = new Map<string, string>()
@@ -87,7 +109,7 @@ async function dossiers() {
   const dejaFait = new Map(profils.map((p) => [p.actor_id, p]))
   const aFaire = [...activite].filter(([id, quand]) => {
     const profil = dejaFait.get(id)
-    return compte.has(id) && (!profil || profil.updated_at < limite || profil.updated_at < quand)
+    return compte.has(id) && (process.argv.includes('--tous') || !profil || profil.updated_at < limite || profil.updated_at < quand)
   })
 
   const fiche = (id: string) => {
@@ -117,6 +139,8 @@ async function dossiers() {
         }),
       abonnements: suivis.filter((s) => s.follower_actor === id).length,
       profil_actuel: dejaFait.get(id)?.profile ?? null,
+      // Calculés ici, recopiés tels quels dans le profil : Claude n'écarte jamais rien.
+      ...gouts(id),
     }
   })
 
@@ -131,14 +155,15 @@ interface Profil {
   portrait: string
   likes: string[]
   avoids: string[]
+  ask: { slug: string; name: string }[]
 }
 
 async function enregistre(essai: boolean) {
   const { vocabulaire, comptes } = JSON.parse(readFileSync(DOSSIERS, 'utf8')) as {
     vocabulaire: string[]
-    comptes: { actor_id: string }[]
+    comptes: { actor_id: string; ecartees: string[]; aDemander: { slug: string; name: string }[] }[]
   }
-  const attendus = new Set(comptes.map((c) => c.actor_id))
+  const attendus = new Map(comptes.map((c) => [c.actor_id, c]))
   const connus = new Set(vocabulaire)
   const lus: unknown = JSON.parse(readFileSync(PROFILS, 'utf8'))
   if (!Array.isArray(lus)) throw new Error('profils.json doit être une liste')
@@ -149,10 +174,11 @@ async function enregistre(essai: boolean) {
     const id = String(brut.actor_id ?? '')
     const mots = (champ: string) => (Array.isArray(brut[champ]) ? (brut[champ] as unknown[]).map(String) : null)
     const likes = mots('likes')
-    const avoids = mots('avoids')
+    const dossier = attendus.get(id)
+    const avoids = dossier?.ecartees ?? []
     const portrait = typeof brut.portrait === 'string' ? brut.portrait.trim() : ''
     if (!attendus.has(id)) erreurs.push(`${id || '(sans id)'} : compte absent des dossiers du jour`)
-    else if (!likes || !avoids) erreurs.push(`${id} : likes et avoids doivent être des listes`)
+    else if (!likes) erreurs.push(`${id} : likes doit être une liste`)
     else if (!portrait || portrait.length > PORTRAIT_MAX) erreurs.push(`${id} : portrait vide ou de plus de ${PORTRAIT_MAX} caractères`)
     // Un portrait ne cite jamais d'adresse : ce serait du texte d'un dossier recopié tel quel.
     else if (/https?:|www\.|@/i.test(portrait)) erreurs.push(`${id} : portrait avec une adresse ou un @`)
@@ -161,7 +187,7 @@ async function enregistre(essai: boolean) {
       const lesDeux = likes.filter((t) => avoids.includes(t))
       if (inconnues.length) erreurs.push(`${id} : catégories inconnues ${inconnues.join(', ')}`)
       else if (lesDeux.length) erreurs.push(`${id} : aimées et écartées à la fois ${lesDeux.join(', ')}`)
-      else profils.push({ actor_id: id, portrait, likes, avoids })
+      else profils.push({ actor_id: id, portrait, likes, avoids, ask: dossier?.aDemander ?? [] })
     }
   }
   if (erreurs.length) throw new Error(`Rien n'est enregistré :\n${erreurs.join('\n')}`)

@@ -230,11 +230,25 @@ export function useCopilot() {
           suggestions: current.suggestions,
           fresh: current.fresh,
           toFollow: current.toFollow,
+          tastes: (current.profile?.ask ?? []).filter(
+            (category) => !current.answers.some((a) => a.noteId === `taste:${category.slug}`),
+          ),
         },
         { id: actor.id, name: actor.label, avatarUrl: actor.avatarUrl },
         new Date(),
       ),
-      current.profile,
+      current.profile && {
+        ...current.profile,
+        // Un « Plus maintenant » compte dès la visite suivante, sans attendre la routine du matin.
+        avoids: [
+          ...current.profile.avoids,
+          ...current.profile.ask
+            .filter((c) =>
+              current.answers.some((a) => a.noteId === `taste:${c.slug}` && a.answer === 'no'),
+            )
+            .flatMap((c) => [c.slug, c.name]),
+        ],
+      },
     )
     return (
       built
@@ -330,6 +344,9 @@ export function useCopilot() {
           yes(() => followFriend(actorId, face.id)),
         )
         break
+      case 'taste':
+        settle(note, 'C’est noté, je continue.', () => remember(actorId, note, 'yes', null))
+        break
       case 'suggestion':
         settle(
           note,
@@ -361,6 +378,8 @@ export function useCopilot() {
       settle(note, 'C’est noté.', () =>
         andRemember(dismissSuggestion(actorId, eventId), () => remember(actorId, note, 'no', null)),
       )
+    else if (note.kind === 'taste')
+      settle(note, 'Je ne t’en proposerai plus.', () => remember(actorId, note, 'no', null))
     else if (note.kind === 'road') putOff(note, 'no', ROAD_DAYS, 'C’est noté.')
     else if (note.kind === 'meet') putOff(note, 'no', MEET_DAYS, 'C’est noté.')
     else putOff(note, 'later', LATER_DAYS, 'À dans 3 jours.')

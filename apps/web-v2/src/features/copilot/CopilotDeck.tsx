@@ -15,7 +15,7 @@ import type { Note, NoteKind } from '@/lib/copilot'
 import { RobotAsleep } from './CopilotRobot'
 
 /** Les notes dont le « non » écarte pour de bon. */
-const REFUSALS: ReadonlySet<NoteKind> = new Set(['suggestion', 'meet', 'road'])
+const REFUSALS: ReadonlySet<NoteKind> = new Set(['suggestion', 'meet', 'road', 'taste'])
 
 /** Celle qu'on lit, et deux bords dessous. */
 const SHOWN = 3

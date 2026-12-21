@@ -20,10 +20,13 @@ const note = (id: string, kind: Note['kind'], tags: string[] = []): Note => ({
 
 describe('readProfile', () => {
   it('ne lit qu’un profil de la semaine, en gardant les seuls mots', () => {
-    expect(readProfile({ likes: ['geek', 3], avoids: 'x' }, '2026-12-20T05:00:00Z', NOW)).toEqual({
-      likes: ['geek'],
-      avoids: [],
-    })
+    expect(
+      readProfile(
+        { likes: ['geek', 3], avoids: 'x', ask: [{ slug: 'geek', name: 'Geek' }, { slug: 1 }] },
+        '2026-12-20T05:00:00Z',
+        NOW,
+      ),
+    ).toEqual({ likes: ['geek'], avoids: [], ask: [{ slug: 'geek', name: 'Geek' }] })
     expect(readProfile({ likes: ['geek'] }, '2026-12-01T05:00:00Z', NOW)).toBeNull()
     expect(readProfile(null, '2026-12-20T05:00:00Z', NOW)).toBeNull()
   })
@@ -38,7 +41,7 @@ describe('withProfile', () => {
       note('geek', 'suggestion', ['geek']),
       note('lina', 'meet'),
     ]
-    const sorted = withProfile(notes, { likes: ['geek'], avoids: ['fete-medievale'] })
+    const sorted = withProfile(notes, { likes: ['geek'], avoids: ['fete-medievale'], ask: [] })
     expect(sorted.map((item) => item.id)).toEqual(['payer', 'geek', 'marché', 'lina'])
     expect(withProfile(notes, null)).toBe(notes)
   })

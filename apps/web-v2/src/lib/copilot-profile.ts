@@ -7,11 +7,14 @@
  *            une tâche (payer, candidater) ne se cache jamais derrière un goût.
  */
 import type { Note } from './copilot'
+import type { Category } from './copilot-tastes'
 import { addDays } from './dates'
 
 export interface CopilotProfile {
   likes: string[]
   avoids: string[]
+  /** Les catégories que Lowe doit demander avant de les écarter (lib/copilot-tastes.ts). */
+  ask: Category[]
 }
 
 /** Au-delà, la routine ne tourne plus : Lowe retombe sur ses règles. */
@@ -24,7 +27,14 @@ export function readProfile(raw: unknown, updatedAt: string, now: Date): Copilot
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return null
   if (new Date(updatedAt) < addDays(now, -FRESH_DAYS)) return null
   const profile = raw as Record<string, unknown>
-  return { likes: words(profile.likes), avoids: words(profile.avoids) }
+  const ask = Array.isArray(profile.ask)
+    ? profile.ask.flatMap((item: unknown) => {
+        if (typeof item !== 'object' || item === null) return []
+        const { slug, name } = item as Record<string, unknown>
+        return typeof slug === 'string' && typeof name === 'string' ? [{ slug, name }] : []
+      })
+    : []
+  return { likes: words(profile.likes), avoids: words(profile.avoids), ask }
 }
 
 /** Les idées écartées par le profil partent ; les autres passent par ordre de goût. */
