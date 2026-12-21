@@ -49,6 +49,8 @@ export function RobotAwake({ cheers }: { cheers: number }) {
         </g>
         <path className="robot-mouth" d="M88 97q6 5 12 0" />
       </svg>
+      <span className="copilot-robot__hand" />
+      <span className="copilot-robot__hand copilot-robot__hand--right" />
     </div>
   )
 }

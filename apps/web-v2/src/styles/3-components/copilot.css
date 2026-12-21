@@ -267,6 +267,11 @@
   width: 100%;
 }
 
+/* Les mains ne se voient que sur téléphone, où Lowe dépasse des notes. */
+.copilot-robot__hand {
+  display: none;
+}
+
 .copilot-robot__face--glad {
   animation: robot-glad var(--duration-entrance) var(--ease-out);
 }
@@ -466,10 +471,29 @@
     column-gap: var(--space-12);
   }
 
+  /* La tête passe derrière la première note, les mains sur son bord (Uriel, 21/12/2026). */
   .copilot-robot {
+    position: relative;
     grid-area: 1 / 2 / 3 / 3;
     width: var(--space-80);
-    margin-bottom: calc(-1 * var(--space-24));
+    margin-bottom: calc(-1 * var(--space-32));
+  }
+
+  .copilot-robot__hand {
+    position: absolute;
+    z-index: 11;
+    bottom: 1px;
+    left: 1px;
+    display: block;
+    width: 18px;
+    height: 14px;
+    border: 1px solid var(--robot-line);
+    border-radius: var(--round-10);
+    background: linear-gradient(var(--robot-light), var(--robot-shade));
+  }
+
+  .copilot-robot__hand--right {
+    left: 61px;
   }
 
   .copilot__signature {
