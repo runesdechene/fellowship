@@ -100,20 +100,20 @@ const DAY = {
 }
 type Palette = typeof DAY
 const NIGHT: Palette = {
-  sky: '#ebe3cf',
-  far: '#2e3b33',
-  mid: '#25332b',
-  verge: '#3b372f',
-  field: '#18251e',
-  line: '#8d877b',
-  wall: '#5c5349',
-  roof: '#6e3a20',
+  sky: '#ece9f5',
+  far: '#2b2f4d',
+  mid: '#232744',
+  verge: '#38334f',
+  field: '#171a31',
+  line: '#8b88ad',
+  wall: '#4f4a6b',
+  roof: '#5d3a55',
   door: '#e3a85f',
-  spire: '#3f3730',
-  bush: '#34472f',
-  trunk: '#2a221a',
-  poplar: '#2b3e2d',
-  body: '#d6cdbf',
+  spire: '#373152',
+  bush: '#2d3454',
+  trunk: '#221e33',
+  poplar: '#272e4c',
+  body: '#d2cde0',
   lamp: '#ffd391',
   night: true,
 }
@@ -270,7 +270,7 @@ function drive(element: HTMLCanvasElement, g: CanvasRenderingContext2D, motor: M
     const y = height - (height < 270 ? 206 : 232)
     const offset = distance * 38
     if (c.night)
-      for (const [sx, sy] of STARS) ball('rgb(235 227 207 / 70%)', width * sx, y - sy, 1.2)
+      for (const [sx, sy] of STARS) ball('rgb(236 233 245 / 70%)', width * sx, y - sy, 1.2)
     ball(c.sky, width * 0.74, y - 18, Math.min(c.night ? 30 : 44, width * (c.night ? 0.07 : 0.1)))
     ground(y - 4, distance * 4 + 300, 2, c.far)
     along(y + 22, distance * 13, 1, 96, village)
