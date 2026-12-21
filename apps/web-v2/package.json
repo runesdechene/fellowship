@@ -1,7 +1,7 @@
 {
   "name": "web-v2",
   "private": true,
-  "version": "3.52.20",
+  "version": "3.52.21",
   "type": "module",
   "scripts": {
     "dev": "vite",
