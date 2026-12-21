@@ -90,6 +90,7 @@ const DAY = {
   wall: '#f4e8d8',
   roof: '#b4622f',
   door: '#6b5244',
+  spire: '#6b5244',
   bush: '#6f8a5c',
   trunk: '#4a3a2c',
   poplar: '#486a4c',
@@ -108,6 +109,7 @@ const NIGHT: Palette = {
   wall: '#5c5349',
   roof: '#6e3a20',
   door: '#e3a85f',
+  spire: '#3f3730',
   bush: '#34472f',
   trunk: '#2a221a',
   poplar: '#2b3e2d',
@@ -194,7 +196,7 @@ function drive(element: HTMLCanvasElement, g: CanvasRenderingContext2D, motor: M
   const village = (n: number) => {
     if (n === 3) {
       box(c.wall, -5, -30, 11, 36)
-      triangle(c.roof, [-7, -30, 0.5, -48, 8, -30])
+      triangle(c.spire, [-7, -30, 0.5, -48, 8, -30])
       g.translate(19, 2)
       house()
       g.translate(-42, 3)
