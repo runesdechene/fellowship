@@ -39,14 +39,15 @@ const NIGHT: Colors = {
   gravel: '#2b323d',
 }
 
-// Au-delà de 1160, la maquette s'arrêtait : la montagne redescend vers les collines.
+// Au-delà de 1160, la maquette s'arrêtait : la montagne redescend en pente douce jusque sous les
+// collines du milieu, sinon son bout se voit coupé net quand le camion repart.
 const MOUNT = new Path2D(
-  'M690 158L790 92L850 46L884 74L918 60L962 26L1030 90L1090 118L1160 112L1260 130L1380 150V240H690Z',
+  'M690 158L790 92L850 46L884 74L918 60L962 26L1030 90L1090 118L1160 112L1400 150L1640 190V240H690Z',
 )
 const SNOW = new Path2D(
   'M850 46L872 64L860 62L851 70L842 62L832 66ZM962 26L990 52L976 50L964 60L952 50L938 56Z',
 )
-const MOUNT2 = new Path2D('M760 158L860 104L930 128L1010 96L1120 150L1160 146L1300 160V240H760Z')
+const MOUNT2 = new Path2D('M760 158L860 104L930 128L1010 96L1120 150L1160 146L1560 190V240H760Z')
 const PINES = new Path2D(
   [
     [712, 30],
