@@ -285,6 +285,8 @@
   /* Le décor du bas : le paysage est dessiné, la frise posée sur la route, en blanc translucide. */
   --copilot-scene-height: clamp(300px, 37svh, 400px);
   --copilot-scene-height-phone: 262px;
+  /* Le champ du bas du dessin (field de CopilotScene.tsx) : il continue sous la barre d'onglets. */
+  --copilot-ground: #d3c3a1;
   --copilot-scene-pull: -40px; /* le ciel passe sous le bas de la pile */
   --copilot-route-width: min(var(--width-content), 100% - var(--space-40));
   --copilot-route-bottom: var(--space-16);
@@ -2228,6 +2230,7 @@
    se voit la nuit. L'attribut `data-theme` est posé par lib/theme.ts : le choix de l'interrupteur,
    ou à défaut le réglage de l'appareil. */
 :root[data-theme='dark'] {
+  --copilot-ground: #1b2029;
   --copilot-route-bar: rgb(255 255 255 / 15%);
   --copilot-route-bar-hover: rgb(255 255 255 / 27%);
   --copilot-route-bar-empty: rgb(255 255 255 / 25%);

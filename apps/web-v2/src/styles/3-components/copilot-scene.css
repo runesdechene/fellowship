@@ -106,13 +106,20 @@
 }
 
 @media (width <= 760px) {
+  /* Le champ passe sous la barre d'onglets : pas de bande de fond entre les deux (Uriel, 21/12/2026). */
   .copilot-scene {
-    height: var(--copilot-scene-height-phone);
+    height: calc(var(--copilot-scene-height-phone) + var(--tab-bar-height));
+    margin-bottom: calc(-1 * var(--tab-bar-height));
     border-radius: 0;
+    background: var(--copilot-ground);
+  }
+
+  .copilot-scene__canvas {
+    height: var(--copilot-scene-height-phone);
   }
 
   .copilot-scene__route {
-    bottom: var(--copilot-route-bottom-phone);
+    bottom: calc(var(--copilot-route-bottom-phone) + var(--tab-bar-height));
   }
 
   .season-chart {
