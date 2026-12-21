@@ -14,6 +14,7 @@ import { useLocation, useSearchParams } from 'react-router-dom'
 import { Avatar } from '@/components/ui/Avatar'
 import { OfficialBadge } from '@/components/ui/OfficialBadge'
 import { useAuth } from '@/lib/auth'
+import { useHome } from '@/lib/useHome'
 import { conversationTone } from '@/lib/discussions'
 import { officialFirst } from '@/lib/officials'
 import { useOfficials } from '@/lib/useOfficials'
@@ -27,6 +28,7 @@ export const NEW_SUJET_PARAM = 'sujet'
 export function StoryBar() {
   const { actor } = useAuth()
   const { pathname } = useLocation()
+  const { home } = useHome()
   const bar = useStoryBar()
   const styles = useTagStyles()
   const officials = useOfficials()
@@ -42,7 +44,7 @@ export function StoryBar() {
   )
 
   // Une barre qui n'a pas pu se charger se tait plutôt que de prétendre qu'il n'y a aucun sujet.
-  if (!actor || pathname !== '/' || bar.status === 'failed') return null
+  if (!actor || pathname !== home || bar.status === 'failed') return null
 
   const open = (key: string, value: string) => {
     const next = new URLSearchParams(params)

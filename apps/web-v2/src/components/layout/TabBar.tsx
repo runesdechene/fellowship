@@ -25,6 +25,7 @@ import {
   Shield,
   Store,
   Users,
+  Lock,
 } from 'lucide-react'
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { NavLink, useMatch } from 'react-router-dom'
@@ -37,6 +38,7 @@ import { useAuth } from '@/lib/auth'
 import { useTransitionNavigate } from '@/lib/navigation'
 import type { NavBadge } from '@/lib/network'
 import { usePlan } from '@/lib/usePlan'
+import { useHome } from '@/lib/useHome'
 import { InstallMenuItem } from './InstallMenuItem'
 
 // Explorer à la loupe, pile au centre, comme Instagram ; « + » reste en haut (maquette 2779:470,
@@ -63,6 +65,7 @@ export function TabBar({
   const conversation = useMatch('/messages/:id')
   const chatting = !!conversation && conversation.params.id !== 'nouveau'
   const { pro } = usePlan()
+  const { copilot } = useHome()
   const { actor, actors, entities, person, switchActor, signOut } = useAuth()
   const go = useTransitionNavigate()
   // Les mêmes accès que la barre latérale : sa vitrine, et l'administration pour un admin.
@@ -211,17 +214,27 @@ export function TabBar({
       >
         {TABS.map(({ to, label, Icon }) => {
           const badge = to === '/communaute' ? community : to === '/festivals' ? explore : null
+          // Sans Conquérant, le copilote est flouté, à sa propre adresse (Uriel, 21/12/2026).
+          const locked = to === '/' && copilot !== '/'
           const content = (
             <>
               <Icon size={22} strokeWidth={1.75} />
               <span>{label}</span>
               {badge && <span className="tab-bar__dot" aria-label={badge.label} />}
+              {locked && (
+                <Lock
+                  className="tab-bar__lock"
+                  size={11}
+                  strokeWidth={2.4}
+                  aria-label="Conquérant"
+                />
+              )}
             </>
           )
           return (
             <NavLink
               key={label}
-              to={to}
+              to={to === '/' ? copilot : to}
               end={to === '/'}
               className={({ isActive }) =>
                 isActive ? 'tab-bar__item tab-bar__item--active' : 'tab-bar__item'

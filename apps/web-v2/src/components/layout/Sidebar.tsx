@@ -25,6 +25,7 @@ import {
   Settings,
   SquareKanban,
   House,
+  Lock,
   Store,
   Tag,
   Sunrise,
@@ -33,6 +34,7 @@ import {
   Users,
   ArrowLeftRight,
 } from 'lucide-react'
+import { useHome } from '@/lib/useHome'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { isAdminPath } from '@/lib/admin-mode'
 import {
@@ -142,6 +144,7 @@ export function Sidebar({ collapsed, onToggle, community, explore, updatesUnread
   const ToggleIcon = collapsed ? PanelRightClose : PanelRightOpen
   const { actor, entities } = useAuth()
   const { pathname, search } = useLocation()
+  const { copilot } = useHome()
   const items = navFor(entities.find((entity) => entity.actor_id === actor?.id)?.public_slug)
   const adminMode = isAdminPath(pathname)
   const reportingMode = isReportingPath(pathname)
@@ -207,10 +210,20 @@ export function Sidebar({ collapsed, onToggle, community, explore, updatesUnread
         <nav className="sidebar__nav">
           {items.map(({ to, label, Icon }) => {
             const badge = to === '/communaute' ? community : to === '/festivals' ? explore : null
+            // Sans Conquérant, le copilote est flouté, à sa propre adresse (Uriel, 21/12/2026).
+            const locked = to === '/' && copilot !== '/'
             const content = (
               <>
                 <Icon className="sidebar__item-icon" size={24} strokeWidth={1.75} />
                 <span className="sidebar__item-label">{label}</span>
+                {locked && (
+                  <Lock
+                    className="sidebar__lock"
+                    size={14}
+                    strokeWidth={2}
+                    aria-label="Conquérant"
+                  />
+                )}
                 {badge && (
                   <span className="sidebar__count sidebar__count--alert" aria-label={badge.label}>
                     {badge.text}
@@ -222,7 +235,7 @@ export function Sidebar({ collapsed, onToggle, community, explore, updatesUnread
             return (
               <NavLink
                 key={label}
-                to={to}
+                to={to === '/' ? copilot : to}
                 end={to === '/'}
                 className={({ isActive }) =>
                   isActive ? 'sidebar__item sidebar__item--active' : 'sidebar__item'

@@ -9,6 +9,7 @@
  */
 import { useEffect, useState } from 'react'
 import { useAuth } from '@/lib/auth'
+import { usePlan } from '@/lib/usePlan'
 import { CopilotDeck, type Leaving } from './CopilotDeck'
 import { RobotAwake } from './CopilotRobot'
 import { CopilotScene } from './CopilotScene'
@@ -22,6 +23,7 @@ const LEAVE_MS = 800
 
 export function CopilotPage() {
   const { actor, entities } = useAuth()
+  const { conquerant } = usePlan()
   const unpaid = entities.some(
     (entity) => entity.actor_id === actor?.id && entity.subscription_status === 'past_due',
   )
@@ -31,6 +33,7 @@ export function CopilotPage() {
       name={actor?.label ?? ''}
       logo={actor?.avatarUrl ?? null}
       unpaidId={unpaid && actor ? actor.id : null}
+      locked={!conquerant}
     />
   )
 }
@@ -39,10 +42,13 @@ function Copilot({
   name,
   logo,
   unpaidId,
+  locked,
 }: {
   name: string
   logo: string | null
   unpaidId: string | null
+  /** Sans Conquérant : Lowe se montre, ses notes restent floues (Uriel, 21/12/2026). */
+  locked: boolean
 }) {
   const { notes, months, ready, failed, said, hush, settled, accept, refuse } = useCopilot()
   const [leaving, setLeaving] = useState<Leaving[]>([])
@@ -104,6 +110,7 @@ function Copilot({
             <CopilotDeck
               notes={notes}
               leaving={leaving}
+              locked={locked}
               onAccept={(note) => {
                 if (accept(note)) setLeaving((cards) => [...cards, { note, later: false }])
               }}

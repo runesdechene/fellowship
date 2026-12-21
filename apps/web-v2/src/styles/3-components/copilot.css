@@ -236,6 +236,32 @@
   margin-top: var(--space-16);
 }
 
+/* Sans Conquérant : on voit la vraie note, sans pouvoir la lire. */
+.copilot-note__words--veiled {
+  filter: blur(var(--pro-veil-blur));
+  user-select: none;
+}
+
+.copilot-note__invitation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12) var(--space-16);
+  margin-top: var(--space-16);
+}
+
+.copilot-rest .copilot-note__invitation {
+  justify-content: center;
+}
+
+.copilot-note__lock {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font: var(--type-copilot-text);
+  color: var(--ink-title);
+}
+
 /* Avec leur icône, les deux réponses tiennent encore sur une ligne. */
 .copilot-note__actions .button {
   gap: var(--space-8);
@@ -482,7 +508,8 @@
   }
 
   /* Les deux réponses se partagent la largeur, sous le pouce. */
-  .copilot-note__actions {
+  .copilot-note__actions,
+  .copilot-note__invitation {
     grid-column: 1 / -1;
   }
 

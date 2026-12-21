@@ -126,6 +126,17 @@
   display: none;
 }
 
+/* Le copilote sans Conquérant : un cadenas discret, au bout de la ligne. */
+.sidebar__lock {
+  flex: none;
+  margin-left: auto;
+  color: var(--ink-soft);
+}
+
+.app-shell--collapsed .sidebar__lock {
+  display: none;
+}
+
 .sidebar__item:hover {
   background-color: var(--surface-nav-hover);
   color: var(--ink-title);

@@ -1,8 +1,9 @@
 # features/copilot — le copilote
 
-L'accueil de l'app (`/`) : une seule chose à faire à la fois. Il a remplacé le tableau de bord le
+L'accueil de l'app (`/`) pour un Conquérant ; sans Conquérant, `/copilote`, notes floutées (21/12/2026) : une seule chose à faire à la fois. Il a remplacé le tableau de bord le
 20/12/2026. Maquette du même jour : la pile de notes blanches et le robot, rien d'autre.
 
+- `CopilotRoutes.tsx` — `/` et `/copilote` selon le forfait : l'accueil d'un Conquérant ; sans lui, le calendrier, et le copilote aux notes floutées.
 - `CopilotPage.tsx` — l'écran : le bonjour, le mot qui suit une réponse et « Annuler », la pile.
 - `CopilotDeck.tsx` — la pile : la note du dessus se lit, les suivantes dépassent, la réglée part.
 - `CopilotRobot.tsx` — le robot, réveillé derrière la note ou endormi quand tout est en ordre.

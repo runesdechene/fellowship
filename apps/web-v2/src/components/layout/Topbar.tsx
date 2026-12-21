@@ -18,6 +18,7 @@ import { NotificationBell } from '@/features/notifications/NotificationBell'
 import { useTransitionNavigate, useViewTransition } from '@/lib/navigation'
 import { usePageChrome } from '@/lib/page-chrome'
 import { usePlan } from '@/lib/usePlan'
+import { useHome } from '@/lib/useHome'
 import { TopbarSearch } from './TopbarSearch'
 
 /**
@@ -46,6 +47,7 @@ export function Topbar() {
   const navigate = useNavigate()
   const { pro } = usePlan()
   const { key, pathname } = useLocation()
+  const { home } = useHome()
   const transition = useViewTransition()
   // « default » : la première entrée de l'onglet — aucune page de l'application avant elle.
   const firstPage = key === 'default'
@@ -78,7 +80,7 @@ export function Topbar() {
           téléphone, la barre latérale disparaît : la marque monte en haut à gauche, écrite comme
           sur la landing (Uriel, 19/10/2026), et ramène à l'accueil. */}
       {!back &&
-        (pathname === '/' ? (
+        (pathname === home ? (
           <StoryBar />
         ) : (
           <Link to="/" className="topbar__home" aria-label="Fellowship, copilote">
