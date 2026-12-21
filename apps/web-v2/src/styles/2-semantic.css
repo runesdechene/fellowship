@@ -258,6 +258,10 @@
      LE COPILOTE (maquette du 20/12/2026) : une pile de notes et son robot. Il garde son gris la nuit.
      ====================================================================== */
   --copilot-note-width: 580px;
+  --copilot-offer-width: 440px; /* sans Conquérant : la liste de Lowe, sans cadre */
+  --copilot-offer-icon: 44px;
+  --type-copilot-offer-title: var(--weight-semibold) var(--size-16) / var(--leading-snug)
+    var(--family-sans);
   --copilot-note-line: var(--line-card);
   --copilot-note-shadow: 0 12px 28px -18px rgb(0 0 0 / 18%);
   --copilot-poster-height: clamp(170px, 40svh - 130px, 250px);

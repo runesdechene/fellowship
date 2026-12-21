@@ -73,11 +73,17 @@ function Copilot({
           {ready && (notes.length > 0 || locked) && (
             <>
               <RobotAwake cheers={settled} />
-              <p className="copilot__signature">Lowe, ton copilote</p>
+              {!locked && <p className="copilot__signature">Lowe, ton copilote</p>}
             </>
           )}
           <h1 className={said ? 'copilot__greeting copilot__greeting--away' : 'copilot__greeting'}>
-            Bonjour, <b>{name}</b>
+            {locked ? (
+              'Adopte Lowe, ton copilote'
+            ) : (
+              <>
+                Bonjour, <b>{name}</b>
+              </>
+            )}
           </h1>
           <div role="status" className="copilot__status">
             {said && (
@@ -93,8 +99,8 @@ function Copilot({
           </div>
           {ready && notes.length > 0 && (
             <p className="copilot__count">
-              J’ai {notes.length === 1 ? 'une chose' : `${notes.length} choses`} pour toi
-              aujourd’hui.
+              {locked ? 'Il a déjà' : 'J’ai'}{' '}
+              {notes.length === 1 ? 'une chose' : `${notes.length} choses`} pour toi aujourd’hui.
             </p>
           )}
         </header>

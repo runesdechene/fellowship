@@ -1,37 +1,64 @@
 /**
- * QUOI     — sans Conquérant, à la place de la pile : ce que Lowe fait pour un exposant, et le
- *            bouton vers Conquérant.
- * POURQUOI — Uriel, 21/12/2026 : les notes floutées ne donnaient pas envie ; on dit plutôt ce que
- *            le copilote offre, sous Lowe qui annonce combien de choses il a déjà pour le compte.
+ * QUOI     — sans Conquérant, sous « Adopte Lowe, ton copilote » : pourquoi l'adopter, en cinq
+ *            lignes, et « Voir les formules ».
+ * POURQUOI — Uriel, 21/12/2026 : une page qui donne envie, sans cadre, une liste avec de belles
+ *            icônes et un bouton épuré.
  */
-import { Check, Lock } from 'lucide-react'
+import { AlarmClock, Sunrise, Tent, Users, Wallet, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { useTransitionNavigate } from '@/lib/navigation'
 
-const OFFERS = [
-  'Chaque matin, la seule chose à faire avant qu’il soit trop tard',
-  'Les dossiers qui ferment et les acomptes à régler',
-  'Les festivals qui ressemblent aux tiens, dès qu’ils arrivent',
-  'Les amis qui vont au même festival que toi',
-  'Lowe retient tes goûts et trie ses idées pour toi',
+const REASONS: { Icon: LucideIcon; tone: string; title: string; text: string }[] = [
+  {
+    Icon: Sunrise,
+    tone: 'ocre',
+    title: 'Une seule chose à faire, chaque matin',
+    text: 'Lowe trie ta journée et te tend la plus urgente.',
+  },
+  {
+    Icon: AlarmClock,
+    tone: 'brique',
+    title: 'Les dossiers avant qu’ils ferment',
+    text: 'Il te rappelle chaque candidature à temps.',
+  },
+  {
+    Icon: Wallet,
+    tone: 'sauge',
+    title: 'Tes acomptes à jour',
+    text: 'Ce qui reste à payer, au moment de le régler.',
+  },
+  {
+    Icon: Tent,
+    tone: 'terre',
+    title: 'Des festivals faits pour toi',
+    text: 'Il repère ceux qui ressemblent à tes dates.',
+  },
+  {
+    Icon: Users,
+    tone: 'bleu',
+    title: 'Tes amis sur la route',
+    text: 'Il te dit qui va au même festival que toi.',
+  },
 ]
 
 export function CopilotOffer() {
   const go = useTransitionNavigate()
   return (
-    <section className="copilot-offer" aria-label="Ce que fait Lowe">
+    <section className="copilot-offer" aria-label="Pourquoi adopter Lowe">
       <ul className="copilot-offer__list">
-        {OFFERS.map((offer) => (
-          <li key={offer}>
-            <Check size={16} strokeWidth={2} aria-hidden="true" />
-            {offer}
+        {REASONS.map(({ Icon, tone, title, text }) => (
+          <li key={title} className={`copilot-offer__reason copilot-offer__reason--${tone}`}>
+            <span className="copilot-offer__icon">
+              <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
+            </span>
+            <span>
+              <b className="copilot-offer__title">{title}</b>
+              <span className="copilot-offer__text">{text}</span>
+            </span>
           </li>
         ))}
       </ul>
-      <Button variant="pro" onClick={() => go('/pro')}>
-        <Lock size={16} strokeWidth={2} aria-hidden="true" />
-        Les voir avec Conquérant
-      </Button>
+      <Button onClick={() => go('/pro')}>Voir les formules</Button>
     </section>
   )
 }

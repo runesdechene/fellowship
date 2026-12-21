@@ -515,43 +515,81 @@
   }
 }
 
-/* --- Sans Conquérant : ce que Lowe fait, à la place de la pile ------------------------------- */
+/* --- Sans Conquérant : pourquoi adopter Lowe, sans cadre ----------------------------------- */
 .copilot-offer {
   display: flex;
   flex-direction: column;
-  gap: var(--space-22);
-  width: min(var(--copilot-note-width), 100%);
-  margin-block: var(--space-24) var(--space-40);
-  padding: var(--space-26);
-  border: 1px solid var(--copilot-note-line);
-  border-radius: var(--radius-card);
-  background: var(--surface-card);
-  box-shadow: var(--copilot-note-shadow);
+  align-items: center;
+  gap: var(--space-32);
+  width: min(var(--copilot-offer-width), 100%);
+  margin-block: var(--space-32) var(--space-40);
 }
 
 .copilot-offer__list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-12);
-  font: var(--type-copilot-text);
+  gap: var(--space-20);
+  width: 100%;
+}
+
+.copilot-offer__reason {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+.copilot-offer__reason--ocre {
+  --reason-ink: var(--tone-ocre-ink);
+  --reason-surface: var(--tone-ocre-surface);
+}
+
+.copilot-offer__reason--brique {
+  --reason-ink: var(--tone-brique-ink);
+  --reason-surface: var(--tone-brique-surface);
+}
+
+.copilot-offer__reason--sauge {
+  --reason-ink: var(--tone-sauge-ink);
+  --reason-surface: var(--tone-sauge-surface);
+}
+
+.copilot-offer__reason--terre {
+  --reason-ink: var(--tone-terre-ink);
+  --reason-surface: var(--tone-terre-surface);
+}
+
+.copilot-offer__reason--bleu {
+  --reason-ink: var(--tone-bleu-ink);
+  --reason-surface: var(--tone-bleu-surface);
+}
+
+.copilot-offer__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--copilot-offer-icon);
+  height: var(--copilot-offer-icon);
+  border-radius: var(--radius-card);
+  background: var(--reason-surface);
+  color: var(--reason-ink);
+}
+
+.copilot-offer__title {
+  display: block;
+  font: var(--type-copilot-offer-title);
   color: var(--ink-title);
 }
 
-.copilot-offer__list li {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-12);
-}
-
-.copilot-offer__list svg {
-  flex: none;
-  margin-top: var(--space-4);
-  color: var(--pro-check-ink);
+.copilot-offer__text {
+  display: block;
+  margin-top: var(--space-2);
+  font: var(--type-copilot-text);
+  color: var(--ink-soft);
 }
 
 @media (width <= 760px) {
   .copilot-offer {
-    padding: var(--space-22);
+    align-items: stretch;
   }
 
   .copilot-offer .button {
