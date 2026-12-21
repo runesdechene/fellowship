@@ -1,5 +1,6 @@
 /**
- * QUOI     — ouvrir la conversation à deux avec un ami, un festival joint au besoin.
+ * QUOI     — ouvrir la conversation avec un ami, ou un groupe avec plusieurs, un festival joint
+ *            au besoin.
  * POURQUOI — « Écrire » sur une vitrine (WriteButton) et dans le fil de Ma communauté (FeedItem).
  *            À deux, la conversation est unique (la base l'impose) : écrire rouvre l'existante.
  *            Le festival passe par l'adresse (`?festival=`), que la conversation lit (Conversation).
@@ -17,11 +18,16 @@ export function useWrite() {
   const { pathname } = useLocation()
   const [busy, setBusy] = useState(false)
 
-  async function write(actorId: string, eventId?: string) {
+  /** Plusieurs destinataires : un groupe, nommé `title` (le copilote, « Y aller en groupe ? »). */
+  async function write(others: string | string[], eventId?: string, title = '') {
     if (!actor || busy) return
     setBusy(true)
     try {
-      const id = await openConversation(actor.id, [actorId], '')
+      const id = await openConversation(
+        actor.id,
+        typeof others === 'string' ? [others] : others,
+        title,
+      )
       const query = eventId ? `?${FESTIVAL_PARAM}=${eventId}` : ''
       go(`/messages/${id}${query}`, { state: { from: pathname } })
     } catch {

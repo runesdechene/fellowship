@@ -89,7 +89,8 @@ export function CopilotDeck({ notes, leaving, onAccept, onRefuse }: CopilotDeckP
             <div className="copilot-note__words">
               {note.event && note.faces.length > 0 && (
                 <div className="copilot-note__faces">
-                  {note.faces.map((face) => (
+                  {/* Un groupe montre ses quatre premiers visages, pas une file. */}
+                  {note.faces.slice(0, 4).map((face) => (
                     <Avatar key={face.id} src={face.avatarUrl} name={face.name} />
                   ))}
                 </div>

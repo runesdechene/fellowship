@@ -137,22 +137,34 @@ export function buildNotes(sources: CopilotSources, me: Friend, today: Date): No
       ]
     : []
 
-  // Une note par ami : refuser l'un laisse proposer l'autre (Uriel, 21/12/2026). Le copilote n'en
-  // montre qu'une à la fois, celle de la date la plus proche (useCopilot).
+  // Une seule question par festival : un ami, la route à deux ; plusieurs, un groupe avec tous.
+  // « Pas intéressé » tait le festival entier (Uriel, 21/12/2026 : pas vingt fois la même question).
+  // Le copilote n'en montre qu'une à la fois, celle de la date la plus proche (useCopilot).
   const road = sources.dates.flatMap<Note>(({ event, confirmed, daysAway, friends }) => {
     if (!confirmed || daysAway < 0 || daysAway > ROAD_DAYS) return []
-    return friends
-      .filter((going) => !going.applied)
-      .map<Note>((friend) => ({
-        id: `road:${event.id}:${friend.id}`,
-        kind: 'road',
-        event,
-        faces: [me, friend],
-        title: 'Faire la route ensemble ?',
-        text: `${friend.name} va aussi à ${event.name}`,
-        yes: 'Lui écrire',
-        no: 'Pas intéressé',
-      }))
+    const going = friends.filter((friend) => !friend.applied)
+    const [first, second] = going
+    if (!first) return []
+    const base = { id: `road:${event.id}`, kind: 'road' as const, event, no: 'Pas intéressé' }
+    if (!second)
+      return [
+        {
+          ...base,
+          faces: [me, first],
+          title: 'Faire la route ensemble ?',
+          text: `${first.name} va aussi à ${event.name}`,
+          yes: 'Lui écrire',
+        },
+      ]
+    return [
+      {
+        ...base,
+        faces: [me, ...going],
+        title: 'Y aller en groupe ?',
+        text: `${groupNames(going.map((friend) => friend.name))} vont aussi à ${event.name}`,
+        yes: 'Créer le groupe',
+      },
+    ]
   })
 
   const suggestions = sources.suggestions.map<Note>((item) => ({
@@ -221,4 +233,10 @@ export function buildNotes(sources: CopilotSources, me: Friend, today: Date): No
     ...fresh,
     ...meet,
   ]
+}
+
+/** « Lina et Tom », « Lina, Tom et Zoé », « Lina, Tom et 3 autres ». */
+function groupNames(names: string[]): string {
+  if (names.length <= 3) return names.slice(0, -1).join(', ') + ' et ' + names.slice(-1).join('')
+  return `${names.slice(0, 2).join(', ')} et ${String(names.length - 2)} autres`
 }

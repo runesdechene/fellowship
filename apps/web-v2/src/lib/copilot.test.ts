@@ -77,7 +77,7 @@ describe('buildNotes', () => {
     expect(notes[1]?.text).toBe('tard, avant le 1er avril')
   })
 
-  it('propose une route par ami pas encore inscrit, dans les trois mois', () => {
+  it('propose la route avec un ami pas encore inscrit, dans les trois mois', () => {
     const date = (id: string, daysAway: number, applied = false) => ({
       event: event(id),
       confirmed: true,
@@ -85,7 +85,23 @@ describe('buildNotes', () => {
       friends: [{ ...lina, applied }],
     })
     const dates = [date('incertain', 10, true), date('a', 40), date('b', 50), date('loin', 120)]
-    expect(build({ dates }).map((note) => note.id)).toEqual(['road:a:lina', 'road:b:lina'])
+    expect(build({ dates }).map((note) => note.id)).toEqual(['road:a', 'road:b'])
+  })
+
+  it('propose un seul groupe quand plusieurs amis vont au même festival', () => {
+    const friend = (name: string) => ({ id: name, name, avatarUrl: null, applied: false })
+    const dates = [
+      {
+        event: event('Fest'),
+        confirmed: true,
+        daysAway: 30,
+        friends: ['Lina', 'Tom', 'Zoé', 'Max'].map(friend),
+      },
+    ]
+    const notes = build({ dates })
+    expect(notes.map((note) => note.id)).toEqual(['road:Fest'])
+    expect(notes[0]?.text).toBe('Lina, Tom et 2 autres vont aussi à Fest')
+    expect(notes[0]?.yes).toBe('Créer le groupe')
   })
 
   it('fait passer l’argent et les dates limites avant les idées', () => {

@@ -377,10 +377,14 @@ export function useCopilot(when = '') {
         noted()
         go(`/bilans/${eventId}`)
         return false
-      case 'road':
+      case 'road': {
         noted()
-        if (face) void write(face.id, eventId)
+        // Le premier visage est le mien ; les autres sont les amis, un seul ou tout le groupe.
+        const friends = note.faces.slice(1).map((friend) => friend.id)
+        if (friends.length > 1) void write(friends, eventId, note.event?.name ?? '')
+        else if (face) void write(face.id, eventId)
         return false
+      }
     }
     setSettled((count) => count + 1)
     return true
