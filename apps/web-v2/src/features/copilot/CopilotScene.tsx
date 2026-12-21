@@ -2,7 +2,8 @@
  * QUOI     — le décor du bas de l'accueil : un camion aménagé roule à travers les collines, et la
  *            frise des douze mois à venir posée sur la route, un lien par mois vers le calendrier.
  * POURQUOI — maquette du copilote (20/12/2026, Uriel : « en bas, la déco avec la frise annuelle ») :
- *            plus il reste de notes, plus les collines sont raides ; une réponse donne un coup
+ *            plus il reste de notes, plus les collines sont raides ; plus la frise compte de dates,
+ *            plus le camion file (Uriel, 21/12/2026 : « ce serait motivant ») ; une réponse donne un coup
  *            d'accélérateur ; quand tout est en ordre, le camion file au camp du bord du lac et
  *            s'y installe (`copilotCamp.ts`, Uriel 21/12/2026) ; une note qui revient le fait repartir.
  * ATTENTION — le dessin (canvas) est décoratif ; la frise porte seule le sens. Les teintes sont
@@ -27,10 +28,16 @@ interface CopilotSceneProps {
 
 export function CopilotScene({ months, load, settled, logo }: CopilotSceneProps) {
   const canvas = useRef<HTMLCanvasElement>(null)
-  const state = useRef<Motor>({ target: load, boost: 0, logo: null })
+  const state = useRef<Motor>({ target: load, boost: 0, pace: 1, logo: null })
+  const booked = months.reduce((sum, month) => sum + month.count, 0)
   useEffect(() => {
     state.current.target = load
   }, [load])
+
+  useEffect(() => {
+    // Sans date, il flâne ; vers dix dates, il roule deux fois plus vite, et plafonne là.
+    state.current.pace = 0.6 + 1.4 * Math.min(1, booked / 10)
+  }, [booked])
 
   useEffect(() => {
     if (settled > 0) state.current.boost = 1
@@ -95,6 +102,8 @@ export function CopilotScene({ months, load, settled, logo }: CopilotSceneProps)
 interface Motor {
   target: number
   boost: number
+  /** L'allure de croisière, tirée des dates de la frise. */
+  pace: number
   /** Chargé : il remplace la fenêtre arrière. */
   logo: HTMLImageElement | null
 }
@@ -322,7 +331,7 @@ function drive(element: HTMLCanvasElement, g: CanvasRenderingContext2D, motor: M
     if (left <= 0) rest = Math.min(3.5, rest + dt)
     // Une note revient : il range le camp, deux fois plus vite qu'il ne l'a monté, puis repart.
     else if (!camping) rest = Math.max(0, rest - dt * 2)
-    speed += ((camping ? 4 : rest > 0 ? 0 : 1) - speed) * Math.min(1, dt * 1.6)
+    speed += ((camping ? 4 : rest > 0 ? 0 : motor.pace) - speed) * Math.min(1, dt * 1.6)
     // Un freinage constant : il se pose pile à sa place, en ~3 s.
     speed = Math.min(speed, Math.sqrt(2.7 * Math.max(0, left)))
     distance += Math.min(dt * (camping ? 1 : 1 + motor.boost * 3.2) * speed, left)
