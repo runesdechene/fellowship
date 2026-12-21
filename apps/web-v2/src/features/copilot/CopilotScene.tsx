@@ -313,7 +313,9 @@ function drive(element: HTMLCanvasElement, g: CanvasRenderingContext2D, motor: M
     const offset = distance * 38
     if (c.night)
       for (const [sx, sy] of STARS) ball('rgb(236 233 245 / 70%)', width * sx, y - sy, 1.2)
-    ball(c.sky, width * 0.74, y - 18, Math.min(c.night ? 30 : 44, width * (c.night ? 0.07 : 0.1)))
+    const sun = Math.min(c.night ? 30 : 44, width * (c.night ? 0.07 : 0.1))
+    // Sur téléphone, le dessin est bas : l'astre descend pour ne pas toucher le bord.
+    ball(c.sky, width * 0.74, Math.max(y - 18, sun + 4), sun)
     ground(y - 4, distance * 4 + 300, 2, c.far)
     along(y + 22, distance * 13, 1, 96, village)
     ground(y + 22, distance * 13, 1, c.mid)
