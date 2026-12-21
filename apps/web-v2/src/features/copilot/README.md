@@ -9,6 +9,7 @@ L'accueil de l'app (`/`) pour un Conquérant ; sans Conquérant, `/copilote`, no
 - `CopilotDeck.tsx` — la pile : la note du dessus se lit, les suivantes dépassent, la réglée part.
 - `CopilotRobot.tsx` — le robot, réveillé derrière la note ou endormi quand tout est en ordre.
 - `useCopilot.ts` — les données, et ce que fait chaque réponse.
+- `copilotLoad.ts` — ce que le copilote lit en plus du tableau de bord, et la pile du jour, figée à la première ouverture (table `copilot_days`).
 - `copilotAnswers.ts` — les écritures en base, chacune avec de quoi l'annuler.
 - `copilotNews.ts` — les nouvelles du réseau glissées dans la pile : festivals ajoutés, comptes à connaître, et les festivals écartés du mois, qu'on peut reprendre.
 - `useDashboard.ts` — les dates à venir, leurs dossiers et le dernier bilan vide (hérité du tableau de bord).

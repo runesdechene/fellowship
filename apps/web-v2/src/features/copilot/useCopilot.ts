@@ -12,7 +12,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNetwork } from '@/features/community/useNetwork'
 import { useWrite } from '@/features/discussions/useWrite'
 import { useAuth } from '@/lib/auth'
-import { aboutNote, buildNotes, type CopilotSources, type Note } from '@/lib/copilot'
+import { aboutNote, buildNotes, type Note } from '@/lib/copilot'
 import {
   recentChoices,
   setAside,
@@ -20,11 +20,10 @@ import {
   type Answer,
   type AnswerKind,
 } from '@/lib/copilot-memory'
-import { readProfile, stillToAsk, withProfile, type CopilotProfile } from '@/lib/copilot-profile'
-import { addDays, todayIso } from '@/lib/dates'
+import { stillToAsk, withProfile } from '@/lib/copilot-profile'
+import { addDays } from '@/lib/dates'
 import { eventPath } from '@/lib/event-path'
 import { useTransitionNavigate } from '@/lib/navigation'
-import { must, supabase } from '@/lib/supabase'
 import { usePlan } from '@/lib/usePlan'
 import {
   andRemember,
@@ -37,9 +36,8 @@ import {
   undismiss,
   type Undo,
 } from './copilotAnswers'
-import { loadFresh, loadRefused, loadToFollow } from './copilotNews'
+import { failedExtra, fixDay, loadExtra, type Extra } from './copilotLoad'
 import { useDashboard } from './useDashboard'
-import { loadSuggestions, type ShownSuggestion } from './useSuggestions'
 
 /** « Plus tard » : la note revient au bout d'une semaine (Uriel, 21/12/2026). */
 const LATER_DAYS = 7
@@ -50,70 +48,6 @@ const without = (ids: ReadonlySet<string>, id: string) =>
 const MEET_DAYS = 60
 /** « Je pars seul » vaut pour cette date : la note ne revient pas avant qu'elle soit passée. */
 const ROAD_DAYS = 120
-
-interface Extra {
-  actorId: string
-  marked: CopilotSources['marked']
-  suggestions: ShownSuggestion[]
-  fresh: CopilotSources['fresh']
-  toFollow: CopilotSources['toFollow']
-  answers: Answer[]
-  profile: CopilotProfile | null
-  failed: boolean
-}
-
-async function loadExtra(actorId: string): Promise<Extra> {
-  const [response, found, fresh, refused, toFollow, answers, profile] = await Promise.all([
-    supabase
-      .from('participations')
-      .select('events!inner(id, name, image_url, tags, registration_deadline)')
-      .eq('actor_id', actorId)
-      .eq('status', 'interesse')
-      .gte('events.registration_deadline', todayIso()),
-    loadSuggestions(actorId),
-    loadFresh(actorId),
-    loadRefused(actorId),
-    loadToFollow(actorId),
-    supabase
-      .from('copilot_answers')
-      .select('note_id, answer, until, answered_at')
-      .eq('actor_id', actorId),
-    supabase
-      .from('copilot_profiles')
-      .select('profile, updated_at')
-      .eq('actor_id', actorId)
-      .maybeSingle(),
-  ])
-  const written = must(profile)
-  const marked = must(response).flatMap(({ events: event }) =>
-    event.registration_deadline
-      ? [
-          {
-            id: event.id,
-            name: event.name,
-            imageUrl: event.image_url,
-            tags: event.tags,
-            deadline: event.registration_deadline,
-          },
-        ]
-      : [],
-  )
-  return {
-    actorId,
-    marked,
-    suggestions: found?.items ?? [],
-    fresh: [...fresh, ...refused],
-    toFollow,
-    answers: must(answers).map((row) => ({
-      noteId: row.note_id,
-      answer: row.answer,
-      until: row.until,
-      answeredAt: row.answered_at,
-    })),
-    profile: written && readProfile(written.profile, written.updated_at, new Date()),
-    failed: false,
-  }
-}
 
 /** Le mot qui suit une réponse ; sans `undo`, il ne s'annule pas (une écriture ratée). */
 interface Said {
@@ -159,16 +93,7 @@ export function useCopilot(when = '') {
       try {
         next = await loadExtra(id)
       } catch {
-        next = {
-          actorId: id,
-          marked: [],
-          suggestions: [],
-          fresh: [],
-          toFollow: [],
-          answers: [],
-          profile: null,
-          failed: true,
-        }
+        next = failedExtra(id)
       }
       if (cancelled) return
       setExtra(next)
@@ -242,6 +167,8 @@ export function useCopilot(when = '') {
     )
     const pile = built
       .filter((note) => !answered.has(note.id) && (!quiet.has(note.id) || recalled.has(note.id)))
+      // La pile du jour est figée : ce qui arrive dans la journée attend demain, sauf une note reprise.
+      .filter((note) => !current.day || current.day.includes(note.id) || recalled.has(note.id))
       // Un seul compte à connaître par visite, même après une réponse : pas de défilé de profils.
       .filter(
         (note, index, all) =>
@@ -282,6 +209,26 @@ export function useCopilot(when = '') {
     told,
     upcoming,
   ])
+
+  // La première ouverture du jour fige la pile, pour tous les appareils (Uriel, 21/12/2026).
+  const unfixed = conquerant && ready && !failed && actorId && current.day === null
+  useEffect(() => {
+    if (!unfixed) return
+    let cancelled = false
+    fixDay(
+      actorId,
+      notes.map((note) => note.id),
+    ).then(
+      (day) => {
+        if (cancelled) return
+        setExtra((loaded) => (loaded?.actorId === actorId ? { ...loaded, day } : loaded))
+      },
+      () => undefined, // pas écrite : la pile reste calculée, comme avant, jusqu'à la prochaine ouverture
+    )
+    return () => {
+      cancelled = true
+    }
+  }, [unfixed, actorId, notes])
 
   function bringBack(id: string) {
     setAnswered((ids) => without(ids, id))

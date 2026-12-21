@@ -67,6 +67,8 @@ export function CopilotDeck(props: CopilotDeckProps) {
             <h2 className="copilot-note__title" tabIndex={-1}>
               Tout est en ordre.
             </h2>
+            {/* La pile est celle du jour : rien ne revient avant demain (Uriel, 21/12/2026). */}
+            <p className="copilot-rest__aside">Reviens demain, je t’aurai préparé la suite.</p>
             {aside.length > 0 && (
               <>
                 <p className="copilot-rest__aside">

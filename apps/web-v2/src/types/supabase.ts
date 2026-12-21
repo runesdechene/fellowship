@@ -570,6 +570,36 @@ export type Database = {
           },
         ]
       }
+      copilot_days: {
+        Row: {
+          actor_id: string
+          created_at: string
+          day: string
+          note_ids: string[]
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id: string
+          created_at?: string
+          day: string
+          note_ids: string[]
+        }
+        Update: {
+          actor_id?: string
+          created_at?: string
+          day?: string
+          note_ids?: string[]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "copilot_days_actor_id_fkey"
+            columns: ["actor_id"]
+            isOneToOne: false
+            referencedRelation: "actors"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       copilot_profiles: {
         Row: {
           actor_id: string
@@ -1348,6 +1378,31 @@ export type Database = {
           position?: number
           question?: string
           visible?: boolean
+        }
+        Relationships: []
+      }
+      festival_propositions: {
+        Row: {
+          created_at: string
+          fiche: NonNullable<Json>
+          id: string
+          refusee_le: string | null
+          sources: string[]
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          fiche: NonNullable<Json>
+          id?: string
+          refusee_le?: string | null
+          sources: string[]
+        }
+        Update: {
+          created_at?: string
+          fiche?: NonNullable<Json>
+          id?: string
+          refusee_le?: string | null
+          sources?: string[]
         }
         Relationships: []
       }
@@ -3714,6 +3769,15 @@ export type Database = {
         Returns: undefined
       }
       department_code: { Args: { raw: string }; Returns: string }
+      email_reseau: {
+        Args: { p_since: string }
+        Returns: {
+          dates: number
+          people: Json
+          pro: boolean
+          token: string
+        }[]
+      }
       ensure_referral_code: {
         Args: { p_base_code: string; p_entity_id: string }
         Returns: string
@@ -3801,6 +3865,7 @@ export type Database = {
         Args: { p_debut: string; p_fin: string; p_hash: string }
         Returns: Json
       }
+      festivals_lancer_email: { Args: { p_test?: string }; Returns: undefined }
       friend_requests: {
         Args: { p_actor: string }
         Returns: {
@@ -4073,6 +4138,7 @@ export type Database = {
         Args: { p_actor: string; p_others: string[]; p_title?: string }
         Returns: string
       }
+      person_is_pro: { Args: { p_person: string }; Returns: boolean }
       peut_ecrire: {
         Args: { p_actor: string; p_other: string }
         Returns: boolean
@@ -4251,7 +4317,10 @@ export type Database = {
           tags: string[]
         }[]
       }
-      send_daily_new_events: { Args: Record<PropertyKey, never>; Returns: number }
+      send_daily_new_events: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       send_deadline_reminders: {
         Args: Record<PropertyKey, never>
         Returns: number
@@ -4312,6 +4381,7 @@ export type Database = {
         Args: { p_actor: string; p_message: string }
         Returns: undefined
       }
+      valider_festival: { Args: { p_id: string }; Returns: string }
       version_evenement: {
         Args: { p_version: number }
         Returns: {
@@ -4369,7 +4439,6 @@ export type Database = {
         | "new_edition"
         | "friend_added_event"
         | "weekly_new_events"
-        | "daily_new_events"
         | "suggestion"
         | "app_update"
         | "app_update_reply"
@@ -4377,6 +4446,7 @@ export type Database = {
         | "welcome"
         | "mention"
         | "new_message"
+        | "daily_new_events"
       participation_status:
         | "interesse"
         | "inscrit"
@@ -4540,7 +4610,6 @@ export const Constants = {
         "new_edition",
         "friend_added_event",
         "weekly_new_events",
-        "daily_new_events",
         "suggestion",
         "app_update",
         "app_update_reply",
@@ -4548,6 +4617,7 @@ export const Constants = {
         "welcome",
         "mention",
         "new_message",
+        "daily_new_events",
       ],
       participation_status: [
         "interesse",
