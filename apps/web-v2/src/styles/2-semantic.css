@@ -293,6 +293,7 @@
   --type-copilot-title-phone: var(--weight-medium) var(--size-23) / 1.12 var(--family-brand);
   --type-copilot-text: var(--weight-regular) var(--size-16) / 1.55 var(--family-sans);
   --type-copilot-text-phone: var(--weight-regular) var(--size-15) / 1.55 var(--family-sans);
+  --type-copilot-pace: var(--weight-regular) var(--size-13) / 1.4 var(--family-sans);
   --type-copilot-said: var(--weight-regular) var(--size-14) / var(--leading-snug) var(--family-sans);
   --type-copilot-snore: var(--weight-semibold) var(--size-20) / 1 var(--family-brand);
   /* Le décor du bas : le paysage est dessiné, la frise posée sur la route, en blanc translucide. */

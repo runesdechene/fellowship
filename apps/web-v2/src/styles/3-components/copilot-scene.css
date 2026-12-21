@@ -43,6 +43,14 @@
   margin-inline: auto;
 }
 
+/* Ce qui règle la vitesse du camion, dit sous la frise. */
+.copilot-scene__pace {
+  margin: var(--copilot-route-label-gap) 0 0;
+  font: var(--type-copilot-pace);
+  color: var(--copilot-route-ink-pale);
+  text-align: center;
+}
+
 /* --- La frise ------------------------------------------------------------- */
 .season-chart {
   display: flex;

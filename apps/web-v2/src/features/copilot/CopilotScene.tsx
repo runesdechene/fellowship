@@ -3,7 +3,8 @@
  *            frise des douze mois à venir posée sur la route, un lien par mois vers le calendrier.
  * POURQUOI — maquette du copilote (20/12/2026, Uriel : « en bas, la déco avec la frise annuelle ») :
  *            plus il reste de notes, plus les collines sont raides ; plus la frise compte de dates,
- *            plus le camion file (Uriel, 21/12/2026 : « ce serait motivant ») ; une réponse donne un coup
+ *            plus le camion file, et à vingt il devient une fusée (Uriel, 21/12/2026 : « ce serait
+ *            motivant ») ; une réponse donne un coup
  *            d'accélérateur ; quand tout est en ordre, le camion file au camp du bord du lac et
  *            s'y installe (`copilotCamp.ts`, Uriel 21/12/2026) ; une note qui revient le fait repartir.
  * ATTENTION — le dessin (canvas) est décoratif ; la frise porte seule le sens. Les teintes sont
@@ -14,6 +15,7 @@ import { useEffect, useRef, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { formatMonthLabel, formatMonthShort } from '@/lib/dates'
 import { campAwning, campGround, campLake, campMountains } from './copilotCamp'
+import { ROCKET_DATES, rocketLift, rocketTrail } from './copilotRocket'
 import type { MonthBucket } from './useDashboard'
 
 interface CopilotSceneProps {
@@ -28,15 +30,18 @@ interface CopilotSceneProps {
 
 export function CopilotScene({ months, load, settled, logo }: CopilotSceneProps) {
   const canvas = useRef<HTMLCanvasElement>(null)
-  const state = useRef<Motor>({ target: load, boost: 0, pace: 1, logo: null })
+  const state = useRef<Motor>({ target: load, boost: 0, pace: 1, rocket: false, logo: null })
   const booked = months.reduce((sum, month) => sum + month.count, 0)
   useEffect(() => {
     state.current.target = load
   }, [load])
 
   useEffect(() => {
-    // Sans date, il flâne ; à dix, il roule deux fois plus vite ; à vingt, c'est une fusée (Uriel).
-    state.current.pace = booked <= 10 ? 0.6 + 0.14 * booked : Math.min(6, 2 + 0.4 * (booked - 10))
+    // Chaque date le pousse un peu plus (Uriel : « c'est progressif ») : il flâne sans date, va deux
+    // fois plus vite à dix, six fois à vingt, et plafonne à trente.
+    const pace = 0.6 + 0.14 * Math.min(booked, 10) + 0.4 * Math.max(0, Math.min(booked, 20) - 10)
+    state.current.pace = pace + 0.2 * Math.max(0, Math.min(booked, 30) - 20)
+    state.current.rocket = booked >= ROCKET_DATES
   }, [booked])
 
   useEffect(() => {
@@ -69,29 +74,36 @@ export function CopilotScene({ months, load, settled, logo }: CopilotSceneProps)
   return (
     <section className="copilot-scene" aria-label="Ma saison">
       <canvas ref={canvas} className="copilot-scene__canvas" aria-hidden="true" />
-      <div className="copilot-scene__route season-chart">
-        {months.map((month, index) => {
-          const classes = ['season-chart__column']
-          if (month.count === 0) classes.push('season-chart__column--empty')
-          if (index === 0) classes.push('season-chart__column--current')
-          const ratio = max > 1 && month.count > 0 ? (month.count - 1) / (max - 1) : 0
-          return (
-            <Link
-              key={month.key}
-              className={classes.join(' ')}
-              to={`/calendrier?mois=${month.key}`}
-              aria-label={`${formatMonthLabel(month.date)}, ${month.count || 'aucune'} date${month.count > 1 ? 's' : ''}`}
-            >
-              <span
-                className="season-chart__bar"
-                style={{ '--bar-ratio': String(ratio) } as CSSProperties}
+      <div className="copilot-scene__route">
+        <div className="season-chart">
+          {months.map((month, index) => {
+            const classes = ['season-chart__column']
+            if (month.count === 0) classes.push('season-chart__column--empty')
+            if (index === 0) classes.push('season-chart__column--current')
+            const ratio = max > 1 && month.count > 0 ? (month.count - 1) / (max - 1) : 0
+            return (
+              <Link
+                key={month.key}
+                className={classes.join(' ')}
+                to={`/calendrier?mois=${month.key}`}
+                aria-label={`${formatMonthLabel(month.date)}, ${month.count || 'aucune'} date${month.count > 1 ? 's' : ''}`}
               >
-                {month.count > 0 && <span className="season-chart__value">{month.count}</span>}
-              </span>
-              <span className="season-chart__month">{formatMonthShort(month.date)}</span>
-            </Link>
-          )
-        })}
+                <span
+                  className="season-chart__bar"
+                  style={{ '--bar-ratio': String(ratio) } as CSSProperties}
+                >
+                  {month.count > 0 && <span className="season-chart__value">{month.count}</span>}
+                </span>
+                <span className="season-chart__month">{formatMonthShort(month.date)}</span>
+              </Link>
+            )
+          })}
+        </div>
+        <p className="copilot-scene__pace">
+          {booked >= ROCKET_DATES
+            ? 'Plus de vingt dates cette saison : le camion décolle.'
+            : 'Plus ta saison compte de dates, plus le camion file.'}
+        </p>
       </div>
     </section>
   )
@@ -104,6 +116,8 @@ interface Motor {
   boost: number
   /** L'allure de croisière, tirée des dates de la frise. */
   pace: number
+  /** Vingt dates et plus : l'habit de fusée. */
+  rocket: boolean
   /** Chargé : il remplace la fenêtre arrière. */
   logo: HTMLImageElement | null
 }
@@ -253,8 +267,9 @@ function drive(element: HTMLCanvasElement, g: CanvasRenderingContext2D, motor: M
       g.fill()
     }
   }
-  const van = (offset: number) => {
+  const van = (offset: number, ms: number) => {
     campAwning(g, c.body, rest)
+    if (motor.rocket && motor.target > 0) rocketTrail(g, c.night, ms)
     box('#8a5a38', -44, -76, 20, 10)
     box('#d79a55', -22, -73, 16, 7)
     box('#5c5650', -50, -67, 56, 2.5)
@@ -373,7 +388,13 @@ function drive(element: HTMLCanvasElement, g: CanvasRenderingContext2D, motor: M
     g.save()
     g.translate(x, road(x) + 3)
     g.rotate(Math.atan((road(x + 37) - road(x - 37)) / 74))
-    van(offset)
+    // La fusée lève le nez, en pivotant sur la roue arrière.
+    if (motor.rocket && motor.target > 0) {
+      g.translate(-36, 2)
+      g.rotate((rocketLift(ms) * Math.PI) / 180)
+      g.translate(36, -3)
+    }
+    van(offset, ms)
     g.restore()
   }
 
