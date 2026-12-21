@@ -18,7 +18,9 @@ const NEAR = 1.1
 const DAY = {
   mount: '#e3dacb',
   mount2: '#d9cfbf',
-  snow: '#fbf8f3',
+  // Un blanc froid, et son flanc à l'ombre : le blanc chaud de la maquette se perdait dans le ciel.
+  snow: '#eef2f3',
+  shade: '#d9e0e3',
   pine: '#cdc4b4',
   lake: '#dde3e1',
   glint: '#eef1ef',
@@ -31,6 +33,7 @@ const NIGHT: Colors = {
   mount: '#303846',
   mount2: '#283040',
   snow: '#8c95a4',
+  shade: '#6f7888',
   pine: '#222a36',
   lake: '#1a2029',
   glint: '#e6eaf0',
@@ -47,6 +50,7 @@ const MOUNT = new Path2D(
 const SNOW = new Path2D(
   'M850 46L872 64L860 62L851 70L842 62L832 66ZM962 26L990 52L976 50L964 60L952 50L938 56Z',
 )
+const SHADE = new Path2D('M850 46L872 64L860 62L851 70ZM962 26L990 52L976 50L964 60Z')
 const MOUNT2 = new Path2D('M760 158L860 104L930 128L1010 96L1120 150L1160 146L1560 190V240H760Z')
 const PINES = new Path2D(
   [
@@ -113,6 +117,8 @@ export function campMountains(
   g.fill(MOUNT)
   g.fillStyle = c.snow
   g.fill(SNOW)
+  g.fillStyle = c.shade
+  g.fill(SHADE)
   g.fillStyle = c.mount2
   g.fill(MOUNT2)
   g.fillStyle = c.pine
