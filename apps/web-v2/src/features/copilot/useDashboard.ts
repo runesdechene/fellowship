@@ -118,26 +118,28 @@ interface PrivateDossier {
   balance_due_on: string | null
 }
 
-async function fetchDossiers(
+/** Le prix du stand de chaque date, saisi dans le suivi. */
+async function fetchStandAmounts(
   actorId: string,
-  dates: DashboardDate[],
-  privateByEvent: Map<string, PrivateDossier>,
-): Promise<Dossier[]> {
-  if (dates.length === 0) return []
-
+  eventIds: string[],
+): Promise<Map<string, number | null>> {
+  if (eventIds.length === 0) return new Map()
   const standRows = must(
     await supabase
       .from('event_ledger_entries')
       .select('event_id, amount')
       .eq('actor_id', actorId)
       .eq('source', 'stepper')
-      .in(
-        'event_id',
-        dates.map((date) => date.event.id),
-      ),
+      .in('event_id', eventIds),
   )
-  const amountByEvent = new Map(standRows.map((row) => [row.event_id, row.amount]))
+  return new Map(standRows.map((row) => [row.event_id, row.amount]))
+}
 
+function buildDossiers(
+  dates: DashboardDate[],
+  privateByEvent: Map<string, PrivateDossier>,
+  amountByEvent: Map<string, number | null>,
+): Dossier[] {
   return dates.map((date) => {
     const amount = amountByEvent.get(date.event.id)
     const input: DossierInput = {
@@ -248,6 +250,9 @@ async function loadDashboard(
   key: CryptoKey | null,
 ): Promise<DashboardData> {
   const todaySql = todayIso(today)
+  // Les bilans ne dépendent pas des dates : ils partent tout de suite, au lieu d'attendre trois
+  // allers-retours de plus (le copilote mettait des secondes à s'afficher, 21/12/2026).
+  const reports = fetchReports(actorId, todaySql, key)
   const rows = must(
     await supabase
       .from('participations')
@@ -257,15 +262,14 @@ async function loadDashboard(
       .gte('events.end_date', todaySql),
   )
 
-  const [friendsByEvent, privateRows] = await Promise.all([
-    fetchFriendsByEvent(
-      actorId,
-      rows.map((row) => row.event_id),
-    ),
+  const eventIds = rows.map((row) => row.event_id)
+  const [friendsByEvent, privateRows, amountByEvent] = await Promise.all([
+    fetchFriendsByEvent(actorId, eventIds),
     supabase
       .from('participation_dossiers')
       .select('event_id, deposit_amount, balance_due_on')
       .eq('actor_id', actorId),
+    fetchStandAmounts(actorId, eventIds),
   ])
   const privateByEvent = new Map(must(privateRows).map((row) => [row.event_id, row]))
 
@@ -286,10 +290,8 @@ async function loadDashboard(
     })
     .sort((a, b) => a.startDate.getTime() - b.startDate.getTime())
 
-  const [pendingReport, dossiers] = await Promise.all([
-    fetchReports(actorId, todaySql, key),
-    fetchDossiers(actorId, dates, privateByEvent),
-  ])
+  const pendingReport = await reports
+  const dossiers = buildDossiers(dates, privateByEvent, amountByEvent)
 
   const counts = new Map<string, number>()
   for (const date of dates) {
@@ -314,6 +316,8 @@ export function useDashboard(actorId: string | null | undefined, when = ''): Das
   const { key, status } = useRevenueKey()
   const [state, setState] = useState<DashboardData>(EMPTY)
   const loadedFor = useRef<string | null>(null)
+  const runs = useRef(0)
+  const shownFor = useRef<string | null>(null)
 
   useEffect(() => {
     // Sans acteur, il n'y a rien à charger : l'état vide est dérivé plus bas,
@@ -321,23 +325,30 @@ export function useDashboard(actorId: string | null | undefined, when = ''): Das
     // déclencherait un rendu en cascade inutile.
     if (!actorId) return
 
-    let cancelled = false
-
-    // Le résultat s'applique UNE fois, à la fin, si l'acteur n'a pas changé entre-temps. Une
-    // seule interception : quelle que soit la requête qui échoue, l'écran dit « erreur » plutôt
-    // que d'afficher un tableau de bord vide présenté pour vrai.
+    // Au lancement, la clé des recettes change d'état une ou deux fois pendant la lecture : un
+    // chargement relancé n'annule plus le précédent, sinon rien ne s'affichait avant le dernier
+    // (le copilote attendait plus d'une seconde de trop, 21/12/2026). Le premier résultat
+    // s'affiche ; un plus ancien n'écrase jamais un plus récent ; un autre acteur ignore tout.
     async function run(currentActorId: string) {
+      const mine = ++runs.current
       // Même acteur, clé seule changée : on garde l'écran affiché pendant le rechargement.
-      if (loadedFor.current !== currentActorId)
+      if (loadedFor.current !== currentActorId) {
         setState((s) => ({ ...s, loading: true, error: null }))
+        shownFor.current = null
+      }
       loadedFor.current = currentActorId
+      const apply = (next: DashboardData) => {
+        if (loadedFor.current !== currentActorId) return
+        if (mine !== runs.current && shownFor.current === currentActorId) return
+        shownFor.current = currentActorId
+        setState(next)
+      }
+      // Une seule interception : quelle que soit la requête qui échoue, l'écran dit « erreur »
+      // plutôt que d'afficher un tableau de bord vide présenté pour vrai.
       try {
-        const result = await loadDashboard(currentActorId, new Date(), key)
-        if (cancelled) return
-        setState(result)
+        apply(await loadDashboard(currentActorId, new Date(), key))
       } catch (reason) {
-        if (cancelled) return
-        setState({
+        apply({
           ...EMPTY,
           loading: false,
           error: reason instanceof Error ? reason.message : String(reason),
@@ -346,9 +357,6 @@ export function useDashboard(actorId: string | null | undefined, when = ''): Das
     }
 
     void run(actorId)
-    return () => {
-      cancelled = true
-    }
   }, [actorId, key, status, when])
 
   return actorId ? state : { ...EMPTY, loading: false }

@@ -25,6 +25,15 @@
   place-items: center;
   width: 100%;
   min-height: var(--topbar-control-height);
+  transition:
+    opacity var(--duration-slow) var(--ease-drawer),
+    translate var(--duration-slow) var(--ease-drawer);
+}
+
+/* Tant que Lowe lit tes dates, rien ne s'affiche seul : tout arrive ensemble (Uriel, 21/12/2026). */
+.copilot--waiting .copilot__head {
+  opacity: 0;
+  translate: 0 var(--space-12);
 }
 
 .copilot__signature {
@@ -557,6 +566,7 @@
 @media (prefers-reduced-motion: reduce) {
   .copilot-note,
   .copilot-rest,
+  .copilot__head,
   .copilot__greeting,
   .copilot__said {
     transition: none;

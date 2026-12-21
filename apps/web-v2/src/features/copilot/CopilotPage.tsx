@@ -68,7 +68,7 @@ function Copilot({
 
   return (
     <>
-      <div className="copilot">
+      <div className={ready || failed ? 'copilot' : 'copilot copilot--waiting'}>
         <header className="copilot__head">
           {ready && (notes.length > 0 || locked) && (
             <>
