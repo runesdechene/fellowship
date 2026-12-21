@@ -7,6 +7,7 @@
  *            une tâche (payer, candidater) ne se cache jamais derrière un goût.
  */
 import type { Note } from './copilot'
+import type { Answer } from './copilot-memory'
 import type { Category } from './copilot-tastes'
 import { addDays } from './dates'
 
@@ -15,6 +16,8 @@ export interface CopilotProfile {
   avoids: string[]
   /** Les catégories que Lowe doit demander avant de les écarter (lib/copilot-tastes.ts). */
   ask: Category[]
+  /** Quand la routine l'a écrit : une réponse plus ancienne est déjà comptée dans `ask`. */
+  writtenAt: string
 }
 
 /** Au-delà, la routine ne tourne plus : Lowe retombe sur ses règles. */
@@ -34,7 +37,24 @@ export function readProfile(raw: unknown, updatedAt: string, now: Date): Copilot
         return typeof slug === 'string' && typeof name === 'string' ? [{ slug, name }] : []
       })
     : []
-  return { likes: words(profile.likes), avoids: words(profile.avoids), ask }
+  return { likes: words(profile.likes), avoids: words(profile.avoids), ask, writtenAt: updatedAt }
+}
+
+/**
+ * Les catégories à demander, moins celles déjà répondues depuis le matin. Après un « Oui, toujours »,
+ * la routine reposera la question au bout de trois nouveaux refus : une réponse plus ancienne que le
+ * profil ne la tait donc pas.
+ */
+export function stillToAsk(profile: CopilotProfile | null, answers: Answer[]): Category[] {
+  if (!profile) return []
+  return profile.ask.filter(
+    (category) =>
+      !answers.some(
+        (a) =>
+          a.noteId === `taste:${category.slug}` &&
+          new Date(a.answeredAt) > new Date(profile.writtenAt),
+      ),
+  )
 }
 
 /** Les idées écartées par le profil partent ; les autres passent par ordre de goût. */

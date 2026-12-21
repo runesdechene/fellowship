@@ -15,7 +15,7 @@ import { useAuth } from '@/lib/auth'
 import { buildNotes, type CopilotSources, type Note } from '@/lib/copilot'
 import { readFollowReason } from '@/lib/community'
 import { silenced, type Answer, type AnswerKind } from '@/lib/copilot-memory'
-import { readProfile, withProfile, type CopilotProfile } from '@/lib/copilot-profile'
+import { readProfile, stillToAsk, withProfile, type CopilotProfile } from '@/lib/copilot-profile'
 import { addDays, todayIso } from '@/lib/dates'
 import { eventPath } from '@/lib/event-path'
 import { useTransitionNavigate } from '@/lib/navigation'
@@ -103,7 +103,10 @@ async function loadExtra(actorId: string): Promise<Extra> {
     loadSuggestions(actorId),
     loadFresh(actorId),
     loadToFollow(actorId),
-    supabase.from('copilot_answers').select('note_id, answer, until').eq('actor_id', actorId),
+    supabase
+      .from('copilot_answers')
+      .select('note_id, answer, until, answered_at')
+      .eq('actor_id', actorId),
     supabase
       .from('copilot_profiles')
       .select('profile, updated_at')
@@ -134,6 +137,7 @@ async function loadExtra(actorId: string): Promise<Extra> {
       noteId: row.note_id,
       answer: row.answer,
       until: row.until,
+      answeredAt: row.answered_at,
     })),
     profile: written && readProfile(written.profile, written.updated_at, new Date()),
     failed: false,
@@ -230,9 +234,7 @@ export function useCopilot() {
           suggestions: current.suggestions,
           fresh: current.fresh,
           toFollow: current.toFollow,
-          tastes: (current.profile?.ask ?? []).filter(
-            (category) => !current.answers.some((a) => a.noteId === `taste:${category.slug}`),
-          ),
+          tastes: stillToAsk(current.profile, current.answers),
         },
         { id: actor.id, name: actor.label, avatarUrl: actor.avatarUrl },
         new Date(),

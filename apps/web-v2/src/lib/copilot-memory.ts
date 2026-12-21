@@ -13,6 +13,7 @@ export interface Answer {
   answer: string
   /** Jusqu'à quand la note se tait ; null : pour toujours (un « non »). */
   until: string | null
+  answeredAt: string
 }
 
 export function silenced(answers: Answer[], now: Date): Set<string> {

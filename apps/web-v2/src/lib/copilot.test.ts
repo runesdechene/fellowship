@@ -152,11 +152,26 @@ describe('les nouvelles du réseau', () => {
 describe('silenced', () => {
   it('tait un « non » pour toujours, un « plus tard » jusqu’à son jour, jamais un « oui »', () => {
     const answers = [
-      { noteId: 'non', answer: 'no', until: null },
-      { noteId: 'non-échu', answer: 'no', until: '2026-12-01T00:00:00Z' },
-      { noteId: 'plus-tard', answer: 'later', until: '2026-12-23T00:00:00Z' },
-      { noteId: 'échu', answer: 'later', until: '2026-12-19T00:00:00Z' },
-      { noteId: 'oui', answer: 'yes', until: null },
+      { noteId: 'non', answer: 'no', until: null, answeredAt: '2026-12-01T00:00:00Z' },
+      {
+        noteId: 'non-échu',
+        answer: 'no',
+        until: '2026-12-01T00:00:00Z',
+        answeredAt: '2026-12-01T00:00:00Z',
+      },
+      {
+        noteId: 'plus-tard',
+        answer: 'later',
+        until: '2026-12-23T00:00:00Z',
+        answeredAt: '2026-12-01T00:00:00Z',
+      },
+      {
+        noteId: 'échu',
+        answer: 'later',
+        until: '2026-12-19T00:00:00Z',
+        answeredAt: '2026-12-01T00:00:00Z',
+      },
+      { noteId: 'oui', answer: 'yes', until: null, answeredAt: '2026-12-01T00:00:00Z' },
     ]
     expect([...silenced(answers, TODAY)]).toEqual(['non', 'plus-tard'])
   })
