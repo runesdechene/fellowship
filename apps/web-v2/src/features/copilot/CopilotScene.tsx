@@ -161,6 +161,7 @@ function drive(element: HTMLCanvasElement, g: CanvasRenderingContext2D, motor: M
   let width = 0
   let height = 0
   let load = motor.target
+  let rise = 0
   let distance = 0
   let speed = 1
   let last = 0
@@ -306,7 +307,9 @@ function drive(element: HTMLCanvasElement, g: CanvasRenderingContext2D, motor: M
     // Tout est en ordre : le camion s'arrête doucement.
     speed += ((motor.target > 0 ? 1 : 0) - speed) * Math.min(1, dt * 1.6)
     distance += dt * (1 + motor.boost * 3.2) * speed
-    load = calm ? motor.target : load + (motor.target - load) * 0.018
+    // Un ressort amorti : le relief part sans à-coup et se pose sans rebond, en ~2 s quel que soit l'écran.
+    rise += (6.25 * (motor.target - load) - 5 * rise) * dt
+    load = calm ? motor.target : load + rise * dt
     if (!width) return
     c = document.documentElement.dataset.theme === 'dark' ? NIGHT : DAY
     g.clearRect(0, 0, width, height)
