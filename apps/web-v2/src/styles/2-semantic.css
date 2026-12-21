@@ -2233,6 +2233,15 @@
   --copilot-route-bar-empty: rgb(255 255 255 / 25%);
   --copilot-route-ink: var(--sand-0);
   --copilot-route-ink-pale: var(--fete-sage);
+  /* Le voile des affiches de « Ça bouge » prend le gris bleuté de la nuit. */
+  --moment-scrim: linear-gradient(
+    180deg,
+    rgb(33 35 41 / 20%) 0%,
+    rgb(31 33 39 / 54%) 45%,
+    rgb(30 32 37 / 86%) 72%,
+    rgb(29 31 36 / 97%) 100%
+  );
+  --moment-time-surface: rgb(29 31 36 / 72%);
   /* La carte sombre ne se fond pas dans la nuit : une terre profonde. */
   --conquerant-surface: var(--terre-900);
   --conquerant-line: var(--terre-850);
