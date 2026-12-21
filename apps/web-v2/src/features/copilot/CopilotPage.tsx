@@ -69,6 +69,14 @@ function Copilot({
   return (
     <>
       <div className={ready || failed ? 'copilot' : 'copilot copilot--waiting'}>
+        {/* Le paysage est déjà là ; Lowe lit tes dates au centre (Uriel, 21/12/2026). */}
+        {!ready && !failed && (
+          <div className="copilot__loader" role="status" aria-label="Lowe lit tes dates">
+            <span />
+            <span />
+            <span />
+          </div>
+        )}
         <header className="copilot__head">
           {ready && (notes.length > 0 || locked) && (
             <>
@@ -131,8 +139,13 @@ function Copilot({
           ))
         )}
       </div>
-      {ready && !failed && (
-        <CopilotScene months={months} load={notes.length} settled={settled} logo={logo} />
+      {!failed && (
+        <CopilotScene
+          months={ready ? months : []}
+          load={notes.length}
+          settled={settled}
+          logo={logo}
+        />
       )}
     </>
   )

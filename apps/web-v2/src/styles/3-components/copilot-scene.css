@@ -23,6 +23,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .season-chart__column,
   .copilot-scene {
     transition: none;
   }
@@ -59,6 +60,15 @@
   min-height: var(--copilot-route-column-height);
   border-radius: var(--radius-nav);
   text-align: center;
+  transition:
+    opacity var(--duration-slow) var(--ease-drawer),
+    translate var(--duration-slow) var(--ease-drawer);
+
+  /* Les mois arrivent sur la route une fois tes dates lues. */
+  @starting-style {
+    opacity: 0;
+    translate: 0 var(--space-12);
+  }
 }
 
 .season-chart__bar {
