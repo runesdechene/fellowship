@@ -29,12 +29,21 @@ export function CopilotPage() {
     <Copilot
       key={actor?.id}
       name={actor?.label ?? ''}
+      logo={actor?.avatarUrl ?? null}
       unpaidId={unpaid && actor ? actor.id : null}
     />
   )
 }
 
-function Copilot({ name, unpaidId }: { name: string; unpaidId: string | null }) {
+function Copilot({
+  name,
+  logo,
+  unpaidId,
+}: {
+  name: string
+  logo: string | null
+  unpaidId: string | null
+}) {
   const { notes, months, ready, failed, said, hush, settled, accept, refuse } = useCopilot()
   const [leaving, setLeaving] = useState<Leaving[]>([])
 
@@ -106,7 +115,9 @@ function Copilot({ name, unpaidId }: { name: string; unpaidId: string | null }) 
           )
         )}
       </div>
-      {ready && !failed && <CopilotScene months={months} load={notes.length} settled={settled} />}
+      {ready && !failed && (
+        <CopilotScene months={months} load={notes.length} settled={settled} logo={logo} />
+      )}
     </>
   )
 }

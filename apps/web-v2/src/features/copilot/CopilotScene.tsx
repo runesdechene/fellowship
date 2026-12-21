@@ -19,11 +19,13 @@ interface CopilotSceneProps {
   load: number
   /** Monte à chaque note réglée : le camion accélère un instant. */
   settled: number
+  /** L'avatar du compte, peint sur le flanc du camion ; sans lui, la fenêtre arrière. */
+  logo: string | null
 }
 
-export function CopilotScene({ months, load, settled }: CopilotSceneProps) {
+export function CopilotScene({ months, load, settled, logo }: CopilotSceneProps) {
   const canvas = useRef<HTMLCanvasElement>(null)
-  const state = useRef({ target: load, boost: 0 })
+  const state = useRef<Motor>({ target: load, boost: 0, logo: null })
   useEffect(() => {
     state.current.target = load
   }, [load])
@@ -31,6 +33,20 @@ export function CopilotScene({ months, load, settled }: CopilotSceneProps) {
   useEffect(() => {
     if (settled > 0) state.current.boost = 1
   }, [settled])
+
+  useEffect(() => {
+    const motor = state.current
+    motor.logo = null
+    if (!logo) return
+    const image = new Image()
+    image.onload = () => {
+      motor.logo = image
+    }
+    image.src = logo
+    return () => {
+      image.onload = null
+    }
+  }, [logo])
 
   useEffect(() => {
     const element = canvas.current
@@ -77,6 +93,8 @@ export function CopilotScene({ months, load, settled }: CopilotSceneProps) {
 interface Motor {
   target: number
   boost: number
+  /** Chargé : il remplace la fenêtre arrière. */
+  logo: HTMLImageElement | null
 }
 
 /** Le jour de la maquette, et sa nuit pour le thème sombre. */
@@ -229,9 +247,32 @@ function drive(element: HTMLCanvasElement, g: CanvasRenderingContext2D, motor: M
     g.restore()
     g.fillStyle = '#33464f'
     g.fill(GLASS)
-    box('#33464f', -46, -55, 30, 17)
-    box('#e3a85f', -46, -55, 8, 17)
-    box('#e3a85f', -24, -55, 8, 17)
+    const logo = motor.logo
+    if (logo) {
+      // Le logo du compte, en macaron sur le flanc : recadré au carré, cerclé de la carrosserie.
+      ball('#5c5650', -31, -45, 13)
+      g.save()
+      g.beginPath()
+      g.arc(-31, -45, 12, 0, 7)
+      g.clip()
+      const side = Math.min(logo.naturalWidth, logo.naturalHeight)
+      g.drawImage(
+        logo,
+        (logo.naturalWidth - side) / 2,
+        (logo.naturalHeight - side) / 2,
+        side,
+        side,
+        -43,
+        -57,
+        24,
+        24,
+      )
+      g.restore()
+    } else {
+      box('#33464f', -46, -55, 30, 17)
+      box('#e3a85f', -46, -55, 8, 17)
+      box('#e3a85f', -24, -55, 8, 17)
+    }
     g.strokeStyle = '#2b1a1255'
     g.lineWidth = 1.2
     g.strokeRect(-8, -57, 24, 44)
