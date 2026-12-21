@@ -20,6 +20,16 @@ import { useShellCopilot } from './copilotContext'
 import { monthsWindow } from '@/lib/dates'
 
 const SAID_MS = 8000
+const LOAD_KEY = 'flwsh-copilot-load'
+
+/** Le relief de la dernière visite : les collines sont déjà là pendant que Lowe lit (Uriel, 21/12/2026). */
+function readLoad(): number {
+  try {
+    return Number(localStorage.getItem(LOAD_KEY)) || 0
+  } catch {
+    return 0
+  }
+}
 /** La frise est déjà posée pendant la lecture : la scène a sa taille finale dès l'ouverture. */
 const EMPTY_MONTHS = monthsWindow(12).map((slot) => ({ ...slot, count: 0 }))
 /** Un peu plus que la sortie d'une note (--copilot-motion). */
@@ -56,6 +66,16 @@ function Copilot({
 }) {
   const { notes, months, ready, failed, said, hush, settled, accept, refuse } = useShellCopilot()
   const [leaving, setLeaving] = useState<Leaving[]>([])
+  const [lastLoad] = useState(readLoad)
+
+  useEffect(() => {
+    if (!ready) return
+    try {
+      localStorage.setItem(LOAD_KEY, String(notes.length))
+    } catch {
+      /* stockage indisponible : les collines poussent à l'ouverture, comme avant */
+    }
+  }, [ready, notes.length])
 
   useEffect(() => {
     if (!said) return
@@ -143,7 +163,7 @@ function Copilot({
       {!failed && (
         <CopilotScene
           months={ready ? months : EMPTY_MONTHS}
-          load={notes.length}
+          load={ready ? notes.length : lastLoad}
           settled={settled}
           logo={logo}
         />
