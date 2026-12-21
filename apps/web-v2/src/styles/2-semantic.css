@@ -295,11 +295,12 @@
   --copilot-route-bar-max-phone: 62px;
   --copilot-route-column-height: 84px;
   --copilot-route-label-gap: var(--space-8);
-  --copilot-route-bar: rgb(255 255 255 / 15%);
-  --copilot-route-bar-hover: rgb(255 255 255 / 27%);
-  --copilot-route-bar-empty: rgb(255 255 255 / 25%);
-  --copilot-route-ink: var(--sand-0);
-  --copilot-route-ink-pale: var(--fete-sage);
+  /* Sur le champ de parchemin, la frise s'écrit à l'encre ; la nuit la repasse en blanc. */
+  --copilot-route-bar: rgb(74 58 44 / 12%);
+  --copilot-route-bar-hover: rgb(74 58 44 / 20%);
+  --copilot-route-bar-empty: rgb(74 58 44 / 16%);
+  --copilot-route-ink: var(--ink-800);
+  --copilot-route-ink-pale: var(--ink-450);
   --copilot-route-current: var(--fete-cream);
   --copilot-route-current-ink: var(--ink-950);
   --copilot-route-focus: var(--terre-200);
@@ -2227,6 +2228,11 @@
    se voit la nuit. L'attribut `data-theme` est posé par lib/theme.ts : le choix de l'interrupteur,
    ou à défaut le réglage de l'appareil. */
 :root[data-theme='dark'] {
+  --copilot-route-bar: rgb(255 255 255 / 15%);
+  --copilot-route-bar-hover: rgb(255 255 255 / 27%);
+  --copilot-route-bar-empty: rgb(255 255 255 / 25%);
+  --copilot-route-ink: var(--sand-0);
+  --copilot-route-ink-pale: var(--fete-sage);
   /* La carte sombre ne se fond pas dans la nuit : une terre profonde. */
   --conquerant-surface: var(--terre-900);
   --conquerant-line: var(--terre-850);

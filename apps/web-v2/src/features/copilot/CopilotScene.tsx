@@ -97,21 +97,22 @@ interface Motor {
   logo: HTMLImageElement | null
 }
 
-/** Le jour de la maquette, et sa nuit pour le thème sombre. */
+/** Le jour, en parchemin, et sa nuit pour le thème sombre. */
 const DAY = {
-  sky: '#e3a85f',
-  far: '#c9d3b8',
-  mid: '#93aa7c',
-  verge: '#d9cdb9',
-  field: '#2f4a3a',
-  line: '#fff7ee',
-  wall: '#f4e8d8',
-  roof: '#b4622f',
-  door: '#6b5244',
-  spire: '#6b5244',
-  bush: '#6f8a5c',
-  trunk: '#4a3a2c',
-  poplar: '#486a4c',
+  // Un parchemin (Uriel, 21/12/2026) : sable, ocre pâle et sépia, plus de vert franc.
+  sky: '#e8c48e',
+  far: '#ebe2cf',
+  mid: '#ddd0b4',
+  verge: '#f3ecdd',
+  field: '#d3c3a1',
+  line: '#fbf7ef',
+  wall: '#f7f0e3',
+  roof: '#c4916a',
+  door: '#8a6f5a',
+  spire: '#8a6f5a',
+  bush: '#bfb08d',
+  trunk: '#7d6852',
+  poplar: '#a99b77',
   body: '#fff7ee',
   lamp: '#ffd391',
   night: false,
