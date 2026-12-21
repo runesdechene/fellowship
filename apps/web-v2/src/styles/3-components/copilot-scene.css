@@ -111,7 +111,11 @@
     height: calc(var(--copilot-scene-height-phone) + var(--tab-bar-height));
     margin-bottom: calc(-1 * var(--tab-bar-height));
     border-radius: 0;
-    background: var(--copilot-ground);
+    /* Seulement sous le dessin : le ciel reste transparent. */
+    background: linear-gradient(
+      transparent var(--copilot-scene-height-phone),
+      var(--copilot-ground) 0
+    );
   }
 
   .copilot-scene__canvas {
