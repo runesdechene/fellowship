@@ -3,7 +3,8 @@
  *            frise des douze mois à venir posée sur la route, un lien par mois vers le calendrier.
  * POURQUOI — maquette du copilote (20/12/2026, Uriel : « en bas, la déco avec la frise annuelle ») :
  *            plus il reste de notes, plus les collines sont raides ; une réponse donne un coup
- *            d'accélérateur ; quand tout est en ordre, le camion s'arrête.
+ *            d'accélérateur ; quand tout est en ordre, le camion file au camp du bord du lac et
+ *            s'y installe (`copilotCamp.ts`, Uriel 21/12/2026) ; une note qui revient le fait repartir.
  * ATTENTION — le dessin (canvas) est décoratif ; la frise porte seule le sens. Les teintes sont
  *            celles de la maquette, en dur ; le thème sombre a sa nuit (lune, fenêtres et phares
  *            allumés, Uriel 21/12/2026), relue à chaque image : l'interrupteur la change aussitôt.
@@ -11,6 +12,7 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { formatMonthLabel, formatMonthShort } from '@/lib/dates'
+import { campAwning, campGround, campLake, campMountains } from './copilotCamp'
 import type { MonthBucket } from './useDashboard'
 
 interface CopilotSceneProps {
@@ -167,6 +169,10 @@ function drive(element: HTMLCanvasElement, g: CanvasRenderingContext2D, motor: M
   let last = 0
   let frame = 0
   let c: Palette = DAY
+  // Le camp : sa place sur la route (même unité que `distance`), et les secondes passées à l'arrêt.
+  // À l'ouverture sans rien à régler, le camion y est déjà installé.
+  let camp: number | null = motor.target === 0 ? 0 : null
+  let rest = camp === null ? 0 : 3.5
 
   const hill = (x: number, k: number) => {
     const amplitude = [3 + load * 4.5, 7 + load * 4, 10 + load * 3][k] ?? 0
@@ -239,6 +245,7 @@ function drive(element: HTMLCanvasElement, g: CanvasRenderingContext2D, motor: M
     }
   }
   const van = (offset: number) => {
+    campAwning(g, c.body, rest)
     box('#8a5a38', -44, -76, 20, 10)
     box('#d79a55', -22, -73, 16, 7)
     box('#5c5650', -50, -67, 56, 2.5)
@@ -285,7 +292,10 @@ function drive(element: HTMLCanvasElement, g: CanvasRenderingContext2D, motor: M
       const beam = g.createLinearGradient(60, 0, 190, 0)
       beam.addColorStop(0, 'rgb(255 211 145 / 45%)')
       beam.addColorStop(1, 'rgb(255 211 145 / 0%)')
+      // Garé, il les éteint.
+      g.globalAlpha = 1 - Math.min(1, rest / 0.5)
       triangle(beam, [58, -28, 190, -46, 190, 6])
+      g.globalAlpha = 1
     }
     ball(c.lamp, 58, -26, 3)
     box('#4a453f', -63, -14, 128, 4)
@@ -304,9 +314,19 @@ function drive(element: HTMLCanvasElement, g: CanvasRenderingContext2D, motor: M
     const dt = Math.min(0.05, (ms - last) / 1000)
     last = ms
     motor.boost *= 0.985
-    // Tout est en ordre : le camion s'arrête doucement.
-    speed += ((motor.target > 0 ? 1 : 0) - speed) * Math.min(1, dt * 1.6)
-    distance += dt * (1 + motor.boost * 3.2) * speed
+    const spot = width * (width < 600 ? 0.34 : 0.38)
+    const camping = motor.target === 0
+    // Tout est en ordre : le camp est posé juste hors de l'écran, le camion file s'y garer.
+    if (camping && (camp === null || camp < distance)) camp = distance + (width + 20 - spot) / 38
+    const left = camping && camp !== null ? camp - distance : Infinity
+    if (left <= 0) rest = Math.min(3.5, rest + dt)
+    // Une note revient : il range le camp, deux fois plus vite qu'il ne l'a monté, puis repart.
+    else if (!camping) rest = Math.max(0, rest - dt * 2)
+    speed += ((camping ? 4 : rest > 0 ? 0 : 1) - speed) * Math.min(1, dt * 1.6)
+    // Un freinage constant : il se pose pile à sa place, en ~3 s.
+    speed = Math.min(speed, Math.sqrt(2.7 * Math.max(0, left)))
+    distance += Math.min(dt * (camping ? 1 : 1 + motor.boost * 3.2) * speed, left)
+    if (!camping && camp !== null && (distance - camp) * 38 > width + 1000) camp = null
     // Un ressort amorti : le relief part sans à-coup et se pose sans rebond, en ~2 s quel que soit l'écran.
     rise += (6.25 * (motor.target - load) - 5 * rise) * dt
     load = calm ? motor.target : load + rise * dt
@@ -321,8 +341,12 @@ function drive(element: HTMLCanvasElement, g: CanvasRenderingContext2D, motor: M
     // Sur téléphone, le dessin est bas : l'astre descend pour ne pas toucher le bord.
     ball(c.sky, width * 0.74, Math.max(y - 18, sun + 4), sun)
     ground(y - 4, distance * 4 + 300, 2, c.far)
+    const site = camp === null ? null : spot + (camp - distance) * 38
+    const shown = site !== null && site < width + 40 && site > -1000
+    if (shown) campMountains(g, c.night, site, y + 51, width)
     along(y + 22, distance * 13, 1, 96, village)
     ground(y + 22, distance * 13, 1, c.mid)
+    if (shown) campLake(g, c.night, site, y + 51, width)
     along(y + 46, offset, 0, 210, poplar)
     const road = (q: number) => y + 46 + hill(q + offset, 0)
     ground(y + 44, offset, 0, c.verge)
@@ -335,7 +359,8 @@ function drive(element: HTMLCanvasElement, g: CanvasRenderingContext2D, motor: M
     for (let q = 0; q <= width + 6; q += 6) g.lineTo(q, road(q) + 5)
     g.stroke()
     g.setLineDash([])
-    const x = width * (width < 600 ? 0.34 : 0.38)
+    const x = spot
+    if (shown) campGround(g, c.night, site, road(site) + 5, rest, ms)
     g.save()
     g.translate(x, road(x) + 3)
     g.rotate(Math.atan((road(x + 37) - road(x - 37)) / 74))
