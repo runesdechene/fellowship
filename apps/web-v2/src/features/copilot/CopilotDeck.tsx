@@ -6,13 +6,12 @@
  * ATTENTION — les notes cachées sont `inert` : ni clavier ni lecteur d'écran avant leur tour. Elles
  *            partagent toutes la même case de grille, donc la même hauteur, sans rien mesurer.
  */
-import { Ban, Check, Clock, Lock } from 'lucide-react'
+import { Ban, Check, Clock } from 'lucide-react'
 import { useEffect, useRef, type CSSProperties } from 'react'
 import { Avatar } from '@/components/ui/Avatar'
 import { Button } from '@/components/ui/Button'
 import { Poster } from '@/components/ui/Poster'
 import type { Note, NoteKind } from '@/lib/copilot'
-import { useTransitionNavigate } from '@/lib/navigation'
 import { RobotAsleep } from './CopilotRobot'
 
 /** Les notes dont le « non » écarte pour de bon. */
@@ -31,11 +30,9 @@ interface CopilotDeckProps {
   leaving: Leaving[]
   onAccept: (note: Note) => void
   onRefuse: (note: Note) => void
-  /** Sans Conquérant : la vraie pile, le texte flouté, et Lowe qui invite à la place des réponses. */
-  locked: boolean
 }
 
-export function CopilotDeck({ notes, leaving, onAccept, onRefuse, locked }: CopilotDeckProps) {
+export function CopilotDeck({ notes, leaving, onAccept, onRefuse }: CopilotDeckProps) {
   const deck = useRef<HTMLDivElement>(null)
   const top = notes[0]?.id ?? 'fin'
   const previous = useRef(top)
@@ -63,7 +60,6 @@ export function CopilotDeck({ notes, leaving, onAccept, onRefuse, locked }: Copi
           <h2 className="copilot-note__title" tabIndex={-1}>
             Tout est en ordre.
           </h2>
-          {locked && <Invitation />}
         </div>
       )}
       {cards.map(({ note, depth, gone }) => {
@@ -90,12 +86,7 @@ export function CopilotDeck({ notes, leaving, onAccept, onRefuse, locked }: Copi
                 name={note.faces[0]?.name}
               />
             )}
-            <div
-              className={
-                locked ? 'copilot-note__words copilot-note__words--veiled' : 'copilot-note__words'
-              }
-              aria-hidden={locked || undefined}
-            >
+            <div className="copilot-note__words">
               {note.event && note.faces.length > 0 && (
                 <div className="copilot-note__faces">
                   {note.faces.map((face) => (
@@ -108,41 +99,24 @@ export function CopilotDeck({ notes, leaving, onAccept, onRefuse, locked }: Copi
               </h2>
               <p className="copilot-note__text">{note.text}</p>
             </div>
-            {locked ? (
-              <Invitation />
-            ) : (
-              <div className="copilot-note__actions">
-                <Button variant="action" onClick={() => onAccept(note)}>
-                  <Check size={16} strokeWidth={2} aria-hidden="true" />
-                  {note.yes}
-                </Button>
-                <Button onClick={() => onRefuse(note)}>
-                  {/* « Plus tard » n'écarte rien : l'interdit est pour un vrai refus, l'horloge pour remettre. */}
-                  {REFUSALS.has(note.kind) ? (
-                    <Ban size={16} strokeWidth={2} aria-hidden="true" />
-                  ) : (
-                    <Clock size={16} strokeWidth={2} aria-hidden="true" />
-                  )}
-                  {note.no}
-                </Button>
-              </div>
-            )}
+            <div className="copilot-note__actions">
+              <Button variant="action" onClick={() => onAccept(note)}>
+                <Check size={16} strokeWidth={2} aria-hidden="true" />
+                {note.yes}
+              </Button>
+              <Button onClick={() => onRefuse(note)}>
+                {/* « Plus tard » n'écarte rien : l'interdit est pour un vrai refus, l'horloge pour remettre. */}
+                {REFUSALS.has(note.kind) ? (
+                  <Ban size={16} strokeWidth={2} aria-hidden="true" />
+                ) : (
+                  <Clock size={16} strokeWidth={2} aria-hidden="true" />
+                )}
+                {note.no}
+              </Button>
+            </div>
           </article>
         )
       })}
-    </div>
-  )
-}
-
-/** Comme le teaser de l'Éclaireur : un seul bouton, le cadenas dedans ; Lowe a déjà dit combien. */
-function Invitation() {
-  const go = useTransitionNavigate()
-  return (
-    <div className="copilot-note__actions">
-      <Button variant="pro" onClick={() => go('/pro')}>
-        <Lock size={16} strokeWidth={2} aria-hidden="true" />
-        Les voir avec Conquérant
-      </Button>
     </div>
   )
 }

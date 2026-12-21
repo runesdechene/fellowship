@@ -11,6 +11,7 @@ import { useEffect, useState } from 'react'
 import { useAuth } from '@/lib/auth'
 import { usePlan } from '@/lib/usePlan'
 import { CopilotDeck, type Leaving } from './CopilotDeck'
+import { CopilotOffer } from './CopilotOffer'
 import { RobotAwake } from './CopilotRobot'
 import { CopilotScene } from './CopilotScene'
 import { PaymentBanner } from './PaymentBanner'
@@ -47,7 +48,7 @@ function Copilot({
   name: string
   logo: string | null
   unpaidId: string | null
-  /** Sans Conquérant : Lowe se montre, ses notes restent floues (Uriel, 21/12/2026). */
+  /** Sans Conquérant : Lowe se montre, ce qu'il offre remplace la pile (Uriel, 21/12/2026). */
   locked: boolean
 }) {
   const { notes, months, ready, failed, said, hush, settled, accept, refuse } = useCopilot()
@@ -69,7 +70,7 @@ function Copilot({
     <>
       <div className="copilot">
         <header className="copilot__head">
-          {ready && notes.length > 0 && (
+          {ready && (notes.length > 0 || locked) && (
             <>
               <RobotAwake cheers={settled} />
               <p className="copilot__signature">Lowe, ton copilote</p>
@@ -106,11 +107,13 @@ function Copilot({
             Tes dates n’ont pas pu être chargées. Recharge la page.
           </p>
         ) : (
-          ready && (
+          ready &&
+          (locked ? (
+            <CopilotOffer />
+          ) : (
             <CopilotDeck
               notes={notes}
               leaving={leaving}
-              locked={locked}
               onAccept={(note) => {
                 if (accept(note)) setLeaving((cards) => [...cards, { note, later: false }])
               }}
@@ -119,7 +122,7 @@ function Copilot({
                 setLeaving((cards) => [...cards, { note, later: true }])
               }}
             />
-          )
+          ))
         )}
       </div>
       {ready && !failed && (
