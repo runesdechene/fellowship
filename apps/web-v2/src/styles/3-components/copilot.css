@@ -506,6 +506,15 @@
     margin-top: 0;
   }
 
+  /* « Bonjour, <nom> » tient sur une ligne à côté du robot. */
+  .copilot__greeting {
+    font: var(--type-copilot-greeting-phone);
+  }
+
+  .copilot__greeting b {
+    font: var(--type-copilot-greeting-accent-phone);
+  }
+
   .copilot__count {
     grid-area: 2 / 1;
   }

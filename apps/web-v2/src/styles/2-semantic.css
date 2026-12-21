@@ -274,6 +274,10 @@
     var(--family-sans);
   --type-copilot-greeting-accent: var(--weight-semibold) var(--size-24) / var(--leading-tight)
     var(--family-sans);
+  --type-copilot-greeting-phone: var(--weight-regular) var(--size-20) / var(--leading-tight)
+    var(--family-sans);
+  --type-copilot-greeting-accent-phone: var(--weight-semibold) var(--size-20) / var(--leading-tight)
+    var(--family-sans);
   --type-copilot-signature: var(--weight-medium) var(--size-12) / var(--leading-snug)
     var(--family-sans);
   --type-copilot-title: var(--weight-medium) var(--size-30) / 1.12 var(--family-brand);
