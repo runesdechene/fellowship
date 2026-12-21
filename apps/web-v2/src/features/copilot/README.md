@@ -9,6 +9,7 @@ L'accueil de l'app (`/`) pour un Conquérant ; sans Conquérant, `/copilote`, no
 - `CopilotRobot.tsx` — le robot, réveillé derrière la note ou endormi quand tout est en ordre.
 - `useCopilot.ts` — les données, et ce que fait chaque réponse.
 - `copilotAnswers.ts` — les écritures en base, chacune avec de quoi l'annuler.
+- `copilotNews.ts` — les nouvelles du réseau glissées dans la pile : festivals ajoutés, comptes à connaître.
 - `useDashboard.ts` — les dates à venir, leurs dossiers et le dernier bilan vide (hérité du tableau de bord).
 - `useSuggestions.ts` — les festivals suggérés, et « Pas pour moi ».
 - `PaymentBanner.tsx` — la bande du paiement échoué, vers l'espace Stripe.

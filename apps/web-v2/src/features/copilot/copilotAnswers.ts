@@ -29,15 +29,14 @@ export async function remember(
       answered_at: new Date().toISOString(),
     }),
   )
-  return async () => {
-    must(
-      await supabase
-        .from('copilot_answers')
-        .delete()
-        .eq('actor_id', actorId)
-        .eq('note_id', note.id),
-    )
-  }
+  return () => forget(actorId, note.id)
+}
+
+/** Lowe oublie la réponse : la note revient dans la pile (« Annuler », « Ramener »). */
+export async function forget(actorId: string, noteId: string): Promise<void> {
+  must(
+    await supabase.from('copilot_answers').delete().eq('actor_id', actorId).eq('note_id', noteId),
+  )
 }
 
 /** Une écriture, puis la mémoire : « Annuler » défait les deux. */

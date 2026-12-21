@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest'
 import { buildNotes, type CopilotSources } from './copilot'
-import { silenced } from './copilot-memory'
+import { setAside, silenced } from './copilot-memory'
 import type { DossierInput } from './dossiers'
 
 const TODAY = new Date(2026, 11, 20)
@@ -190,5 +190,7 @@ describe('silenced', () => {
       { noteId: 'oui', answer: 'yes', until: null, answeredAt: '2026-12-01T00:00:00Z' },
     ]
     expect([...silenced(answers, TODAY)]).toEqual(['non', 'plus-tard'])
+    // Seul le « plus tard » en cours reste à portée, sous la pile.
+    expect([...setAside(answers, TODAY)]).toEqual(['plus-tard'])
   })
 })

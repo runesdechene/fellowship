@@ -64,7 +64,20 @@ function Copilot({
   /** Sans Conquérant : Lowe se montre, ce qu'il offre remplace la pile (Uriel, 21/12/2026). */
   locked: boolean
 }) {
-  const { notes, months, ready, failed, said, hush, settled, accept, refuse } = useShellCopilot()
+  const {
+    notes,
+    aside,
+    months,
+    ready,
+    failed,
+    said,
+    hush,
+    settled,
+    accept,
+    refuse,
+    later,
+    recall,
+  } = useShellCopilot()
   const [leaving, setLeaving] = useState<Leaving[]>([])
   const [lastLoad] = useState(readLoad)
 
@@ -149,6 +162,7 @@ function Copilot({
         ) : (
           <CopilotDeck
             notes={notes}
+            aside={aside}
             leaving={leaving}
             onAccept={(note) => {
               if (accept(note)) setLeaving((cards) => [...cards, { note, later: false }])
@@ -157,6 +171,11 @@ function Copilot({
               refuse(note)
               setLeaving((cards) => [...cards, { note, later: true }])
             }}
+            onLater={(note) => {
+              later(note)
+              setLeaving((cards) => [...cards, { note, later: true }])
+            }}
+            onRecall={recall}
           />
         )}
       </div>

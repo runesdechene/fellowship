@@ -1,6 +1,7 @@
 /**
  * QUOI     — la pile de notes : celle du dessus se lit et se répond, les suivantes dépassent à
- *            peine, la note réglée part sur le côté ; vide, le robot dort.
+ *            peine, la note réglée part sur le côté ; vide, le robot dort. Les notes mises de côté
+ *            laissent un bord en pointillés et une ligne dessous.
  * POURQUOI — maquette du 20/12/2026 : une seule tâche lisible à la fois, l'affiche à gauche, ce qu'il
  *            y a à faire à droite, peu de texte.
  * ATTENTION — les notes cachées sont `inert` : ni clavier ni lecteur d'écran avant leur tour. Elles
@@ -12,6 +13,7 @@ import { Avatar } from '@/components/ui/Avatar'
 import { Button } from '@/components/ui/Button'
 import { Poster } from '@/components/ui/Poster'
 import type { Note, NoteKind } from '@/lib/copilot'
+import { CopilotAside } from './CopilotAside'
 import { RobotAsleep } from './CopilotRobot'
 
 /** Les notes dont le « non » écarte pour de bon. */
@@ -27,12 +29,16 @@ export interface Leaving {
 
 interface CopilotDeckProps {
   notes: Note[]
+  aside: Note[]
   leaving: Leaving[]
   onAccept: (note: Note) => void
   onRefuse: (note: Note) => void
+  onLater: (note: Note) => void
+  onRecall: (note: Note) => void
 }
 
-export function CopilotDeck({ notes, leaving, onAccept, onRefuse }: CopilotDeckProps) {
+export function CopilotDeck(props: CopilotDeckProps) {
+  const { notes, aside, leaving, onAccept, onRefuse, onLater, onRecall } = props
   const deck = useRef<HTMLDivElement>(null)
   const top = notes[0]?.id ?? 'fin'
   const previous = useRef(top)
@@ -53,71 +59,99 @@ export function CopilotDeck({ notes, leaving, onAccept, onRefuse }: CopilotDeckP
   ]
 
   return (
-    <div className="copilot-deck" ref={deck}>
-      {notes.length === 0 && (
-        <div className="copilot-rest" data-current>
-          <RobotAsleep />
-          <h2 className="copilot-note__title" tabIndex={-1}>
-            Tout est en ordre.
-          </h2>
-        </div>
-      )}
-      {cards.map(({ note, depth, gone }) => {
-        const current = depth === 0 && gone === ''
-        return (
-          <article
-            key={note.id}
-            className={gone ? `copilot-note copilot-note--${gone}` : 'copilot-note'}
-            style={{ '--depth': depth } as CSSProperties}
-            data-current={current || undefined}
-            aria-hidden={!current}
-            inert={!current}
-          >
-            {note.event ? (
-              <Poster
-                className="copilot-note__poster"
-                imageUrl={note.event.imageUrl}
-                tags={note.event.tags}
-              />
-            ) : (
-              <Avatar
-                className="copilot-note__portrait"
-                src={note.faces[0]?.avatarUrl}
-                name={note.faces[0]?.name}
-              />
+    <>
+      <div className="copilot-deck" ref={deck}>
+        {notes.length === 0 && (
+          <div className="copilot-rest" data-current>
+            <RobotAsleep />
+            <h2 className="copilot-note__title" tabIndex={-1}>
+              Tout est en ordre.
+            </h2>
+            {aside.length > 0 && (
+              <>
+                <p className="copilot-rest__aside">
+                  {aside.length === 1
+                    ? 'Une note mise de côté pour plus tard.'
+                    : `${aside.length} notes mises de côté pour plus tard.`}
+                </p>
+                <CopilotAside notes={aside} onRecall={onRecall} framed />
+              </>
             )}
-            <div className="copilot-note__words">
-              {note.event && note.faces.length > 0 && (
-                <div className="copilot-note__faces">
-                  {/* Un groupe montre ses quatre premiers visages, pas une file. */}
-                  {note.faces.slice(0, 4).map((face) => (
-                    <Avatar key={face.id} src={face.avatarUrl} name={face.name} />
-                  ))}
-                </div>
+          </div>
+        )}
+        {notes.length > 0 && aside.length > 0 && (
+          // Le bord du dessous, en pointillés : la note mise de côté attend sous la pile.
+          <div
+            className="copilot-ghost"
+            style={{ '--depth': Math.min(notes.length, SHOWN) } as CSSProperties}
+            aria-hidden="true"
+          />
+        )}
+        {cards.map(({ note, depth, gone }) => {
+          const current = depth === 0 && gone === ''
+          return (
+            <article
+              key={note.id}
+              className={gone ? `copilot-note copilot-note--${gone}` : 'copilot-note'}
+              style={{ '--depth': depth } as CSSProperties}
+              data-current={current || undefined}
+              aria-hidden={!current}
+              inert={!current}
+            >
+              {note.event ? (
+                <Poster
+                  className="copilot-note__poster"
+                  imageUrl={note.event.imageUrl}
+                  tags={note.event.tags}
+                />
+              ) : (
+                <Avatar
+                  className="copilot-note__portrait"
+                  src={note.faces[0]?.avatarUrl}
+                  name={note.faces[0]?.name}
+                />
               )}
-              <h2 className="copilot-note__title" tabIndex={-1}>
-                {note.title}
-              </h2>
-              <p className="copilot-note__text">{note.text}</p>
-            </div>
-            <div className="copilot-note__actions">
-              <Button variant="action" onClick={() => onAccept(note)}>
-                <Check size={16} strokeWidth={2} aria-hidden="true" />
-                {note.yes}
-              </Button>
-              <Button onClick={() => onRefuse(note)}>
-                {/* « Plus tard » n'écarte rien : l'interdit est pour un vrai refus, l'horloge pour remettre. */}
-                {REFUSALS.has(note.kind) ? (
-                  <Ban size={16} strokeWidth={2} aria-hidden="true" />
-                ) : (
-                  <Clock size={16} strokeWidth={2} aria-hidden="true" />
+              <div className="copilot-note__words">
+                {note.event && note.faces.length > 0 && (
+                  <div className="copilot-note__faces">
+                    {/* Un groupe montre ses quatre premiers visages, pas une file. */}
+                    {note.faces.slice(0, 4).map((face) => (
+                      <Avatar key={face.id} src={face.avatarUrl} name={face.name} />
+                    ))}
+                  </div>
                 )}
-                {note.no}
-              </Button>
-            </div>
-          </article>
-        )
-      })}
-    </div>
+                <h2 className="copilot-note__title" tabIndex={-1}>
+                  {note.title}
+                </h2>
+                <p className="copilot-note__text">{note.text}</p>
+              </div>
+              {/* Un vrai refus a son bouton : « Plus tard » se met dans le coin, pour hésiter sans trancher. */}
+              {REFUSALS.has(note.kind) && (
+                <button type="button" className="copilot-note__later" onClick={() => onLater(note)}>
+                  <Clock size={15} strokeWidth={2} aria-hidden="true" />
+                  Plus tard
+                </button>
+              )}
+              <div className="copilot-note__actions">
+                <Button variant="action" onClick={() => onAccept(note)}>
+                  <Check size={16} strokeWidth={2} aria-hidden="true" />
+                  {note.yes}
+                </Button>
+                <Button onClick={() => onRefuse(note)}>
+                  {/* « Plus tard » n'écarte rien : l'interdit est pour un vrai refus, l'horloge pour remettre. */}
+                  {REFUSALS.has(note.kind) ? (
+                    <Ban size={16} strokeWidth={2} aria-hidden="true" />
+                  ) : (
+                    <Clock size={16} strokeWidth={2} aria-hidden="true" />
+                  )}
+                  {note.no}
+                </Button>
+              </div>
+            </article>
+          )
+        })}
+      </div>
+      {notes.length > 0 && aside.length > 0 && <CopilotAside notes={aside} onRecall={onRecall} />}
+    </>
   )
 }

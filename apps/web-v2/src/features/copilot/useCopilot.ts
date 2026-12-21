@@ -1,6 +1,6 @@
 /**
  * QUOI     — la pile de notes de l'acteur actif, et ce qui se passe quand il répond : agir, mener à
- *            l'écran, remettre à plus tard, annuler.
+ *            l'écran, mettre de côté et ramener, annuler.
  * POURQUOI — le tableau de bord et le réseau sont déjà chargés par leurs hooks ; seuls s'ajoutent
  *            ici les festivals repérés dont la candidature est ouverte, les suggestions, et les
  *            nouvelles du réseau : les festivals ajoutés depuis peu dans mes catégories, et les
@@ -13,8 +13,7 @@ import { useNetwork } from '@/features/community/useNetwork'
 import { useWrite } from '@/features/discussions/useWrite'
 import { useAuth } from '@/lib/auth'
 import { buildNotes, type CopilotSources, type Note } from '@/lib/copilot'
-import { readFollowReason } from '@/lib/community'
-import { silenced, type Answer, type AnswerKind } from '@/lib/copilot-memory'
+import { setAside, silenced, type Answer, type AnswerKind } from '@/lib/copilot-memory'
 import { readProfile, stillToAsk, withProfile, type CopilotProfile } from '@/lib/copilot-profile'
 import { addDays, todayIso } from '@/lib/dates'
 import { eventPath } from '@/lib/event-path'
@@ -25,20 +24,22 @@ import {
   andRemember,
   dismissSuggestion,
   followFriend,
+  forget,
   markInterested,
   markPaid,
   remember,
   type Undo,
 } from './copilotAnswers'
+import { loadFresh, loadToFollow } from './copilotNews'
 import { useDashboard } from './useDashboard'
 import { loadSuggestions, type ShownSuggestion } from './useSuggestions'
 
 const LATER_DAYS = 3
+
+const without = (ids: ReadonlySet<string>, id: string) =>
+  new Set([...ids].filter((other) => other !== id))
 /** « Pas pour moi » sur un compte : il ne revient pas avant deux mois. */
 const MEET_DAYS = 60
-/** Un festival reste « nouveau » un mois. */
-const FRESH_DAYS = 30
-const FRESH_SHOWN = 2
 /** « Je pars seul » vaut pour cette date : la note ne revient pas avant qu'elle soit passée. */
 const ROAD_DAYS = 120
 
@@ -51,45 +52,6 @@ interface Extra {
   answers: Answer[]
   profile: CopilotProfile | null
   failed: boolean
-}
-
-/** Les festivals publics ajoutés depuis peu, dans les catégories de mes dates, que je n'ai ni posés ni écartés. */
-async function loadFresh(actorId: string): Promise<CopilotSources['fresh']> {
-  const [mine, dismissed] = await Promise.all([
-    supabase.from('participations').select('event_id, events!inner(tags)').eq('actor_id', actorId),
-    supabase.from('suggestion_dismissals').select('event_id').eq('actor_id', actorId),
-  ])
-  const known = new Set([...must(mine), ...must(dismissed)].map((row) => row.event_id))
-  const tags = [...new Set(must(mine).flatMap((row) => row.events.tags ?? []))]
-  if (tags.length === 0) return []
-  const response = await supabase
-    .from('events')
-    .select('id, name, image_url, tags, start_date, end_date')
-    .eq('is_private', false)
-    .gte('created_at', addDays(new Date(), -FRESH_DAYS).toISOString())
-    .gte('start_date', todayIso())
-    .overlaps('tags', tags)
-    .order('created_at', { ascending: false })
-    .limit(FRESH_SHOWN + known.size)
-  return must(response)
-    .filter((event) => !known.has(event.id))
-    .slice(0, FRESH_SHOWN)
-    .map((event) => ({
-      id: event.id,
-      name: event.name,
-      imageUrl: event.image_url,
-      tags: event.tags,
-      startDate: event.start_date,
-      endDate: event.end_date,
-    }))
-}
-
-async function loadToFollow(actorId: string): Promise<CopilotSources['toFollow']> {
-  const rows = must(await supabase.rpc('accounts_to_follow', { p_actor: actorId }))
-  return rows.flatMap((row) => {
-    const reason = readFollowReason(row.reason)
-    return reason ? [{ id: row.id, name: row.name, avatarUrl: row.avatar, reason }] : []
-  })
 }
 
 async function loadExtra(actorId: string): Promise<Extra> {
@@ -161,6 +123,9 @@ export function useCopilot(when = '') {
   const { write } = useWrite()
   const [extra, setExtra] = useState<Extra | null>(null)
   const [answered, setAnswered] = useState<ReadonlySet<string>>(new Set())
+  // Mises de côté pendant cette visite, et ramenées dans la pile : la base suit, l'écran n'attend pas.
+  const [putAside, setPutAside] = useState<ReadonlySet<string>>(new Set())
+  const [recalled, setRecalled] = useState<ReadonlySet<string>>(new Set())
   const [said, setSaid] = useState<Said | null>(null)
   const [settled, setSettled] = useState(0)
   const hush = useCallback(() => setSaid(null), [])
@@ -169,6 +134,8 @@ export function useCopilot(when = '') {
   if (answeredFor !== actorId) {
     setAnsweredFor(actorId)
     setAnswered(new Set())
+    setPutAside(new Set())
+    setRecalled(new Set())
     setSaid(null)
   }
 
@@ -205,9 +172,10 @@ export function useCopilot(when = '') {
   const failed = dashboard.error !== null || current?.failed === true
 
   const { dossiers, pendingReport, next, upcoming } = dashboard
-  const notes = useMemo(() => {
-    if (!actor || !current || !ready || failed) return []
+  const { notes, aside } = useMemo(() => {
+    if (!actor || !current || !ready || failed) return { notes: [], aside: [] }
     const quiet = silenced(current.answers, new Date())
+    const later = setAside(current.answers, new Date())
     const metSomeone = [...answered].some((id) => id.startsWith('meet:'))
     const report = conquerant ? pendingReport : null
     const built = withProfile(
@@ -260,21 +228,27 @@ export function useCopilot(when = '') {
         ],
       },
     )
-    return (
-      built
-        .filter((note) => !answered.has(note.id) && !quiet.has(note.id))
-        // Un seul compte à connaître par visite, même après une réponse : pas de défilé de profils.
-        .filter(
-          (note, index, all) =>
-            note.kind !== 'meet' ||
-            (!metSomeone && all.findIndex((other) => other.kind === 'meet') === index),
-        )
-        // Une seule route à la fois : un refus fait passer à l'ami suivant.
-        .filter(
-          (note, index, all) =>
-            note.kind !== 'road' || all.findIndex((other) => other.kind === 'road') === index,
-        )
-    )
+    const pile = built
+      .filter((note) => !answered.has(note.id) && (!quiet.has(note.id) || recalled.has(note.id)))
+      // Un seul compte à connaître par visite, même après une réponse : pas de défilé de profils.
+      .filter(
+        (note, index, all) =>
+          note.kind !== 'meet' ||
+          (!metSomeone && all.findIndex((other) => other.kind === 'meet') === index),
+      )
+      // Une seule route à la fois : un refus fait passer à l'ami suivant.
+      .filter(
+        (note, index, all) =>
+          note.kind !== 'road' || all.findIndex((other) => other.kind === 'road') === index,
+      )
+      // Une note ramenée passe sur le dessus : c'est elle qu'on voulait.
+      .sort((a, b) => Number(recalled.has(b.id)) - Number(recalled.has(a.id)))
+    return {
+      notes: pile,
+      aside: built.filter(
+        (note) => (later.has(note.id) || putAside.has(note.id)) && !recalled.has(note.id),
+      ),
+    }
   }, [
     actor,
     answered,
@@ -285,12 +259,15 @@ export function useCopilot(when = '') {
     network,
     next,
     pendingReport,
+    putAside,
     ready,
+    recalled,
     upcoming,
   ])
 
   function bringBack(id: string) {
-    setAnswered((ids) => new Set([...ids].filter((other) => other !== id)))
+    setAnswered((ids) => without(ids, id))
+    setPutAside((ids) => without(ids, id))
   }
 
   /** La note part, l'écriture suit. « Annuler » attend qu'elle soit finie avant de la défaire. */
@@ -320,6 +297,23 @@ export function useCopilot(when = '') {
   function putOff(note: Note, answer: AnswerKind, days: number, text: string) {
     if (!actorId) return
     settle(note, text, () => remember(actorId, note, answer, addDays(new Date(), days)))
+  }
+
+  /** La note sort de la pile quelques jours ; son fantôme reste dessous, prêt à revenir. */
+  function later(note: Note) {
+    setRecalled((ids) => without(ids, note.id))
+    putOff(note, 'later', LATER_DAYS, 'À dans 3 jours.')
+    setPutAside((ids) => new Set([...ids, note.id]))
+  }
+
+  function recall(note: Note) {
+    if (!actorId) return
+    bringBack(note.id)
+    setRecalled((ids) => new Set([...ids, note.id]))
+    forget(actorId, note.id).catch(() => {
+      setRecalled((ids) => without(ids, note.id))
+      setSaid({ text: 'Pas enregistré, réessaie.', undo: null })
+    })
   }
 
   /** Vrai si la tâche est réglée ici ; faux si la réponse mène à un autre écran. */
@@ -401,8 +395,21 @@ export function useCopilot(when = '') {
       settle(note, 'Je ne t’en proposerai plus.', () => remember(actorId, note, 'no', null))
     else if (note.kind === 'road') putOff(note, 'no', ROAD_DAYS, 'C’est noté.')
     else if (note.kind === 'meet') putOff(note, 'no', MEET_DAYS, 'C’est noté.')
-    else putOff(note, 'later', LATER_DAYS, 'À dans 3 jours.')
+    else later(note)
   }
 
-  return { notes, months: dashboard.months, ready, failed, said, hush, settled, accept, refuse }
+  return {
+    notes,
+    aside,
+    months: dashboard.months,
+    ready,
+    failed,
+    said,
+    hush,
+    settled,
+    accept,
+    refuse,
+    later,
+    recall,
+  }
 }

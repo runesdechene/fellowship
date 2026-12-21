@@ -155,6 +155,7 @@
 .copilot-note {
   --depth: 0;
 
+  position: relative;
   z-index: calc(10 - var(--depth));
   display: grid;
   grid-template: 1fr auto / auto 1fr;
@@ -195,6 +196,124 @@
 
 .copilot-note--left {
   transform: translate(-80vw, calc(-1 * var(--space-28))) rotate(-6deg);
+}
+
+/* « Plus tard » dans le coin : hésiter sans trancher (Uriel, 21/12/2026). */
+.copilot-note__later {
+  position: absolute;
+  top: var(--space-12);
+  right: var(--space-12);
+  display: flex;
+  gap: var(--space-6);
+  align-items: center;
+  min-height: var(--size-32);
+  padding-inline: var(--space-10);
+  border-radius: var(--round-16);
+  font: var(--type-copilot-said);
+  color: var(--ink-soft);
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.copilot-note__later:hover {
+  color: var(--ink-strong);
+  background: var(--copilot-ghost);
+}
+
+/* Le bord en pointillés d'une note mise de côté, sous la dernière de la pile. */
+.copilot-ghost {
+  --depth: 0;
+
+  grid-area: 1 / 1;
+  border: 2px dashed var(--copilot-ghost-line);
+  border-radius: var(--radius-card);
+  background: var(--copilot-ghost);
+  transform-origin: 50% 100%;
+  transform: translateY(calc(var(--depth) * 10px)) scale(calc(1 - var(--depth) * 0.045));
+  transition: transform var(--copilot-motion);
+}
+
+.copilot-aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: center;
+  margin: calc(-1 * var(--space-16)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.copilot-aside__note {
+  display: flex;
+  gap: var(--space-10);
+  align-items: center;
+  min-width: 0;
+  font: var(--type-copilot-said);
+  color: var(--ink-soft);
+}
+
+.copilot-aside__title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.copilot-aside__title b {
+  font-weight: inherit;
+  color: var(--ink-title);
+}
+
+.copilot-aside__about {
+  margin-left: var(--space-4);
+}
+
+.copilot-aside__poster {
+  flex: none;
+  width: var(--size-22);
+  height: var(--size-28);
+  border-radius: var(--round-6);
+  object-fit: cover;
+}
+
+.copilot-aside__face {
+  --avatar-size: var(--size-28);
+
+  flex: none;
+}
+
+.copilot-aside__back {
+  display: flex;
+  flex: none;
+  gap: var(--space-6);
+  align-items: center;
+  min-height: var(--size-44);
+  padding-inline: var(--space-8);
+  font-weight: var(--weight-semibold);
+  color: var(--ink-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Au repos, la pile est vide : les notes de côté se rangent dans un cadre en pointillés. */
+.copilot-aside--framed {
+  align-items: stretch;
+  width: min(var(--copilot-aside-width), 100%);
+  margin: var(--space-24) auto 0;
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-16);
+  border: 2px dashed var(--copilot-ghost-line);
+  border-radius: var(--radius-card);
+  background: var(--copilot-ghost);
+  text-align: left;
+}
+
+.copilot-aside--framed .copilot-aside__title {
+  flex: 1;
+}
+
+.copilot-rest__aside {
+  margin-top: var(--space-6);
+  font: var(--type-copilot-text);
+  color: var(--ink-soft);
 }
 
 .copilot-note__poster,
@@ -573,6 +692,15 @@
     flex: 1;
     justify-content: center;
     padding-inline: var(--space-12);
+  }
+
+  /* Le robot est assis sur le coin : « Plus tard » passe sous les deux réponses. */
+  .copilot-note__later {
+    position: static;
+    grid-row: 3;
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin-top: var(--space-8);
   }
 }
 

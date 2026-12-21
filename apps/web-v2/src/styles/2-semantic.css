@@ -292,6 +292,10 @@
   /* Le champ du bas du dessin (field de CopilotScene.tsx) : il continue sous la barre d'onglets. */
   --copilot-ground: #e4ddd0;
   --copilot-placeholder: var(--copilot-route-bar);
+  /* Une note mise de côté : un bord et un cadre en pointillés, sous la pile. */
+  --copilot-ghost: var(--sand-100);
+  --copilot-ghost-line: var(--ink-350);
+  --copilot-aside-width: 480px;
   --copilot-scene-pull: -40px; /* le ciel passe sous le bas de la pile */
   --copilot-route-width: min(var(--width-content), 100% - var(--space-40));
   --copilot-route-bottom: var(--space-16);
@@ -2237,6 +2241,8 @@
 :root[data-theme='dark'] {
   --copilot-ground: #1b2029;
   --copilot-route-bar: rgb(255 255 255 / 15%);
+  --copilot-ghost: var(--night-50);
+  --copilot-ghost-line: var(--ink-450);
   --copilot-route-bar-hover: rgb(255 255 255 / 27%);
   --copilot-route-bar-empty: rgb(255 255 255 / 25%);
   --copilot-route-ink: var(--sand-0);
