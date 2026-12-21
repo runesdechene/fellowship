@@ -108,20 +108,20 @@
   /* La nuit (thème sombre, validé le 08/10/2026 ; éclaircie de deux crans puis rendue moins chaude à la
      demande d'Uriel) : des gris à peine chauds, jamais du noir pur. */
   /* La nuit tire vers le bleu nuit du décor du copilote (Uriel, 21/12/2026). */
-  --night-0: #1c1f27; /* le panneau de contenu, le plus profond */
-  --night-50: #252932; /* la barre latérale, plus claire que le panneau */
-  --night-100: #272b34; /* cartes, contrôles */
-  --night-150: #2c3039; /* survol d'une ligne */
-  --night-200: #323640; /* surfaces discrètes : pastilles, barres, gouttières */
-  --night-300: #373b45; /* les filets */
-  --night-350: #3d414c; /* l'entrée active de la barre latérale */
-  --night-400: #444954; /* pointillés, interrupteur éteint */
+  --night-0: #1d1f24; /* le panneau de contenu, le plus profond */
+  --night-50: #27292e; /* la barre latérale, plus claire que le panneau */
+  --night-100: #292b30; /* cartes, contrôles */
+  --night-150: #2e3035; /* survol d'une ligne */
+  --night-200: #34363b; /* surfaces discrètes : pastilles, barres, gouttières */
+  --night-300: #393b40; /* les filets */
+  --night-350: #3f4147; /* l'entrée active de la barre latérale */
+  --night-400: #46484e; /* pointillés, interrupteur éteint */
   --cream-50: #f3efe9; /* titres, texte, bouton principal la nuit */
   --cream-200: #d9d3cb; /* survol du bouton principal la nuit */
-  --cream-350: #adaeb4; /* les menus inactifs la nuit (barre latérale, onglets) */
-  --cream-500: #a0a1a8; /* texte secondaire la nuit */
-  --cream-650: #83858d; /* signes de statut la nuit */
-  --cream-750: #6c6f79; /* libellés discrets la nuit */
+  --cream-350: #aeadb0; /* les menus inactifs la nuit (barre latérale, onglets) */
+  --cream-500: #a1a0a4; /* texte secondaire la nuit */
+  --cream-650: #848388; /* signes de statut la nuit */
+  --cream-750: #6d6d73; /* libellés discrets la nuit */
   --terre-900: #33241b; /* fond d'une mention acquise, la nuit */
   --terre-850: #513921; /* le nom d'un événement sur sa fiche (maquette 2506:233) */
   --shade-900: #14120f; /* le voile au pied des affiches */
