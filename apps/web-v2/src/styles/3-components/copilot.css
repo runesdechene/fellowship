@@ -56,12 +56,6 @@
   color: var(--ink-soft);
 }
 
-.copilot__greeting,
-.copilot__status {
-  grid-area: 3 / 1;
-  margin-top: var(--space-20);
-}
-
 .copilot__count {
   grid-area: 4 / 1;
   margin-top: var(--space-6);
@@ -70,37 +64,36 @@
 }
 
 .copilot__greeting {
+  grid-area: 3 / 1;
+  margin-top: var(--space-20);
   font: var(--type-copilot-greeting);
   color: var(--ink-page-title);
-  transition: opacity var(--duration-medium) var(--ease-out);
 }
 
 .copilot__greeting b {
   font: var(--type-copilot-greeting-accent);
 }
 
-/* Effacé, le bonjour reste posé sur la gélule : il laisse passer le doigt jusqu'à « Annuler ». */
-.copilot__greeting--away {
-  opacity: 0;
-  pointer-events: none;
-}
-
+/* Sous la note, sa place est gardée : la pile ne bouge pas quand la gélule paraît. */
 .copilot__status {
+  display: flex;
+  justify-content: center;
   max-width: 100%;
   min-width: 0;
+  min-height: var(--size-44);
 }
 
 .copilot__said {
   display: flex;
   align-items: center;
-  gap: var(--space-10);
-  padding: 0 var(--space-18);
-  border: 1px solid var(--line-card);
+  gap: var(--space-12);
+  min-width: 0;
+  padding: 0 var(--space-6) 0 var(--space-18);
   border-radius: var(--round-full);
-  background: var(--surface-card);
+  background: var(--copilot-said-surface);
   box-shadow: var(--copilot-said-shadow);
   font: var(--type-copilot-said);
-  color: var(--ink-soft);
+  color: var(--copilot-said-ink);
   transition: opacity var(--duration-medium) var(--ease-out);
 
   @starting-style {
@@ -125,11 +118,46 @@
 }
 
 .copilot__said button {
-  min-height: var(--size-44);
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-6);
+  height: var(--size-32);
+  padding: 0 var(--space-12);
+  border-radius: var(--round-full);
+  background: var(--copilot-said-button);
   font-weight: var(--weight-semibold);
+  color: inherit;
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+.copilot__said button:hover {
+  background: var(--copilot-said-button-hover);
+}
+
+.copilot__said svg {
+  width: var(--size-14);
+  height: var(--size-14);
+}
+
+.copilot__history {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  min-height: var(--size-44);
+  margin-top: var(--space-6);
+  font: var(--type-copilot-history);
+  color: var(--ink-soft);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.copilot__history:hover {
   color: var(--ink-strong);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+}
+
+.copilot__history svg {
+  width: var(--size-15);
+  height: var(--size-15);
 }
 
 .copilot__failed {
@@ -641,14 +669,10 @@
     display: none;
   }
 
-  .copilot__greeting,
-  .copilot__status {
-    grid-area: 1 / 1;
-    margin-top: 0;
-  }
-
   /* « Bonjour, <nom> » tient sur une ligne à côté du robot. */
   .copilot__greeting {
+    grid-area: 1 / 1;
+    margin-top: 0;
     font: var(--type-copilot-greeting-phone);
   }
 
@@ -708,8 +732,9 @@
   .copilot-note,
   .copilot-rest,
   .copilot__head,
-  .copilot__greeting,
-  .copilot__said {
+  .copilot__said,
+  .copilot__said button,
+  .copilot__history {
     transition: none;
   }
 

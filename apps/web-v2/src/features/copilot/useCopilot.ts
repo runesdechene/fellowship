@@ -1,6 +1,6 @@
 /**
  * QUOI     — la pile de notes de l'acteur actif, et ce qui se passe quand il répond : agir, mener à
- *            l'écran, mettre de côté et ramener, annuler.
+ *            l'écran, mettre de côté et ramener, annuler, et revenir sur un choix du dernier mois.
  * POURQUOI — le tableau de bord et le réseau sont déjà chargés par leurs hooks ; seuls s'ajoutent
  *            ici les festivals repérés dont la candidature est ouverte, les suggestions, et les
  *            nouvelles du réseau : les festivals ajoutés depuis peu dans mes catégories, et les
@@ -12,8 +12,14 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNetwork } from '@/features/community/useNetwork'
 import { useWrite } from '@/features/discussions/useWrite'
 import { useAuth } from '@/lib/auth'
-import { buildNotes, type CopilotSources, type Note } from '@/lib/copilot'
-import { setAside, silenced, type Answer, type AnswerKind } from '@/lib/copilot-memory'
+import { aboutNote, buildNotes, type CopilotSources, type Note } from '@/lib/copilot'
+import {
+  recentChoices,
+  setAside,
+  silenced,
+  type Answer,
+  type AnswerKind,
+} from '@/lib/copilot-memory'
 import { readProfile, stillToAsk, withProfile, type CopilotProfile } from '@/lib/copilot-profile'
 import { addDays, todayIso } from '@/lib/dates'
 import { eventPath } from '@/lib/event-path'
@@ -28,9 +34,10 @@ import {
   markInterested,
   markPaid,
   remember,
+  undismiss,
   type Undo,
 } from './copilotAnswers'
-import { loadFresh, loadToFollow } from './copilotNews'
+import { loadFresh, loadRefused, loadToFollow } from './copilotNews'
 import { useDashboard } from './useDashboard'
 import { loadSuggestions, type ShownSuggestion } from './useSuggestions'
 
@@ -56,7 +63,7 @@ interface Extra {
 }
 
 async function loadExtra(actorId: string): Promise<Extra> {
-  const [response, found, fresh, toFollow, answers, profile] = await Promise.all([
+  const [response, found, fresh, refused, toFollow, answers, profile] = await Promise.all([
     supabase
       .from('participations')
       .select('events!inner(id, name, image_url, tags, registration_deadline)')
@@ -65,6 +72,7 @@ async function loadExtra(actorId: string): Promise<Extra> {
       .gte('events.registration_deadline', todayIso()),
     loadSuggestions(actorId),
     loadFresh(actorId),
+    loadRefused(actorId),
     loadToFollow(actorId),
     supabase
       .from('copilot_answers')
@@ -94,7 +102,7 @@ async function loadExtra(actorId: string): Promise<Extra> {
     actorId,
     marked,
     suggestions: found?.items ?? [],
-    fresh,
+    fresh: [...fresh, ...refused],
     toFollow,
     answers: must(answers).map((row) => ({
       noteId: row.note_id,
@@ -127,6 +135,8 @@ export function useCopilot(when = '') {
   // Mises de côté pendant cette visite, et ramenées dans la pile : la base suit, l'écran n'attend pas.
   const [putAside, setPutAside] = useState<ReadonlySet<string>>(new Set())
   const [recalled, setRecalled] = useState<ReadonlySet<string>>(new Set())
+  // Les refus et mises de côté de cette visite : « Revenir sur un choix » les montre sans relire la base.
+  const [told, setTold] = useState<Answer[]>([])
   const [said, setSaid] = useState<Said | null>(null)
   const [settled, setSettled] = useState(0)
   const hush = useCallback(() => setSaid(null), [])
@@ -137,6 +147,7 @@ export function useCopilot(when = '') {
     setAnswered(new Set())
     setPutAside(new Set())
     setRecalled(new Set())
+    setTold([])
     setSaid(null)
   }
 
@@ -173,8 +184,8 @@ export function useCopilot(when = '') {
   const failed = dashboard.error !== null || current?.failed === true
 
   const { dossiers, pendingReport, next, upcoming } = dashboard
-  const { notes, aside } = useMemo(() => {
-    if (!actor || !current || !ready || failed) return { notes: [], aside: [] }
+  const { notes, aside, choices } = useMemo(() => {
+    if (!actor || !current || !ready || failed) return { notes: [], aside: [], choices: [] }
     const quiet = silenced(current.answers, new Date())
     const later = setAside(current.answers, new Date())
     const metSomeone = [...answered].some((id) => id.startsWith('meet:'))
@@ -249,6 +260,11 @@ export function useCopilot(when = '') {
       aside: built.filter(
         (note) => (later.has(note.id) || putAside.has(note.id)) && !recalled.has(note.id),
       ),
+      choices: recentChoices(
+        built.filter((note) => !recalled.has(note.id)),
+        [...current.answers.filter((a) => !told.some((t) => t.noteId === a.noteId)), ...told],
+        new Date(),
+      ),
     }
   }, [
     actor,
@@ -263,12 +279,20 @@ export function useCopilot(when = '') {
     putAside,
     ready,
     recalled,
+    told,
     upcoming,
   ])
 
   function bringBack(id: string) {
     setAnswered((ids) => without(ids, id))
     setPutAside((ids) => without(ids, id))
+    setTold((list) => list.filter((answer) => answer.noteId !== id))
+  }
+
+  function tell(note: Note, answer: AnswerKind, until: Date | null) {
+    const now = new Date().toISOString()
+    const entry = { noteId: note.id, answer, until: until?.toISOString() ?? null, answeredAt: now }
+    setTold((list) => [...list.filter((other) => other.noteId !== note.id), entry])
   }
 
   /** La note part, l'écriture suit. « Annuler » attend qu'elle soit finie avant de la défaire. */
@@ -297,7 +321,9 @@ export function useCopilot(when = '') {
   /** La note se tait jusqu'au jour dit ; Lowe s'en souvient sur tous les appareils. */
   function putOff(note: Note, answer: AnswerKind, days: number, text: string) {
     if (!actorId) return
-    settle(note, text, () => remember(actorId, note, answer, addDays(new Date(), days)))
+    const until = addDays(new Date(), days)
+    tell(note, answer, until)
+    settle(note, aboutNote(note, text), () => remember(actorId, note, answer, until))
   }
 
   /** La note sort de la pile quelques jours ; son fantôme reste dessous, prêt à revenir. */
@@ -311,7 +337,9 @@ export function useCopilot(when = '') {
     if (!actorId) return
     bringBack(note.id)
     setRecalled((ids) => new Set([...ids, note.id]))
-    forget(actorId, note.id).catch(() => {
+    const undone =
+      note.kind === 'suggestion' && note.event ? undismiss(actorId, note.event.id) : null
+    Promise.all([forget(actorId, note.id), undone]).catch(() => {
       setRecalled((ids) => without(ids, note.id))
       setSaid({ text: 'Pas enregistré, réessaie.', undo: null })
     })
@@ -388,20 +416,23 @@ export function useCopilot(when = '') {
   function refuse(note: Note) {
     if (!actorId) return
     const eventId = note.event?.id ?? ''
+    // « Yggdrasil : pas intéressé. » : la gélule reprend le bouton touché (maquette du 21/12/2026).
+    const said = aboutNote(note, `${note.no}.`)
+    if (note.kind === 'suggestion' || note.kind === 'taste') tell(note, 'no', null)
     if (note.kind === 'suggestion')
-      settle(note, 'C’est noté.', () =>
+      settle(note, said, () =>
         andRemember(dismissSuggestion(actorId, eventId), () => remember(actorId, note, 'no', null)),
       )
-    else if (note.kind === 'taste')
-      settle(note, 'Je ne t’en proposerai plus.', () => remember(actorId, note, 'no', null))
-    else if (note.kind === 'road') putOff(note, 'no', ROAD_DAYS, 'C’est noté.')
-    else if (note.kind === 'meet') putOff(note, 'no', MEET_DAYS, 'C’est noté.')
+    else if (note.kind === 'taste') settle(note, said, () => remember(actorId, note, 'no', null))
+    else if (note.kind === 'road') putOff(note, 'no', ROAD_DAYS, `${note.no}.`)
+    else if (note.kind === 'meet') putOff(note, 'no', MEET_DAYS, `${note.no}.`)
     else later(note)
   }
 
   return {
     notes,
     aside,
+    choices,
     months: dashboard.months,
     ready,
     failed,

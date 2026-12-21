@@ -1,13 +1,16 @@
 /**
- * QUOI     — l'accueil (`/`) : Lowe qui dit « Bonjour » et combien de notes l'attendent, le mot qui suit une réponse avec « Annuler », le paiement
- *            échoué et l'invitation au téléphone repris du tableau de bord, la pile de notes,
+ * QUOI     — l'accueil (`/`) : Lowe qui dit « Bonjour » et combien de notes l'attendent, le paiement
+ *            échoué et l'invitation au téléphone repris du tableau de bord, la pile de notes, sous
+ *            elle la gélule qui suit une réponse avec « Annuler » et le lien « Revenir sur un choix »,
  *            et en bas le décor avec la frise des mois.
  * POURQUOI — Uriel, 20/12/2026 : le copilote remplace le tableau de bord, avec le décor de la
  *            maquette. « Ça bouge » est parti sur Ma communauté (21/12/2026).
  * ATTENTION — une autre casquette repart de zéro (`key`) : ni ses réponses ni son « Annuler » ne
  *            passent d'un compte à l'autre.
  */
+import { History, Undo2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useAuth } from '@/lib/auth'
 import { usePlan } from '@/lib/usePlan'
 import { CopilotDeck, type Leaving } from './CopilotDeck'
@@ -67,6 +70,7 @@ function Copilot({
   const {
     notes,
     aside,
+    choices,
     months,
     ready,
     failed,
@@ -113,7 +117,7 @@ function Copilot({
               {!locked && <p className="copilot__signature">Lowe, ton copilote</p>}
             </>
           )}
-          <h1 className={said ? 'copilot__greeting copilot__greeting--away' : 'copilot__greeting'}>
+          <h1 className="copilot__greeting">
             {locked ? (
               'Adopte Lowe, ton copilote'
             ) : (
@@ -122,18 +126,6 @@ function Copilot({
               </>
             )}
           </h1>
-          <div role="status" className="copilot__status">
-            {said && (
-              <p className="copilot__said">
-                <span>{said.text}</span>
-                {said.undo && (
-                  <button type="button" onClick={said.undo}>
-                    Annuler
-                  </button>
-                )}
-              </p>
-            )}
-          </div>
           {ready ? (
             notes.length > 0 && (
               <p className="copilot__count">
@@ -177,6 +169,26 @@ function Copilot({
             }}
             onRecall={recall}
           />
+        )}
+        {/* Sous la note, près du bouton qu'on vient de toucher (Uriel, 21/12/2026). */}
+        <div role="status" className="copilot__status">
+          {said && (
+            <p className="copilot__said">
+              <span>{said.text}</span>
+              {said.undo && (
+                <button type="button" onClick={said.undo}>
+                  <Undo2 aria-hidden="true" />
+                  Annuler
+                </button>
+              )}
+            </p>
+          )}
+        </div>
+        {ready && !locked && choices.length > 0 && (
+          <Link className="copilot__history" to="/historique">
+            <History aria-hidden="true" />
+            Revenir sur un choix
+          </Link>
         )}
       </div>
       {!failed && (

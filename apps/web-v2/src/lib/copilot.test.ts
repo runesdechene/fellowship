@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest'
 import { buildNotes, type CopilotSources } from './copilot'
-import { setAside, silenced } from './copilot-memory'
+import { choiceLine, recentChoices, setAside, silenced } from './copilot-memory'
 import type { DossierInput } from './dossiers'
 
 const TODAY = new Date(2026, 11, 20)
@@ -192,5 +192,63 @@ describe('silenced', () => {
     expect([...silenced(answers, TODAY)]).toEqual(['non', 'plus-tard'])
     // Seul le « plus tard » en cours reste à portée, sous la pile.
     expect([...setAside(answers, TODAY)]).toEqual(['plus-tard'])
+  })
+})
+
+describe('recentChoices', () => {
+  it('rend les refus et mises de côté du mois qui taisent encore leur note, le plus récent d’abord', () => {
+    const notes = [
+      { id: 'ancien' },
+      { id: 'non' },
+      { id: 'plus-tard' },
+      { id: 'oui' },
+      { id: 'repris' },
+    ]
+    const answers = [
+      { noteId: 'ancien', answer: 'no', until: null, answeredAt: '2026-10-01T00:00:00Z' },
+      { noteId: 'non', answer: 'no', until: null, answeredAt: '2026-12-20T09:00:00Z' },
+      {
+        noteId: 'plus-tard',
+        answer: 'later',
+        until: '2026-12-27T00:00:00Z',
+        answeredAt: '2026-12-20T10:00:00+00:00',
+      },
+      { noteId: 'oui', answer: 'yes', until: null, answeredAt: '2026-12-20T11:00:00Z' },
+      // Une réponse dont Lowe ne sait plus refaire la note ne se montre pas.
+      { noteId: 'disparu', answer: 'no', until: null, answeredAt: '2026-12-20T12:00:00Z' },
+    ]
+    expect(recentChoices(notes, answers, TODAY).map(({ note }) => note.id)).toEqual([
+      'plus-tard',
+      'non',
+    ])
+  })
+})
+
+describe('choiceLine', () => {
+  const now = new Date(2026, 11, 21, 15)
+  const answer = (answeredAt: Date, kind = 'no', until: string | null = null) => ({
+    noteId: 'n',
+    answer: kind,
+    until,
+    answeredAt: answeredAt.toISOString(),
+  })
+  it('dit l’heure aujourd’hui, le jour cette semaine, la date au-delà', () => {
+    expect(choiceLine('Pas intéressé', answer(new Date(2026, 11, 21, 12, 24)), now)).toEqual({
+      group: 'Aujourd’hui',
+      line: 'Pas intéressé, à 12:24',
+    })
+    expect(choiceLine('Pas pour moi', answer(new Date(2026, 11, 17, 9)), now)).toEqual({
+      group: 'Cette semaine',
+      line: 'Pas pour moi, jeudi',
+    })
+    expect(choiceLine('Pas pour moi', answer(new Date(2026, 11, 2, 9)), now).line).toBe(
+      'Pas pour moi, le 2 décembre',
+    )
+  })
+  it('dit jusqu’à quand une note est mise de côté', () => {
+    const later = answer(new Date(2026, 11, 21, 12), 'later', new Date(2026, 11, 28).toISOString())
+    expect(choiceLine('Plus tard', later, now).line).toBe(
+      'Mise de côté jusqu’au 28 décembre, à 12:00',
+    )
   })
 })

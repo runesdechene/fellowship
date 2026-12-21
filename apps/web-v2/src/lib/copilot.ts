@@ -48,7 +48,7 @@ export interface CopilotSources {
   dates: { event: NoteEvent; confirmed: boolean; daysAway: number; friends: GoingFriend[] }[]
   suggestions: (Suggestion & { friends: Friend[] })[]
   /** Les festivals ajoutés depuis peu, dans les catégories de mes dates. */
-  fresh: (NoteEvent & { startDate: string; endDate: string })[]
+  fresh: (NoteEvent & { startDate: string; endDate: string; refused?: boolean })[]
   /** Les comptes que je connais peut-être (accounts_to_follow). */
   toFollow: (Friend & { reason: FollowReason })[]
   /** Les catégories refusées trois fois : Lowe demande avant de les écarter (le profil du matin). */
@@ -182,12 +182,13 @@ export function buildNotes(sources: CopilotSources, me: Friend, today: Date): No
   const proposed = new Set(suggestions.map((note) => note.event?.id))
   const fresh = sources.fresh
     .filter((item) => !proposed.has(item.id))
-    .map<Note>(({ startDate, endDate, ...item }) => ({
+    .map<Note>(({ startDate, endDate, refused, ...item }) => ({
       id: `suggestion:${item.id}`,
       kind: 'suggestion',
       event: item,
       faces: [],
-      title: 'Nouveau sur Fellowship',
+      // Un festival écarté puis repris n'est plus « nouveau » : il redevient une idée.
+      title: refused ? 'Et celui-là ?' : 'Nouveau sur Fellowship',
       text: `${item.name}, ${formatDateRange(parseSqlDate(startDate), parseSqlDate(endDate), 'long')}. Il ressemble à tes festivals.`,
       yes: 'Ça m’intéresse',
       no: 'Pas pour moi',
@@ -233,6 +234,12 @@ export function buildNotes(sources: CopilotSources, me: Friend, today: Date): No
     ...fresh,
     ...meet,
   ]
+}
+
+/** « Yggdrasil : pas intéressé. » : la gélule dit sur quoi porte la réponse (maquette du 21/12/2026). */
+export function aboutNote(note: Note, text: string): string {
+  const subject = note.event?.name ?? note.faces.at(-1)?.name
+  return subject ? `${subject}\u00a0: ${text.charAt(0).toLowerCase()}${text.slice(1)}` : text
 }
 
 /** « Lina et Tom », « Lina, Tom et Zoé », « Lina, Tom et 3 autres ». */

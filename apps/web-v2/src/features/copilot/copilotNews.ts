@@ -6,6 +6,7 @@
  */
 import type { CopilotSources } from '@/lib/copilot'
 import { readFollowReason } from '@/lib/community'
+import { HISTORY_DAYS } from '@/lib/copilot-memory'
 import { addDays, todayIso } from '@/lib/dates'
 import { must, supabase } from '@/lib/supabase'
 
@@ -49,4 +50,31 @@ export async function loadToFollow(actorId: string): Promise<CopilotSources['toF
     const reason = readFollowReason(row.reason)
     return reason ? [{ id: row.id, name: row.name, avatarUrl: row.avatar, reason }] : []
   })
+}
+
+/** Les festivals écartés depuis Lowe ce mois-ci : la base ne les propose plus, mais on peut les reprendre. */
+export async function loadRefused(actorId: string): Promise<CopilotSources['fresh']> {
+  const answers = await supabase
+    .from('copilot_answers')
+    .select('note_id')
+    .eq('actor_id', actorId)
+    .eq('kind', 'suggestion')
+    .eq('answer', 'no')
+    .gte('answered_at', addDays(new Date(), -HISTORY_DAYS).toISOString())
+  const ids = must(answers).map((row) => row.note_id.replace('suggestion:', ''))
+  if (ids.length === 0) return []
+  const response = await supabase
+    .from('events')
+    .select('id, name, image_url, tags, start_date, end_date')
+    .in('id', ids)
+    .order('start_date')
+  return must(response).map((event) => ({
+    id: event.id,
+    name: event.name,
+    imageUrl: event.image_url,
+    tags: event.tags,
+    startDate: event.start_date,
+    endDate: event.end_date,
+    refused: true,
+  }))
 }

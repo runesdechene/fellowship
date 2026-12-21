@@ -35,6 +35,7 @@
 @import './3-components/search-overlay.css';
 @import './3-components/notifications.css';
 @import './3-components/copilot.css';
+@import './3-components/copilot-history.css';
 @import './3-components/copilot-scene.css';
 @import './3-components/moments.css';
 @import './3-components/calendar.css';

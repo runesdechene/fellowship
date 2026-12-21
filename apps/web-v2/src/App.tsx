@@ -20,6 +20,7 @@ import { CalendarPage } from '@/features/calendar/CalendarPage'
 import { CommunityPage } from '@/features/community/CommunityPage'
 import { MessagesPage } from '@/features/discussions/MessagesPage'
 import { NetworkPage } from '@/features/community/NetworkPage'
+import { CopilotHistory } from '@/features/copilot/CopilotHistory'
 import { CopilotRoute, HomeRoute } from '@/features/copilot/CopilotRoutes'
 import { CreateEvent } from '@/features/event-create/CreateEvent'
 import { EditEvent } from '@/features/event-edit/EditEvent'
@@ -188,6 +189,14 @@ export function App() {
           element={
             <AppPage>
               <CopilotRoute />
+            </AppPage>
+          }
+        />
+        <Route
+          path="/historique"
+          element={
+            <AppPage>
+              <CopilotHistory />
             </AppPage>
           }
         />

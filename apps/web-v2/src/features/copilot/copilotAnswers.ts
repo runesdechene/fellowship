@@ -116,13 +116,16 @@ export async function dismissSuggestion(actorId: string, eventId: string): Promi
   must(
     await supabase.from('suggestion_dismissals').insert({ actor_id: actorId, event_id: eventId }),
   )
-  return async () => {
-    must(
-      await supabase
-        .from('suggestion_dismissals')
-        .delete()
-        .eq('actor_id', actorId)
-        .eq('event_id', eventId),
-    )
-  }
+  return () => undismiss(actorId, eventId)
+}
+
+/** La suggestion écartée peut revenir (« Annuler », « Reprendre »). */
+export async function undismiss(actorId: string, eventId: string): Promise<void> {
+  must(
+    await supabase
+      .from('suggestion_dismissals')
+      .delete()
+      .eq('actor_id', actorId)
+      .eq('event_id', eventId),
+  )
 }

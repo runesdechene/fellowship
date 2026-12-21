@@ -4,12 +4,13 @@ L'accueil de l'app (`/`) pour un Conquérant ; sans Conquérant, `/copilote`, no
 20/12/2026. Maquette du même jour : la pile de notes blanches et le robot, rien d'autre.
 
 - `CopilotRoutes.tsx` — `/` et `/copilote` selon le forfait : l'accueil d'un Conquérant ; sans lui, le calendrier, et le copilote aux notes floutées.
-- `CopilotPage.tsx` — l'écran : le bonjour, le mot qui suit une réponse et « Annuler », la pile.
+- `CopilotPage.tsx` — l'écran : le bonjour, la pile, et sous elle le mot qui suit une réponse avec « Annuler ».
+- `CopilotHistory.tsx` — « Revenir sur un choix » (`/historique`) : les refus du dernier mois, et « Reprendre ».
 - `CopilotDeck.tsx` — la pile : la note du dessus se lit, les suivantes dépassent, la réglée part.
 - `CopilotRobot.tsx` — le robot, réveillé derrière la note ou endormi quand tout est en ordre.
 - `useCopilot.ts` — les données, et ce que fait chaque réponse.
 - `copilotAnswers.ts` — les écritures en base, chacune avec de quoi l'annuler.
-- `copilotNews.ts` — les nouvelles du réseau glissées dans la pile : festivals ajoutés, comptes à connaître.
+- `copilotNews.ts` — les nouvelles du réseau glissées dans la pile : festivals ajoutés, comptes à connaître, et les festivals écartés du mois, qu'on peut reprendre.
 - `useDashboard.ts` — les dates à venir, leurs dossiers et le dernier bilan vide (hérité du tableau de bord).
 - `useSuggestions.ts` — les festivals suggérés, et « Pas pour moi ».
 - `PaymentBanner.tsx` — la bande du paiement échoué, vers l'espace Stripe.

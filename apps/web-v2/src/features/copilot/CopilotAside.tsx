@@ -2,7 +2,7 @@
  * QUOI     — au repos, les notes mises de côté par « Plus tard » : une ligne chacune, et « Ramener ».
  * POURQUOI — choisir tout de suite paralyse ; une note qu'on ne sait pas encore trancher sort de
  *            la pile sans disparaître (Uriel, 21/12/2026, maquettes « sous la pile » et « au repos »).
- * ATTENTION — tant que la pile n'est pas vide, elles se taisent : seule la gélule du haut permet
+ * ATTENTION — tant que la pile n'est pas vide, elles se taisent : seule la gélule sous la note permet
  *            d'annuler la dernière (Uriel, 21/12/2026). Plusieurs notes ont le même titre (« Y aller ensemble ? ») : le festival ou le compte suit.
  */
 import { Undo2 } from 'lucide-react'
