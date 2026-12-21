@@ -40,10 +40,11 @@
   }
 
   /* Une demande d'ami en attente, en haut à droite de l'icône de Communauté */
+  /* À côté de l'icône, pas dessus. */
   .tab-bar__lock {
     position: absolute;
     top: 0;
-    left: calc(50% + var(--space-6));
+    left: calc(50% + var(--space-14));
     color: var(--ink-soft);
   }
 

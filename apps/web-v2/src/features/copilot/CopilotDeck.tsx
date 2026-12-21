@@ -6,7 +6,7 @@
  * ATTENTION — les notes cachées sont `inert` : ni clavier ni lecteur d'écran avant leur tour. Elles
  *            partagent toutes la même case de grille, donc la même hauteur, sans rien mesurer.
  */
-import { ArrowRight, Ban, Check, Clock, Lock } from 'lucide-react'
+import { Ban, Check, Clock, Lock } from 'lucide-react'
 import { useEffect, useRef, type CSSProperties } from 'react'
 import { Avatar } from '@/components/ui/Avatar'
 import { Button } from '@/components/ui/Button'
@@ -134,17 +134,14 @@ export function CopilotDeck({ notes, leaving, onAccept, onRefuse, locked }: Copi
   )
 }
 
+/** Comme le teaser de l'Éclaireur : un seul bouton, le cadenas dedans ; Lowe a déjà dit combien. */
 function Invitation() {
   const go = useTransitionNavigate()
   return (
-    <div className="copilot-note__invitation">
-      <p className="copilot-note__lock">
-        <Lock size={14} strokeWidth={2} aria-hidden="true" />
-        Passe Conquérant et je te les montre.
-      </p>
+    <div className="copilot-note__actions">
       <Button variant="pro" onClick={() => go('/pro')}>
-        Découvrir Conquérant
-        <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+        <Lock size={16} strokeWidth={2} aria-hidden="true" />
+        Les voir avec Conquérant
       </Button>
     </div>
   )

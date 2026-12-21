@@ -242,24 +242,8 @@
   user-select: none;
 }
 
-.copilot-note__invitation {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-12) var(--space-16);
-  margin-top: var(--space-16);
-}
-
-.copilot-rest .copilot-note__invitation {
+.copilot-rest .copilot-note__actions {
   justify-content: center;
-}
-
-.copilot-note__lock {
-  display: flex;
-  align-items: center;
-  gap: var(--space-8);
-  font: var(--type-copilot-text);
-  color: var(--ink-title);
 }
 
 /* Avec leur icône, les deux réponses tiennent encore sur une ligne. */
@@ -508,8 +492,7 @@
   }
 
   /* Les deux réponses se partagent la largeur, sous le pouce. */
-  .copilot-note__actions,
-  .copilot-note__invitation {
+  .copilot-note__actions {
     grid-column: 1 / -1;
   }
 
