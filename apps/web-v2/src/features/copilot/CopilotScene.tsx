@@ -35,8 +35,8 @@ export function CopilotScene({ months, load, settled, logo }: CopilotSceneProps)
   }, [load])
 
   useEffect(() => {
-    // Sans date, il flâne ; vers dix dates, il roule deux fois plus vite, et plafonne là.
-    state.current.pace = 0.6 + 1.4 * Math.min(1, booked / 10)
+    // Sans date, il flâne ; à dix, il roule deux fois plus vite ; à vingt, c'est une fusée (Uriel).
+    state.current.pace = booked <= 10 ? 0.6 + 0.14 * booked : Math.min(6, 2 + 0.4 * (booked - 10))
   }, [booked])
 
   useEffect(() => {
