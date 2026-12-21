@@ -1,9 +1,9 @@
 /**
- * QUOI     — les notes mises de côté par « Plus tard » : une ligne chacune, et « Ramener ».
+ * QUOI     — au repos, les notes mises de côté par « Plus tard » : une ligne chacune, et « Ramener ».
  * POURQUOI — choisir tout de suite paralyse ; une note qu'on ne sait pas encore trancher sort de
  *            la pile sans disparaître (Uriel, 21/12/2026, maquettes « sous la pile » et « au repos »).
- * ATTENTION — sous la pile, chaque ligne dit « Mise de côté » ; au repos, le cadre le dit déjà.
- *            Plusieurs notes ont le même titre (« Y aller ensemble ? ») : le festival ou le compte suit.
+ * ATTENTION — tant que la pile n'est pas vide, elles se taisent : seule la gélule du haut permet
+ *            d'annuler la dernière (Uriel, 21/12/2026). Plusieurs notes ont le même titre (« Y aller ensemble ? ») : le festival ou le compte suit.
  */
 import { Undo2 } from 'lucide-react'
 import { Avatar } from '@/components/ui/Avatar'
@@ -13,13 +13,11 @@ import type { Note } from '@/lib/copilot'
 interface CopilotAsideProps {
   notes: Note[]
   onRecall: (note: Note) => void
-  /** Au repos, quand la pile est vide : un cadre en pointillés au lieu des lignes nues. */
-  framed?: boolean
 }
 
-export function CopilotAside({ notes, onRecall, framed = false }: CopilotAsideProps) {
+export function CopilotAside({ notes, onRecall }: CopilotAsideProps) {
   return (
-    <ul className={framed ? 'copilot-aside copilot-aside--framed' : 'copilot-aside'}>
+    <ul className="copilot-aside">
       {notes.map((note) => (
         <li key={note.id} className="copilot-aside__note">
           {note.event ? (
@@ -36,7 +34,6 @@ export function CopilotAside({ notes, onRecall, framed = false }: CopilotAsidePr
             />
           )}
           <span className="copilot-aside__title">
-            {!framed && 'Mise de côté\u00a0: '}
             <b>{note.title}</b>{' '}
             <span className="copilot-aside__about">{note.event?.name ?? note.faces[0]?.name}</span>
           </span>

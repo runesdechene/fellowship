@@ -19,7 +19,7 @@ import { PhoneInvite } from './PhoneInvite'
 import { useShellCopilot } from './copilotContext'
 import { monthsWindow } from '@/lib/dates'
 
-const SAID_MS = 8000
+const SAID_MS = 5000
 const LOAD_KEY = 'flwsh-copilot-load'
 
 /** Le relief de la dernière visite : les collines sont déjà là pendant que Lowe lit (Uriel, 21/12/2026). */

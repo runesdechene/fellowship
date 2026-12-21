@@ -34,7 +34,8 @@ import { loadFresh, loadToFollow } from './copilotNews'
 import { useDashboard } from './useDashboard'
 import { loadSuggestions, type ShownSuggestion } from './useSuggestions'
 
-const LATER_DAYS = 3
+/** « Plus tard » : la note revient au bout d'une semaine (Uriel, 21/12/2026). */
+const LATER_DAYS = 7
 
 const without = (ids: ReadonlySet<string>, id: string) =>
   new Set([...ids].filter((other) => other !== id))
@@ -302,7 +303,7 @@ export function useCopilot(when = '') {
   /** La note sort de la pile quelques jours ; son fantôme reste dessous, prêt à revenir. */
   function later(note: Note) {
     setRecalled((ids) => without(ids, note.id))
-    putOff(note, 'later', LATER_DAYS, 'À dans 3 jours.')
+    putOff(note, 'later', LATER_DAYS, 'Mise de côté pour 7 jours.')
     setPutAside((ids) => new Set([...ids, note.id]))
   }
 

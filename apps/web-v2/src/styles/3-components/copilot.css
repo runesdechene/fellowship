@@ -234,13 +234,18 @@
   transition: transform var(--copilot-motion);
 }
 
+/* Au repos, la pile est vide : les notes de côté se rangent dans un cadre en pointillés. */
 .copilot-aside {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  align-items: center;
-  margin: calc(-1 * var(--space-16)) 0 0;
-  padding: 0;
+  width: min(var(--copilot-aside-width), 100%);
+  margin: var(--space-24) auto 0;
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-16);
+  border: 2px dashed var(--copilot-ghost-line);
+  border-radius: var(--radius-card);
+  background: var(--copilot-ghost);
+  text-align: left;
   list-style: none;
 }
 
@@ -262,6 +267,7 @@
 }
 
 .copilot-aside__title {
+  flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -300,22 +306,6 @@
   color: var(--ink-strong);
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-
-/* Au repos, la pile est vide : les notes de côté se rangent dans un cadre en pointillés. */
-.copilot-aside--framed {
-  align-items: stretch;
-  width: min(var(--copilot-aside-width), 100%);
-  margin: var(--space-24) auto 0;
-  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-16);
-  border: 2px dashed var(--copilot-ghost-line);
-  border-radius: var(--radius-card);
-  background: var(--copilot-ghost);
-  text-align: left;
-}
-
-.copilot-aside--framed .copilot-aside__title {
-  flex: 1;
 }
 
 .copilot-rest__aside {

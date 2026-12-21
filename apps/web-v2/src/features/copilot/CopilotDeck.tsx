@@ -1,7 +1,7 @@
 /**
  * QUOI     — la pile de notes : celle du dessus se lit et se répond, les suivantes dépassent à
  *            peine, la note réglée part sur le côté ; vide, le robot dort. Les notes mises de côté
- *            laissent un bord en pointillés et une ligne dessous.
+ *            laissent un bord en pointillés ; leur liste n'apparaît qu'au repos.
  * POURQUOI — maquette du 20/12/2026 : une seule tâche lisible à la fois, l'affiche à gauche, ce qu'il
  *            y a à faire à droite, peu de texte.
  * ATTENTION — les notes cachées sont `inert` : ni clavier ni lecteur d'écran avant leur tour. Elles
@@ -74,7 +74,7 @@ export function CopilotDeck(props: CopilotDeckProps) {
                     ? 'Une note mise de côté pour plus tard.'
                     : `${aside.length} notes mises de côté pour plus tard.`}
                 </p>
-                <CopilotAside notes={aside} onRecall={onRecall} framed />
+                <CopilotAside notes={aside} onRecall={onRecall} />
               </>
             )}
           </div>
@@ -151,7 +151,6 @@ export function CopilotDeck(props: CopilotDeckProps) {
           )
         })}
       </div>
-      {notes.length > 0 && aside.length > 0 && <CopilotAside notes={aside} onRecall={onRecall} />}
     </>
   )
 }
