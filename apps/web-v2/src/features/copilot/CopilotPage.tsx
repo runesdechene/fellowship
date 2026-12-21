@@ -17,8 +17,11 @@ import { CopilotScene } from './CopilotScene'
 import { PaymentBanner } from './PaymentBanner'
 import { PhoneInvite } from './PhoneInvite'
 import { useShellCopilot } from './copilotContext'
+import { monthsWindow } from '@/lib/dates'
 
 const SAID_MS = 8000
+/** La frise est déjà posée pendant la lecture : la scène a sa taille finale dès l'ouverture. */
+const EMPTY_MONTHS = monthsWindow(12).map((slot) => ({ ...slot, count: 0 }))
 /** Un peu plus que la sortie d'une note (--copilot-motion). */
 const LEAVE_MS = 800
 
@@ -68,17 +71,10 @@ function Copilot({
 
   return (
     <>
-      <div className={ready || failed ? 'copilot' : 'copilot copilot--waiting'}>
-        {/* Le paysage est déjà là ; Lowe lit tes dates au centre (Uriel, 21/12/2026). */}
-        {!ready && !failed && (
-          <div className="copilot__loader" role="status" aria-label="Lowe lit tes dates">
-            <span />
-            <span />
-            <span />
-          </div>
-        )}
+      <div className="copilot">
         <header className="copilot__head">
-          {ready && (notes.length > 0 || locked) && (
+          {/* Lowe est là dès l'ouverture ; il ne s'endort qu'une fois tout lu et réglé. */}
+          {(!ready || notes.length > 0 || locked) && (
             <>
               <RobotAwake cheers={settled} />
               {!locked && <p className="copilot__signature">Lowe, ton copilote</p>}
@@ -105,10 +101,16 @@ function Copilot({
               </p>
             )}
           </div>
-          {ready && notes.length > 0 && (
-            <p className="copilot__count">
-              {locked ? 'Il a déjà' : 'J’ai'}{' '}
-              {notes.length === 1 ? 'une chose' : `${notes.length} choses`} pour toi aujourd’hui.
+          {ready ? (
+            notes.length > 0 && (
+              <p className="copilot__count">
+                {locked ? 'Il a déjà' : 'J’ai'}{' '}
+                {notes.length === 1 ? 'une chose' : `${notes.length} choses`} pour toi aujourd’hui.
+              </p>
+            )
+          ) : (
+            <p className="copilot__count" aria-hidden="true">
+              <span className="copilot-placeholder">J’ai 8 choses pour toi aujourd’hui.</span>
             </p>
           )}
         </header>
@@ -120,33 +122,57 @@ function Copilot({
           <p className="copilot__failed" role="alert">
             Tes dates n’ont pas pu être chargées. Recharge la page.
           </p>
+        ) : !ready ? (
+          <NotePlaceholder />
+        ) : locked ? (
+          <CopilotOffer />
         ) : (
-          ready &&
-          (locked ? (
-            <CopilotOffer />
-          ) : (
-            <CopilotDeck
-              notes={notes}
-              leaving={leaving}
-              onAccept={(note) => {
-                if (accept(note)) setLeaving((cards) => [...cards, { note, later: false }])
-              }}
-              onRefuse={(note) => {
-                refuse(note)
-                setLeaving((cards) => [...cards, { note, later: true }])
-              }}
-            />
-          ))
+          <CopilotDeck
+            notes={notes}
+            leaving={leaving}
+            onAccept={(note) => {
+              if (accept(note)) setLeaving((cards) => [...cards, { note, later: false }])
+            }}
+            onRefuse={(note) => {
+              refuse(note)
+              setLeaving((cards) => [...cards, { note, later: true }])
+            }}
+          />
         )}
       </div>
       {!failed && (
         <CopilotScene
-          months={ready ? months : []}
+          months={ready ? months : EMPTY_MONTHS}
           load={notes.length}
           settled={settled}
           logo={logo}
         />
       )}
     </>
+  )
+}
+
+/** Une note sans contenu, dans la typographie d'une vraie : rien ne bouge quand la vraie arrive. */
+function NotePlaceholder() {
+  return (
+    <div className="copilot-deck" aria-hidden="true">
+      <div className="copilot-note">
+        <span className="copilot-note__poster copilot-placeholder" />
+        <div className="copilot-note__words">
+          <p className="copilot-note__title">
+            <span className="copilot-placeholder">Lowe a une idée pour toi</span>
+          </p>
+          <p className="copilot-note__text">
+            <span className="copilot-placeholder">
+              Il relit tes dates, tes festivals et tes amis pour te dire quoi faire en premier.
+            </span>
+          </p>
+        </div>
+        <div className="copilot-note__actions">
+          <span className="copilot-placeholder copilot-placeholder--button" />
+          <span className="copilot-placeholder copilot-placeholder--button" />
+        </div>
+      </div>
+    </div>
   )
 }

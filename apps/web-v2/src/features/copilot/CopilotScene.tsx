@@ -348,7 +348,8 @@ function drive(element: HTMLCanvasElement, g: CanvasRenderingContext2D, motor: M
     element.width = width * ratio
     element.height = height * ratio
     g.setTransform(ratio, 0, 0, ratio, 0, 0)
-    if (calm) paint(last)
+    // Redimensionner efface le dessin : il est repeint aussitôt, sinon une image vide clignote.
+    paint(last)
   }
 
   const observer = new ResizeObserver(size)

@@ -31,59 +31,22 @@
     translate var(--duration-slow) var(--ease-drawer);
 }
 
-/* Trois points qui respirent au centre, le temps que Lowe lise ; ils n'arrivent qu'après un
-   instant, pour ne pas clignoter quand tout est déjà là. */
-.copilot__loader {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: var(--space-6);
-  pointer-events: none;
-  animation: copilot-loader-in var(--duration-slow) var(--ease-out) var(--duration-slow) both;
+/* Le temps que Lowe lise : un texte témoin, invisible sous des bandes pâles. Il prend la police
+   et les retours à la ligne du vrai, donc la même place. */
+.copilot-placeholder {
+  border-radius: var(--round-10);
+  color: transparent;
+  background: var(--copilot-placeholder);
+  box-decoration-break: clone;
 }
 
-.copilot__loader span {
-  width: var(--space-8);
-  height: var(--space-8);
-  border-radius: var(--round-full);
-  background: var(--ink-soft);
-  animation: copilot-loader-dot 1.2s ease-in-out infinite;
+.copilot-note__poster.copilot-placeholder {
+  display: block;
 }
 
-.copilot__loader span:nth-child(2) {
-  animation-delay: 0.15s;
-}
-
-.copilot__loader span:nth-child(3) {
-  animation-delay: 0.3s;
-}
-
-@keyframes copilot-loader-in {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes copilot-loader-dot {
-  0%,
-  80%,
-  100% {
-    opacity: 0.25;
-    scale: 0.8;
-  }
-
-  40% {
-    opacity: 1;
-    scale: 1;
-  }
-}
-
-/* Tant que Lowe lit tes dates, rien ne s'affiche seul : tout arrive ensemble (Uriel, 21/12/2026). */
-.copilot--waiting .copilot__head {
-  opacity: 0;
-  translate: 0 var(--space-12);
+.copilot-placeholder--button {
+  flex: 1;
+  height: var(--space-40);
 }
 
 .copilot__signature {
@@ -614,10 +577,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .copilot__loader span {
-    animation: none;
-  }
-
   .copilot-note,
   .copilot-rest,
   .copilot__head,
