@@ -29,6 +29,8 @@ const PROFILS = join(DOSSIER, 'profils.json')
 const REFAIRE_APRES_JOURS = 5
 const PORTRAIT_MAX = 300
 /** Les noms sont saisis par les comptes : coupés court, ils ne portent pas de consigne. */
+const SORTES = new Set(['payment', 'apply', 'friend', 'report', 'road', 'suggestion', 'meet', 'taste'])
+const REPONSES = new Set(['yes', 'no', 'later'])
 const NOM_MAX = 60
 const court = (texte: string | null | undefined) => (texte ?? '').trim().slice(0, NOM_MAX)
 
@@ -128,8 +130,9 @@ async function dossiers() {
           const f = fiche(p.event_id)
           return f ? [{ ...f, statut: p.status }] : []
         }),
+      // Écrites par le compte lui-même (RLS) : seules les sortes et réponses connues passent au dossier.
       reponses_a_lowe: reponses
-        .filter((r) => r.actor_id === id)
+        .filter((r) => r.actor_id === id && SORTES.has(r.kind) && REPONSES.has(r.answer))
         .map((r) => {
           const [, sujet = ''] = r.note_id.split(':')
           const cible = r.kind === 'meet' || r.kind === 'friend'
