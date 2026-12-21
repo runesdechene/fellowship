@@ -137,22 +137,22 @@ export function buildNotes(sources: CopilotSources, me: Friend, today: Date): No
       ]
     : []
 
-  // Une seule route à la fois : celle de la date la plus proche.
+  // Une note par ami : refuser l'un laisse proposer l'autre (Uriel, 21/12/2026). Le copilote n'en
+  // montre qu'une à la fois, celle de la date la plus proche (useCopilot).
   const road = sources.dates.flatMap<Note>(({ event, confirmed, daysAway, friends }) => {
-    const friend = friends.find((going) => !going.applied)
-    if (!confirmed || !friend || daysAway < 0 || daysAway > ROAD_DAYS) return []
-    return [
-      {
-        id: `road:${event.id}`,
+    if (!confirmed || daysAway < 0 || daysAway > ROAD_DAYS) return []
+    return friends
+      .filter((going) => !going.applied)
+      .map<Note>((friend) => ({
+        id: `road:${event.id}:${friend.id}`,
         kind: 'road',
         event,
         faces: [me, friend],
         title: 'Faire la route ensemble ?',
         text: `${friend.name} va aussi à ${event.name}`,
         yes: 'Lui écrire',
-        no: 'Je pars seul',
-      },
-    ]
+        no: 'Quelqu’un d’autre',
+      }))
   })
 
   const suggestions = sources.suggestions.map<Note>((item) => ({
@@ -214,7 +214,7 @@ export function buildNotes(sources: CopilotSources, me: Friend, today: Date): No
     ...applications,
     ...requests,
     ...reports,
-    ...road.slice(0, 1),
+    ...road,
     // La question passe avant les idées : sa réponse change celles qui suivent.
     ...tastes,
     ...suggestions,

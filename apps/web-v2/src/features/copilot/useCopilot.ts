@@ -261,6 +261,11 @@ export function useCopilot() {
             note.kind !== 'meet' ||
             (!metSomeone && all.findIndex((other) => other.kind === 'meet') === index),
         )
+        // Une seule route à la fois : un refus fait passer à l'ami suivant.
+        .filter(
+          (note, index, all) =>
+            note.kind !== 'road' || all.findIndex((other) => other.kind === 'road') === index,
+        )
     )
   }, [
     actor,
