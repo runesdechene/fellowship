@@ -36,6 +36,19 @@ export function silenced(answers: Answer[], now: Date): Set<string> {
   )
 }
 
+/**
+ * Les routes à plusieurs déjà prises : un « oui » à « Y aller en groupe ? » ou « Faire la route
+ * ensemble ? » a ouvert la conversation, la question ne se repose plus pour ce festival (Uriel,
+ * 22/12/2026 : « j'ai créé le groupe, et pourtant la carte revient »).
+ */
+export function taken(answers: Answer[]): Set<string> {
+  return new Set(
+    answers
+      .filter(({ noteId, answer }) => answer === 'yes' && noteId.startsWith('road:'))
+      .map(({ noteId }) => noteId),
+  )
+}
+
 /** Les notes mises de côté par un « Plus tard » encore en cours : leur fantôme reste visible. */
 export function setAside(answers: Answer[], now: Date): Set<string> {
   return new Set(

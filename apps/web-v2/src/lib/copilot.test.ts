@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest'
 import { buildNotes, type CopilotSources } from './copilot'
-import { choiceLine, recentChoices, setAside, silenced } from './copilot-memory'
+import { choiceLine, recentChoices, setAside, silenced, taken } from './copilot-memory'
 import type { DossierInput } from './dossiers'
 
 const TODAY = new Date(2026, 11, 20)
@@ -192,6 +192,18 @@ describe('silenced', () => {
     expect([...silenced(answers, TODAY)]).toEqual(['non', 'plus-tard'])
     // Seul le « plus tard » en cours reste à portée, sous la pile.
     expect([...setAside(answers, TODAY)]).toEqual(['plus-tard'])
+  })
+})
+
+describe('taken', () => {
+  it('tait une route acceptée pour de bon, et seulement elle', () => {
+    const at = '2026-12-22T11:24:00Z'
+    const answers = [
+      { noteId: 'road:clermont', answer: 'yes', until: null, answeredAt: at },
+      { noteId: 'road:yggdrasil', answer: 'later', until: '2026-12-28T00:00:00Z', answeredAt: at },
+      { noteId: 'report:bilan', answer: 'yes', until: null, answeredAt: at },
+    ]
+    expect([...taken(answers)]).toEqual(['road:clermont'])
   })
 })
 

@@ -17,6 +17,7 @@ import {
   recentChoices,
   setAside,
   silenced,
+  taken,
   type Answer,
   type AnswerKind,
 } from '@/lib/copilot-memory'
@@ -111,7 +112,7 @@ export function useCopilot(when = '') {
   const { dossiers, pendingReport, next, upcoming } = dashboard
   const { notes, aside, choices } = useMemo(() => {
     if (!actor || !current || !ready || failed) return { notes: [], aside: [], choices: [] }
-    const quiet = silenced(current.answers, new Date())
+    const quiet = new Set([...silenced(current.answers, new Date()), ...taken(current.answers)])
     const later = setAside(current.answers, new Date())
     const metSomeone = [...answered].some((id) => id.startsWith('meet:'))
     const report = conquerant ? pendingReport : null
